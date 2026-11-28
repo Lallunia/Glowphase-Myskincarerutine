@@ -10324,7 +10324,7 @@ var PRODUCT_DB=[
   "doNotCombineTH": "เรตินอล 0.1% อ่อนโยน + บาคูชิออล ใช้กลางคืนเท่านั้น ค่อยๆ เพิ่มความถี่ ห้ามใช้ซ้อนกับ AHA/BHA หรือวิตามินซีในรอบเดียวกัน ทากันแดดทุกวัน เลี่ยงช่วงตั้งครรภ์/ให้นมบุตร",
   "medicubeMode": "Booster",
   "makeupPrep": false,
-  "retinoidIntensity": "low",
+  "retinoidIntensity": "beginner retinoid",
   "imageUrl": "https://incidecoder-content.storage.googleapis.com/901b06b3-3d8f-43c3-a6c1-fdd89237d77b/products/dr-althea-0-1-gentle-retinol-serum/dr-althea-0-1-gentle-retinol-serum_front_photo_original.jpeg",
   "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/901b06b3-3d8f-43c3-a6c1-fdd89237d77b/products/dr-althea-0-1-gentle-retinol-serum/dr-althea-0-1-gentle-retinol-serum_front_photo_300x300@1x.jpeg",
   "sourceUrl": "https://incidecoder.com/products/dr-althea-0-1-gentle-retinol-serum",
@@ -10721,7 +10721,7 @@ var PRODUCT_DB=[
   "doNotCombineTH": "อย่าใช้ซ้อนกับเรตินอยด์ตัวอื่น กรด AHA/BHA เข้มข้น หรือวิตามินซีความเข้มข้นสูงในรอบเดียวกัน และทา SPF ในเช้าวันถัดไปเสมอ",
   "medicubeMode": "Derma Shot",
   "makeupPrep": false,
-  "retinoidIntensity": "medium",
+  "retinoidIntensity": "moderate retinoid",
   "imageUrl": "https://doctoraltheaglobal.com/cdn/shop/files/Retinol0.15Cream_f96a7d0c-fe43-4609-a5dd-c4bf1002e2ea.jpg?width=800",
   "thumbnailUrl": "https://doctoraltheaglobal.com/cdn/shop/files/Retinol0.15Cream_f96a7d0c-fe43-4609-a5dd-c4bf1002e2ea.jpg?width=300",
   "sourceUrl": "https://doctoraltheaglobal.com/products/retinol-0-15-cream",
@@ -11651,7 +11651,7 @@ var PRODUCT_DB=[
   "doNotCombineTH": "อย่าใช้ซ้อนกับเรตินอยด์อื่น กรด AHA/BHA เข้มข้น หรือวิตามินซีความเข้มข้นสูง และทา SPF ในเช้าวันถัดไปเสมอ",
   "medicubeMode": "None",
   "makeupPrep": false,
-  "retinoidIntensity": "medium",
+  "retinoidIntensity": "moderate retinoid",
   "imageUrl": "https://medicube.us/cdn/shop/files/MicrosoftTeams-image_1218_large.jpg?width=800",
   "thumbnailUrl": "https://medicube.us/cdn/shop/files/MicrosoftTeams-image_1218_large.jpg?width=300",
   "sourceUrl": "https://medicube.us/products/deep-reviving-bakuchiol-retinol-serum",
@@ -11808,7 +11808,6 @@ var PRODUCT_DB=[
   "doNotCombineTH": "มี retinol + วิตามินซีอยู่แล้ว อย่าเติมเรตินอยด์/วิตามินซีเข้มข้นอื่นในคืนเดียวกัน และทา SPF ตอนกลางวัน",
   "medicubeMode": "None",
   "makeupPrep": false,
-  "retinoidIntensity": "low",
   "imageUrl": "https://medicube.us/cdn/shop/files/f24d29d20e9c70db4f4dc0299de5aa1a_large.png?width=800",
   "thumbnailUrl": "https://medicube.us/cdn/shop/files/f24d29d20e9c70db4f4dc0299de5aa1a_large.png?width=300",
   "sourceUrl": "https://medicube.us/products/kojic-acid-tumeric-overnight-wrapping-mask",
@@ -12042,7 +12041,6 @@ var PRODUCT_DB=[
   "doNotCombineTH": "มี retinol + วิตามินซีอยู่แล้ว อย่าเติมเรตินอยด์/วิตามินซีเข้มข้นอื่นในรอบเดียวกัน และทา SPF ตอนกลางวัน",
   "medicubeMode": "None",
   "makeupPrep": false,
-  "retinoidIntensity": "low",
   "imageUrl": "https://medicube.us/cdn/shop/files/01_59ac88cf-92ab-4a56-90f9-ef6faddd9ced_large.jpg?width=800",
   "thumbnailUrl": "https://medicube.us/cdn/shop/files/01_59ac88cf-92ab-4a56-90f9-ef6faddd9ced_large.jpg?width=300",
   "sourceUrl": "https://medicube.us/products/deep-vita-c-daily-quick-masks",
@@ -13655,7 +13653,7 @@ var PRODUCT_DB=[
    "tea tree"
   ],
   "functionTags": [
-   "oil control"
+   "pore care"
   ],
   "safetyTags": [
    "avoid-damaged-barrier"
@@ -13689,7 +13687,7 @@ var PRODUCT_DB=[
    "retinol"
   ],
   "functionTags": [
-   "anti-aging"
+   "elasticity support"
   ],
   "safetyTags": [
    "avoid-damaged-barrier"
@@ -13725,8 +13723,7 @@ var PRODUCT_DB=[
    "glutathione"
   ],
   "functionTags": [
-   "brightening",
-   "antioxidant support"
+   "glow support"
   ],
   "safetyTags": [
    "comedone-safe"
@@ -13761,7 +13758,7 @@ var PRODUCT_DB=[
    "niacinamide"
   ],
   "functionTags": [
-   "brightening",
+   "glow support",
    "hydration support"
   ],
   "safetyTags": [
@@ -13797,8 +13794,7 @@ var PRODUCT_DB=[
   ],
   "functionTags": [
    "calming",
-   "redness support",
-   "antioxidant support"
+   "redness support"
   ],
   "safetyTags": [
    "recovery-safe",
@@ -13836,7 +13832,6 @@ var PRODUCT_DB=[
   ],
   "functionTags": [
    "hydration support",
-   "antioxidant support",
    "barrier support"
   ],
   "safetyTags": [
@@ -13874,7 +13869,7 @@ var PRODUCT_DB=[
   ],
   "functionTags": [
    "calming",
-   "firming support",
+   "firming",
    "barrier support"
   ],
   "safetyTags": [
@@ -13946,7 +13941,6 @@ var PRODUCT_DB=[
    "centella"
   ],
   "functionTags": [
-   "gentle cleansing",
    "calming"
   ],
   "safetyTags": [
@@ -14097,8 +14091,7 @@ var PRODUCT_DB=[
   ],
   "functionTags": [
    "pore care",
-   "sebum control",
-   "brightening support"
+   "glow support"
   ],
   "safetyTags": [
    "comedone-safe"
@@ -14131,7 +14124,6 @@ var PRODUCT_DB=[
    "licorice"
   ],
   "functionTags": [
-   "gentle cleansing",
    "pore care"
   ],
   "safetyTags": [
@@ -14167,7 +14159,6 @@ var PRODUCT_DB=[
    "panthenol"
   ],
   "functionTags": [
-   "uv protection",
    "barrier support",
    "calming"
   ],
@@ -14282,7 +14273,6 @@ var PRODUCT_DB=[
    "panthenol"
   ],
   "functionTags": [
-   "gentle cleansing",
    "pore care",
    "calming"
   ],
@@ -14323,7 +14313,7 @@ var PRODUCT_DB=[
   "functionTags": [
    "elasticity support",
    "hydration support",
-   "brightening"
+   "glow support"
   ],
   "safetyTags": [
    "recovery-safe",
@@ -14357,7 +14347,6 @@ var PRODUCT_DB=[
    "houttuynia"
   ],
   "functionTags": [
-   "gentle cleansing",
    "pore care"
   ],
   "safetyTags": [
@@ -14394,7 +14383,6 @@ var PRODUCT_DB=[
    "ceramides"
   ],
   "functionTags": [
-   "uv protection",
    "calming",
    "barrier support"
   ],

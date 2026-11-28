@@ -222,7 +222,7 @@ const GLOWPHASE_SCHEMA = {
   required: ['id', 'brand', 'name', 'category'],
   // ── Optional fields ────────────────────────────────────────────────────
   optional: [
-    'subcategory', 'texture', 'finish', 'functionTags',
+    'subcategory', 'texture', 'finish', 'functionTags', 'ingredientResearchNote', 'isExfoliant', 'isFaceProduct',
     'retinoidIntensity', 'exfoliationIntensity', 'safetyTags',
     'ingredients', 'fragranceFree', 'alcoholFree', 'eoFree',
     'activeIngredients', 'description', 'descriptionTH', 'bestFor', 'bestForTH',
