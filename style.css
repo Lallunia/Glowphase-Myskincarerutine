@@ -451,7 +451,10 @@ img { display: block; max-width: 100%; }
 }
 /* Logo PNG image */
 .nav-logo-img {
-  height: 150px;
+  /* Must fit the 88px bar. At 150px tall the wordmark overflowed the bar top and
+     bottom by ~31px and, being 300px wide, took the room the pills need — they
+     spilled left over the logo and clipped on the right below ~1100px. */
+  height: 72px;
   width: auto;
   display: block;
   object-fit: contain;
@@ -519,7 +522,10 @@ img { display: block; max-width: 100%; }
   display: flex;
   gap: 10px;
   flex: 1;
-  justify-content: center;
+  min-width: 0; /* shrink with the bar instead of overflowing it */
+  /* `safe` matters: plain `center` also centres the overflow, so an over-wide pill
+     row renders its first pill on top of the logo and clips the last one. */
+  justify-content: safe center;
   overflow-x: auto;
   overflow-y: visible; /* trapped-shadow fix: overflow-x:auto alone silently forces overflow-y:auto too, clipping the pills' drop shadows flat */
   scrollbar-width: none;
@@ -528,6 +534,14 @@ img { display: block; max-width: 100%; }
   padding: 0 6px;
 }
 .nav-links::-webkit-scrollbar { display: none; }
+/* Tablet range — still the desktop pill row, but the bar is narrower: tighten the
+   pills so all five fit without scrolling. Stops at 769px, where ≤768px swaps
+   the row for the hamburger + drawer. */
+@media (max-width: 1100px) and (min-width: 769px) {
+  .nav-links { gap: 6px; padding: 0 2px; }
+  .nav-btn { padding: 10px 14px; font-size: 0.74rem; }
+  .nav-logo { margin-right: 12px; }
+}
 .nav-btn {
   position: relative;
   flex-shrink: 0;
@@ -5675,7 +5689,7 @@ img { display: block; max-width: 100%; }
     backdrop-filter: blur(48px) saturate(200%);
     -webkit-backdrop-filter: blur(48px) saturate(200%);
   }
-  .nav-logo-img { display: block; }
+  .nav-logo-img { display: block; height: 56px; } /* 72px bar */
   .nav-logo { padding: 4px 16px 4px 14px; }
   .nav-logo::before { font-size: 10px; top: -8px; left: -2px; }
   .nav-logo::after { font-size: 9px; top: -4px; right: 4px; }
@@ -5931,7 +5945,7 @@ img { display: block; max-width: 100%; }
   .nav-logo::before, .nav-logo::after { display: none; }
   .nav-logo-img {
     display: block;
-    height: 80px;
+    height: 48px; /* 64px bar */
     width: auto;
     max-width: 200px;
     object-fit: contain;
@@ -6075,7 +6089,7 @@ img { display: block; max-width: 100%; }
 /* ── Very small phones (≤360px): tighter still ── */
 @media (max-width: 360px) {
   .site-nav { padding: 0 var(--sp-2); height: 60px; }
-  .nav-logo-img { display: block; }
+  .nav-logo-img { display: block; height: 44px; } /* 60px bar */
   .nav-logo { padding: 3px 12px 3px 10px; }
   .nav-logo::before { font-size: 8px; top: -5px; }
   .nav-logo::after { font-size: 7px; top: -3px; right: 3px; }
