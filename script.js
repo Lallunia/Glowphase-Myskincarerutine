@@ -2438,7 +2438,7 @@ function prodDbSuitability(p, fsc){
   };
 }
 
-function _fscQualColor(s){ return s>=78?'#2B8C74':s>=55?'#5B7090':'#9A6020'; }
+function _fscQualColor(s){ return s>=78?'#477356':s>=55?'#4A6888':'#8A5A18'; }
 function _fscQualText(dim,s){
   if(dim==='G') return s>=82?'Gentle':s>=62?'Moderate':'Stronger formula';
   if(dim==='A') return s>=78?'Low risk':s>=56?'Generally safe':'Higher risk';
