@@ -30,6 +30,7 @@ Glowphasebeta5.0_working/   ← ACTIVE DEV COPY (never reorganise)
   products.js               (PRODUCT_DB — global var, ~368 products)
   translations.js           (const T EN+TH, let LANG, t(), tFmt())
   ingredient-scores.js      (INGREDIENT_SCORES lookup, generated)
+  ingredient-library.js     (INGREDIENT_LIBRARY — 870 researched profiles, Ingredient Library page)
   skin-library.js           (33 skin profiles, generated from Research/Skin/*.md)
   skin-knowledge.js         (Skin Knowledge page, standalone, showPage hook)
   script.js                 (engine + render + app, ~6k+ lines)
@@ -59,7 +60,8 @@ _archive/                   ← backups + junk
 5. **Verify with a real harness:** load the REAL `script.js` in a Node `vm` (never a retyped copy). Test against Bow's real exported routine, not only synthetic profiles. Assert on rendered steps, not name-anywhere-in-HTML.
 6. **Thai text:** never edit `script.js`/`translations.js` via latin1 read/write — it mangles Thai. Use `\uXXXX` escapes or byte-safe replaces, then verify with `node --check` and print the decoded string.
 7. **Products:** the Excel workbook is source of truth FIRST, then mirror into `products.js`. Insert anchor in products.js can vary (`\n }\n];\n` vs `\n}\n];\n`) — check with `tail -c 120 products.js | cat -A` before scripted inserts.
-8. **Last known versions (verify against index.html):** style.css v283 · script.js v260 · translations.js v126 · products.js v47 · skin-library.js v1 · skin-knowledge.js v1.
+8. **Last known versions (verify against index.html):** style.css v284 · script.js v261 · translations.js v126 · products.js v49 · ingredient-scores.js v24 · ingredient-library.js v17 · skin-library.js v1 · skin-knowledge.js v1.
+9. **Required runtime files — never omit:** `ingredient-library.js`, `skin-library.js` and `skin-knowledge.js` are loaded directly by `index.html` and are required, not optional extras. `ingredient-library.js` renders the Ingredient Library (870 profiles), `skin-library.js` holds the 33 skin profiles and `skin-knowledge.js` runs the Skin Knowledge page. Drop any one of them and that page 404s or renders empty. The GitHub repo had none of the three until the v284/v261 push — the older 8-file upload list predates them.
 
 ## 5. Design system — "Aurora Ice Princess Y2K"
 Canonical source: `Docs/GLOWPHASE_DESIGN_SYSTEM.md`. **Run a brand check on every UI change, unprompted** (fonts, colours, glass aesthetic).
