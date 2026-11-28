@@ -133,6 +133,7 @@ const GLOWPHASE_SCHEMA = {
   // ── Subcategory values (value of p.subcategory) ──────────────────────────
   subcategories: {
     cleanser:       ['cleansing balm', 'cleansing oil', 'cleansing water', 'foam cleanser', 'gel cleanser'],
+    'oil cleanser': ['cleansing balm', 'cleansing oil', 'cleansing water'],
     toner:          ['calming pad', 'hydrating pad', 'exfoliating pad', 'brightening pad', 'toner pad'],
     essence:        ['essence'],
     ampoule:        ['ampoule'],
