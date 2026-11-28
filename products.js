@@ -1,6 +1,9 @@
 // Glowphase product database — extracted from script.js (split step 1)
 // SOURCE OF TRUTH is the Excel workbook; mirror new products here.
 // Loaded BEFORE script.js in index.html so PRODUCT_DB is a global.
+// E-4 phase 1: functionTags + safetyTags:recovery-safe curated for Bow's 24 owned products (2026-09-17).
+// E-4 phase 2: functionTags + safetyTags:recovery-safe rolled out to remaining 344 catalogue products (2026-09-19).
+// E-5: safetyTags:comedone-safe added to 240/368 products (ingredient-comedogenicity classifier, strict 2-5 exclusion + 60% position-weighting + cetearyl/fatty-alcohol exemption, all confirmed by Bow) (2026-09-19).
 var PRODUCT_DB=[
  {
   "id": 1,
@@ -25,7 +28,14 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ ใช้ทับสารออกฤทธิ์ได้",
   "medicubeMode": "Derma Shot",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0723/3775/2306/files/1_Atobarrier365-Cream_thumbnail_Product-80ml__1200x1200_961c8e7e-0afb-48bd-bea7-d47f285ab4d4.png",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0723/3775/2306/files/1_Atobarrier365-Cream_thumbnail_Product-80ml__1200x1200_961c8e7e-0afb-48bd-bea7-d47f285ab4d4.png"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0723/3775/2306/files/1_Atobarrier365-Cream_thumbnail_Product-80ml__1200x1200_961c8e7e-0afb-48bd-bea7-d47f285ab4d4.png",
+  "functionTags": [
+   "barrier support",
+   "recovery safe"
+  ],
+  "safetyTags": [
+   "recovery-safe"
+  ]
  },
  {
   "id": 2,
@@ -37,7 +47,6 @@ var PRODUCT_DB=[
   "alcoholFree": true,
   "eoFree": true,
   "activeIngredients": [
-   "aha",
    "squalane"
   ],
   "description": "Featherweight essence with Ceramide NP, panthenol and skin-identical NMF that hydrates multiple layers of the skin and reinforces a weakened barrier. Apply before serum for extra hydration layering.",
@@ -50,7 +59,10 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "Booster",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0723/3775/2306/files/1_Atobarrier365-Hydro_Essence_thumbnail_Product-200ml__1200x1200_5b44c8c6-f402-4c16-94ed-8a8df78a6ded.png",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0723/3775/2306/files/1_Atobarrier365-Hydro_Essence_thumbnail_Product-200ml__1200x1200_5b44c8c6-f402-4c16-94ed-8a8df78a6ded.png"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0723/3775/2306/files/1_Atobarrier365-Hydro_Essence_thumbnail_Product-200ml__1200x1200_5b44c8c6-f402-4c16-94ed-8a8df78a6ded.png",
+  "functionTags": [
+   "barrier support"
+  ]
  },
  {
   "id": 3,
@@ -75,7 +87,14 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "Derma Shot",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0723/3775/2306/files/1_Atobarrier365-Lotion_thumbnail_Product-150ml__1200x1200_e661801c-e140-4f23-88b6-44e02e95da4c.png",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0723/3775/2306/files/1_Atobarrier365-Lotion_thumbnail_Product-150ml__1200x1200_e661801c-e140-4f23-88b6-44e02e95da4c.png"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0723/3775/2306/files/1_Atobarrier365-Lotion_thumbnail_Product-150ml__1200x1200_e661801c-e140-4f23-88b6-44e02e95da4c.png",
+  "functionTags": [
+   "barrier support",
+   "recovery safe"
+  ],
+  "safetyTags": [
+   "recovery-safe"
+  ]
  },
  {
   "id": 4,
@@ -105,10 +124,13 @@ var PRODUCT_DB=[
   "medicubeMode": "None",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0753/1429/9158/files/anua-us-ampoule-serum-azelaic-acid-10-hyaluron-redness-soothing-serum-1239193732.jpg",
   "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0753/1429/9158/files/anua-us-ampoule-serum-azelaic-acid-10-hyaluron-redness-soothing-serum-1239193732.jpg",
-  "safetyTags": [
-   "fungal-acne-safe"
-  ],
-  "exfoliationIntensity": "gentle exfoliant"
+  "safetyTags": ["fungal-acne-safe", "comedone-safe", "oily-safe"],
+  "exfoliationIntensity": "gentle exfoliant",
+  "functionTags": [
+   "redness support",
+   "calming",
+   "hydration support"
+  ]
  },
  {
   "id": 5,
@@ -134,7 +156,15 @@ var PRODUCT_DB=[
   "medicubeMode": "Booster",
   "makeupPrep": true,
   "imageUrl": "https://cdn.shopify.com/s/files/1/0753/1429/9158/files/anua-us-toner-heartleaf-77-soothing-toner-1239193744.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0753/1429/9158/files/anua-us-toner-heartleaf-77-soothing-toner-1239193744.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0753/1429/9158/files/anua-us-toner-heartleaf-77-soothing-toner-1239193744.jpg",
+  "functionTags": [
+   "calming",
+   "redness support",
+   "hydration support",
+   "recovery safe",
+   "device recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 6,
@@ -159,7 +189,13 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มี — ผลิตภัณฑ์ล้างออก",
   "medicubeMode": "None",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0753/1429/9158/files/anua-us-cleanser-heartleaf-pore-cleansing-oil-mild-1239193741.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0753/1429/9158/files/anua-us-cleanser-heartleaf-pore-cleansing-oil-mild-1239193741.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0753/1429/9158/files/anua-us-cleanser-heartleaf-pore-cleansing-oil-mild-1239193741.jpg",
+  "functionTags": [
+   "pore care"
+  ],
+  "safetyTags": [
+   "comedone-safe"
+  ]
  },
  {
   "id": 7,
@@ -185,7 +221,10 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มี — ผลิตภัณฑ์ล้างออก มีน้ำหอม หลีกเลี่ยงหากแพ้น้ำหอม",
   "medicubeMode": "None",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0753/1429/9158/files/anua-us-cleanser-heartleaf-pore-control-cleansing-oil-1239193742.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0753/1429/9158/files/anua-us-cleanser-heartleaf-pore-control-cleansing-oil-1239193742.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0753/1429/9158/files/anua-us-cleanser-heartleaf-pore-control-cleansing-oil-1239193742.jpg",
+  "functionTags": [
+   "pore care"
+  ]
  },
  {
   "id": 8,
@@ -211,7 +250,15 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ ใช้ร่วมกับสารออกฤทธิ์ส่วนใหญ่ได้",
   "medicubeMode": "Booster",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0753/1429/9158/files/anua-us-ampoule-serum-pdrn-hyaluronic-acid-capsule-100-serum-1239193734.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0753/1429/9158/files/anua-us-ampoule-serum-pdrn-hyaluronic-acid-capsule-100-serum-1239193734.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0753/1429/9158/files/anua-us-ampoule-serum-pdrn-hyaluronic-acid-capsule-100-serum-1239193734.jpg",
+  "functionTags": [
+   "hydration support",
+   "elasticity support",
+   "recovery safe"
+  ],
+  "safetyTags": [
+   "recovery-safe"
+  ]
  },
  {
   "id": 9,
@@ -241,10 +288,13 @@ var PRODUCT_DB=[
   "medicubeMode": "Booster",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0753/1429/9158/files/anua-global-ampoule-serum-peach-70-niacinamide-serum-1239193727.jpg",
   "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0753/1429/9158/files/anua-global-ampoule-serum-peach-70-niacinamide-serum-1239193727.jpg",
-  "safetyTags": [
-   "fungal-acne-safe"
-  ],
-  "isExfoliant": false
+  "safetyTags": ["fungal-acne-safe", "comedone-safe", "oily-safe"],
+  "isExfoliant": false,
+  "functionTags": [
+   "glow support",
+   "barrier support",
+   "calming"
+  ]
  },
  {
   "id": 10,
@@ -273,7 +323,13 @@ var PRODUCT_DB=[
   "medicubeMode": "Booster",
   "makeupPrep": true,
   "imageUrl": "https://cdn.shopify.com/s/files/1/0753/1429/9158/files/anua-us-toner-rice-70-glow-milky-toner-1239193716.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0753/1429/9158/files/anua-us-toner-rice-70-glow-milky-toner-1239193716.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0753/1429/9158/files/anua-us-toner-rice-70-glow-milky-toner-1239193716.jpg",
+  "functionTags": [
+   "glow support",
+   "barrier support",
+   "recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 11,
@@ -300,7 +356,15 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "Booster",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0753/1429/9158/files/anua-us-ampoule-serum-rice-ceramide-7-hydrating-barrier-serum-1239193730.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0753/1429/9158/files/anua-us-ampoule-serum-rice-ceramide-7-hydrating-barrier-serum-1239193730.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0753/1429/9158/files/anua-us-ampoule-serum-rice-ceramide-7-hydrating-barrier-serum-1239193730.jpg",
+  "functionTags": [
+   "barrier support",
+   "hydration support",
+   "calming",
+   "recovery safe",
+   "device recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 12,
@@ -326,7 +390,10 @@ var PRODUCT_DB=[
   "doNotCombineTH": "หลีกเลี่ยงการใช้ในวันเดียวกับเรตินอล AHA/BHA เข้มข้น หรือทรีทเมนต์ลอกผิว ระวังการแพ้ยาง",
   "medicubeMode": "None",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0753/1429/9158/files/anua-us-cleanser-rice-enzyme-brightening-cleansing-powder-1239193705.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0753/1429/9158/files/anua-us-cleanser-rice-enzyme-brightening-cleansing-powder-1239193705.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0753/1429/9158/files/anua-us-cleanser-rice-enzyme-brightening-cleansing-powder-1239193705.jpg",
+  "safetyTags": [
+   "comedone-safe"
+  ]
  },
  {
   "id": 13,
@@ -357,6 +424,9 @@ var PRODUCT_DB=[
   "retinoidIntensity": "beginner retinoid",
   "safetyTags": [
    "avoid-damaged-barrier"
+  ],
+  "functionTags": [
+   "glow support"
   ]
  },
  {
@@ -382,7 +452,10 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "Derma Shot",
   "imageUrl": "https://media.augustinusbader.com/catalog/product/cache/1a4a2600ea10a3f89257e67d78389a05/a/b/ab2022_the-rich-cream-50ml_2.png",
-  "thumbnailUrl": "https://media.augustinusbader.com/catalog/product/cache/1a4a2600ea10a3f89257e67d78389a05/a/b/ab2022_the-rich-cream-50ml_2.png"
+  "thumbnailUrl": "https://media.augustinusbader.com/catalog/product/cache/1a4a2600ea10a3f89257e67d78389a05/a/b/ab2022_the-rich-cream-50ml_2.png",
+  "functionTags": [
+   "elasticity support"
+  ]
  },
  {
   "id": 15,
@@ -409,7 +482,10 @@ var PRODUCT_DB=[
   "medicubeMode": "None",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0558/4135/7989/files/apricot-blossom-peeling-gel-1-front.webp",
   "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0558/4135/7989/files/apricot-blossom-peeling-gel-1-front.webp",
-  "exfoliationIntensity": "gentle exfoliant"
+  "exfoliationIntensity": "gentle exfoliant",
+  "safetyTags": [
+   "comedone-safe"
+  ]
  },
  {
   "id": 16,
@@ -436,7 +512,17 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ เป็น base layer ที่ดีก่อนสารออกฤทธิ์",
   "medicubeMode": "Booster",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0558/4135/7989/files/001_61356454-461b-424d-8ef7-32589fb88d92.png",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0558/4135/7989/files/001_61356454-461b-424d-8ef7-32589fb88d92.png"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0558/4135/7989/files/001_61356454-461b-424d-8ef7-32589fb88d92.png",
+  "functionTags": [
+   "calming",
+   "redness support",
+   "barrier support",
+   "recovery safe",
+   "device recovery safe"
+  ],
+  "safetyTags": [
+   "recovery-safe"
+  ]
  },
  {
   "id": 17,
@@ -462,7 +548,16 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "Derma Shot",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0558/4135/7989/files/dynasty-cream-1-front.webp",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0558/4135/7989/files/dynasty-cream-1-front.webp"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0558/4135/7989/files/dynasty-cream-1-front.webp",
+  "functionTags": [
+   "hydration support",
+   "glow support",
+   "barrier support",
+   "recovery safe"
+  ],
+  "safetyTags": [
+   "recovery-safe"
+  ]
  },
  {
   "id": 18,
@@ -487,7 +582,13 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "Booster",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0558/4135/7989/files/ginseng-essence-water-1-front.webp",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0558/4135/7989/files/ginseng-essence-water-1-front.webp"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0558/4135/7989/files/ginseng-essence-water-1-front.webp",
+  "functionTags": [
+   "hydration support",
+   "glow support",
+   "recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 19,
@@ -512,7 +613,11 @@ var PRODUCT_DB=[
   "doNotCombineTH": "หลีกเลี่ยงการผสมโดยตรงกับวิตามินซีเข้มข้นในครั้งเดียวกัน",
   "medicubeMode": "Booster",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0558/4135/7989/files/glow-deep-serum-rice-alpha-arbutin-1-front.webp",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0558/4135/7989/files/glow-deep-serum-rice-alpha-arbutin-1-front.webp"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0558/4135/7989/files/glow-deep-serum-rice-alpha-arbutin-1-front.webp",
+  "functionTags": [
+   "glow support"
+  ],
+  "safetyTags": ["comedone-safe", "oily-safe"]
  },
  {
   "id": 20,
@@ -541,8 +646,11 @@ var PRODUCT_DB=[
   "imageUrl": "https://cdn.shopify.com/s/files/1/0558/4135/7989/files/glow-serum-propolis-niacinamide-1-front.webp",
   "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0558/4135/7989/files/glow-serum-propolis-niacinamide-1-front.webp",
   "exfoliationIntensity": "moderate exfoliant",
-  "safetyTags": [
-   "fungal-acne-safe"
+  "safetyTags": ["fungal-acne-safe", "comedone-safe", "oily-safe"],
+  "functionTags": [
+   "glow support",
+   "calming",
+   "hydration support"
   ]
  },
  {
@@ -593,7 +701,10 @@ var PRODUCT_DB=[
   "doNotCombineTH": "อย่าใช้ในครั้งเดียวกับเรตินอลหรือกรดเคมี",
   "medicubeMode": "None",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0558/4135/7989/files/ground-rice-honey-glow-mask-1-front.webp",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0558/4135/7989/files/ground-rice-honey-glow-mask-1-front.webp"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0558/4135/7989/files/ground-rice-honey-glow-mask-1-front.webp",
+  "safetyTags": [
+   "comedone-safe"
+  ]
  },
  {
   "id": 23,
@@ -618,7 +729,10 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มี — ผลิตภัณฑ์ล้างออก",
   "medicubeMode": "None",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0558/4135/7989/files/radiance-cleansing-balm-1-front.webp",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0558/4135/7989/files/radiance-cleansing-balm-1-front.webp"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0558/4135/7989/files/radiance-cleansing-balm-1-front.webp",
+  "safetyTags": [
+   "comedone-safe"
+  ]
  },
  {
   "id": 24,
@@ -643,7 +757,10 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "MC",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0558/4135/7989/files/red-bean-water-gel-1-front.webp",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0558/4135/7989/files/red-bean-water-gel-1-front.webp"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0558/4135/7989/files/red-bean-water-gel-1-front.webp",
+  "functionTags": [
+   "elasticity support"
+  ]
  },
  {
   "id": 25,
@@ -668,7 +785,8 @@ var PRODUCT_DB=[
   "medicubeMode": "None",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0558/4135/7989/files/relief-sunscreen-1-front.webp",
   "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0558/4135/7989/files/relief-sunscreen-1-front.webp",
-  "daytimeOnly": true
+  "daytimeOnly": true,
+  "safetyTags": ["comedone-safe", "oily-safe"]
  },
  {
   "id": 26,
@@ -726,7 +844,12 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "Booster",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0558/4135/7989/files/revive-serum-ginseng-snail-mucin-1-front.webp",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0558/4135/7989/files/revive-serum-ginseng-snail-mucin-1-front.webp"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0558/4135/7989/files/revive-serum-ginseng-snail-mucin-1-front.webp",
+  "functionTags": [
+   "hydration support",
+   "recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 28,
@@ -751,7 +874,12 @@ var PRODUCT_DB=[
   "doNotCombine": "No significant conflicts.",
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "MC",
-  "thumbnailUrl": "https://static.thcdn.com/productimg/original/14921315-9785336744458419.jpg"
+  "thumbnailUrl": "https://static.thcdn.com/productimg/original/14921315-9785336744458419.jpg",
+  "functionTags": [
+   "barrier support",
+   "recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe"]
  },
  {
   "id": 29,
@@ -775,7 +903,10 @@ var PRODUCT_DB=[
   "doNotCombine": "N/A",
   "doNotCombineTH": "ไม่มี",
   "medicubeMode": "None",
-  "thumbnailUrl": "https://back-ac-prod.bioderma.com/media/catalog/product/cache/b443460c314aa18d2c50e93a48ddeb50/e/0/e0959c7d2924fc45cc600c7debfb1f1b-_7b171692_7d__7bbio_sensibio_h2o_7d__7b28709a_7d_1.png"
+  "thumbnailUrl": "https://back-ac-prod.bioderma.com/media/catalog/product/cache/b443460c314aa18d2c50e93a48ddeb50/e/0/e0959c7d2924fc45cc600c7debfb1f1b-_7b171692_7d__7bbio_sensibio_h2o_7d__7b28709a_7d_1.png",
+  "safetyTags": [
+   "comedone-safe"
+  ]
  },
  {
   "id": 30,
@@ -802,9 +933,9 @@ var PRODUCT_DB=[
   "imageUrl": "https://cdn.shopify.com/s/files/1/0513/3775/6828/files/ahabha-clarifying-treatment-toner-cosrx-official-1.jpg",
   "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0513/3775/6828/files/ahabha-clarifying-treatment-toner-cosrx-official-1.jpg",
   "exfoliationIntensity": "moderate exfoliant",
-  "safetyTags": [
-   "avoid-damaged-barrier",
-   "fungal-acne-safe"
+  "safetyTags": ["avoid-damaged-barrier", "fungal-acne-safe", "comedone-safe", "oily-safe"],
+  "functionTags": [
+   "pore care"
   ]
  },
  {
@@ -829,7 +960,12 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "MC",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0513/3775/6828/files/snail_cream_thumbnail.png",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0513/3775/6828/files/snail_cream_thumbnail.png"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0513/3775/6828/files/snail_cream_thumbnail.png",
+  "functionTags": [
+   "hydration support",
+   "recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 32,
@@ -853,7 +989,12 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "MC",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0513/3775/6828/files/james_800x1067_1_1_4e9750cc-2cd6-4817-ace5-be2305a85806.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0513/3775/6828/files/james_800x1067_1_1_4e9750cc-2cd6-4817-ace5-be2305a85806.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0513/3775/6828/files/james_800x1067_1_1_4e9750cc-2cd6-4817-ace5-be2305a85806.jpg",
+  "functionTags": [
+   "hydration support",
+   "recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 33,
@@ -882,6 +1023,11 @@ var PRODUCT_DB=[
   "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0513/3775/6828/files/Advanced_VitaminC23_00.webp",
   "safetyTags": [
    "avoid-damaged-barrier"
+  ],
+  "functionTags": [
+   "glow support",
+   "barrier support",
+   "calming"
   ]
  },
  {
@@ -911,8 +1057,9 @@ var PRODUCT_DB=[
   "imageUrl": "https://cdn.shopify.com/s/files/1/0513/3775/6828/files/bha-blackhead-power-liquid-cosrx-official-1.jpg",
   "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0513/3775/6828/files/bha-blackhead-power-liquid-cosrx-official-1.jpg",
   "exfoliationIntensity": "gentle exfoliant",
-  "safetyTags": [
-   "fungal-acne-safe"
+  "safetyTags": ["fungal-acne-safe", "comedone-safe"],
+  "functionTags": [
+   "pore care"
   ]
  },
  {
@@ -937,7 +1084,8 @@ var PRODUCT_DB=[
   "doNotCombineTH": "หลีกเลี่ยงหากแพ้ผลิตภัณฑ์จากผึ้งหรือโพรโพลิส",
   "medicubeMode": "Booster",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0513/3775/6828/files/full-fit-propolis-synergy-toner-cosrx-official-1.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0513/3775/6828/files/full-fit-propolis-synergy-toner-cosrx-official-1.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0513/3775/6828/files/full-fit-propolis-synergy-toner-cosrx-official-1.jpg",
+  "safetyTags": ["comedone-safe", "oily-safe"]
  },
  {
   "id": 36,
@@ -962,7 +1110,10 @@ var PRODUCT_DB=[
   "medicubeMode": "None",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0513/3775/6828/files/low-ph-good-morning-gel-cleanser-cosrx-official-1.jpg",
   "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0513/3775/6828/files/low-ph-good-morning-gel-cleanser-cosrx-official-1.jpg",
-  "exfoliationIntensity": "gentle exfoliant"
+  "exfoliationIntensity": "gentle exfoliant",
+  "safetyTags": [
+   "comedone-safe"
+  ]
  },
  {
   "id": 37,
@@ -990,7 +1141,12 @@ var PRODUCT_DB=[
   "medicubeMode": "Booster",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0513/3775/6828/files/1_23a79a66-a967-4533-9e71-cd88b0c6efb2.jpg",
   "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0513/3775/6828/files/1_23a79a66-a967-4533-9e71-cd88b0c6efb2.jpg",
-  "exfoliationIntensity": "moderate exfoliant"
+  "exfoliationIntensity": "moderate exfoliant",
+  "functionTags": [
+   "elasticity support",
+   "hydration support"
+  ],
+  "safetyTags": ["comedone-safe", "oily-safe"]
  },
  {
   "id": 38,
@@ -1016,7 +1172,13 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "None",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0513/3775/6828/files/Peptide-eye-patch2___800x1067-_-_-jpg.webp",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0513/3775/6828/files/Peptide-eye-patch2___800x1067-_-_-jpg.webp"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0513/3775/6828/files/Peptide-eye-patch2___800x1067-_-_-jpg.webp",
+  "functionTags": [
+   "elasticity support",
+   "hydration support",
+   "recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe"]
  },
  {
   "id": 39,
@@ -1043,7 +1205,15 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มี",
   "medicubeMode": "None",
   "thumbnailUrl": "https://www.cerave.com/-/media/project/loreal/brand-sites/cerave/americas/us/skincare/moisturizers/am-facial-moisturizing-lotion-with-sunscreen/am-30-facial-moisturizer_front.jpg?rev=675a526e833f404e8ab1a167f77c7b58&w=500&hash=CD9919F3984E40887B168EB0484332EC",
-  "daytimeOnly": true
+  "daytimeOnly": true,
+  "functionTags": [
+   "hydration support",
+   "barrier support",
+   "recovery safe"
+  ],
+  "safetyTags": [
+   "recovery-safe"
+  ]
  },
  {
   "id": 40,
@@ -1069,7 +1239,13 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "MC",
   "imageUrl": "https://www.cerave.com/-/media/project/loreal/brand-sites/cerave/americas/us/products-v3/eye-repair-cream/700x700/cerave_eye_repair_cream_05oz_front-700x700-v2.jpg?rev=e5232fe389da49259af0c41c824b5b41",
-  "thumbnailUrl": "https://www.cerave.com/-/media/project/loreal/brand-sites/cerave/americas/us/products-v3/eye-repair-cream/700x700/cerave_eye_repair_cream_05oz_front-700x700-v2.jpg?rev=e5232fe389da49259af0c41c824b5b41"
+  "thumbnailUrl": "https://www.cerave.com/-/media/project/loreal/brand-sites/cerave/americas/us/products-v3/eye-repair-cream/700x700/cerave_eye_repair_cream_05oz_front-700x700-v2.jpg?rev=e5232fe389da49259af0c41c824b5b41",
+  "functionTags": [
+   "barrier support",
+   "hydration support",
+   "recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe"]
  },
  {
   "id": 41,
@@ -1095,7 +1271,10 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มี — ผลิตภัณฑ์ล้างออก",
   "medicubeMode": "None",
   "imageUrl": "https://www.cerave.com/-/media/project/loreal/brand-sites/cerave/americas/us/products-v3/foaming-facial-cleanser/700x700/cerave_foaming-facial-cleanser-12oz_front-700x700-v2.jpg?rev=da10428fc5104c97a980e0d5ff5ce9bb",
-  "thumbnailUrl": "https://www.cerave.com/-/media/project/loreal/brand-sites/cerave/americas/us/products-v3/foaming-facial-cleanser/700x700/cerave_foaming-facial-cleanser-12oz_front-700x700-v2.jpg?rev=da10428fc5104c97a980e0d5ff5ce9bb"
+  "thumbnailUrl": "https://www.cerave.com/-/media/project/loreal/brand-sites/cerave/americas/us/products-v3/foaming-facial-cleanser/700x700/cerave_foaming-facial-cleanser-12oz_front-700x700-v2.jpg?rev=da10428fc5104c97a980e0d5ff5ce9bb",
+  "safetyTags": [
+   "comedone-safe"
+  ]
  },
  {
   "id": 42,
@@ -1120,7 +1299,13 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ห้ามปิดกั้นทับเรตินอลแรงหรือ AHA เข้มข้นโดยตรง อาจเพิ่มการระคายเคือง",
   "medicubeMode": "None",
   "imageUrl": "https://www.cerave.com/-/media/project/loreal/brand-sites/cerave/americas/us/skincare/moisturizers/healing-ointment/2025/healing-ointment_front.jpg?rev=c41d50fa05b34fa59e5affe3b389b681",
-  "thumbnailUrl": "https://www.cerave.com/-/media/project/loreal/brand-sites/cerave/americas/us/skincare/moisturizers/healing-ointment/2025/healing-ointment_front.jpg?rev=c41d50fa05b34fa59e5affe3b389b681"
+  "thumbnailUrl": "https://www.cerave.com/-/media/project/loreal/brand-sites/cerave/americas/us/skincare/moisturizers/healing-ointment/2025/healing-ointment_front.jpg?rev=c41d50fa05b34fa59e5affe3b389b681",
+  "functionTags": [
+   "barrier support",
+   "hydration support",
+   "recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe"]
  },
  {
   "id": 43,
@@ -1145,7 +1330,10 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มี — ผลิตภัณฑ์ล้างออก",
   "medicubeMode": "None",
   "imageUrl": "https://www.cerave.com/-/media/project/loreal/brand-sites/cerave/americas/us/skincare/cleansers/hydrating-facial-cleanser/photos/2022/700x700/cerave_daily_hydrating-cleanser_12oz_front-700x700-v2.jpg?rev=8dcf681b75c042deaaa0c6ea1581d4df",
-  "thumbnailUrl": "https://www.cerave.com/-/media/project/loreal/brand-sites/cerave/americas/us/skincare/cleansers/hydrating-facial-cleanser/photos/2022/700x700/cerave_daily_hydrating-cleanser_12oz_front-700x700-v2.jpg?rev=8dcf681b75c042deaaa0c6ea1581d4df"
+  "thumbnailUrl": "https://www.cerave.com/-/media/project/loreal/brand-sites/cerave/americas/us/skincare/cleansers/hydrating-facial-cleanser/photos/2022/700x700/cerave_daily_hydrating-cleanser_12oz_front-700x700-v2.jpg?rev=8dcf681b75c042deaaa0c6ea1581d4df",
+  "safetyTags": [
+   "comedone-safe"
+  ]
  },
  {
   "id": 44,
@@ -1170,7 +1358,13 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "Derma Shot",
   "imageUrl": "https://www.cerave.com/-/media/project/loreal/brand-sites/cerave/americas/us/products-v4/moisturizing-cream/cerave_moisturizing_cream_16oz_jar_front-700x700-v3.jpg?rev=7e37e9cc45754615b1532d77df5a0b52",
-  "thumbnailUrl": "https://www.cerave.com/-/media/project/loreal/brand-sites/cerave/americas/us/products-v4/moisturizing-cream/cerave_moisturizing_cream_16oz_jar_front-700x700-v3.jpg?rev=7e37e9cc45754615b1532d77df5a0b52"
+  "thumbnailUrl": "https://www.cerave.com/-/media/project/loreal/brand-sites/cerave/americas/us/products-v4/moisturizing-cream/cerave_moisturizing_cream_16oz_jar_front-700x700-v3.jpg?rev=7e37e9cc45754615b1532d77df5a0b52",
+  "functionTags": [
+   "hydration support",
+   "barrier support",
+   "recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe"]
  },
  {
   "id": 45,
@@ -1196,7 +1390,14 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "MC",
   "imageUrl": "https://www.cerave.com/-/media/project/loreal/brand-sites/cerave/americas/us/products-v3/pm-facial-moisturizing-lotion/700x700/cerave_pm-facial-moisturizing-lotion-3oz_front-700x700-v2.jpg?rev=8953e1e5ce79401eaee4c3b01473a236",
-  "thumbnailUrl": "https://www.cerave.com/-/media/project/loreal/brand-sites/cerave/americas/us/products-v3/pm-facial-moisturizing-lotion/700x700/cerave_pm-facial-moisturizing-lotion-3oz_front-700x700-v2.jpg?rev=8953e1e5ce79401eaee4c3b01473a236"
+  "thumbnailUrl": "https://www.cerave.com/-/media/project/loreal/brand-sites/cerave/americas/us/products-v3/pm-facial-moisturizing-lotion/700x700/cerave_pm-facial-moisturizing-lotion-3oz_front-700x700-v2.jpg?rev=8953e1e5ce79401eaee4c3b01473a236",
+  "functionTags": [
+   "hydration support",
+   "glow support",
+   "barrier support",
+   "recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 46,
@@ -1226,9 +1427,7 @@ var PRODUCT_DB=[
   "imageUrl": "https://www.cerave.com/-/media/project/loreal/brand-sites/cerave/americas/us/products-v3/renewing-sa-cleanser/700x700/renewing_sa_cleanser_8oz_front_new-700x700-v2.jpg?rev=06afd4d433644497b84c85d5562b0484",
   "thumbnailUrl": "https://www.cerave.com/-/media/project/loreal/brand-sites/cerave/americas/us/products-v3/renewing-sa-cleanser/700x700/renewing_sa_cleanser_8oz_front_new-700x700-v2.jpg?rev=06afd4d433644497b84c85d5562b0484",
   "exfoliationIntensity": "barrier-safe exfoliant",
-  "safetyTags": [
-   "fungal-acne-safe"
-  ]
+  "safetyTags": ["fungal-acne-safe", "comedone-safe"]
  },
  {
   "id": 47,
@@ -1257,8 +1456,10 @@ var PRODUCT_DB=[
   "imageUrl": "https://www.cerave.com/-/media/project/loreal/brand-sites/cerave/americas/us/skincare/serums/resurfacing-retinol-serum/cerave_resurfacing_retinol-serum-pump-700x700-v1.jpg?rev=b943cbf81120424f869b26fe971dbf45",
   "thumbnailUrl": "https://www.cerave.com/-/media/project/loreal/brand-sites/cerave/americas/us/skincare/serums/resurfacing-retinol-serum/cerave_resurfacing_retinol-serum-pump-700x700-v1.jpg?rev=b943cbf81120424f869b26fe971dbf45",
   "retinoidIntensity": "beginner retinoid",
-  "safetyTags": [
-   "avoid-damaged-barrier"
+  "safetyTags": ["avoid-damaged-barrier", "comedone-safe", "oily-safe"],
+  "functionTags": [
+   "barrier support",
+   "redness support"
   ]
  },
  {
@@ -1283,7 +1484,10 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มี — ผลิตภัณฑ์ล้างออก",
   "medicubeMode": "None",
   "imageUrl": "https://incidecoder-content.storage.googleapis.com/95cd5beb-698b-4b7e-a4b8-c8f2cc8b616c/products/cetaphil-gentle-skin-cleanser-4/cetaphil-gentle-skin-cleanser-4_front_photo_original.jpeg",
-  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/95cd5beb-698b-4b7e-a4b8-c8f2cc8b616c/products/cetaphil-gentle-skin-cleanser-4/cetaphil-gentle-skin-cleanser-4_front_photo_300x300@1x.jpeg"
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/95cd5beb-698b-4b7e-a4b8-c8f2cc8b616c/products/cetaphil-gentle-skin-cleanser-4/cetaphil-gentle-skin-cleanser-4_front_photo_300x300@1x.jpeg",
+  "safetyTags": [
+   "comedone-safe"
+  ]
  },
  {
   "id": 49,
@@ -1313,6 +1517,9 @@ var PRODUCT_DB=[
   "retinoidIntensity": "beginner retinoid",
   "safetyTags": [
    "avoid-damaged-barrier"
+  ],
+  "functionTags": [
+   "hydration support"
   ]
  },
  {
@@ -1388,9 +1595,7 @@ var PRODUCT_DB=[
   "medicubeMode": "None",
   "thumbnailUrl": "https://www.clinique.com/media/export/cms/products/600x750/cl_sku_76X201_600x750_0.png",
   "exfoliationIntensity": "moderate exfoliant",
-  "safetyTags": [
-   "fungal-acne-safe"
-  ]
+  "safetyTags": ["fungal-acne-safe", "comedone-safe"]
  },
  {
   "id": 53,
@@ -1414,7 +1619,14 @@ var PRODUCT_DB=[
   "doNotCombine": "No significant conflicts.",
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "MC",
-  "thumbnailUrl": "https://www.clinique.com/media/export/cms/products/600x750/cl_sku_7T5R01_600x750_0.png"
+  "thumbnailUrl": "https://www.clinique.com/media/export/cms/products/600x750/cl_sku_7T5R01_600x750_0.png",
+  "functionTags": [
+   "hydration support",
+   "recovery safe"
+  ],
+  "safetyTags": [
+   "recovery-safe"
+  ]
  },
  {
   "id": 54,
@@ -1440,7 +1652,12 @@ var PRODUCT_DB=[
   "doNotCombine": "No significant conflicts.",
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "MC",
-  "thumbnailUrl": "https://www.clinique.com/media/export/cms/products/600x750/cl_sku_KWW301_600x750_0.png"
+  "thumbnailUrl": "https://www.clinique.com/media/export/cms/products/600x750/cl_sku_KWW301_600x750_0.png",
+  "functionTags": [
+   "hydration support",
+   "recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 55,
@@ -1490,7 +1707,10 @@ var PRODUCT_DB=[
   "medicubeMode": "None",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0042/1602/9251/files/gentle-aqua-gel-exfoliator-face-body.jpg",
   "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0042/1602/9251/files/gentle-aqua-gel-exfoliator-face-body.jpg",
-  "exfoliationIntensity": "gentle exfoliant"
+  "exfoliationIntensity": "gentle exfoliant",
+  "safetyTags": [
+   "comedone-safe"
+  ]
  },
  {
   "id": 57,
@@ -1516,7 +1736,14 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ระวังหากแพ้น้ำมันหอมระเหย อาจหนักเกินไปสำหรับผิวเป็นสิวมาก",
   "medicubeMode": "Derma Shot",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0082/1346/3093/files/147_cream.png",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0082/1346/3093/files/147_cream.png"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0082/1346/3093/files/147_cream.png",
+  "functionTags": [
+   "barrier support",
+   "calming",
+   "recovery safe",
+   "device recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe"]
  },
  {
   "id": 58,
@@ -1544,7 +1771,15 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "Derma Shot",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0082/1346/3093/files/345cream.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0082/1346/3093/files/345cream.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0082/1346/3093/files/345cream.jpg",
+  "functionTags": [
+   "barrier support",
+   "calming",
+   "redness support",
+   "recovery safe",
+   "device recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 59,
@@ -1570,7 +1805,17 @@ var PRODUCT_DB=[
   "medicubeMode": "Booster",
   "makeupPrep": true,
   "imageUrl": "https://cdn.shopify.com/s/files/1/0082/1346/3093/files/345_cream_mist_1.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0082/1346/3093/files/345_cream_mist_1.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0082/1346/3093/files/345_cream_mist_1.jpg",
+  "functionTags": [
+   "calming",
+   "redness support",
+   "hydration support",
+   "recovery safe",
+   "device recovery safe"
+  ],
+  "safetyTags": [
+   "recovery-safe"
+  ]
  },
  {
   "id": 60,
@@ -1599,7 +1844,11 @@ var PRODUCT_DB=[
   "daytimeOnly": true,
   "imageUrl": "https://cdn.shopify.com/s/files/1/0082/1346/3093/files/nonilotion_b824e111-9af1-49b3-96ab-99e2abf36b66.jpg",
   "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0082/1346/3093/files/nonilotion_b824e111-9af1-49b3-96ab-99e2abf36b66.jpg",
-  "retinoidIntensity": "beginner retinoid"
+  "retinoidIntensity": "beginner retinoid",
+  "functionTags": [
+   "elasticity support"
+  ],
+  "safetyTags": ["comedone-safe", "oily-safe"]
  },
  {
   "id": 61,
@@ -1625,7 +1874,12 @@ var PRODUCT_DB=[
   "medicubeMode": "Booster",
   "makeupPrep": true,
   "imageUrl": "https://cdn.shopify.com/s/files/1/0082/1346/3093/files/AQUA_MIST.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0082/1346/3093/files/AQUA_MIST.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0082/1346/3093/files/AQUA_MIST.jpg",
+  "functionTags": [
+   "hydration support",
+   "recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 62,
@@ -1651,7 +1905,12 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "MC",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0082/1346/3093/files/aquamarinecream.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0082/1346/3093/files/aquamarinecream.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0082/1346/3093/files/aquamarinecream.jpg",
+  "functionTags": [
+   "hydration support",
+   "recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 63,
@@ -1678,7 +1937,15 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "Derma Shot",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0082/1346/3093/files/147_cream_bf03e5f0-e8f1-4c9e-8710-ef2061216165.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0082/1346/3093/files/147_cream_bf03e5f0-e8f1-4c9e-8710-ef2061216165.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0082/1346/3093/files/147_cream_bf03e5f0-e8f1-4c9e-8710-ef2061216165.jpg",
+  "functionTags": [
+   "redness support",
+   "calming",
+   "elasticity support",
+   "recovery safe",
+   "device recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 64,
@@ -1703,7 +1970,10 @@ var PRODUCT_DB=[
   "doNotCombineTH": "หลีกเลี่ยงวันเดียวกับเรตินอล กรดเข้มข้น",
   "medicubeMode": "None",
   "imageUrl": "https://cdn11.bigcommerce.com/s-dwdwr5marw/products/528/images/8204/ENZYME_CLEANSER_PDP_1__24444.1750147122.386.513.jpg?c=1",
-  "thumbnailUrl": "https://cdn11.bigcommerce.com/s-dwdwr5marw/products/528/images/8204/ENZYME_CLEANSER_PDP_1__24444.1750147122.386.513.jpg?c=1"
+  "thumbnailUrl": "https://cdn11.bigcommerce.com/s-dwdwr5marw/products/528/images/8204/ENZYME_CLEANSER_PDP_1__24444.1750147122.386.513.jpg?c=1",
+  "safetyTags": [
+   "comedone-safe"
+  ]
  },
  {
   "id": 65,
@@ -1728,7 +1998,15 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ มีแอลกอฮอล์",
   "medicubeMode": "Booster",
   "imageUrl": "https://cdn11.bigcommerce.com/s-dwdwr5marw/products/547/images/10991/_GLOW_DROPS_SERUM__85984__69119.1750147184.386.513.jpg?c=1",
-  "thumbnailUrl": "https://cdn11.bigcommerce.com/s-dwdwr5marw/products/547/images/10991/_GLOW_DROPS_SERUM__85984__69119.1750147184.386.513.jpg?c=1"
+  "thumbnailUrl": "https://cdn11.bigcommerce.com/s-dwdwr5marw/products/547/images/10991/_GLOW_DROPS_SERUM__85984__69119.1750147184.386.513.jpg?c=1",
+  "functionTags": [
+   "glow support",
+   "calming",
+   "hydration support",
+   "recovery safe",
+   "device recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 66,
@@ -1752,7 +2030,12 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "Booster",
   "imageUrl": "https://cdn11.bigcommerce.com/s-dwdwr5marw/products/546/images/12158/NEW_HA_1_1__28496.1750147182.386.513.jpg?c=1",
-  "thumbnailUrl": "https://cdn11.bigcommerce.com/s-dwdwr5marw/products/546/images/12158/NEW_HA_1_1__28496.1750147182.386.513.jpg?c=1"
+  "thumbnailUrl": "https://cdn11.bigcommerce.com/s-dwdwr5marw/products/546/images/12158/NEW_HA_1_1__28496.1750147182.386.513.jpg?c=1",
+  "functionTags": [
+   "hydration support",
+   "recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 67,
@@ -1777,7 +2060,13 @@ var PRODUCT_DB=[
   "doNotCombine": "Contains Alcohol Denat. and fragrance.",
   "doNotCombineTH": "มีแอลกอฮอล์ Denat. และน้ำหอม",
   "medicubeMode": "Booster",
-  "thumbnailUrl": "https://static.thcdn.com/productimg/original/14869945-1385323085508084.jpg"
+  "thumbnailUrl": "https://static.thcdn.com/productimg/original/14869945-1385323085508084.jpg",
+  "functionTags": [
+   "barrier support",
+   "calming",
+   "hydration support"
+  ],
+  "safetyTags": ["comedone-safe", "oily-safe"]
  },
  {
   "id": 68,
@@ -1801,7 +2090,10 @@ var PRODUCT_DB=[
   "doNotCombine": "No significant conflicts. Contains fragrance.",
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ มีน้ำหอม",
   "medicubeMode": "Derma Shot",
-  "thumbnailUrl": "https://static.thcdn.com/productimg/original/14869945-1245323085507877.jpg"
+  "thumbnailUrl": "https://static.thcdn.com/productimg/original/14869945-1245323085507877.jpg",
+  "functionTags": [
+   "barrier support"
+  ]
  },
  {
   "id": 69,
@@ -1825,7 +2117,10 @@ var PRODUCT_DB=[
   "doNotCombine": "No significant conflicts. Avoid with retinol in eye area same session.",
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ หลีกเลี่ยงการใช้กับเรตินอลบริเวณตาในครั้งเดียวกัน",
   "medicubeMode": "MC",
-  "thumbnailUrl": "https://static.thcdn.com/productimg/original/15840346-2055323085280879.jpg"
+  "thumbnailUrl": "https://static.thcdn.com/productimg/original/15840346-2055323085280879.jpg",
+  "functionTags": [
+   "barrier support"
+  ]
  },
  {
   "id": 71,
@@ -1850,7 +2145,17 @@ var PRODUCT_DB=[
   "doNotCombine": "No significant conflicts.",
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "Booster",
-  "thumbnailUrl": "https://static.thcdn.com/productimg/original/15147266-1815323085028960.jpg"
+  "thumbnailUrl": "https://static.thcdn.com/productimg/original/15147266-1815323085028960.jpg",
+  "functionTags": [
+   "redness support",
+   "calming",
+   "elasticity support",
+   "recovery safe",
+   "device recovery safe"
+  ],
+  "safetyTags": [
+   "recovery-safe"
+  ]
  },
  {
   "id": 72,
@@ -1875,7 +2180,11 @@ var PRODUCT_DB=[
   "doNotCombine": "No significant conflicts.",
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "None",
-  "thumbnailUrl": "https://static.thcdn.com/productimg/original/14867789-6545323084441704.jpg"
+  "thumbnailUrl": "https://static.thcdn.com/productimg/original/14867789-6545323084441704.jpg",
+  "functionTags": [
+   "hydration support",
+   "elasticity support"
+  ]
  },
  {
   "id": 73,
@@ -1927,7 +2236,14 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "Booster",
   "imageUrl": "https://www.drunkelephant.com/dw/image/v2/BBSK_PRD/on/demandware.static/-/Sites-itemmaster_drunkelephant/default/dwc909f280/products/images/2026/April/B-Hydra_new-images/B-Hydra-PDP_1.jpg?sw=540&sh=540&sm=fit",
-  "thumbnailUrl": "https://www.drunkelephant.com/dw/image/v2/BBSK_PRD/on/demandware.static/-/Sites-itemmaster_drunkelephant/default/dwc909f280/products/images/2026/April/B-Hydra_new-images/B-Hydra-PDP_1.jpg?sw=540&sh=540&sm=fit"
+  "thumbnailUrl": "https://www.drunkelephant.com/dw/image/v2/BBSK_PRD/on/demandware.static/-/Sites-itemmaster_drunkelephant/default/dwc909f280/products/images/2026/April/B-Hydra_new-images/B-Hydra-PDP_1.jpg?sw=540&sh=540&sm=fit",
+  "functionTags": [
+   "hydration support",
+   "recovery safe"
+  ],
+  "safetyTags": [
+   "recovery-safe"
+  ]
  },
  {
   "id": 75,
@@ -1952,7 +2268,10 @@ var PRODUCT_DB=[
   "doNotCombine": "NEVER combine with retinol, AHA/BHA, copper peptides in same session.",
   "doNotCombineTH": "ห้ามใช้ร่วมกับเรตินอล AHA/BHA คอปเปอร์เปปไทด์ในครั้งเดียวกัน",
   "medicubeMode": "None",
-  "thumbnailUrl": "https://www.drunkelephant.com/dw/image/v2/BBSK_PRD/on/demandware.static/-/Sites-itemmaster_drunkelephant/default/dwf4173c32/products/images/2026/February/C-Firma_new_images/C-Firma_new_PDP_1.jpg?sw=1408&sh=1408&sm=fit"
+  "thumbnailUrl": "https://www.drunkelephant.com/dw/image/v2/BBSK_PRD/on/demandware.static/-/Sites-itemmaster_drunkelephant/default/dwf4173c32/products/images/2026/February/C-Firma_new_images/C-Firma_new_PDP_1.jpg?sw=1408&sh=1408&sm=fit",
+  "functionTags": [
+   "glow support"
+  ]
  },
  {
   "id": 76,
@@ -1977,7 +2296,10 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "Derma Shot",
   "imageUrl": "https://www.drunkelephant.com/dw/image/v2/BBSK_PRD/on/demandware.static/-/Sites-itemmaster_drunkelephant/default/dwc318f9ff/products/images/2026/January/Protini_new_images/Protini-PDP_2026_Standard-Hero.jpg?sw=540&sh=540&sm=fit",
-  "thumbnailUrl": "https://www.drunkelephant.com/dw/image/v2/BBSK_PRD/on/demandware.static/-/Sites-itemmaster_drunkelephant/default/dwc318f9ff/products/images/2026/January/Protini_new_images/Protini-PDP_2026_Standard-Hero.jpg?sw=540&sh=540&sm=fit"
+  "thumbnailUrl": "https://www.drunkelephant.com/dw/image/v2/BBSK_PRD/on/demandware.static/-/Sites-itemmaster_drunkelephant/default/dwc318f9ff/products/images/2026/January/Protini_new_images/Protini-PDP_2026_Standard-Hero.jpg?sw=540&sh=540&sm=fit",
+  "functionTags": [
+   "hydration support"
+  ]
  },
  {
   "id": 77,
@@ -2032,7 +2354,10 @@ var PRODUCT_DB=[
   "doNotCombine": "Contains fragrance.",
   "doNotCombineTH": "มีน้ำหอม",
   "medicubeMode": "Derma Shot",
-  "thumbnailUrl": "https://static.thcdn.com/productimg/original/10364543-1855326899332361.jpg"
+  "thumbnailUrl": "https://static.thcdn.com/productimg/original/10364543-1855326899332361.jpg",
+  "functionTags": [
+   "elasticity support"
+  ]
  },
  {
   "id": 79,
@@ -2059,7 +2384,15 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "Derma Shot",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0467/8120/2585/files/Barrier_Renewal_Complex_02562A.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0467/8120/2585/files/Barrier_Renewal_Complex_02562A.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0467/8120/2585/files/Barrier_Renewal_Complex_02562A.jpg",
+  "functionTags": [
+   "barrier support",
+   "overnight repair",
+   "recovery safe"
+  ],
+  "safetyTags": [
+   "recovery-safe"
+  ]
  },
  {
   "id": 80,
@@ -2085,7 +2418,8 @@ var PRODUCT_DB=[
   "medicubeMode": "None",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0467/8120/2585/files/2-award.png",
   "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0467/8120/2585/files/2-award.png",
-  "daytimeOnly": true
+  "daytimeOnly": true,
+  "safetyTags": ["comedone-safe", "oily-safe"]
  },
  {
   "id": 81,
@@ -2134,7 +2468,8 @@ var PRODUCT_DB=[
   "medicubeMode": "None",
   "imageUrl": "https://images-1.eucerin.com/~/media/eucerin%20relaunch%20media/media-center-items/1/4/0/e8092d0879fe468daf42b6e4cd8af6a5-screen.jpg",
   "thumbnailUrl": "https://images-1.eucerin.com/~/media/eucerin%20relaunch%20media/media-center-items/1/4/0/e8092d0879fe468daf42b6e4cd8af6a5-screen.jpg",
-  "daytimeOnly": true
+  "daytimeOnly": true,
+  "safetyTags": ["comedone-safe", "oily-safe"]
  },
  {
   "id": 83,
@@ -2159,7 +2494,14 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ระวังการใช้ร่วมกับเรตินอลหรือ AHA แรงในบริเวณเดียวกันบนผิวแพ้ง่ายมาก",
   "medicubeMode": "Derma Shot",
   "imageUrl": "https://images-1.eucerin.com/~/media/eucerin%20relaunch%20media/media-center-items/e/4/4/41f4cc2da81048138ba8ec8fbf5f39e7-screen.jpg",
-  "thumbnailUrl": "https://images-1.eucerin.com/~/media/eucerin%20relaunch%20media/media-center-items/e/4/4/41f4cc2da81048138ba8ec8fbf5f39e7-screen.jpg"
+  "thumbnailUrl": "https://images-1.eucerin.com/~/media/eucerin%20relaunch%20media/media-center-items/e/4/4/41f4cc2da81048138ba8ec8fbf5f39e7-screen.jpg",
+  "functionTags": [
+   "barrier support",
+   "recovery safe"
+  ],
+  "safetyTags": [
+   "recovery-safe"
+  ]
  },
  {
   "id": 84,
@@ -2208,7 +2550,14 @@ var PRODUCT_DB=[
   "doNotCombineTH": "หลีกเลี่ยงหากแพ้ผลิตภัณฑ์จากผึ้ง/โพรโพลิส",
   "medicubeMode": "Derma Shot",
   "imageUrl": "https://cdn.shopify.com/s/files/1/2474/1834/files/Farmacy_HoneyHalo_50ml_Hero_balanced_2000x2000_24db588f-fbca-47ca-80cb-174e73387796.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/2474/1834/files/Farmacy_HoneyHalo_50ml_Hero_balanced_2000x2000_24db588f-fbca-47ca-80cb-174e73387796.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/2474/1834/files/Farmacy_HoneyHalo_50ml_Hero_balanced_2000x2000_24db588f-fbca-47ca-80cb-174e73387796.jpg",
+  "functionTags": [
+   "barrier support",
+   "recovery safe"
+  ],
+  "safetyTags": [
+   "recovery-safe"
+  ]
  },
  {
   "id": 86,
@@ -2232,7 +2581,10 @@ var PRODUCT_DB=[
   "doNotCombine": "Contains fragrance.",
   "doNotCombineTH": "มีน้ำหอม",
   "medicubeMode": "MC",
-  "thumbnailUrl": "https://www.fresh.com/on/demandware.static/-/Sites-fresh_master_catalog/default/dw3664ccba/product_images/H00006118_plp.jpg"
+  "thumbnailUrl": "https://www.fresh.com/on/demandware.static/-/Sites-fresh_master_catalog/default/dw3664ccba/product_images/H00006118_plp.jpg",
+  "functionTags": [
+   "hydration support"
+  ]
  },
  {
   "id": 87,
@@ -2257,7 +2609,10 @@ var PRODUCT_DB=[
   "doNotCombine": "N/A — wash-off. Contains fragrance.",
   "doNotCombineTH": "ไม่มี — ผลิตภัณฑ์ล้างออก มีน้ำหอม",
   "medicubeMode": "None",
-  "thumbnailUrl": "https://www.fresh.com/dw/image/v2/BDJQ_PRD/on/demandware.static/-/Sites-fresh_master_catalog/default/dwf472c5d3/product_images/H00006238_plp.jpg"
+  "thumbnailUrl": "https://www.fresh.com/dw/image/v2/BDJQ_PRD/on/demandware.static/-/Sites-fresh_master_catalog/default/dwf472c5d3/product_images/H00006238_plp.jpg",
+  "safetyTags": [
+   "comedone-safe"
+  ]
  },
  {
   "id": 88,
@@ -2282,7 +2637,11 @@ var PRODUCT_DB=[
   "doNotCombineTH": "มีน้ำหอม",
   "medicubeMode": "MC",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0543/8301/files/NEW5_14_24_PDP_CLAIM_REFRESH_PLUM_CREAM-01.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0543/8301/files/NEW5_14_24_PDP_CLAIM_REFRESH_PLUM_CREAM-01.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0543/8301/files/NEW5_14_24_PDP_CLAIM_REFRESH_PLUM_CREAM-01.jpg",
+  "functionTags": [
+   "hydration support"
+  ],
+  "safetyTags": ["comedone-safe", "oily-safe"]
  },
  {
   "id": 89,
@@ -2307,7 +2666,12 @@ var PRODUCT_DB=[
   "doNotCombineTH": "มีน้ำหอมและเบนซิลเบนโซเอต",
   "medicubeMode": "Booster",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0543/8301/files/10_21_2410_21_24_WM_DEWDROPS-_1.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0543/8301/files/10_21_2410_21_24_WM_DEWDROPS-_1.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0543/8301/files/10_21_2410_21_24_WM_DEWDROPS-_1.jpg",
+  "functionTags": [
+   "glow support",
+   "hydration support"
+  ],
+  "safetyTags": ["comedone-safe", "oily-safe"]
  },
  {
   "id": 90,
@@ -2332,7 +2696,12 @@ var PRODUCT_DB=[
   "medicubeMode": "Booster",
   "makeupPrep": true,
   "imageUrl": "https://cdn.shopify.com/s/files/1/0707/0190/8217/files/BLACK_RICE_hyaluronic_toner_free_of_alcohol_fragrance_150ml_5e323adf-be3b-4390-97d4-f09aa862098d.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0707/0190/8217/files/BLACK_RICE_hyaluronic_toner_free_of_alcohol_fragrance_150ml_5e323adf-be3b-4390-97d4-f09aa862098d.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0707/0190/8217/files/BLACK_RICE_hyaluronic_toner_free_of_alcohol_fragrance_150ml_5e323adf-be3b-4390-97d4-f09aa862098d.jpg",
+  "functionTags": [
+   "hydration support",
+   "recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 91,
@@ -2358,7 +2727,11 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "Booster",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0707/0190/8217/files/black_rice_hyaluronic_botanical_2GF_wonderful_ampoule_30ml.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0707/0190/8217/files/black_rice_hyaluronic_botanical_2GF_wonderful_ampoule_30ml.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0707/0190/8217/files/black_rice_hyaluronic_botanical_2GF_wonderful_ampoule_30ml.jpg",
+  "functionTags": [
+   "elasticity support"
+  ],
+  "safetyTags": ["comedone-safe", "oily-safe"]
  },
  {
   "id": 92,
@@ -2384,7 +2757,14 @@ var PRODUCT_DB=[
   "doNotCombineTH": "มีน้ำมันหอมระเหยหลายชนิด — หลีกเลี่ยงหากแพ้น้ำหอม",
   "medicubeMode": "Derma Shot",
   "imageUrl": "https://www.holikaholika.co.uk/2177-facebook/good-cera-super-ceramide-cream.jpg",
-  "thumbnailUrl": "https://www.holikaholika.co.uk/2177-facebook/good-cera-super-ceramide-cream.jpg"
+  "thumbnailUrl": "https://www.holikaholika.co.uk/2177-facebook/good-cera-super-ceramide-cream.jpg",
+  "functionTags": [
+   "barrier support",
+   "recovery safe"
+  ],
+  "safetyTags": [
+   "recovery-safe"
+  ]
  },
  {
   "id": 93,
@@ -2408,7 +2788,14 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "Derma Shot",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0699/1727/8453/files/12312312_c0f6ec62-f822-4fa2-8ad8-bea6a403c5c4.webp",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0699/1727/8453/files/12312312_c0f6ec62-f822-4fa2-8ad8-bea6a403c5c4.webp"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0699/1727/8453/files/12312312_c0f6ec62-f822-4fa2-8ad8-bea6a403c5c4.webp",
+  "functionTags": [
+   "barrier support",
+   "recovery safe"
+  ],
+  "safetyTags": [
+   "recovery-safe"
+  ]
  },
  {
   "id": 94,
@@ -2432,7 +2819,12 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "MC",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0699/1727/8453/files/Illiyoon_Ceramide_Ato_Lotion_350ml.webp",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0699/1727/8453/files/Illiyoon_Ceramide_Ato_Lotion_350ml.webp"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0699/1727/8453/files/Illiyoon_Ceramide_Ato_Lotion_350ml.webp",
+  "functionTags": [
+   "barrier support",
+   "recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 95,
@@ -2459,7 +2851,11 @@ var PRODUCT_DB=[
   "medicubeMode": "None",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0627/3646/6057/files/Untitleddesign_6.png",
   "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0627/3646/6057/files/Untitleddesign_6.png",
-  "exfoliationIntensity": "moderate exfoliant"
+  "exfoliationIntensity": "moderate exfoliant",
+  "functionTags": [
+   "pore care"
+  ],
+  "safetyTags": ["comedone-safe", "oily-safe"]
  },
  {
   "id": 96,
@@ -2487,8 +2883,9 @@ var PRODUCT_DB=[
   "imageUrl": "https://cdn.shopify.com/s/files/1/0627/3646/6057/files/Untitled_design_5.png",
   "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0627/3646/6057/files/Untitled_design_5.png",
   "exfoliationIntensity": "gentle exfoliant",
-  "safetyTags": [
-   "fungal-acne-safe"
+  "safetyTags": ["fungal-acne-safe", "comedone-safe"],
+  "functionTags": [
+   "pore care"
   ]
  },
  {
@@ -2518,6 +2915,9 @@ var PRODUCT_DB=[
   "retinoidIntensity": "beginner retinoid",
   "safetyTags": [
    "avoid-damaged-barrier"
+  ],
+  "functionTags": [
+   "elasticity support"
   ]
  },
  {
@@ -2543,7 +2943,11 @@ var PRODUCT_DB=[
   "medicubeMode": "None",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0089/3367/1012/files/01_FullSize_IF_SUN-DUV50-50ml_Packshot_2025_02.jpg",
   "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0089/3367/1012/files/01_FullSize_IF_SUN-DUV50-50ml_Packshot_2025_02.jpg",
-  "daytimeOnly": true
+  "daytimeOnly": true,
+  "functionTags": [
+   "calming"
+  ],
+  "safetyTags": ["comedone-safe", "oily-safe"]
  },
  {
   "id": 99,
@@ -2569,7 +2973,15 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "Booster",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0089/3367/1012/files/IF_BottleRePlay_Packshot.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0089/3367/1012/files/IF_BottleRePlay_Packshot.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0089/3367/1012/files/IF_BottleRePlay_Packshot.jpg",
+  "functionTags": [
+   "hydration support",
+   "glow support",
+   "recovery safe"
+  ],
+  "safetyTags": [
+   "recovery-safe"
+  ]
  },
  {
   "id": 100,
@@ -2593,7 +3005,13 @@ var PRODUCT_DB=[
   "doNotCombineTH": "มีน้ำหอม",
   "medicubeMode": "MC",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0089/3367/1012/files/01_IF_CB-JC_Packshot_2024_01_1080x1080_c8ec9552-baa1-4450-8500-021b480c6e92_1.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0089/3367/1012/files/01_IF_CB-JC_Packshot_2024_01_1080x1080_c8ec9552-baa1-4450-8500-021b480c6e92_1.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0089/3367/1012/files/01_IF_CB-JC_Packshot_2024_01_1080x1080_c8ec9552-baa1-4450-8500-021b480c6e92_1.jpg",
+  "functionTags": [
+   "glow support"
+  ],
+  "safetyTags": [
+   "comedone-safe"
+  ]
  },
  {
   "id": 101,
@@ -2629,6 +3047,11 @@ var PRODUCT_DB=[
   "safetyTags": [
    "avoid-damaged-barrier",
    "fungal-acne-safe"
+  ],
+  "functionTags": [
+   "redness support",
+   "hydration support",
+   "barrier support"
   ]
  },
  {
@@ -2654,7 +3077,10 @@ var PRODUCT_DB=[
   "medicubeMode": "None",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0089/3367/1012/files/1-IF_V-CM_Packshot_2026_1080x1080_fd7e52ce-608a-49b9-a09b-62066dc4abd8.jpg",
   "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0089/3367/1012/files/1-IF_V-CM_Packshot_2026_1080x1080_fd7e52ce-608a-49b9-a09b-62066dc4abd8.jpg",
-  "exfoliationIntensity": "moderate exfoliant"
+  "exfoliationIntensity": "moderate exfoliant",
+  "functionTags": [
+   "pore care"
+  ]
  },
  {
   "id": 103,
@@ -2684,8 +3110,11 @@ var PRODUCT_DB=[
   "medicubeMode": "None",
   "thumbnailUrl": "https://laglace.shop/uploads/products/69b8defe336a2_Artboard%2035.png",
   "exfoliationIntensity": "gentle exfoliant",
-  "safetyTags": [
-   "fungal-acne-safe"
+  "safetyTags": ["fungal-acne-safe", "comedone-safe", "oily-safe"],
+  "functionTags": [
+   "pore care",
+   "calming",
+   "redness support"
   ]
  },
  {
@@ -2713,7 +3142,12 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "Booster",
   "makeupPrep": true,
-  "thumbnailUrl": "https://laglace.shop/uploads/products/69b84515249c8_Artboard%201.png"
+  "thumbnailUrl": "https://laglace.shop/uploads/products/69b84515249c8_Artboard%201.png",
+  "functionTags": [
+   "hydration support",
+   "recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 105,
@@ -2786,7 +3220,17 @@ var PRODUCT_DB=[
   "doNotCombine": "No significant conflicts.",
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "Derma Shot",
-  "thumbnailUrl": "https://static.thcdn.com/productimg/original/13938508-3695335528324410.jpg"
+  "thumbnailUrl": "https://static.thcdn.com/productimg/original/13938508-3695335528324410.jpg",
+  "functionTags": [
+   "barrier support",
+   "redness support",
+   "calming",
+   "recovery safe",
+   "device recovery safe"
+  ],
+  "safetyTags": [
+   "recovery-safe"
+  ]
  },
  {
   "id": 108,
@@ -2810,7 +3254,10 @@ var PRODUCT_DB=[
   "doNotCombine": "N/A — wash-off. Contains fragrance.",
   "doNotCombineTH": "ไม่มี — ผลิตภัณฑ์ล้างออก มีน้ำหอม",
   "medicubeMode": "None",
-  "thumbnailUrl": "https://static.thcdn.com/productimg/original/11091822-6325335528240509.jpg"
+  "thumbnailUrl": "https://static.thcdn.com/productimg/original/11091822-6325335528240509.jpg",
+  "functionTags": [
+   "pore care"
+  ]
  },
  {
   "id": 109,
@@ -2836,7 +3283,10 @@ var PRODUCT_DB=[
   "doNotCombineTH": "มีน้ำหอม ระวังการใช้ร่วมกับ BHA/เรตินอลอื่น",
   "medicubeMode": "MC",
   "thumbnailUrl": "https://static.thcdn.com/productimg/original/11091821-1415335527893589.jpg",
-  "exfoliationIntensity": "gentle exfoliant"
+  "exfoliationIntensity": "gentle exfoliant",
+  "functionTags": [
+   "pore care"
+  ]
  },
  {
   "id": 110,
@@ -2861,7 +3311,13 @@ var PRODUCT_DB=[
   "doNotCombine": "Contains Alcohol Denat. and fragrance.",
   "doNotCombineTH": "มีแอลกอฮอล์ Denat. และน้ำหอม",
   "medicubeMode": "Booster",
-  "thumbnailUrl": "https://static.thcdn.com/productimg/original/17222049-1425335527733431.jpg"
+  "thumbnailUrl": "https://static.thcdn.com/productimg/original/17222049-1425335527733431.jpg",
+  "functionTags": [
+   "redness support",
+   "hydration support",
+   "calming"
+  ],
+  "safetyTags": ["comedone-safe", "oily-safe"]
  },
  {
   "id": 111,
@@ -2885,7 +3341,14 @@ var PRODUCT_DB=[
   "doNotCombine": "No significant conflicts.",
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "MC",
-  "thumbnailUrl": "https://static.thcdn.com/productimg/original/11855111-1145335528389177.jpg"
+  "thumbnailUrl": "https://static.thcdn.com/productimg/original/11855111-1145335528389177.jpg",
+  "functionTags": [
+   "barrier support",
+   "recovery safe"
+  ],
+  "safetyTags": [
+   "recovery-safe"
+  ]
  },
  {
   "id": 112,
@@ -2911,7 +3374,13 @@ var PRODUCT_DB=[
   "doNotCombineTH": "มีน้ำหอม ไม่มีข้อห้ามอื่น",
   "medicubeMode": "Derma Shot",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0255/0189/2660/files/Product_01_9129acd1-a5ce-46e2-9d30-bbd77479f839.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0255/0189/2660/files/Product_01_9129acd1-a5ce-46e2-9d30-bbd77479f839.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0255/0189/2660/files/Product_01_9129acd1-a5ce-46e2-9d30-bbd77479f839.jpg",
+  "functionTags": [
+   "hydration support"
+  ],
+  "safetyTags": [
+   "comedone-safe"
+  ]
  },
  {
   "id": 113,
@@ -2962,7 +3431,12 @@ var PRODUCT_DB=[
   "doNotCombineTH": "มีน้ำหอม",
   "medicubeMode": "MC",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0255/0189/2660/files/LN_WBCM_24AD_Product_02.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0255/0189/2660/files/LN_WBCM_24AD_Product_02.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0255/0189/2660/files/LN_WBCM_24AD_Product_02.jpg",
+  "functionTags": [
+   "hydration support",
+   "elasticity support",
+   "barrier support"
+  ]
  },
  {
   "id": 115,
@@ -2989,7 +3463,12 @@ var PRODUCT_DB=[
   "doNotCombineTH": "มีน้ำหอม",
   "medicubeMode": "Derma Shot",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0255/0189/2660/files/WSM_AD_PDP_2.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0255/0189/2660/files/WSM_AD_PDP_2.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0255/0189/2660/files/WSM_AD_PDP_2.jpg",
+  "functionTags": [
+   "overnight repair",
+   "hydration support"
+  ],
+  "safetyTags": ["comedone-safe", "oily-safe"]
  },
  {
   "id": 116,
@@ -3016,7 +3495,14 @@ var PRODUCT_DB=[
   "doNotCombineTH": "มีน้ำหอม",
   "medicubeMode": "Derma Shot",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0156/3905/2336/files/00_6d878aff-381d-4cd6-b9e1-d8b924225025.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0156/3905/2336/files/00_6d878aff-381d-4cd6-b9e1-d8b924225025.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0156/3905/2336/files/00_6d878aff-381d-4cd6-b9e1-d8b924225025.jpg",
+  "functionTags": [
+   "overnight repair",
+   "barrier support",
+   "hydration support",
+   "recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe"]
  },
  {
   "id": 117,
@@ -3043,7 +3529,11 @@ var PRODUCT_DB=[
   "doNotCombineTH": "มีน้ำหอม ระวังการใช้ร่วมกับ AHA/BHA แรงหรือเรตินอล",
   "medicubeMode": "Derma Shot",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0156/3905/2336/files/c096afcff419378df8afcb96182a4365.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0156/3905/2336/files/c096afcff419378df8afcb96182a4365.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0156/3905/2336/files/c096afcff419378df8afcb96182a4365.jpg",
+  "functionTags": [
+   "glow support",
+   "hydration support"
+  ]
  },
  {
   "id": 118,
@@ -3069,7 +3559,11 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ห้ามใช้กับการใช้ AHA/BHA (อุปกรณ์เพิ่มการซึมซาบ)",
   "medicubeMode": "Booster",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0552/1401/4526/files/Medicube_20-_20PDRN_20Booster_20Gel.png",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0552/1401/4526/files/Medicube_20-_20PDRN_20Booster_20Gel.png"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0552/1401/4526/files/Medicube_20-_20PDRN_20Booster_20Gel.png",
+  "functionTags": [
+   "elasticity support"
+  ],
+  "safetyTags": ["comedone-safe", "oily-safe"]
  },
  {
   "id": 119,
@@ -3096,7 +3590,11 @@ var PRODUCT_DB=[
   "doNotCombineTH": "มีน้ำหอม ระวังการใช้ร่วมกับกรดเข้มข้นในครั้งเดียวกัน",
   "medicubeMode": "Booster",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0156/3905/2336/files/PDRN_01_afffce45-a253-43cc-a113-3bbb60bd4c32.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0156/3905/2336/files/PDRN_01_afffce45-a253-43cc-a113-3bbb60bd4c32.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0156/3905/2336/files/PDRN_01_afffce45-a253-43cc-a113-3bbb60bd4c32.jpg",
+  "functionTags": [
+   "elasticity support",
+   "hydration support"
+  ]
  },
  {
   "id": 120,
@@ -3125,7 +3623,15 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ระวังการใช้ร่วมกับ AHA/BHA แรงในครั้งเดียวกัน",
   "medicubeMode": "MC",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0156/3905/2336/files/TXA_00_84831587-cfc2-4ab9-b4a3-c98f0964cc41.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0156/3905/2336/files/TXA_00_84831587-cfc2-4ab9-b4a3-c98f0964cc41.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0156/3905/2336/files/TXA_00_84831587-cfc2-4ab9-b4a3-c98f0964cc41.jpg",
+  "functionTags": [
+   "glow support",
+   "barrier support",
+   "recovery safe"
+  ],
+  "safetyTags": [
+   "recovery-safe"
+  ]
  },
  {
   "id": 121,
@@ -3150,7 +3656,11 @@ var PRODUCT_DB=[
   "doNotCombineTH": "มีน้ำหอม (ลินาลูล ลิโมนีน เจอราเนียล) ระวังเมื่อใช้กับสารออกฤทธิ์แรง",
   "medicubeMode": "MC",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0156/3905/2336/files/00_e28ee073-2062-47ca-8fca-5a117657a736.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0156/3905/2336/files/00_e28ee073-2062-47ca-8fca-5a117657a736.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0156/3905/2336/files/00_e28ee073-2062-47ca-8fca-5a117657a736.jpg",
+  "functionTags": [
+   "glow support"
+  ],
+  "safetyTags": ["comedone-safe", "oily-safe"]
  },
  {
   "id": 122,
@@ -3178,9 +3688,10 @@ var PRODUCT_DB=[
   "imageUrl": "https://cdn.shopify.com/s/files/1/0156/3905/2336/files/ZeroPorePads_3_604112a1-5eea-46cd-a60a-c9a0d99c36d8.jpg",
   "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0156/3905/2336/files/ZeroPorePads_3_604112a1-5eea-46cd-a60a-c9a0d99c36d8.jpg",
   "exfoliationIntensity": "moderate exfoliant",
-  "safetyTags": [
-   "avoid-damaged-barrier",
-   "fungal-acne-safe"
+  "safetyTags": ["avoid-damaged-barrier", "fungal-acne-safe", "comedone-safe", "oily-safe"],
+  "functionTags": [
+   "pore care",
+   "calming"
   ]
  },
  {
@@ -3206,7 +3717,10 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "Booster",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0053/9033/6034/files/80.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0053/9033/6034/files/80.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0053/9033/6034/files/80.jpg",
+  "functionTags": [
+   "elasticity support"
+  ]
  },
  {
   "id": 124,
@@ -3233,7 +3747,13 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "None",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0053/9033/6034/files/Untitled_design_77.png",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0053/9033/6034/files/Untitled_design_77.png"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0053/9033/6034/files/Untitled_design_77.png",
+  "functionTags": [
+   "calming"
+  ],
+  "safetyTags": [
+   "comedone-safe"
+  ]
  },
  {
   "id": 125,
@@ -3257,7 +3777,10 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ระวังการเลเยอร์กับ AHA แรงในครั้งเดียวกัน",
   "medicubeMode": "Booster",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0895/7876/6682/files/C-Tetra_Packshot.webp",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0895/7876/6682/files/C-Tetra_Packshot.webp"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0895/7876/6682/files/C-Tetra_Packshot.webp",
+  "functionTags": [
+   "glow support"
+  ]
  },
  {
   "id": 126,
@@ -3313,8 +3836,9 @@ var PRODUCT_DB=[
   "imageUrl": "https://cdn.shopify.com/s/files/1/0803/5408/3119/files/765300_Clarifying_Cleanser_PDP1_Soldier_1.png",
   "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0803/5408/3119/files/765300_Clarifying_Cleanser_PDP1_Soldier_1.png",
   "exfoliationIntensity": "gentle exfoliant",
-  "safetyTags": [
-   "fungal-acne-safe"
+  "safetyTags": ["fungal-acne-safe", "comedone-safe"],
+  "functionTags": [
+   "pore care"
   ]
  },
  {
@@ -3342,7 +3866,11 @@ var PRODUCT_DB=[
   "medicubeMode": "None",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0803/5408/3119/files/713950_RDSCS_Carousel_1_Soldier_AMZ.png",
   "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0803/5408/3119/files/713950_RDSCS_Carousel_1_Soldier_AMZ.png",
-  "exfoliationIntensity": "moderate exfoliant"
+  "exfoliationIntensity": "moderate exfoliant",
+  "functionTags": [
+   "glow support"
+  ],
+  "safetyTags": ["comedone-safe", "oily-safe"]
  },
  {
   "id": 129,
@@ -3370,6 +3898,9 @@ var PRODUCT_DB=[
   "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0105/2265/6823/files/NATR_Azelaic-Acid-Emulsion-10_Cap-on.webp",
   "safetyTags": [
    "fungal-acne-safe"
+  ],
+  "functionTags": [
+   "redness support"
   ]
  },
  {
@@ -3397,7 +3928,15 @@ var PRODUCT_DB=[
   "doNotCombineTH": "หลีกเลี่ยงการใช้ในครั้งเดียวกับวิตามินซีเข้มข้น",
   "medicubeMode": "Derma Shot",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0105/2265/6823/files/NATR-10065_Multi-Peptide-Moisturizer-Front-CapOn-bonebkgd.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0105/2265/6823/files/NATR-10065_Multi-Peptide-Moisturizer-Front-CapOn-bonebkgd.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0105/2265/6823/files/NATR-10065_Multi-Peptide-Moisturizer-Front-CapOn-bonebkgd.jpg",
+  "functionTags": [
+   "elasticity support",
+   "hydration support",
+   "recovery safe"
+  ],
+  "safetyTags": [
+   "recovery-safe"
+  ]
  },
  {
   "id": 131,
@@ -3422,7 +3961,11 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ระวังการใช้ร่วมกับ AHA แรง/เรตินอลในครั้งเดียวกัน",
   "medicubeMode": "Booster",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0105/2265/6823/files/NATR_VitaminC_ComplexSerum_brighter_Front_CapOn_2_ecomm.webp",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0105/2265/6823/files/NATR_VitaminC_ComplexSerum_brighter_Front_CapOn_2_ecomm.webp"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0105/2265/6823/files/NATR_VitaminC_ComplexSerum_brighter_Front_CapOn_2_ecomm.webp",
+  "functionTags": [
+   "glow support"
+  ],
+  "safetyTags": ["comedone-safe", "oily-safe"]
  },
  {
   "id": 132,
@@ -3448,9 +3991,9 @@ var PRODUCT_DB=[
   "medicubeMode": "None",
   "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/46dc7618-6dbb-4379-a069-aa9f4535742e/products/paulas-choice-skin-perfecting-2-bha-liquid-exfoliant/paulas-choice-skin-perfecting-2-bha-liquid-exfoliant_front_photo_300x300@1x.jpeg",
   "exfoliationIntensity": "moderate exfoliant",
-  "safetyTags": [
-   "fungal-acne-safe",
-   "avoid-damaged-barrier"
+  "safetyTags": ["fungal-acne-safe", "avoid-damaged-barrier", "comedone-safe"],
+  "functionTags": [
+   "pore care"
   ]
  },
  {
@@ -3476,7 +4019,8 @@ var PRODUCT_DB=[
   "doNotCombine": "Avoid same session with strong vitamin C.",
   "doNotCombineTH": "หลีกเลี่ยงการใช้ในครั้งเดียวกับวิตามินซีเข้มข้น",
   "medicubeMode": "Booster",
-  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/30629b70-26c3-43b3-9d68-50ba4eb40dc0/products/paulas-choice-clinical-niacinamide-20-treatment/paulas-choice-clinical-niacinamide-20-treatment_front_photo_300x300@1x.jpeg"
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/30629b70-26c3-43b3-9d68-50ba4eb40dc0/products/paulas-choice-clinical-niacinamide-20-treatment/paulas-choice-clinical-niacinamide-20-treatment_front_photo_300x300@1x.jpeg",
+  "safetyTags": ["comedone-safe", "oily-safe"]
  },
  {
   "id": 134,
@@ -3501,7 +4045,15 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "Derma Shot",
   "imageUrl": "https://www.paulaschoice.com/dw/image/v2/BBNX_PRD/on/demandware.static/-/Sites-pc-catalog/default/dw1dba7d52/images/products/2025%20Sept%20Photos/ca_3390_pdp_carousel_main_1.png?sw=1000&sfrm=png",
-  "thumbnailUrl": "https://www.paulaschoice.com/dw/image/v2/BBNX_PRD/on/demandware.static/-/Sites-pc-catalog/default/dw1dba7d52/images/products/2025%20Sept%20Photos/ca_3390_pdp_carousel_main_1.png?sw=1000&sfrm=png"
+  "thumbnailUrl": "https://www.paulaschoice.com/dw/image/v2/BBNX_PRD/on/demandware.static/-/Sites-pc-catalog/default/dw1dba7d52/images/products/2025%20Sept%20Photos/ca_3390_pdp_carousel_main_1.png?sw=1000&sfrm=png",
+  "functionTags": [
+   "hydration support",
+   "barrier support",
+   "recovery safe"
+  ],
+  "safetyTags": [
+   "recovery-safe"
+  ]
  },
  {
   "id": 135,
@@ -3526,7 +4078,12 @@ var PRODUCT_DB=[
   "doNotCombine": "No significant conflicts.",
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "Booster",
-  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/5c28db35-d6f1-4c5b-9fa3-4a00a1b3a032/products/paulas-choice-skincare-calm-repairing-serum/paulas-choice-skincare-calm-repairing-serum_front_photo_300x300@1x.jpeg"
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/5c28db35-d6f1-4c5b-9fa3-4a00a1b3a032/products/paulas-choice-skincare-calm-repairing-serum/paulas-choice-skincare-calm-repairing-serum_front_photo_300x300@1x.jpeg",
+  "functionTags": [
+   "barrier support",
+   "recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 136,
@@ -3578,7 +4135,15 @@ var PRODUCT_DB=[
   "doNotCombine": "No significant conflicts.",
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "MC",
-  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/eca4b339-adc6-45a0-9f47-4e236ca298ca/products/purito-oat-in-calming-gel-cream/purito-oat-in-calming-gel-cream_front_photo_300x300@1x.jpeg"
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/eca4b339-adc6-45a0-9f47-4e236ca298ca/products/purito-oat-in-calming-gel-cream/purito-oat-in-calming-gel-cream_front_photo_300x300@1x.jpeg",
+  "functionTags": [
+   "calming",
+   "barrier support",
+   "hydration support",
+   "recovery safe",
+   "device recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 138,
@@ -3605,7 +4170,17 @@ var PRODUCT_DB=[
   "doNotCombine": "No significant conflicts.",
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "MC",
-  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/5d0c3daa-fcc4-44e4-a9a0-0e9e9bdcf48b/products/purito-centella-unscented-recovery-cream/purito-centella-unscented-recovery-cream_front_photo_300x300@1x.jpeg"
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/5d0c3daa-fcc4-44e4-a9a0-0e9e9bdcf48b/products/purito-centella-unscented-recovery-cream/purito-centella-unscented-recovery-cream_front_photo_300x300@1x.jpeg",
+  "functionTags": [
+   "redness support",
+   "barrier support",
+   "calming",
+   "recovery safe",
+   "device recovery safe"
+  ],
+  "safetyTags": [
+   "recovery-safe"
+  ]
  },
  {
   "id": 139,
@@ -3633,7 +4208,14 @@ var PRODUCT_DB=[
   "doNotCombine": "No significant conflicts.",
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "Booster",
-  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/8f0f1e61-0be4-42d1-8b7e-bc49996d802e/products/purito-wonder-releaf-centella-serum-unscented/purito-wonder-releaf-centella-serum-unscented_front_photo_300x300@1x.jpeg"
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/8f0f1e61-0be4-42d1-8b7e-bc49996d802e/products/purito-wonder-releaf-centella-serum-unscented/purito-wonder-releaf-centella-serum-unscented_front_photo_300x300@1x.jpeg",
+  "functionTags": [
+   "redness support",
+   "calming",
+   "recovery safe",
+   "device recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 140,
@@ -3659,7 +4241,17 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "MC",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0940/1807/6983/files/01_-_-_-_-50ml_d5302b96-2574-46e0-8c12-2d73e449f6d8.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0940/1807/6983/files/01_-_-_-_-50ml_d5302b96-2574-46e0-8c12-2d73e449f6d8.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0940/1807/6983/files/01_-_-_-_-50ml_d5302b96-2574-46e0-8c12-2d73e449f6d8.jpg",
+  "functionTags": [
+   "barrier support",
+   "calming",
+   "hydration support",
+   "recovery safe",
+   "device recovery safe"
+  ],
+  "safetyTags": [
+   "recovery-safe"
+  ]
  },
  {
   "id": 141,
@@ -3686,7 +4278,17 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "Derma Shot",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0940/1807/6983/files/1760604367377_87979f7ab4174e92852793738a7eab70.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0940/1807/6983/files/1760604367377_87979f7ab4174e92852793738a7eab70.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0940/1807/6983/files/1760604367377_87979f7ab4174e92852793738a7eab70.jpg",
+  "functionTags": [
+   "calming",
+   "hydration support",
+   "redness support",
+   "recovery safe",
+   "device recovery safe"
+  ],
+  "safetyTags": [
+   "recovery-safe"
+  ]
  },
  {
   "id": 142,
@@ -3711,7 +4313,8 @@ var PRODUCT_DB=[
   "medicubeMode": "Booster",
   "makeupPrep": true,
   "imageUrl": "https://cdn.shopify.com/s/files/1/0940/1807/6983/files/01_200ml.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0940/1807/6983/files/01_200ml.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0940/1807/6983/files/01_200ml.jpg",
+  "safetyTags": ["comedone-safe", "oily-safe"]
  },
  {
   "id": 143,
@@ -3738,7 +4341,16 @@ var PRODUCT_DB=[
   "medicubeMode": "Derma Shot",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0606/5451/8510/products/brc-2000x2000_1.png",
   "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0606/5451/8510/products/brc-2000x2000_1.png",
-  "isExfoliant": false
+  "isExfoliant": false,
+  "functionTags": [
+   "barrier support",
+   "elasticity support",
+   "hydration support",
+   "recovery safe"
+  ],
+  "safetyTags": [
+   "recovery-safe"
+  ]
  },
  {
   "id": 144,
@@ -3764,7 +4376,14 @@ var PRODUCT_DB=[
   "medicubeMode": "Booster",
   "makeupPrep": true,
   "imageUrl": "https://cdn.shopify.com/s/files/1/0606/5451/8510/files/glazing-milk-sq.png",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0606/5451/8510/files/glazing-milk-sq.png"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0606/5451/8510/files/glazing-milk-sq.png",
+  "functionTags": [
+   "hydration support",
+   "recovery safe"
+  ],
+  "safetyTags": [
+   "recovery-safe"
+  ]
  },
  {
   "id": 145,
@@ -3791,7 +4410,16 @@ var PRODUCT_DB=[
   "medicubeMode": "Booster",
   "makeupPrep": true,
   "imageUrl": "https://cdn.shopify.com/s/files/1/0606/5451/8510/products/glaze-2000x2000_1.png",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0606/5451/8510/products/glaze-2000x2000_1.png"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0606/5451/8510/products/glaze-2000x2000_1.png",
+  "functionTags": [
+   "elasticity support",
+   "glow support",
+   "hydration support",
+   "recovery safe"
+  ],
+  "safetyTags": [
+   "recovery-safe"
+  ]
  },
  {
   "id": 146,
@@ -3840,7 +4468,12 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "Booster",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0651/7656/8022/files/1025-dokdo-ampoule-round-lab-1.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0651/7656/8022/files/1025-dokdo-ampoule-round-lab-1.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0651/7656/8022/files/1025-dokdo-ampoule-round-lab-1.jpg",
+  "functionTags": [
+   "hydration support",
+   "recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 148,
@@ -3940,7 +4573,14 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "MC",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0651/7656/8022/files/1025-dokdo-lotion-round-lab-1.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0651/7656/8022/files/1025-dokdo-lotion-round-lab-1.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0651/7656/8022/files/1025-dokdo-lotion-round-lab-1.jpg",
+  "functionTags": [
+   "hydration support",
+   "recovery safe"
+  ],
+  "safetyTags": [
+   "recovery-safe"
+  ]
  },
  {
   "id": 152,
@@ -3965,7 +4605,13 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "Booster",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0651/7656/8022/files/Dokdo_Toner_2025.png",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0651/7656/8022/files/Dokdo_Toner_2025.png"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0651/7656/8022/files/Dokdo_Toner_2025.png",
+  "functionTags": [
+   "calming",
+   "recovery safe",
+   "device recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 153,
@@ -3990,7 +4636,12 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "Booster",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0651/7656/8022/files/Birch_Ampoule_new.webp",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0651/7656/8022/files/Birch_Ampoule_new.webp"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0651/7656/8022/files/Birch_Ampoule_new.webp",
+  "functionTags": [
+   "hydration support",
+   "recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 154,
@@ -4015,7 +4666,10 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มี — ผลิตภัณฑ์ล้างออก",
   "medicubeMode": "None",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0651/7656/8022/files/birch-moisturizing-cleanser-round-lab-1.png",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0651/7656/8022/files/birch-moisturizing-cleanser-round-lab-1.png"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0651/7656/8022/files/birch-moisturizing-cleanser-round-lab-1.png",
+  "safetyTags": [
+   "comedone-safe"
+  ]
  },
  {
   "id": 155,
@@ -4040,7 +4694,12 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "Derma Shot",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0651/7656/8022/files/birch-moisturizing-cream-round-lab-3.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0651/7656/8022/files/birch-moisturizing-cream-round-lab-3.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0651/7656/8022/files/birch-moisturizing-cream-round-lab-3.jpg",
+  "functionTags": [
+   "hydration support",
+   "recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe"]
  },
  {
   "id": 156,
@@ -4065,7 +4724,12 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "Booster",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0651/7656/8022/files/Birch_Serum_2026.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0651/7656/8022/files/Birch_Serum_2026.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0651/7656/8022/files/Birch_Serum_2026.jpg",
+  "functionTags": [
+   "hydration support",
+   "recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 157,
@@ -4091,7 +4755,10 @@ var PRODUCT_DB=[
   "medicubeMode": "None",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0651/7656/8022/files/BIRCH_JUICE_MOISTURIZING_UVLOCK3_Large_10126e46-dfcc-4cd5-970c-146d4be65989.webp",
   "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0651/7656/8022/files/BIRCH_JUICE_MOISTURIZING_UVLOCK3_Large_10126e46-dfcc-4cd5-970c-146d4be65989.webp",
-  "daytimeOnly": true
+  "daytimeOnly": true,
+  "functionTags": [
+   "hydration support"
+  ]
  },
  {
   "id": 158,
@@ -4116,7 +4783,12 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "Booster",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0651/7656/8022/files/Screenshot2026-04-13at4.27.42PM.png",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0651/7656/8022/files/Screenshot2026-04-13at4.27.42PM.png"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0651/7656/8022/files/Screenshot2026-04-13at4.27.42PM.png",
+  "functionTags": [
+   "hydration support",
+   "recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 159,
@@ -4141,7 +4813,10 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มี",
   "medicubeMode": "None",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0651/7656/8022/files/Dokdo_Cleansing_Water.webp",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0651/7656/8022/files/Dokdo_Cleansing_Water.webp"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0651/7656/8022/files/Dokdo_Cleansing_Water.webp",
+  "safetyTags": [
+   "comedone-safe"
+  ]
  },
  {
   "id": 160,
@@ -4165,7 +4840,10 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มี — ผลิตภัณฑ์ล้างออก",
   "medicubeMode": "None",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0651/7656/8022/files/mugwort-calming-cleanser-round-lab-1.png",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0651/7656/8022/files/mugwort-calming-cleanser-round-lab-1.png"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0651/7656/8022/files/mugwort-calming-cleanser-round-lab-1.png",
+  "safetyTags": [
+   "comedone-safe"
+  ]
  },
  {
   "id": 161,
@@ -4189,7 +4867,12 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "Derma Shot",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0651/7656/8022/files/soybean-nourishing-cream-round-lab-1.png",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0651/7656/8022/files/soybean-nourishing-cream-round-lab-1.png"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0651/7656/8022/files/soybean-nourishing-cream-round-lab-1.png",
+  "functionTags": [
+   "barrier support",
+   "recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe"]
  },
  {
   "id": 162,
@@ -4213,7 +4896,8 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "Booster",
   "imageUrl": "https://incidecoder-content.storage.googleapis.com/858498b8-739e-47c1-aab2-d08aa4baba76/products/sk-ii-facial-treatment-essence/sk-ii-facial-treatment-essence_front_photo_original.jpeg",
-  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/858498b8-739e-47c1-aab2-d08aa4baba76/products/sk-ii-facial-treatment-essence/sk-ii-facial-treatment-essence_front_photo_300x300@1x.jpeg"
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/858498b8-739e-47c1-aab2-d08aa4baba76/products/sk-ii-facial-treatment-essence/sk-ii-facial-treatment-essence_front_photo_300x300@1x.jpeg",
+  "safetyTags": ["comedone-safe", "oily-safe"]
  },
  {
   "id": 163,
@@ -4239,7 +4923,10 @@ var PRODUCT_DB=[
   "doNotCombineTH": "มีน้ำหอม — ระวังหากผิวแพ้ง่าย",
   "medicubeMode": "Booster",
   "imageUrl": "https://www.shiseido.com/dw/image/v2/BBSK_PRD/on/demandware.static/-/Sites-itemmaster_shiseido/default/dwac9257fc/images/2025/May/0768614224464_1.jpg?sw=650&sh=650&sm=fit&strip=false",
-  "thumbnailUrl": "https://www.shiseido.com/dw/image/v2/BBSK_PRD/on/demandware.static/-/Sites-itemmaster_shiseido/default/dwac9257fc/images/2025/May/0768614224464_1.jpg?sw=650&sh=650&sm=fit&strip=false"
+  "thumbnailUrl": "https://www.shiseido.com/dw/image/v2/BBSK_PRD/on/demandware.static/-/Sites-itemmaster_shiseido/default/dwac9257fc/images/2025/May/0768614224464_1.jpg?sw=650&sh=650&sm=fit&strip=false",
+  "functionTags": [
+   "redness support"
+  ]
  },
  {
   "id": 164,
@@ -4290,7 +4977,14 @@ var PRODUCT_DB=[
   "medicubeMode": "None",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0590/4538/0253/files/skin1004-50ml-hyalu-cica-water-fit-sun-serum-uv-1204112543.png",
   "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0590/4538/0253/files/skin1004-50ml-hyalu-cica-water-fit-sun-serum-uv-1204112543.png",
-  "daytimeOnly": true
+  "daytimeOnly": true,
+  "functionTags": [
+   "redness support",
+   "calming",
+   "recovery safe",
+   "device recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 166,
@@ -4314,7 +5008,14 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "Booster",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0590/4538/0253/files/skin1004-ampoule-serum-100ml-60-off-centella-ampoule-100ml-1236473896.png",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0590/4538/0253/files/skin1004-ampoule-serum-100ml-60-off-centella-ampoule-100ml-1236473896.png"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0590/4538/0253/files/skin1004-ampoule-serum-100ml-60-off-centella-ampoule-100ml-1236473896.png",
+  "functionTags": [
+   "redness support",
+   "calming",
+   "recovery safe",
+   "device recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 167,
@@ -4341,7 +5042,17 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "Derma Shot",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0590/4538/0253/files/skin1004-cream-probio-cica-enrich-cream-40032154747126.png",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0590/4538/0253/files/skin1004-cream-probio-cica-enrich-cream-40032154747126.png"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0590/4538/0253/files/skin1004-cream-probio-cica-enrich-cream-40032154747126.png",
+  "functionTags": [
+   "redness support",
+   "barrier support",
+   "calming",
+   "recovery safe",
+   "device recovery safe"
+  ],
+  "safetyTags": [
+   "recovery-safe"
+  ]
  },
  {
   "id": 168,
@@ -4365,7 +5076,12 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ระวังหากแพ้ชาเขียว หลีกเลี่ยงการเลเยอร์กับเรตินอลแรงในครั้งเดียวกัน",
   "medicubeMode": "None",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0590/4538/0253/products/skin1004-ampoule-serum-100ml-tea-trica-relief-ampoule-38642934055158.png",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0590/4538/0253/products/skin1004-ampoule-serum-100ml-tea-trica-relief-ampoule-38642934055158.png"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0590/4538/0253/products/skin1004-ampoule-serum-100ml-tea-trica-relief-ampoule-38642934055158.png",
+  "functionTags": [
+   "calming",
+   "redness support"
+  ],
+  "safetyTags": ["comedone-safe", "oily-safe"]
  },
  {
   "id": 169,
@@ -4394,6 +5110,9 @@ var PRODUCT_DB=[
   "retinoidIntensity": "beginner retinoid",
   "safetyTags": [
    "avoid-damaged-barrier"
+  ],
+  "functionTags": [
+   "elasticity support"
   ]
  },
  {
@@ -4420,7 +5139,14 @@ var PRODUCT_DB=[
   "doNotCombineTH": "มีน้ำหอม",
   "medicubeMode": "Booster",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0249/8399/4413/files/FCASEyeSerumThumbnail_THUMBNAIL_1080px1_1ratio.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0249/8399/4413/files/FCASEyeSerumThumbnail_THUMBNAIL_1080px1_1ratio.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0249/8399/4413/files/FCASEyeSerumThumbnail_THUMBNAIL_1080px1_1ratio.jpg",
+  "functionTags": [
+   "glow support",
+   "hydration support"
+  ],
+  "safetyTags": [
+   "comedone-safe"
+  ]
  },
  {
   "id": 171,
@@ -4445,7 +5171,14 @@ var PRODUCT_DB=[
   "doNotCombineTH": "หลีกเลี่ยงการใช้ในครั้งเดียวกับวิตามินซีเข้มข้น",
   "medicubeMode": "Booster",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0370/9111/5143/products/TheINKEYList_NiacinamideSerum_30mlbottle_1000x1000_5c1f85db-53c9-48cd-975e-e70371e617a1.png",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0370/9111/5143/products/TheINKEYList_NiacinamideSerum_30mlbottle_1000x1000_5c1f85db-53c9-48cd-975e-e70371e617a1.png"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0370/9111/5143/products/TheINKEYList_NiacinamideSerum_30mlbottle_1000x1000_5c1f85db-53c9-48cd-975e-e70371e617a1.png",
+  "functionTags": [
+   "hydration support",
+   "recovery safe"
+  ],
+  "safetyTags": [
+   "recovery-safe"
+  ]
  },
  {
   "id": 172,
@@ -4470,7 +5203,12 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "Booster",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0370/9111/5143/files/HA_60ML_Packshot-Primary_75d44a8b-f652-4537-a699-74b21b59d9ea.png",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0370/9111/5143/files/HA_60ML_Packshot-Primary_75d44a8b-f652-4537-a699-74b21b59d9ea.png"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0370/9111/5143/files/HA_60ML_Packshot-Primary_75d44a8b-f652-4537-a699-74b21b59d9ea.png",
+  "functionTags": [
+   "hydration support",
+   "recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 173,
@@ -4526,8 +5264,9 @@ var PRODUCT_DB=[
   "imageUrl": "https://cdn.shopify.com/s/files/1/0370/9111/5143/products/TheINKEYList_SalicylicAcidCleaser_150mlbottle_englishandfrenchUK_1000x1000_560cec04-3b92-4259-b0fb-a93d9318eaee.png",
   "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0370/9111/5143/products/TheINKEYList_SalicylicAcidCleaser_150mlbottle_englishandfrenchUK_1000x1000_560cec04-3b92-4259-b0fb-a93d9318eaee.png",
   "exfoliationIntensity": "gentle exfoliant",
-  "safetyTags": [
-   "fungal-acne-safe"
+  "safetyTags": ["fungal-acne-safe", "comedone-safe"],
+  "functionTags": [
+   "pore care"
   ]
  },
  {
@@ -4555,6 +5294,9 @@ var PRODUCT_DB=[
   "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/05329251-c6ce-4ecc-8736-1ce3e5e7f96a/products/the-ordinary-azelaic-acid-suspension-10/the-ordinary-azelaic-acid-suspension-10_front_photo_300x300@1x.jpeg",
   "safetyTags": [
    "fungal-acne-safe"
+  ],
+  "functionTags": [
+   "redness support"
   ]
  },
  {
@@ -4580,7 +5322,8 @@ var PRODUCT_DB=[
   "doNotCombineTH": "หลีกเลี่ยงการใช้ในครั้งเดียวกับเรตินอล วิตามินซี AHA/BHA อื่น",
   "medicubeMode": "None",
   "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/94fcc88c-1111-4282-b48d-8b04de8385fd/products/the-ordinary-glycolic-acid-7-toning-solution-6/the-ordinary-glycolic-acid-7-toning-solution-6_front_photo_300x300@1x.jpeg",
-  "exfoliationIntensity": "moderate exfoliant"
+  "exfoliationIntensity": "moderate exfoliant",
+  "safetyTags": ["comedone-safe", "oily-safe"]
  },
  {
   "id": 177,
@@ -4604,7 +5347,12 @@ var PRODUCT_DB=[
   "doNotCombine": "No significant conflicts.",
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "Booster",
-  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/9ad01f1a-9e1b-4f1d-ad5c-1b7a95d236ea/products/the-ordinary-hyaluronic-acid-2-b5/the-ordinary-hyaluronic-acid-2-b5_front_photo_300x300@1x.jpeg"
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/9ad01f1a-9e1b-4f1d-ad5c-1b7a95d236ea/products/the-ordinary-hyaluronic-acid-2-b5/the-ordinary-hyaluronic-acid-2-b5_front_photo_300x300@1x.jpeg",
+  "functionTags": [
+   "hydration support",
+   "recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 178,
@@ -4629,7 +5377,11 @@ var PRODUCT_DB=[
   "doNotCombine": "Avoid same session with high-% vitamin C, strong AHA/retinol.",
   "doNotCombineTH": "หลีกเลี่ยงการใช้ในครั้งเดียวกับวิตามินซีเข้มข้น AHA แรง/เรตินอล",
   "medicubeMode": "Booster",
-  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/6bbbd667-29b0-4184-b8fa-aa8076e05ba7/products/the-ordinary-1-multi-peptide-copper-peptides-1-serum-11-12-24/the-ordinary-1-multi-peptide-copper-peptides-1-serum-11-12-24_front_photo_300x300@1x.jpeg"
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/6bbbd667-29b0-4184-b8fa-aa8076e05ba7/products/the-ordinary-1-multi-peptide-copper-peptides-1-serum-11-12-24/the-ordinary-1-multi-peptide-copper-peptides-1-serum-11-12-24_front_photo_300x300@1x.jpeg",
+  "functionTags": [
+   "elasticity support"
+  ],
+  "safetyTags": ["comedone-safe", "oily-safe"]
  },
  {
   "id": 179,
@@ -4653,7 +5405,11 @@ var PRODUCT_DB=[
   "doNotCombine": "Do not pair with direct or indirect vitamin C in same session — can reduce effectiveness of both.",
   "doNotCombineTH": "ห้ามจับคู่กับวิตามินซีโดยตรงหรือโดยอ้อมในครั้งเดียวกัน อาจลดประสิทธิภาพของทั้งคู่",
   "medicubeMode": "Booster",
-  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/3aff5301-63d1-4f4a-a09c-6b71fa83c153/products/the-ordinary-niacinamide-10-zinc-1/the-ordinary-niacinamide-10-zinc-1_front_photo_300x300@1x.jpeg"
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/3aff5301-63d1-4f4a-a09c-6b71fa83c153/products/the-ordinary-niacinamide-10-zinc-1/the-ordinary-niacinamide-10-zinc-1_front_photo_300x300@1x.jpeg",
+  "functionTags": [
+   "pore care"
+  ],
+  "safetyTags": ["comedone-safe", "oily-safe"]
  },
  {
   "id": 180,
@@ -4680,9 +5436,7 @@ var PRODUCT_DB=[
   "medicubeMode": "None",
   "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/001eccb5-fdc8-46db-b018-13ac06c80138/products/the-ordinary-retinal-0-2-emulsion/the-ordinary-retinal-0-2-emulsion_front_photo_300x300@1x.jpeg",
   "retinoidIntensity": "moderate retinoid",
-  "safetyTags": [
-   "avoid-damaged-barrier"
-  ]
+  "safetyTags": ["avoid-damaged-barrier", "comedone-safe", "oily-safe"]
  },
  {
   "id": 181,
@@ -4711,9 +5465,7 @@ var PRODUCT_DB=[
   "imageUrl": "https://cdn.shopify.com/s/files/1/0920/1644/3758/files/01_99b3b498-7ff6-4b24-89ef-1b788f112395.jpg",
   "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0920/1644/3758/files/01_99b3b498-7ff6-4b24-89ef-1b788f112395.jpg",
   "exfoliationIntensity": "barrier-safe exfoliant",
-  "safetyTags": [
-   "fungal-acne-safe"
-  ]
+  "safetyTags": ["fungal-acne-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 182,
@@ -4737,7 +5489,14 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "MC",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0920/1644/3758/files/DIVEINSoothingCream-jar-1_64bb3003-ef23-44bd-bb46-0f50fae2eee7.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0920/1644/3758/files/DIVEINSoothingCream-jar-1_64bb3003-ef23-44bd-bb46-0f50fae2eee7.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0920/1644/3758/files/DIVEINSoothingCream-jar-1_64bb3003-ef23-44bd-bb46-0f50fae2eee7.jpg",
+  "functionTags": [
+   "calming",
+   "hydration support",
+   "recovery safe",
+   "device recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe"]
  },
  {
   "id": 183,
@@ -4764,7 +5523,12 @@ var PRODUCT_DB=[
   "medicubeMode": "Booster",
   "makeupPrep": true,
   "imageUrl": "https://cdn.shopify.com/s/files/1/0920/1644/3758/files/DIVEINSerum1_631ac0e3-a77b-422a-a806-bf34477cac19.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0920/1644/3758/files/DIVEINSerum1_631ac0e3-a77b-422a-a806-bf34477cac19.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0920/1644/3758/files/DIVEINSerum1_631ac0e3-a77b-422a-a806-bf34477cac19.jpg",
+  "functionTags": [
+   "hydration support",
+   "recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 184,
@@ -4789,7 +5553,14 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "Derma Shot",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0920/1644/3758/files/SOLIDINCream1_d93a1bc3-ea6c-4ba8-95f2-51f5077af764.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0920/1644/3758/files/SOLIDINCream1_d93a1bc3-ea6c-4ba8-95f2-51f5077af764.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0920/1644/3758/files/SOLIDINCream1_d93a1bc3-ea6c-4ba8-95f2-51f5077af764.jpg",
+  "functionTags": [
+   "barrier support",
+   "recovery safe"
+  ],
+  "safetyTags": [
+   "recovery-safe"
+  ]
  },
  {
   "id": 185,
@@ -4813,7 +5584,10 @@ var PRODUCT_DB=[
   "doNotCombine": "N/A — wash-off",
   "doNotCombineTH": "ไม่มี — ผลิตภัณฑ์ล้างออก",
   "medicubeMode": "None",
-  "thumbnailUrl": "https://www.vanicream.com/product/images/gentle-facial-cleanser-8-oz-front.jpg"
+  "thumbnailUrl": "https://www.vanicream.com/product/images/gentle-facial-cleanser-8-oz-front.jpg",
+  "safetyTags": [
+   "comedone-safe"
+  ]
  },
  {
   "id": 186,
@@ -4838,7 +5612,10 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "Derma Shot",
   "thumbnailUrl": "https://www.vanicream.com/product/images/pump-tc22o-front.jpg",
-  "makeupPrep": false
+  "makeupPrep": false,
+  "safetyTags": [
+   "comedone-safe"
+  ]
  },
  {
   "id": 187,
@@ -4891,7 +5668,12 @@ var PRODUCT_DB=[
   "medicubeMode": "None",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0591/1094/9047/files/b15aef97dfabe02b4154cfc2d8893c1e.png",
   "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0591/1094/9047/files/b15aef97dfabe02b4154cfc2d8893c1e.png",
-  "daytimeOnly": true
+  "daytimeOnly": true,
+  "functionTags": [
+   "hydration support",
+   "recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 189,
@@ -4902,14 +5684,10 @@ var PRODUCT_DB=[
   "alcoholFree": true,
   "eoFree": false,
   "activeIngredients": [
-   "bha",
    "niacinamide",
-   "centella",
-   "Centella Asiatica",
-   "Niacinamide",
-   "Salicylic Acid",
-   "Tea Tree Leaf Water",
-   "Zinc PCA"
+   "hyaluronic acid",
+   "glutathione",
+   "squalane"
   ],
   "bestFor": "Acne-prone skin, Oily skin, Combination skin, Blemish-prone skin, Redness-prone skin",
   "bestForTH": "Acne-prone skin, Oily skin, Combination skin, Blemish-prone skin, Redness-prone skin",
@@ -4925,9 +5703,11 @@ var PRODUCT_DB=[
   "sourceUrl": "https://www.axis-y.com/products/dark-spot-correcting-glow-serum",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0578/0157/2530/files/Glow_Serum.png",
   "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0578/0157/2530/files/Glow_Serum.png",
-  "exfoliationIntensity": "moderate exfoliant",
-  "safetyTags": [
-   "fungal-acne-safe"
+  "safetyTags": ["fungal-acne-safe", "comedone-safe", "oily-safe"],
+  "functionTags": [
+   "glow support",
+   "redness support",
+   "pore care"
   ]
  },
  {
@@ -4943,10 +5723,8 @@ var PRODUCT_DB=[
    "hyaluronic acid",
    "peptides",
    "Black Rice Extract",
-   "Niacinamide",
    "Adenosine",
-   "Sodium Hyaluronate",
-   "Peptides"
+   "Sodium Hyaluronate"
   ],
   "bestFor": "Mature skin, Dry skin, Combination skin, Anti-aging, Brightening, Sensitive skin (patch test recommended)",
   "bestForTH": "Mature skin, Dry skin, Combination skin, Anti-aging, Brightening, Sensitive skin (patch test recommended)",
@@ -4961,7 +5739,11 @@ var PRODUCT_DB=[
   "ingredients": "Deionized Water, Glycerin, Lecithin, Caprylic/Capric Triglyceride, Camellia Seed Oil, Hydrogenated Lecithin, Helianthus Annuus (Sunflower) Seed Oil, Oryza Sativa (Rice) Extract, Phyllostachys Pubescens Shoot Bark Extract, Aspergillus Ferment, Hyaluronic Acid, Panax Ginseng Root Extract, Cyclodextrin, Sclerotium Gum, C12-16 Alcohols, Palmitic Acid, Alteromonas Ferment Extract, Usnea Barbata (Lichen) Extract, Zanthoxylum Piperitum Fruit Extract, Pulsatilla Koreana Extract, Beta-glucan, 1,2-Hexanediol, Glycine Soja (Soybean) Sterols, Behenyl Alcohol, Simmondsia Chinensis (Jojoba) Seed Oil, Glyceryl Stearate, Sodium Phytate, Tocopherol, Adenosine, Phenethyl Alcohol, Butylene Glycol, Alcohol, Lavandula Angustifolia (Lavender) Oil",
   "sourceUrl": "https://haruharuwonder.com/products/haruharuwonder-black-rice-hyaluronic-anti-wrinkle-serum-50ml",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0707/0190/8217/files/black_rice_hyaluronic_anti-wrinkle_serum_50ml.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0707/0190/8217/files/black_rice_hyaluronic_anti-wrinkle_serum_50ml.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0707/0190/8217/files/black_rice_hyaluronic_anti-wrinkle_serum_50ml.jpg",
+  "functionTags": [
+   "elasticity support",
+   "hydration support"
+  ]
  },
  {
   "id": 191,
@@ -4981,7 +5763,6 @@ var PRODUCT_DB=[
    "Ceramide AS",
    "Ceramide AP",
    "Ceramide EOP",
-   "Niacinamide",
    "Sodium Hyaluronate"
   ],
   "bestFor": "Dry skin, Sensitive skin, Barrier-damaged skin, Mature skin, All skin types, Eczema-prone skin",
@@ -4997,7 +5778,13 @@ var PRODUCT_DB=[
   "ingredients": "Water, Glycerin, Butylene Glycol, Caprylic/Capric Triglyceride, Dicaprylyl Carbonate, 1,2-Hexanediol, Ceramide NP(10,105ppm), Sodium Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Cetearyl Olivate, Polyisobutene, Hydrogenated Lecithin, Polyglyceryl-3 Distearate, Sorbitan Olivate, Cetearyl Alcohol, Carbomer, Arginine, Mannitol, Stearic Acid, Arachidyl Alcohol, Allantoin, Xanthan Gum, Behenyl Alcohol, Ethylhexylglycerin, Sorbitan Oleate, Caprylyl/Capryl Glucoside, Arachidyl Glucoside, Glyceryl Stearate Citrate, Hydrogenated Olive Oil Decyl Esters, Oryza Sativa (Rice) Extract(200ppm), Phyllostachys Pubescens Shoot Bark Extract, Disodium EDTA, Aspergillus Ferment, Hydrogenated Olive Oil Stearyl Esters, Ceramide NS(15ppm), Phytosphingosine, Cholesterol, Oryza Sativa (Rice) Lees Extract(10ppm), Panax Ginseng Root Extract, Tocopherol, Ceramide AS(5ppm), Ceramide AP(5ppm), Cyclodextrin, Ceramide EOP(0.01ppm)",
   "sourceUrl": "https://haruharuwonder.com/products/haruharuwonder-black-rice-5-ceramide-barrier-moisturizing-cream-50ml",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0707/0190/8217/files/1743404349188_df579c8d68aa4417bca398c890a834e6.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0707/0190/8217/files/1743404349188_df579c8d68aa4417bca398c890a834e6.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0707/0190/8217/files/1743404349188_df579c8d68aa4417bca398c890a834e6.jpg",
+  "functionTags": [
+   "barrier support",
+   "hydration support",
+   "recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe"]
  },
  {
   "id": 192,
@@ -5011,7 +5798,6 @@ var PRODUCT_DB=[
    "hyaluronic acid",
    "centella",
    "Black Rice Extract",
-   "Hyaluronic Acid",
    "Centella Asiatica",
    "Amino Acids"
   ],
@@ -5028,7 +5814,10 @@ var PRODUCT_DB=[
   "ingredients": "Water, Glycerin, Coco-Betaine, Propanediol, Pentylene Glycol, Sodium Chloride, 1,2-Hexanediol, Xanthan Gum, Hydroxyethylcellulose, Potassium Cocoyl Glycinate, Potassium Cocoate, Oryza Sativa (Rice) Extract, Phyllostachys Pubescens Shoot Bark Extract, Panax Ginseng Root Extract, Aspergillus Ferment Extract Filtrate, Beta-Glucan, Butylene Glycol, Trehalose, Citric Acid, Cyclodextrin, Zanthoxylum Piperitum Fruit Extract, Pulsatilla Koreana Extract, Usnea Barbata (Lichen) Extract, Ethylhexylglycerin",
   "sourceUrl": "https://haruharuwonder.com/products/haruharuwonder-black-rice-moisture-5-5-soft-cleansing-gel-100ml",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0707/0190/8217/files/black_rice_moisture_5.5_soft_cleansing_gel_100ml.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0707/0190/8217/files/black_rice_moisture_5.5_soft_cleansing_gel_100ml.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0707/0190/8217/files/black_rice_moisture_5.5_soft_cleansing_gel_100ml.jpg",
+  "safetyTags": [
+   "comedone-safe"
+  ]
  },
  {
   "id": 193,
@@ -5044,9 +5833,8 @@ var PRODUCT_DB=[
    "centella",
    "Zinc Oxide",
    "Titanium Dioxide",
-   "Niacinamide",
-   "Panthenol",
-   "Centella Asiatica"
+   "Centella Asiatica",
+   "ceramides"
   ],
   "bestFor": "Acne-prone skin, Oily skin, Sensitive skin, Combination skin, All skin types",
   "bestForTH": "Acne-prone skin, Oily skin, Sensitive skin, Combination skin, All skin types",
@@ -5062,7 +5850,11 @@ var PRODUCT_DB=[
   "sourceUrl": "https://haruharuwonder.com/products/haruharuwonder-black-rice-moisture-airyfit-daily-sunscreen-unscented-spf50-50ml",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0707/0190/8217/files/black_rice_moisture_airyfit_daily_sunscreen_SPF50_PA_50ml.jpg",
   "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0707/0190/8217/files/black_rice_moisture_airyfit_daily_sunscreen_SPF50_PA_50ml.jpg",
-  "daytimeOnly": true
+  "daytimeOnly": true,
+  "functionTags": [
+   "calming"
+  ],
+  "safetyTags": ["comedone-safe", "oily-safe"]
  },
  {
   "id": 194,
@@ -5110,9 +5902,8 @@ var PRODUCT_DB=[
    "centella",
    "Zinc Oxide",
    "Titanium Dioxide",
-   "Niacinamide",
-   "Hyaluronic Acid",
-   "Centella Asiatica"
+   "Centella Asiatica",
+   "ceramides"
   ],
   "bestFor": "Sensitive skin, Acne-prone skin, All skin types, Oily skin",
   "bestForTH": "Sensitive skin, Acne-prone skin, All skin types, Oily skin",
@@ -5128,7 +5919,12 @@ var PRODUCT_DB=[
   "sourceUrl": "https://haruharuwonder.com/products/haruharuwonder-black-rice-pure-mineral-relief-daily-sunscreen-unscented-spf50-50ml",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0707/0190/8217/files/black_rice_pure_mineral_relief_daily_sunscreen_SPF50_PA_50ml.jpg",
   "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0707/0190/8217/files/black_rice_pure_mineral_relief_daily_sunscreen_SPF50_PA_50ml.jpg",
-  "daytimeOnly": true
+  "daytimeOnly": true,
+  "functionTags": [
+   "hydration support",
+   "calming"
+  ],
+  "safetyTags": ["comedone-safe", "oily-safe"]
  },
  {
   "id": 196,
@@ -5160,7 +5956,13 @@ var PRODUCT_DB=[
   "ingredients": "Water, Butylene Glycol, Helianthus Annuus (Sunflower) Seed Oil, Caprylic/Capric Triglyceride, Hydrogenated Polyisobutene, Limnanthes Alba (Meadowfoam) Seed Oil, Butylene Glycol Dicaprylate/Dicaprate, 1,2-Hexanediol, Potassium Cetyl Phosphate, Cetearyl Alcohol, Hydroxyacetophenone, Glycerin, Glyceryl Stearate, Oryza Sativa (Rice) Extract(2,000ppm), Phyllostachys Pubescens Shoot Bark Extract(2,000ppm), Hydrogenated Lecithin, Polyglyceryl-10 Laurate, Polyglyceryl-3 Methylglucose Distearate, Xanthan Gum, Galactomyces Ferment Filtrate(1,000ppm), Panthenol, Bifida Ferment Filtrate(1,000ppm), Aspergillus Ferment, Ethylhexylglycerin, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Ceramide NP, Disodium EDTA, Pentylene Glycol, Tromethamine, Butyrospermum Parkii (Shea) Butter, Phytosterols, Oryza Sativa (Rice) Lees Extract(100ppm), Panax Ginseng Root Extract, Stearic Acid, Palmitic Acid, Caprylyl Glycol, Squalane, Hydrolyzed Wheat Protein, Cyclodextrin, Arachidic Acid, Myristic Acid, Oleic Acid, Ceramide NS, Phytosphingosine, Cholesterol, Ceramide AS, Ceramide AP, Ceramide EOP",
   "sourceUrl": "https://haruharuwonder.com/products/haruharuwonder-black-rice-probiotics-barrier-essence",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0707/0190/8217/files/barrier_esence_icon_e8417f3b-e6ea-4458-b61a-6a82b0ea9409.png",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0707/0190/8217/files/barrier_esence_icon_e8417f3b-e6ea-4458-b61a-6a82b0ea9409.png"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0707/0190/8217/files/barrier_esence_icon_e8417f3b-e6ea-4458-b61a-6a82b0ea9409.png",
+  "functionTags": [
+   "barrier support",
+   "hydration support",
+   "recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 197,
@@ -5177,9 +5979,9 @@ var PRODUCT_DB=[
    "Palmitoyl Tripeptide-1",
    "Palmitoyl Tetrapeptide-7",
    "Black Rice Extract",
-   "Niacinamide",
    "Ceramide NP",
-   "Adenosine"
+   "Adenosine",
+   "centella"
   ],
   "bestFor": "Mature skin, Dry skin, Combination skin, Anti-aging, Barrier-repair",
   "bestForTH": "Mature skin, Dry skin, Combination skin, Anti-aging, Barrier-repair",
@@ -5194,7 +5996,15 @@ var PRODUCT_DB=[
   "ingredients": "Water, Glycerin, Butylene Glycol, Caprylic/Capric Triglyceride, Helianthus Annuus (Sunflower) Seed Oil, Polyglyceryl-3 Distearate, 1,2-Hexanediol, Cetyl Alcohol, Cetyl Palmitate, Ammonium Acryloyldimethyltaurate/VP Copolymer, Sorbitan Palmitate, Sorbitan Olivate, Glyceryl Stearate, Stearyl Alcohol, Xanthan Gum, Glyceryl Stearate Citrate, Myristyl Alcohol, Squalane, Caffeine, Hydrolyzed Soy Protein, Hydrogenated Lecithin, Pentylene Glycol, Ethylhexylglycerin, Adenosine, Butyrospermum Parkii (Shea) Butter, Phytosterols, Lauryl Alcohol, Centella Asiatica Extract, Hydrolyzed Pea Protein, Madecassoside, Asiaticoside, Caprylyl Glycol, Xylitylglucoside, Anhydroxylitol, Copper Tripeptide-1, Xylitol, Acetyl Hexapeptide-8, Asiatic Acid, Madecassic Acid, Glucose, Ceramide NP, Hippophae Rhamnoides Fruit Extract, Oligopeptide-32, Oligopeptide-29, Palmitoyl Pentapeptide-4",
   "sourceUrl": "https://haruharuwonder.com/products/haruharuwonder-centella-phyto-5-peptide-concentrate-cream",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0707/0190/8217/files/CENTELLA_phyto_5_peptide_concentrate_cream_30ml_15973552-70cc-46d4-b0be-1180cb18eef3.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0707/0190/8217/files/CENTELLA_phyto_5_peptide_concentrate_cream_30ml_15973552-70cc-46d4-b0be-1180cb18eef3.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0707/0190/8217/files/CENTELLA_phyto_5_peptide_concentrate_cream_30ml_15973552-70cc-46d4-b0be-1180cb18eef3.jpg",
+  "functionTags": [
+   "elasticity support",
+   "barrier support",
+   "recovery safe"
+  ],
+  "safetyTags": [
+   "recovery-safe"
+  ]
  },
  {
   "id": 198,
@@ -5210,9 +6020,8 @@ var PRODUCT_DB=[
    "hyaluronic acid",
    "Niacinamide 5%",
    "Black Rice Extract",
-   "Hyaluronic Acid",
-   "Panthenol",
-   "Beta-Glucan"
+   "Beta-Glucan",
+   "centella"
   ],
   "bestFor": "Oily skin, Combination skin, Acne-prone skin, Brightening, All skin types",
   "bestForTH": "Oily skin, Combination skin, Acne-prone skin, Brightening, All skin types",
@@ -5227,7 +6036,13 @@ var PRODUCT_DB=[
   "ingredients": "Water, Niacinamide(5%), Propanediol, Centella Asiatica Leaf Water (3.8%), Glycerin, Butylene Glycol Dicaprylate/Dicaprate, Squalane (2%), 1,2-Hexanediol, Cetearyl Olivate, Panthenol, Ammonium Acryloyldimethyltaurate/VP Copolymer, Sorbitan Olivate, Carbomer, Sclerotium Gum, Tromethamine, Helianthus Annuus (Sunflower) Seed Oil, Xanthan Gum, Madecassoside (1,000ppm), Ethylhexylglycerin, Disodium EDTA, Xylitol, Ascorbic Acid",
   "sourceUrl": "https://haruharuwonder.com/products/haruharuwonder-centella-5-niacinamide-radiance-gel-cream",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0707/0190/8217/files/1730378976696_454457d599df4ded90762416649b407f_f026024c-d66b-4dfa-baf6-ef8eeeff62c5.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0707/0190/8217/files/1730378976696_454457d599df4ded90762416649b407f_f026024c-d66b-4dfa-baf6-ef8eeeff62c5.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0707/0190/8217/files/1730378976696_454457d599df4ded90762416649b407f_f026024c-d66b-4dfa-baf6-ef8eeeff62c5.jpg",
+  "functionTags": [
+   "glow support",
+   "hydration support",
+   "recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 199,
@@ -5290,7 +6105,10 @@ var PRODUCT_DB=[
   "ingredients": "Water/Aqua, sodium cocoyl isethionate, glycerin, hydroxypropyl starch phosphate, sodium methyl cocoyl taurate, propanediol, potassium cocoyl glycinate, acrylates copolymer, cetearyl alcohol, potassium cocoate, sorbitan olivate, salicylic acid, glycol distearate, glyceryl stearate, citric acid, caprylyl glycol, butylene glycol, 1,2-hexanediol, glyceryl caprylate, centella asiatica extract, disodium edta.",
   "sourceUrl": "https://mixsoon.us/collections/best/products/mixsoon-centella-cleansing-foam-150ml",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/Centella_cleansing_foam_170038ad-56c9-407d-a0c4-6fbcc220701a.png",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/Centella_cleansing_foam_170038ad-56c9-407d-a0c4-6fbcc220701a.png"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/Centella_cleansing_foam_170038ad-56c9-407d-a0c4-6fbcc220701a.png",
+  "safetyTags": [
+   "comedone-safe"
+  ]
  },
  {
   "id": 201,
@@ -5335,9 +6153,7 @@ var PRODUCT_DB=[
    "ceramides",
    "Soybean Extract",
    "Rosehip Oil",
-   "Ceramide NP",
-   "Niacinamide",
-   "Peptides"
+   "Ceramide NP"
   ],
   "bestFor": "• Dry, dehydrated, or rough skin\n• Skin in need of barrier support and long-lasting moisture",
   "bestForTH": "• Dry, dehydrated, or rough skin\n• Skin in need of barrier support and long-lasting moisture",
@@ -5352,7 +6168,11 @@ var PRODUCT_DB=[
   "ingredients": "Water/Aqua, Glycerin, Caprylic/Capric Triglyceride, Hydrogenated Polyisobutene, Polyglyceryl-3 Distearate, Hydrogenated Coco-Glycerides, Limnanthes Alba (Meadow foam) Seed Oil, ButyleneGlycol, Diisostearyl Malate, Vinyl Dimethicone, Cetearyl Alcohol, Stearic Acid, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Glyceryl Stearate, Hydroxyacetophenone, Sorbitan Isostearate, Glyceryl Stearate Citrate, Carbomer, Tromethamine, Panthenol, Dipotassium Glycyrrhizate, Hydrogenated Lecithin,\nPropanediol, Ethylhexylglycerin, Adenosine, Melia Azadirachta Flower Extract, Eclipta Prostrata Extract, Coccinia Indica Fruit Extract, Disodium EDTA, Sodium Polyacrylate, Ocimum Sanctum Leaf Extract, Melia Azadirachta Leaf Extract, Curcuma Longa (Turmeric) Root Extract, Corallina Officinalis Extract, Lactobacillus/Soybean Ferment Extract, Lactobacillus/Punica Granatum Fruit Ferment Extract, Saccharomyces/Barley Seed Ferment Filtrate, Lactobacillus/Pear Juice Ferment Filtrate, Palmitic Acid, Citrus Aurantium Bergamia (Bergamot) Fruit Oil, Oleic Acid, Lavandula Angustifolia",
   "sourceUrl": "https://mixsoon.us/collections/best/products/mixsoon-bean-cream-50ml",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/beancreambestseller.png",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/beancreambestseller.png"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/beancreambestseller.png",
+  "functionTags": [
+   "barrier support"
+  ],
+  "safetyTags": ["comedone-safe", "oily-safe"]
  },
  {
   "id": 203,
@@ -5368,7 +6188,6 @@ var PRODUCT_DB=[
    "hyaluronic acid",
    "Soybean Ferment Filtrate",
    "Beta-Glucan",
-   "Niacinamide",
    "Sodium Hyaluronate"
   ],
   "bestFor": "• Dry, dehydrated, or rough skin\n• Skin in need of barrier support and long-lasting moisture",
@@ -5384,7 +6203,8 @@ var PRODUCT_DB=[
   "ingredients": "Water/Aqua, Propanediol, Glycerin, Lactobacillus/Soybean Ferment Extract, Lactobacillus/Punica Granatum Fruit Ferment Extract, Saccharomyces/Barley Seed Ferment Filtrate, Lactobacillus/Pear Juice Ferment Filtrate",
   "sourceUrl": "https://mixsoon.us/collections/best/products/mixsoon-bean-essence-50ml",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/beanessencebestseller.png",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/beanessencebestseller.png"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/beanessencebestseller.png",
+  "safetyTags": ["comedone-safe", "oily-safe"]
  },
  {
   "id": 204,
@@ -5401,7 +6221,6 @@ var PRODUCT_DB=[
    "Hyaluronic Acid (5 types)",
    "Beta-Glucan",
    "Glycerin",
-   "Panthenol",
    "Allantoin"
   ],
   "bestFor": "Intense hydration for dry, dehydrated, or tired skin\nCooling and soothing sensitive or overheated skin\nImproving elasticity and achieving a plump, radiant finish",
@@ -5416,7 +6235,14 @@ var PRODUCT_DB=[
   "makeupPrep": false,
   "ingredients": "Water/Aqua, Butylene Glycol , 1,2-Hexanediol , Sodium Hyaluronate",
   "sourceUrl": "https://mixsoon.com/products/glacier-water-hyaluronic-acid-serum",
-  "thumbnailUrl": "https://media.meds.se/meds/images/image-png-2024-01-29-110423159/460/460/fill/c/glacier-water-hyaluronic-acid-serum-png.png"
+  "thumbnailUrl": "https://media.meds.se/meds/images/image-png-2024-01-29-110423159/460/460/fill/c/glacier-water-hyaluronic-acid-serum-png.png",
+  "functionTags": [
+   "hydration support",
+   "calming",
+   "recovery safe",
+   "device recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 205,
@@ -5432,7 +6258,6 @@ var PRODUCT_DB=[
    "hyaluronic acid",
    "Niacinamide 10%",
    "Galactomyces Ferment Filtrate",
-   "Panthenol",
    "Sodium Hyaluronate"
   ],
   "bestFor": "Oily skin, Combination skin, Acne-prone skin, Brightening, Pore-minimising, All skin types",
@@ -5448,7 +6273,12 @@ var PRODUCT_DB=[
   "ingredients": "Bifida Ferment Lysate, Galactomyces Ferment Filtrate, Butylene Glycol, Methyl Gluceth-20, Water, Niacinamide, PEG-90, 1,2-Hexanediol, Glycerin, Squalane, Alteromonas Ferment Extract, Silk Extract, Goat Milk Extract, Sodium Hyaluronate, Panthenol, Adenosine, Glycereth-26, Xanthan Gum, Polyglyceryl-3 Distearate, Glyceryl Stearate SE, Glyceryl Stearate Citrate, Polyglyceryl-3 Methylglucose Distearate, Carbomer, Tromethamine, Ethylhexylglycerin, Caprylyl Glycol, TROPOLONE, Disodium EDTA",
   "sourceUrl": "https://us.numbuzin.com/products/no-3-skin-softening-serum-1",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0573/3793/8117/files/250527_________09.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0573/3793/8117/files/250527_________09.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0573/3793/8117/files/250527_________09.jpg",
+  "functionTags": [
+   "hydration support",
+   "recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 206,
@@ -5463,10 +6293,8 @@ var PRODUCT_DB=[
    "retinal",
    "peptides",
    "Bakuchiol (Bio-Retinol)",
-   "Retinal",
-   "Niacinamide",
    "Adenosine",
-   "Peptides"
+   "centella"
   ],
   "bestFor": "Mature skin, Anti-aging, Dry skin, Combination skin, Sensitive skin (patch test recommended)",
   "bestForTH": "Mature skin, Anti-aging, Dry skin, Combination skin, Sensitive skin (patch test recommended)",
@@ -5485,6 +6313,10 @@ var PRODUCT_DB=[
   "retinoidIntensity": "moderate retinoid",
   "safetyTags": [
    "avoid-damaged-barrier"
+  ],
+  "functionTags": [
+   "elasticity support",
+   "redness support"
   ]
  },
  {
@@ -5499,8 +6331,9 @@ var PRODUCT_DB=[
    "niacinamide",
    "Rice Bran Extract",
    "Rice Enzyme (Oryza Sativa)",
-   "Niacinamide",
-   "Amino Acids"
+   "Amino Acids",
+   "ceramides",
+   "centella"
   ],
   "bestFor": "All skin types, Dull skin, Brightening-focused, Sensitive skin",
   "bestForTH": "All skin types, Dull skin, Brightening-focused, Sensitive skin",
@@ -5515,7 +6348,10 @@ var PRODUCT_DB=[
   "ingredients": "GLYCERIN, WATER, CELLULOSE, SODIUM COCOYL GLYCINATE, SODIUM LAUROYL GLUTAMATE, KAOLIN, DISODIUM COCOAMPHODIACETATE, 1,2-HEXANEDIOL, HYDRATED SILICA, LAURYL BETAINE, SODIUM CHLORIDE, SODIUM METHYL COCOYL TAURATE, ETHYLHEXYLGLYCERIN, HYDROXYACETOPHENONE, ACRYLATES/C10-30 ALKYL ACRYLATE CROSSPOLYMER, POLYGLYCERIN-3, CITRIC ACID, ORYZA SATIVA (RICE) EXTRACT, ORYZA SATIVA (RICE) LEES EXTRACT, LACTOBACILLUS/RICE FERMENT, HEXYLENE GLYCOL, BUTYLENE GLYCOL, HYDROGENATED LECITHIN, FICUS CARICA (FIG) FRUIT EXTRACT, CENTELLA ASIATICA EXTRACT, BETA-GLUCAN, CERAMIDE NP, HYDROXYPROPYL STARCH PHOSPHATE, CARBOMER, MANNITOL, PAPAIN, BROMELAIN, PROTEASE, ORYZANOL, KOJIC DIPALMITATE, LIPASE",
   "sourceUrl": "https://us.numbuzin.com/products/no-3-rice-enzyme-skin-softening-cleansing-foam",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0573/3793/8117/files/30.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0573/3793/8117/files/30.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0573/3793/8117/files/30.jpg",
+  "safetyTags": [
+   "comedone-safe"
+  ]
  },
  {
   "id": 208,
@@ -5531,9 +6367,10 @@ var PRODUCT_DB=[
    "hyaluronic acid",
    "Niacinamide 5%",
    "Beta-Glucan",
-   "Hyaluronic Acid",
-   "Panthenol",
-   "Allantoin"
+   "Allantoin",
+   "ceramides",
+   "peptides",
+   "centella"
   ],
   "bestFor": "All skin types, Oily skin, Combination skin, Dehydrated skin, Brightening",
   "bestForTH": "All skin types, Oily skin, Combination skin, Dehydrated skin, Brightening",
@@ -5548,7 +6385,13 @@ var PRODUCT_DB=[
   "ingredients": "Water, Dipropylene Glycol, Glycerin, Niacinamide, 1,2-Hexanediol, Butylene Glycol, Polyglycerin-3, Hippophae Rhamnoides Water, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Tromethamine, Erythritol, Pentylene Glycol, 3-O-Ethyl Ascorbic Acid, Ethylhexylglycerin, Polyglyceryl-4 Caprate, Adenosine, Glutathione, Hydrogenated Lecithin, Disodium EDTA, Madecassoside, Coptis Japonica Root Extract, Decyl Glucoside, Caprylyl Glycol, Ceramide NP, Ascorbic Acid, Bisabolol, Panthenol, Tocopherol, Arbutin, Acetyl Hexapeptide-8, Hexapeptide-9, Nonapeptide-1, Palmitoyl Pentapeptide-4, Palmitoyl Tripeptide-1, Palmitoyl Tetrapeptide-7",
   "sourceUrl": "https://us.numbuzin.com/products/no-5-vitamin-boosting-essential-toner",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0573/3793/8117/files/32.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0573/3793/8117/files/32.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0573/3793/8117/files/32.jpg",
+  "functionTags": [
+   "glow support",
+   "hydration support",
+   "recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 209,
@@ -5566,9 +6409,9 @@ var PRODUCT_DB=[
    "ceramides",
    "Adenosine",
    "Peptides (Palmitoyl Tripeptide-1)",
-   "Niacinamide",
    "Ceramide NP",
-   "Caffeine"
+   "Caffeine",
+   "hyaluronic acid"
   ],
   "bestFor": "Mature skin, Anti-aging, All skin types, Dark circles, Eye puffiness",
   "bestForTH": "Mature skin, Anti-aging, All skin types, Dark circles, Eye puffiness",
@@ -5583,7 +6426,11 @@ var PRODUCT_DB=[
   "ingredients": "Water, Butylene Glycol, Glycerin, Propanediol, Macadamia Integrifolia Seed Oil, Niacinamide, Olea Europaea (Olive) Fruit Oil, Cetyl Ethylhexanoate, Methylpropanediol, Butyrospermum Parkii (Shea) Butter, Methyl Hydrogenated Rosinate, Polysorbate 60, Cyclopentasiloxane, 1,2-Hexanediol, Cetyl Alcohol, Stearic Acid, Glycereth-26, Glyceryl Stearate, Dimethicone, PEG-100 Stearate, Cyclohexasiloxane, Hydrogenated Lecithin, Ammonium Acryloyldimethyltaurate/VP Copolymer, Sorbitan Stearate, Behenic Acid, Cocos Nucifera (Coconut) Oil, Hydroxyacetophenone, Polyacrylate-13, Vinyl Dimethicone, Batyl Alcohol, Dimethicone/Vinyl Dimethicone Crosspolymer, Phytosteryl Isostearate, Polyisobutene, Ceramide NP, Nicotinamide Adenine Dinucleotide, Caprylic/Capric Triglyceride, Macadamia Ternifolia Seed Oil, Citric Acid, Retinol, Ethylhexylglycerin, Polyglyceryl-4 Oleate, Adenosine, Hydrolyzed Gardenia Florida Extract, Hydrolyzed Malt Extract, Hydrolyzed Viola Tricolor Extract, Theobroma Cacao (Cocoa) Seed Extract, Brassica Campestris (Rapeseed) Sterols, Polysorbate 20, Disodium EDTA, Sorbitan Isostearate, Dextrin, Cholesterol, Polyglyceryl-10 Laurate, Ammonium Polyacryloyldimethyl Taurate, Hyaluronic Acid, Hydrolyzed Hyaluronic Acid, Sodium Hyaluronate, Phytosteryl/Behenyl/Octyldodecyl Lauroyl Glutamate, Aluminum/Magnesium Hydroxide Stearate, Pentaerythrityl Tetra-di-t-butyl Hydroxyhydrocinnamate, Potassium Cetyl Phosphate, Hydroxypropyl Cyclodextrin, Chitosan, Tris(Tetramethylhydroxypiperidinol) Citrate, Acetyl tetrapeptide-5, Resveratrol, Acetyl Dipeptide-1 Cetyl Ester, Acetyl Hexapeptide-1, Acetyl Hexapeptide-8, Acetyl Octapeptide-3, Acetyl Tetrapeptide-2, Acetyl Tetrapeptide-3, Acetyl Tetrapeptide-9, Arginine/Lysine Polypeptide, Biotinoyl Tripeptide-1, Copper Tripeptide-1, Dipeptide Diaminobutyroyl Benzylamide Diacetate, Dipeptide-2, Dipeptide-4, Hexapeptide-11, Hexapeptide-12, Hexapeptide-9, Myristoyl Pentapeptide-17, Nicotinoyl Dipeptide-23, Nicotinoyl Tripeptide-1, Nicotinoyl Tripeptide-35, Nonapeptide-1, Oligopeptide-29, Oligopeptide-32, Palmitoyl Hexapeptide-12, Palmitoyl Pentapeptide-4, Palmitoyl Pentapeptide-5, Palmitoyl Tetrapeptide-10, Palmitoyl Tetrapeptide-7, Palmitoyl Tripeptide-1, Palmitoyl Tripeptide-29, Palmitoyl Tripeptide-38, Palmitoyl Tripeptide-5, Palmitoyl Tripeptide-8, sh-Decapeptide-7, sh-Octapeptide-4, sh-Oligopeptide-1, sh-Oligopeptide-2, sh-Polypeptide-1, sh-Polypeptide-11, sh-Polypeptide-16, sh-Polypeptide-22, sh-Polypeptide-3, sh-Polypeptide-62, sh-Polypeptide-9, sr-(Oligopeptide-91 Clostridium Botulinum Polypeptide-1), Tetrapeptide-30, Tripeptide-1, Tripeptide-10 citrulline, Tripeptide-29",
   "sourceUrl": "https://us.numbuzin.com/products/no-9-nad-retinol-volumetox-eye-cream",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0573/3793/8117/files/15.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0573/3793/8117/files/15.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0573/3793/8117/files/15.jpg",
+  "functionTags": [
+   "elasticity support",
+   "barrier support"
+  ]
  },
  {
   "id": 210,
@@ -5600,9 +6447,10 @@ var PRODUCT_DB=[
    "arbutin",
    "Glutathione",
    "Niacinamide 10%",
-   "Tranexamic Acid",
    "Ascorbyl Glucoside (Vitamin C)",
-   "Alpha Arbutin"
+   "Alpha Arbutin",
+   "ceramides",
+   "hyaluronic acid"
   ],
   "bestFor": "Hyperpigmentation, Brightening, Dull skin, Post-acne marks, All skin types",
   "bestForTH": "Hyperpigmentation, Brightening, Dull skin, Post-acne marks, All skin types",
@@ -5617,7 +6465,10 @@ var PRODUCT_DB=[
   "ingredients": "Water, Butylene Glycol, Niacinamide, Panthenol, Tranexamic Acid, 1,2-Hexanediol, Neopentyl Glycol Dicaprate, Caprylic/Capric Triglyceride, Sorbitol, Vaccinium Vitis-Idaea Fruit Extract, Behenyl Alcohol, Pentylene Glycol, Glycerin, Chondrus Crispus Extract, Butyrospermum Parkii (Shea) Butter, 3-O-Ethyl Ascorbic Acid, Saccharum Officinarum (Sugarcane) Extract, Carbomer, Alpha-Arbutin, Bisabolol, Tromethamine, Ethylhexylglycerin, Bifida Ferment Lysate, Adenosine, Hydrogenated Lecithin, Allantoin, Sodium Hyaluronate, Xanthan Gum, Glutathione, Disodium EDTA, Melia Azadirachta Flower Extract, Ocimum Sanctum Leaf Extract, Melia Azadirachta Leaf Extract, Ceramide NP, Curcuma Longa (Turmeric) Root Extract, Corallina Officinalis Extract, Beta-Glucan, Dipotassium Glycyrrhizate, Tocopherol, Ascorbic Acid, Ascorbyl Glucoside, Tocopheryl Acetate, Hydroxypropyl Cyclodextrin, Ubiquinone, Thioctic Acid, Tremella Fuciformis (Mushroom) Extract, Potassium Hydroxide",
   "sourceUrl": "https://us.numbuzin.com/products/no-5-vitamin-concentrated-serum",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0573/3793/8117/files/260428___________04RD.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0573/3793/8117/files/260428___________04RD.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0573/3793/8117/files/260428___________04RD.jpg",
+  "functionTags": [
+   "glow support"
+  ]
  },
  {
   "id": 211,
@@ -5633,8 +6484,7 @@ var PRODUCT_DB=[
    "Centella Asiatica Extract",
    "Madecassoside",
    "Cica Asiatica Ferment",
-   "Beta-Glucan",
-   "Panthenol"
+   "Beta-Glucan"
   ],
   "bestFor": "Sensitive skin, Redness-prone skin, Barrier-damaged skin, Reactive skin, All skin types",
   "bestForTH": "Sensitive skin, Redness-prone skin, Barrier-damaged skin, Reactive skin, All skin types",
@@ -5649,7 +6499,15 @@ var PRODUCT_DB=[
   "ingredients": "Water, 1,2-Hexanediol, Dipropylene Glycol, Propanediol, Butylene Glycol, Glycerin, Glycyrrhiza Uralensis (Licorice) Root Extract, Houttuynia Cordata Extract, Carbomer, Centella Asiatica Extract, Hydroxyethylcellulose, Arginine, Allantoin, Disodium EDTA, Polygonum Multiflorum Extract, Betaine, Hyacinthus Orientalis (Hyacinth) Extract, Panthenol, Nymphaea Alba Flower Extract",
   "sourceUrl": "https://us.numbuzin.com/products/no-1-pure-full-calming-herb-toner",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0573/3793/8117/files/US_1_300ml.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0573/3793/8117/files/US_1_300ml.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0573/3793/8117/files/US_1_300ml.jpg",
+  "functionTags": [
+   "calming",
+   "redness support",
+   "hydration support",
+   "recovery safe",
+   "device recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 212,
@@ -5663,8 +6521,8 @@ var PRODUCT_DB=[
    "niacinamide",
    "Galactomyces Ferment Filtrate",
    "Rose Water",
-   "Niacinamide",
-   "Rose Hip Extract"
+   "Rose Hip Extract",
+   "hyaluronic acid"
   ],
   "bestFor": "Dull skin, Brightening, Combination skin, Oily skin, Normal skin",
   "bestForTH": "Dull skin, Brightening, Combination skin, Oily skin, Normal skin",
@@ -5679,7 +6537,10 @@ var PRODUCT_DB=[
   "ingredients": "WATER, DIPROPYLENE GLYCOL, GLYCERETH-26, 1,2-HEXANEDIOL, NIACINAMIDE, BUTYLENE GLYCOL, GLYCERIN, METHYL GLUCETH-20, SPIRAEA ULMARIA EXTRACT, LACTOCOCCUS/BEAN SEED EXTRACT FERMENTFILTRATE, LACTOBACILLUS/RICE FERMENT, CHLORELLA FERMENT, LACTOBACILLUS/ALGAE EXTRACT FERMENT, SACCHAROMYCES/GRAPE FERMENT EXTRACT, LACTOBACILLUS/PUMPKIN FERMENT EXTRACT, LACTOBACILLUS/SOYBEAN FERMENT EXTRACT, LACTOBACILLUS/SOYBEAN EXTRACT FERMENTFILTRATE, SACCHAROMYCES/RICE FERMENT FILTRATE, SACCHAROMYCES/BARLEY SEED FERMENTFILTRATE, SACCHAROMYCES/CALCIUM FERMENT, SACCHAROMYCES/LAMINARIA SACCHARINA FERMENT, SACCHAROMYCES/POTATO EXTRACT FERMENTFILTRATE, LACTOBACILLUS/ERIODICTYON CALIFORNICUM FERMENT EXTRACT, LACTOBACILLUS/WATER HYACINTH FERMENT, LACTOBACILLUS/RYE FLOUR FERMENT, LACTOBACILLUS/HIBISCUS SABDARIFFA FLOWER FERMENT FILTRATE, LACTOBACILLUS/MILK FERMENT FILTRATE, LACTOBACILLUS/GINSENG ROOT FERMENT FILTRATE, LACTOBACILLUS/ACEROLA CHERRY FERMENT, LACTOBACILLUS FERMENT, LACTOBACILLUS FERMENT LYSATE FILTRATE, LACTOCOCCUS/MILK FERMENT LYSATE, LACTOCOCCUS FERMENT, LACTOCOCCUS FERMENT EXTRACT, LACTOCOCCUS FERMENT LYSATE, STREPTOCOCCUS THERMOPHILUS FERMENT, AUREOBASIDIUM PULLULANS FERMENT FILTRATE, BIFIDA FERMENT FILTRATE, BIFIDA FERMENT EXTRACT, LEUCONOSTOC/RADISH ROOT FERMENT FILTRATE, LACTOBACILLUS/WASABIA JAPONICA ROOT FERMENT EXTRACT, LACTOBACILLUS/PUNICA GRANATUM FRUIT FERMENT EXTRACT, BACILLUS/GLUTAMIC ACID FERMENT FILTRATE, BACILLUS/RICE BRAN EXTRACT/SOYBEAN EXTRACT FERMENT FILTRATE, MONASCUS/RICE FERMENT, SACCHAROMYCES/RICE BRAN FERMENT FILTRATE EXTRACT, SACCHAROMYCES/RICE BRAN FERMENT, LACTOBACILLUS/PEAR JUICE FERMENT FILTRATE, PICHIA FERMENT LYSATE FILTRATE, ALTEROMONAS FERMENT EXTRACT, SACCHAROMYCES/COIX LACRYMA-JOBI MA-YUEN SEED FERMENT FILTRATE, SACCHAROMYCES/SOY PROTEIN FERMENT, SPHINGOMONAS FERMENT EXTRACT, SACCHAROMYCES/MALACHITE FERMENT, SACCHAROMYCES FERMENT, SACCHAROMYCES FERMENT FILTRATE, SCHIZOSACCHAROMYCES FERMENT FILTRATE, ASPERGILLUS FERMENT, ASPERGILLUS/GLUCOSE/SOYBEAN/STARCH FERMENT FILTRATE, PELARGONIUM GRAVEOLENS FLOWER OIL, SODIUM HYALURONATE, POLYGLYCERYL-10 LAURATE, CETEARYL ALCOHOL, BETAINE, ACRYLATES/C10-30 ALKYL ACRYLATE CROSSPOLYMER, TROMETHAMINE, POLYQUATERNIUM-51, HYDROXYETHYLCELLULOSE, ADENOSINE, GERANIOL, CITRONELLOL",
   "sourceUrl": "https://us.numbuzin.com/products/no-3-super-glowing-essence-toner",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0573/3793/8117/files/250527_________08.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0573/3793/8117/files/250527_________08.jpg"
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0573/3793/8117/files/250527_________08.jpg",
+  "functionTags": [
+   "glow support"
+  ]
  },
  {
   "id": 214,
@@ -5698,7 +6559,8 @@ var PRODUCT_DB=[
    "bifida ferment",
    "coenzyme q10",
    "bisabolol",
-   "ectoin"
+   "ectoin",
+   "hyaluronic acid"
   ],
   "bestFor": "Dry skin, Sensitive skin, Damaged barrier, Redness, Dehydration, All skin types",
   "bestForTH": "Dry skin, Sensitive skin, Damaged barrier, Redness, Dehydration, All skin types",
@@ -5713,7 +6575,15 @@ var PRODUCT_DB=[
   "ingredients": "Aqua, Methylpropanediol, Bifida Ferment Lysate, Glycerin, Niacinamide, Dimethicone, Pentylene Glycol, Dipropylene Glycol, Glycereth-26, Centella Asiatica Extract, Propylene Glycol, Maris Aqua, Ceramide NP, Panthenol, Ceramide NS/Ceramide NG, Ceramide AS, Ceramide EOP, Ceramide AP, Sodium Hyaluronate, PEG-60 Hydrogenated Castor Oil, Hydroxyethyl Urea, Bis-PEG-18 Methyl Ether Dimethyl Silane, 4-t-Butylcyclohexanol, Coenzyme Q10, PEG-10 Dimethicone, Isononyl Isononanoate, Ammonium Acryloyldimethyltaurate/Beheneth-25 Methacrylate Crosspolymer, Bisabolol, Ectoin, Ammonium Polyacryloyldimethyl Taurate, Tocopherol, Lactobacillus/Soymilk Ferment Filtrate, Hydrogenated Lecithin, Hamamelis Virginiana (Witch Hazel) Extract, Zingiber Officinale (Ginger) Root Extract, 1,2-Hexanediol, Polyacrylate Crosspolymer-6, C12-20 Alkyl Glucoside, o-Cymen-5-ol, Hydroxyacetophenone, Dimethiconol, Sodium Polyacrylate, Glucose",
   "sourceUrl": "https://www.skintific.com/products/skintific-5x-ceramide-skin-barrier-repair-serum-scientific-power-essence-facial-skin-20ml",
   "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/40139897-a9fb-4a0e-8240-ff3125772239/products/skintific-5x-ceramide-barrier-repair-serum/skintific-5x-ceramide-barrier-repair-serum_front_photo_300x300@1x.jpeg",
-  "ingredientResearchNote": "Verified 2026-07-22 — INCI transcribed from the brand's OWN product page, cross-checked against their /products.json catalogue. Replaces the synthesized 2026-05-21 list. Renamed to the official catalogue name; the stored \"5% Ceramide Niacinamide\" name does not exist (the line is 5X, meaning five ceramide types)."
+  "ingredientResearchNote": "Verified 2026-07-22 — INCI transcribed from the brand's OWN product page, cross-checked against their /products.json catalogue. Replaces the synthesized 2026-05-21 list. Renamed to the official catalogue name; the stored \"5% Ceramide Niacinamide\" name does not exist (the line is 5X, meaning five ceramide types).",
+  "functionTags": [
+   "barrier support",
+   "redness support",
+   "calming",
+   "recovery safe",
+   "device recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 216,
@@ -5746,7 +6616,12 @@ var PRODUCT_DB=[
   "ingredients": "Aqua, Butylene Glycol, Hydrogenated Polyisobutene, Dimethicone, Glycerin, Propylene Glycol, 1,2-Hexanediol, Hydroxyacetophenone, PEG-400, Ammonium Acryloyldimethyltaurate/VP Copolymer, Hydrogenated Lecithin, Panthenol, Phytosteryl/Octyldodecyl Lauroyl Glutamate, Carbomer, Allantoin, PCA, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Squalane, Ceramide NP, Ceramide NS/Ceramide NG, Ceramide AS, Ceramide EOP, Ceramide AP, Sodium Hyaluronate, Hydrolyzed Collagen, Centella Asiatica Extract, Sodium Hydroxide, Hamamelis Virginiana (Witch Hazel) Extract, Trehalose, Ectoin, Sophora Flavescens Root Extract, Opuntia Ficus-Indica Stem Extract, Ophiopogon Japonicus Root Extract, Yeast Polysaccharides, Pentylene Glycol, Disodium EDTA, Tocopherol, Polysorbate 60, t-Butyl Alcohol, Citrus Aurantium Amara (Bitter Orange) Flower Oil, Sorbitan Isostearate, Citrus Aurantium Bergamia (Bergamot) Fruit Oil, Citrus Medica Limonum (Lemon) Peel Oil",
   "sourceUrl": "https://www.skintific.com/products/5x-ceramide-barrier-repair-moisturize-gel",
   "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/ff25d809-acfb-4861-b9c8-3abb4ad5dd99/products/skintific-5x-ceramide-barrier-moisturizer-gel/skintific-5x-ceramide-barrier-moisturizer-gel_front_photo_300x300@1x.jpeg",
-  "ingredientResearchNote": "Verified 2026-07-22 — INCI transcribed from the brand's OWN product page, cross-checked against their /products.json catalogue. Replaces the synthesized 2026-05-21 list. ** eoFree true -> FALSE: contains THREE citrus essential oils — Bitter Orange Flower Oil, BERGAMOT Fruit Oil and Lemon Peel Oil. Bergamot and expressed citrus peel oils are photosensitising, which matters in a LEAVE-ON moisturizer. The old record declared this product essential-oil-free. ** AMBIGUITY FLAGGED FOR BOW: the stored name \"5X Ceramide Moisturizing Gel Cream\" matches two real SKUs — this base gel and the \"Light Texture\" variant. Mapped to the BASE product because the stored name carries no variant qualifier. The Light Texture version has a DIFFERENT formula with no citrus oils, so if this row is meant to be that one, it must be re-pointed."
+  "ingredientResearchNote": "Verified 2026-07-22 — INCI transcribed from the brand's OWN product page, cross-checked against their /products.json catalogue. Replaces the synthesized 2026-05-21 list. ** eoFree true -> FALSE: contains THREE citrus essential oils — Bitter Orange Flower Oil, BERGAMOT Fruit Oil and Lemon Peel Oil. Bergamot and expressed citrus peel oils are photosensitising, which matters in a LEAVE-ON moisturizer. The old record declared this product essential-oil-free. ** AMBIGUITY FLAGGED FOR BOW: the stored name \"5X Ceramide Moisturizing Gel Cream\" matches two real SKUs — this base gel and the \"Light Texture\" variant. Mapped to the BASE product because the stored name carries no variant qualifier. The Light Texture version has a DIFFERENT formula with no citrus oils, so if this row is meant to be that one, it must be re-pointed.",
+  "functionTags": [
+   "barrier support",
+   "hydration support"
+  ],
+  "safetyTags": ["comedone-safe", "oily-safe"]
  },
  {
   "id": 217,
@@ -5764,7 +6639,8 @@ var PRODUCT_DB=[
    "panthenol",
    "salicylic acid",
    "cholesterol",
-   "phytosphingosine"
+   "phytosphingosine",
+   "hyaluronic acid"
   ],
   "bestFor": "Oily skin, Acne-prone skin, Enlarged pores, Blackheads, Combination skin",
   "bestForTH": "Oily skin, Acne-prone skin, Enlarged pores, Blackheads, Combination skin",
@@ -5780,10 +6656,11 @@ var PRODUCT_DB=[
   "sourceUrl": "https://www.skintific.com/products/5x-ceramide-low-ph-cleanser-facial-wash-for-sensitive-skin",
   "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/035e4197-33cc-49d4-a734-8807e81415e4/products/skintific-5x-ceramide-low-ph-cleanser-3/skintific-5x-ceramide-low-ph-cleanser-3_front_photo_300x300@1x.jpeg",
   "exfoliationIntensity": "gentle exfoliant",
-  "safetyTags": [
-   "fungal-acne-safe"
-  ],
-  "ingredientResearchNote": "Verified 2026-07-22 — INCI transcribed from the brand's OWN product page, cross-checked against their /products.json catalogue. Replaces the synthesized 2026-05-21 list. Renamed to the official catalogue name. Contains Salicylic Acid and Ascorbic Acid low in the list — existing \"gentle exfoliant\" rating retained and now evidence-based."
+  "safetyTags": ["fungal-acne-safe", "comedone-safe"],
+  "ingredientResearchNote": "Verified 2026-07-22 — INCI transcribed from the brand's OWN product page, cross-checked against their /products.json catalogue. Replaces the synthesized 2026-05-21 list. Renamed to the official catalogue name. Contains Salicylic Acid and Ascorbic Acid low in the list — existing \"gentle exfoliant\" rating retained and now evidence-based.",
+  "functionTags": [
+   "pore care"
+  ]
  },
  {
   "id": 219,
@@ -5815,7 +6692,12 @@ var PRODUCT_DB=[
   "sourceUrl": "https://incidecoder.com/products/skintific-4d-hyaluronic-acid-hydrating-serum",
   "imageUrl": "https://incidecoder-content.storage.googleapis.com/5697548d-f470-4898-bbc5-426fd196c093/products/skintific-4d-hyaluronic-acid-hydrating-serum/skintific-4d-hyaluronic-acid-hydrating-serum_front_photo_original.jpeg",
   "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/5697548d-f470-4898-bbc5-426fd196c093/products/skintific-4d-hyaluronic-acid-hydrating-serum/skintific-4d-hyaluronic-acid-hydrating-serum_front_photo_300x300@1x.jpeg",
-  "ingredientResearchNote": "Verified & re-sourced 2026-07-22 from official INCI (brand page / INCIDecoder), cross-checked against the brand's own /products.json AND a web search of the exact name. Replaces the fabricated 2026-05-21 entry. The stored name \"1000 Hyaluronic Acid Water Drip Serum\" is not a real SKINTIFIC product; the brand's only HA serum is the 4D Hyaluronic Acid Hydrating Serum (single unambiguous match, description matched). No fragrance or essential oil in the real formula."
+  "ingredientResearchNote": "Verified & re-sourced 2026-07-22 from official INCI (brand page / INCIDecoder), cross-checked against the brand's own /products.json AND a web search of the exact name. Replaces the fabricated 2026-05-21 entry. The stored name \"1000 Hyaluronic Acid Water Drip Serum\" is not a real SKINTIFIC product; the brand's only HA serum is the 4D Hyaluronic Acid Hydrating Serum (single unambiguous match, description matched). No fragrance or essential oil in the real formula.",
+  "functionTags": [
+   "hydration support",
+   "recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 220,
@@ -5832,7 +6714,8 @@ var PRODUCT_DB=[
    "tranexamic acid",
    "ceramides",
    "centella",
-   "allantoin"
+   "allantoin",
+   "hyaluronic acid"
   ],
   "bestFor": "Hyperpigmentation, Dark spots, Oily skin, Acne marks, Uneven skin tone, Brightening",
   "bestForTH": "Hyperpigmentation, Dark spots, Oily skin, Acne marks, Uneven skin tone, Brightening",
@@ -5847,7 +6730,11 @@ var PRODUCT_DB=[
   "ingredients": "Aqua, Niacinamide, Butylene Glycol, Propylene Glycol, PEG/PPG-14/7 Dimethyl Ether, Centella Asiatica Extract, Gentiana Scabra Root Extract, Avena Sativa (Oat) Kernel Extract, Yeast Extract, Crocus Sativus Flower Extract, Alpha-Arbutin, Ceramide NP, Avena Sativa (Oat) Kernel Oil, Sphingolipids, Ceramide AS, Ceramide AP, Ceramide NS/Ceramide NG, 1,2-Hexanediol, Bis-PEG-18 Methyl Ether Dimethyl Silane, Sodium Polyacryloyldimethyl Taurate, Allantoin, Hydrogenated Lecithin, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Pentylene Glycol, Isohexadecane, Tranexamic Acid, Fructose, Aminomethyl Propanol, Propanediol, Sodium Hyaluronate, Disodium EDTA, PEG-7 Glyceryl Cocoate, Phosphatidylcholine, Phytosterols, Sodium Stearoyl Glutamate, Hydroxyacetophenone, Fragrance, Caprylhydroxamic Acid, Soy Amino Acids, Phenoxyethanol, Chlorphenesin, Ethylhexylglycerin",
   "sourceUrl": "https://www.skintific.com/products/skintific-10-niacinamide-brightening-serum-whitening-glowing-skin-skincare-vitamin-c-serum-fade-dark-spot-20ml",
   "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/c02576e3-dffa-4a17-8ade-6e5182ebfd5f/products/skintific-10-niacinamide-brightening-serum/skintific-10-niacinamide-brightening-serum_front_photo_300x300@1x.jpeg",
-  "ingredientResearchNote": "Verified 2026-07-22 — INCI transcribed from the brand's OWN product page, cross-checked against their /products.json catalogue. Replaces the synthesized 2026-05-21 list. Renamed to the official catalogue name — there is no \"+ Zinc\" product; no zinc appears in the real INCI. ** fragranceFree true -> FALSE: the formula contains FRAGRANCE. ** Real brightening actives are Alpha-Arbutin and Tranexamic Acid (neither was in the synthesized list)."
+  "ingredientResearchNote": "Verified 2026-07-22 — INCI transcribed from the brand's OWN product page, cross-checked against their /products.json catalogue. Replaces the synthesized 2026-05-21 list. Renamed to the official catalogue name — there is no \"+ Zinc\" product; no zinc appears in the real INCI. ** fragranceFree true -> FALSE: the formula contains FRAGRANCE. ** Real brightening actives are Alpha-Arbutin and Tranexamic Acid (neither was in the synthesized list).",
+  "functionTags": [
+   "glow support"
+  ],
+  "safetyTags": ["comedone-safe", "oily-safe"]
  },
  {
   "id": 222,
@@ -5880,7 +6767,10 @@ var PRODUCT_DB=[
   "sourceUrl": "https://incidecoder.com/products/dr-althea-gentle-pore-vegan-cleansing-oil",
   "imageUrl": "https://incidecoder-content.storage.googleapis.com/946c62e3-afc8-4e49-9513-432d45eb95ff/products/dr-althea-gentle-pore-vegan-cleansing-oil/dr-althea-gentle-pore-vegan-cleansing-oil_front_photo_original.jpeg",
   "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/946c62e3-afc8-4e49-9513-432d45eb95ff/products/dr-althea-gentle-pore-vegan-cleansing-oil/dr-althea-gentle-pore-vegan-cleansing-oil_front_photo_300x300@1x.jpeg",
-  "ingredientResearchNote": "Verified & re-sourced 2026-07-22 from official INCI (brand page / INCIDecoder), cross-checked against the brand's own /products.json AND a web search of the exact name. Replaces the fabricated 2026-05-21 entry. The stored name \"Pro Cleansing Oil\" is not a real Dr. Althea product; the brand's only cleansing oil is the Gentle Pore Vegan Cleansing Oil (single unambiguous match, description matched). ** fragranceFree AND eoFree corrected true -> FALSE: the real formula contains Rosemary Leaf Oil, Orange Peel Oil, Eucalyptus Leaf Oil and Limonene. ** This is a rinse-off, so EO risk is lower than a leave-on, but the flags must be honest."
+  "ingredientResearchNote": "Verified & re-sourced 2026-07-22 from official INCI (brand page / INCIDecoder), cross-checked against the brand's own /products.json AND a web search of the exact name. Replaces the fabricated 2026-05-21 entry. The stored name \"Pro Cleansing Oil\" is not a real Dr. Althea product; the brand's only cleansing oil is the Gentle Pore Vegan Cleansing Oil (single unambiguous match, description matched). ** fragranceFree AND eoFree corrected true -> FALSE: the real formula contains Rosemary Leaf Oil, Orange Peel Oil, Eucalyptus Leaf Oil and Limonene. ** This is a rinse-off, so EO risk is lower than a leave-on, but the flags must be honest.",
+  "functionTags": [
+   "pore care"
+  ]
  },
  {
   "id": 224,
@@ -5912,8 +6802,11 @@ var PRODUCT_DB=[
   "imageUrl": "https://d1flfk77wl2xk4.cloudfront.net/Assets/dr-althea-retinol-flat-iron-eye-roller-25ml/27/424/XXL_p0223342427.jpg",
   "thumbnailUrl": "https://d1flfk77wl2xk4.cloudfront.net/Assets/dr-althea-retinol-flat-iron-eye-roller-25ml/27/424/XXL_p0223342427.jpg",
   "retinoidIntensity": "beginner retinoid",
-  "safetyTags": [
-   "avoid-damaged-barrier"
+  "safetyTags": ["avoid-damaged-barrier", "comedone-safe"],
+  "functionTags": [
+   "redness support",
+   "calming",
+   "hydration support"
   ]
  },
  {
@@ -5947,7 +6840,12 @@ var PRODUCT_DB=[
   "imageUrl": "https://incidecoder-content.storage.googleapis.com/c52563f3-503a-42aa-a09c-da9180dacdd3/products/round-lab-1025-dokdo-sun-cream-spf50-pa-2022-renewal/round-lab-1025-dokdo-sun-cream-spf50-pa-2022-renewal_front_photo_original.jpeg",
   "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/c52563f3-503a-42aa-a09c-da9180dacdd3/products/round-lab-1025-dokdo-sun-cream-spf50-pa-2022-renewal/round-lab-1025-dokdo-sun-cream-spf50-pa-2022-renewal_front_photo_300x300@1x.jpeg",
   "daytimeOnly": true,
-  "ingredientResearchNote": "Verified & re-sourced 2026-07-22 from official INCI (brand page / INCIDecoder), cross-checked against the brand's own /products.json AND a web search of the exact name. Replaces the fabricated 2026-05-21 entry. IDENTITY NOTE FOR BOW: the stored name \"1025 Dokdo Tone-Up Sunscreen\" conflated two things. Round Lab's 1025 Dokdo line has exactly ONE sunscreen — the 1025 Dokdo Sun Cream SPF50+ PA++++ — and it is NOT a tone-up product (it is a clear, no-white-cast essence sunscreen). \"Tone-Up\" was fabricated, and the old brightening/blurring description was rewritten to match the real product. If you actually wanted a tone-up sunscreen, Round Lab's real one is the separate \"365 Tone Up Sun Cream\" (a different line) — tell me and I'll swap. Contains Bergamot LEAF Extract (a non-volatile extract, not the phototoxic bergamot oil)."
+  "ingredientResearchNote": "Verified & re-sourced 2026-07-22 from official INCI (brand page / INCIDecoder), cross-checked against the brand's own /products.json AND a web search of the exact name. Replaces the fabricated 2026-05-21 entry. IDENTITY NOTE FOR BOW: the stored name \"1025 Dokdo Tone-Up Sunscreen\" conflated two things. Round Lab's 1025 Dokdo line has exactly ONE sunscreen — the 1025 Dokdo Sun Cream SPF50+ PA++++ — and it is NOT a tone-up product (it is a clear, no-white-cast essence sunscreen). \"Tone-Up\" was fabricated, and the old brightening/blurring description was rewritten to match the real product. If you actually wanted a tone-up sunscreen, Round Lab's real one is the separate \"365 Tone Up Sun Cream\" (a different line) — tell me and I'll swap. Contains Bergamot LEAF Extract (a non-volatile extract, not the phototoxic bergamot oil).",
+  "functionTags": [
+   "hydration support",
+   "recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 227,
@@ -5961,6 +6859,7 @@ var PRODUCT_DB=[
   "activeIngredients": [
    "mugwort",
    "madecassoside",
+   "centella",
    "panthenol",
    "licorice",
    "betaine"
@@ -5978,7 +6877,14 @@ var PRODUCT_DB=[
   "ingredients": "Purified Water, Dipropylene Glycol, Glycerin, 1,2-Hexanediol, Glycereth-26, Pentylene Glycol, Artemisia Vulgaris Extract (10,000 ppm), Chondrus Crispus Extract, Saccharum Officinarum Extract, Betaine, Panthenol, Madecassoside, Ethylhexylglycerin, Sodium Citrate, Citric Acid, Dipotassium Glycyrrhizate, Biosaccharide Gum-1, Dextrin, Xanthan Gum, Theobroma Cacao Seed Extract",
   "sourceUrl": "https://incidecoder.com/products/round-lab-mugwort-calming-toner",
   "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/6f854b9d-fd7d-436d-b804-98734756af62/products/round-lab-mugwort-calming-toner/round-lab-mugwort-calming-toner_front_photo_300x300@1x.jpeg",
-  "ingredientResearchNote": "Verified 2026-07-22 against the brand official catalogue AND transcribed from INCIDecoder. Replaces the synthesized 2026-05-21 INCI. Removed false claims of centella, beta-glucan, niacinamide, allantoin and sodium hyaluronate — none are present in the real formula. Preservative is Ethylhexylglycerin/1,2-Hexanediol, not Phenoxyethanol as previously recorded."
+  "ingredientResearchNote": "Verified 2026-07-22 against the brand official catalogue AND transcribed from INCIDecoder. Replaces the synthesized 2026-05-21 INCI. Removed false claims of centella, beta-glucan, niacinamide, allantoin and sodium hyaluronate — none are present in the real formula. Preservative is Ethylhexylglycerin/1,2-Hexanediol, not Phenoxyethanol as previously recorded.",
+  "functionTags": [
+   "calming",
+   "redness support",
+   "recovery safe",
+   "device recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 228,
@@ -6012,7 +6918,14 @@ var PRODUCT_DB=[
   "ingredients": "Aqua, Glycerin, Propanediol, Pentylene Glycol, Butylene Glycol, Cyclohexasiloxane, Caprylyl Methicone, Artemisia Vulgaris Extract, Centella Asiatica Leaf Extract, Madecassoside, Asiaticoside, Panthenol, Allantoin, Dipotassium Glycyrrhizate, Artemisia Princeps Leaf Extract, Xylitol, Theobroma Cacao Seed Extract, Camellia Sinensis Leaf Extract, Chlorella Minutissima Extract, Salvia Officinalis Oil, Diglycerin, Pentaerythrityl Tetraethylhexanoate, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Vinyl Dimethicone, Silica, Glucose, Hydroxyacetophenone, Dimethiconol, Fructooligosaccharides, Fructose, Tromethamine, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Glyceryl Acrylate/Acrylic Acid Copolymer, Lactobionic Acid, 1,2-Hexanediol, Ethylhexylglycerin, Sodium Citrate, Sodium Phytate, Dextrin, Tocopherol, Carbomer, Xanthan Gum",
   "sourceUrl": "https://incidecoder.com/products/round-lab-mugwort-calming-cream",
   "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/2e8a4a88-e0ab-4a3b-9a74-875fdcaadb86/products/round-lab-mugwort-calming-cream-new-version-2021/round-lab-mugwort-calming-cream-new-version-2021_front_photo_300x300@1x.jpeg",
-  "ingredientResearchNote": "Verified 2026-07-22 against the brand official catalogue AND transcribed from INCIDecoder. Replaces the synthesized 2026-05-21 INCI. INCI is the 2021 reformulation, which is the version INCIDecoder serves as current. ** eoFree CHANGED true -> FALSE: this product contains SALVIA OFFICINALIS (SAGE) OIL, an essential oil. The previous record wrongly declared it essential-oil-free. ** Also removed false claims of ceramides, beta-glucan and niacinamide — none are present. Contains Lactobionic Acid (PHA) low in the list."
+  "ingredientResearchNote": "Verified 2026-07-22 against the brand official catalogue AND transcribed from INCIDecoder. Replaces the synthesized 2026-05-21 INCI. INCI is the 2021 reformulation, which is the version INCIDecoder serves as current. ** eoFree CHANGED true -> FALSE: this product contains SALVIA OFFICINALIS (SAGE) OIL, an essential oil. The previous record wrongly declared it essential-oil-free. ** Also removed false claims of ceramides, beta-glucan and niacinamide — none are present. Contains Lactobionic Acid (PHA) low in the list.",
+  "functionTags": [
+   "calming",
+   "redness support"
+  ],
+  "safetyTags": [
+   "comedone-safe"
+  ]
  },
  {
   "id": 229,
@@ -6029,7 +6942,8 @@ var PRODUCT_DB=[
    "sphingolipids",
    "panthenol",
    "betaine",
-   "zinc"
+   "zinc",
+   "hyaluronic acid"
   ],
   "bestFor": "Dry skin, Sensitive skin, Eczema-prone skin, Barrier repair, Gentle cleansing",
   "bestForTH": "Dry skin, Sensitive skin, Eczema-prone skin, Barrier repair, Gentle cleansing",
@@ -6044,7 +6958,10 @@ var PRODUCT_DB=[
   "ingredients": "Water/Aqua/Eau, Glycerin, Sorbitol, Propanediol, Caprylyl/Capryl Glucoside, Disodium Cocoamphodiacetate, Coco-Glucoside, Disodium Cocoyl Glutamate, Maltitol, Decyl Glucoside, Sodium Chloride, Betaine, Panthenol, Citric Acid, Sodium Metaphosphate, Ethylhexylglycerin, Zinc Chloride, Mannitol, Cetyl-PG Hydroxyethyl Palmitamide, Stearic Acid, Ceramide NP, Hydrogenated Lecithin, Tocopherol, Silica, Cholesterol, Sphingolipids, Sodium Hyaluronate, Hydroxypropyl Methylcellulose",
   "sourceUrl": "https://int.aestura.com/products/atobarrier365-gentle-foaming-cleanser",
   "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/641c2088-adaf-4a5e-a6c7-0312471047ce/products/aestura-atobarrier-365-bubble-cleanser/aestura-atobarrier-365-bubble-cleanser_front_photo_300x300@1x.jpeg",
-  "ingredientResearchNote": "Verified 2026-07-22 — INCI transcribed from the brand's OWN product page, cross-checked against their /products.json catalogue. Replaces the synthesized 2026-05-21 list. DISAMBIGUATION: Aestura sells TWO foaming cleansers — GENTLE FOAMING CLEANSER and FOAMING CLEANSER (a.k.a. Bubble Cleanser). Only the GENTLE one contains the ceramide/cholesterol/sphingolipid capsule system, so the stored name \"Ceramide Foam Cleanser\" resolves to it on formula, not on name similarity."
+  "ingredientResearchNote": "Verified 2026-07-22 — INCI transcribed from the brand's OWN product page, cross-checked against their /products.json catalogue. Replaces the synthesized 2026-05-21 list. DISAMBIGUATION: Aestura sells TWO foaming cleansers — GENTLE FOAMING CLEANSER and FOAMING CLEANSER (a.k.a. Bubble Cleanser). Only the GENTLE one contains the ceramide/cholesterol/sphingolipid capsule system, so the stored name \"Ceramide Foam Cleanser\" resolves to it on formula, not on name similarity.",
+  "safetyTags": [
+   "comedone-safe"
+  ]
  },
  {
   "id": 230,
@@ -6075,7 +6992,13 @@ var PRODUCT_DB=[
   "ingredients": "Water/Aqua/Eau, Butylene Glycol, Glycerin, Propylene Glycol, 1,2-Hexanediol, Gluconolactone, Ethylhexylglycerin, Calcium Chloride, Mannitol, Cellulose, Cellulose Gum, Tromethamine, Cetyl-PG Hydroxyethyl Palmitamide, Stearic Acid, Gellan Gum, Sodium Citrate, Sodium Gluconate, Benzoic Acid, Ceramide NP, Hydrogenated Lecithin, Sodium Benzoate, Silica, Cholesterol, Sphingolipids, Sodium Hyaluronate, Hydroxypropyl Methylcellulose, Tocopherol",
   "sourceUrl": "https://int.aestura.com/products/atobarrier365-capsule-toner",
   "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0723/3775/2306/files/150ml.png?v=1774417527",
-  "ingredientResearchNote": "Verified 2026-07-22 — INCI transcribed from the brand's OWN product page, cross-checked against their /products.json catalogue. Replaces the synthesized 2026-05-21 list. The real formula IS built on the ceramide-capsule system (Ceramide NP + Cholesterol + Sphingolipids + Cetyl-PG Hydroxyethyl Palmitamide) that the synthesized list omitted entirely. Contains Gluconolactone (PHA) — mild, but note it."
+  "ingredientResearchNote": "Verified 2026-07-22 — INCI transcribed from the brand's OWN product page, cross-checked against their /products.json catalogue. Replaces the synthesized 2026-05-21 list. The real formula IS built on the ceramide-capsule system (Ceramide NP + Cholesterol + Sphingolipids + Cetyl-PG Hydroxyethyl Palmitamide) that the synthesized list omitted entirely. Contains Gluconolactone (PHA) — mild, but note it.",
+  "functionTags": [
+   "barrier support",
+   "hydration support",
+   "recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 231,
@@ -6109,7 +7032,13 @@ var PRODUCT_DB=[
   "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0723/3775/2306/files/1200x1200___365.png?v=1742801803",
   "ingredientResearchNote": "Verified 2026-07-22 — INCI transcribed from the brand's OWN product page, cross-checked against their /products.json catalogue. Replaces the synthesized 2026-05-21 list. ** MATERIAL CHANGE: this is a SALICYLIC ACID (BHA) acne moisturizer, not the plain centella soothing gel the old record described. isExfoliant set TRUE. It must not be stacked with other exfoliants or retinoids on the same night. ** Also contains Niacinamide and Zinc Chloride.",
   "isExfoliant": true,
-  "exfoliationIntensity": "gentle exfoliant"
+  "exfoliationIntensity": "gentle exfoliant",
+  "functionTags": [
+   "pore care",
+   "hydration support",
+   "redness support"
+  ],
+  "safetyTags": ["comedone-safe", "oily-safe"]
  },
  {
   "id": 232,
@@ -6140,9 +7069,7 @@ var PRODUCT_DB=[
   "sourceUrl": "https://incidecoder.com/products/aestura-theracne-365-clear-deep-cleansing-foam",
   "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/160fdf2c-67a7-44a1-b32d-7fa8786f332a/products/aestura-theracne-365-clear-deep-cleansing-foam/aestura-theracne-365-clear-deep-cleansing-foam_front_photo_300x300@1x.jpeg",
   "exfoliationIntensity": "gentle exfoliant",
-  "safetyTags": [
-   "fungal-acne-safe"
-  ],
+  "safetyTags": ["fungal-acne-safe", "comedone-safe"],
   "ingredientResearchNote": "Verified 2026-07-22 against the brand official catalogue AND transcribed from INCIDecoder. Replaces the synthesized 2026-05-21 INCI. Name corrected to the official catalogue name (int.aestura.com); only one Theracne cleanser exists. REMOVED false active claim: the old record listed \"bha\" — there is NO salicylic acid or BHA in this formula. Contains Gluconolactone (a PHA) low in the list — flagged for exfoliation-axis review."
  },
  {
@@ -6158,7 +7085,9 @@ var PRODUCT_DB=[
    "niacinamide",
    "retinal",
    "ceramide NP",
+   "ceramides",
    "centella asiatica",
+   "centella",
    "glutathione",
    "adenosine",
    "coenzyme Q10"
@@ -6178,10 +7107,11 @@ var PRODUCT_DB=[
   "imageUrl": "https://incidecoder-content.storage.googleapis.com/0b45e369-cded-4177-b164-a7c51a0a5818/products/purito-seoul-txa-6-niacinamide-10-retinal-serum/purito-seoul-txa-6-niacinamide-10-retinal-serum_front_photo_original.jpeg",
   "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/0b45e369-cded-4177-b164-a7c51a0a5818/products/purito-seoul-txa-6-niacinamide-10-retinal-serum/purito-seoul-txa-6-niacinamide-10-retinal-serum_front_photo_300x300@1x.jpeg",
   "retinoidIntensity": "moderate retinoid",
-  "safetyTags": [
-   "avoid-damaged-barrier"
-  ],
-  "ingredientResearchNote": "Image replaced 2026-07-22: previous purito.com URL was a tall stacked PDP marketing infographic (1464x4800), not a product shot. Swapped to the clean INCIDecoder front photo."
+  "safetyTags": ["avoid-damaged-barrier", "comedone-safe", "oily-safe"],
+  "ingredientResearchNote": "Image replaced 2026-07-22: previous purito.com URL was a tall stacked PDP marketing infographic (1464x4800), not a product shot. Swapped to the clean INCIDecoder front photo.",
+  "functionTags": [
+   "glow support"
+  ]
  },
  {
   "id": 234,
@@ -6197,6 +7127,7 @@ var PRODUCT_DB=[
    "ceramide NP",
    "ceramide AP",
    "ceramide EOP",
+   "ceramides",
    "panthenol",
    "cholesterol",
    "phytosphingosine"
@@ -6213,7 +7144,15 @@ var PRODUCT_DB=[
   "makeupPrep": false,
   "ingredients": "Aqua / Water, Glycerin, Cetearyl Ethylhexanoate, Dimethicone, Ammonium Polyacryloyldimethyl Taurate, Sodium Hyaluronate, Panthenol, Ceramide NP, Ceramide AP, Ceramide EOP, Carbomer, Cetearyl Alcohol, Behentrimonium Methosulfate, Sodium Hydroxide, Sodium Lauroyl Lactylate, Cholesterol, Phenoxyethanol, Disodium EDTA, Isopropyl Myristate, Caprylyl Glycol, Citric Acid, Xanthan Gum, Phytosphingosine, Ethylhexylglycerin",
   "sourceUrl": "https://www.cerave.com/skincare/facial-serums/hydrating-hyaluronic-acid-serum",
-  "thumbnailUrl": "https://assets.icanet.se/image/upload/c_limit,h_720,w_720/dpr_auto/f_webp/q_auto/v1715252862/1063950_wwdrxj.webp"
+  "thumbnailUrl": "https://assets.icanet.se/image/upload/c_limit,h_720,w_720/dpr_auto/f_webp/q_auto/v1715252862/1063950_wwdrxj.webp",
+  "functionTags": [
+   "hydration support",
+   "barrier support",
+   "calming",
+   "recovery safe",
+   "device recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 235,
@@ -6230,6 +7169,8 @@ var PRODUCT_DB=[
    "3-O-ethyl ascorbic acid",
    "centella asiatica extract",
    "madecassoside",
+   "centella",
+   "hyaluronic acid",
    "panthenol"
   ],
   "bestFor": "Dark Spots & Hyperpigmentation, Post-Acne Marks, Dullness, Uneven Skin Tone, Redness & Sensitivity, All Skin Types",
@@ -6244,7 +7185,14 @@ var PRODUCT_DB=[
   "makeupPrep": false,
   "ingredients": "Water, Niacinamide, Glycerin, Caprylic/Capric Triglyceride, Cetearyl Olivate, Sorbitan Olivate, Dipropylene Glycol, 1,2-Hexanediol, Tranexamic Acid, 3-O-Ethyl Ascorbic Acid, Butylene Glycol, Centella Asiatica Extract, Madecassoside, Panthenol, Sodium Hyaluronate, Gluconolactone, Xanthan Gum, Sodium Gluconate, Calcium Gluconate, Phenoxyethanol, Ethylhexylglycerin",
   "sourceUrl": "https://www.skin1004.com/products/skin1004-madagascar-centella-tone-brightening-capsule-ampoule",
-  "thumbnailUrl": "https://www.skin1004.com/cdn/shop/files/skin1004-ampoule-serum-30ml-tone-brightening-capsule-ampoule-40753987485942.png?v=1718006331"
+  "thumbnailUrl": "https://www.skin1004.com/cdn/shop/files/skin1004-ampoule-serum-30ml-tone-brightening-capsule-ampoule-40753987485942.png?v=1718006331",
+  "functionTags": [
+   "redness support",
+   "glow support",
+   "calming",
+   "recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 236,
@@ -6259,10 +7207,12 @@ var PRODUCT_DB=[
    "sodium hyaluronate",
    "sodium hyaluronate crosspolymer",
    "hydrolyzed hyaluronic acid",
+   "hyaluronic acid",
    "niacinamide",
    "panthenol",
    "adenosine",
    "centella asiatica extract",
+   "centella",
    "sodium DNA",
    "guaiazulene"
   ],
@@ -6278,7 +7228,15 @@ var PRODUCT_DB=[
   "makeupPrep": false,
   "ingredients": "Water, Glycerin, Hydroxyethyl Urea, Sodium Hyaluronate, Sodium Hyaluronate Crosspolymer, Hydrolyzed Hyaluronic Acid, Niacinamide, Panthenol, Butylene Glycol, 1,2-Hexanediol, Pentylene Glycol, Adenosine, Centella Asiatica Extract, Sodium DNA, Guaiazulene, Polyacrylate Crosspolymer-6, Carbomer, Triethanolamine, Phenoxyethanol, Oleyl Alcohol, Ethylhexylglycerin",
   "sourceUrl": "https://doctoraltheaglobal.com/collections/all-products/products/aqua-marine-deep-serum",
-  "thumbnailUrl": "https://doctoraltheaglobal.com/cdn/shop/files/aquaserum_3a8e700f-7aa4-4db6-a64b-8b190917dfeb.jpg?v=1756436520"
+  "thumbnailUrl": "https://doctoraltheaglobal.com/cdn/shop/files/aquaserum_3a8e700f-7aa4-4db6-a64b-8b190917dfeb.jpg?v=1756436520",
+  "functionTags": [
+   "hydration support",
+   "elasticity support",
+   "calming",
+   "recovery safe",
+   "device recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 237,
@@ -6304,7 +7262,12 @@ var PRODUCT_DB=[
   "medicubeMode": "Derma Shot",
   "sourceUrl": "https://int.aestura.com/products/atobarrier-365-cream-mist",
   "imageUrl": "https://int.aestura.com/cdn/shop/files/1_Atobarrier365-Cream-Mist_thumbnail_Product-120ml__1200x1200_20c0d83e-a5ce-4db3-aef6-00dfa13a8971.png?v=1733993733",
-  "thumbnailUrl": "https://int.aestura.com/cdn/shop/files/1_Atobarrier365-Cream-Mist_thumbnail_Product-120ml__1200x1200_20c0d83e-a5ce-4db3-aef6-00dfa13a8971.png?v=1733993734"
+  "thumbnailUrl": "https://int.aestura.com/cdn/shop/files/1_Atobarrier365-Cream-Mist_thumbnail_Product-120ml__1200x1200_20c0d83e-a5ce-4db3-aef6-00dfa13a8971.png?v=1733993734",
+  "functionTags": [
+   "barrier support",
+   "recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 238,
@@ -6330,7 +7293,14 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "Booster",
   "imageUrl": "https://incidecoder-content.storage.googleapis.com/c9d47fab-4825-44cb-8b0c-5e91b7f23046/products/torriden-dive-in-mask/torriden-dive-in-mask_front_photo_original.jpeg",
-  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/c9d47fab-4825-44cb-8b0c-5e91b7f23046/products/torriden-dive-in-mask/torriden-dive-in-mask_front_photo_300x300@1x.jpeg"
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/c9d47fab-4825-44cb-8b0c-5e91b7f23046/products/torriden-dive-in-mask/torriden-dive-in-mask_front_photo_300x300@1x.jpeg",
+  "functionTags": [
+   "hydration support",
+   "calming",
+   "recovery safe",
+   "device recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe"]
  },
  {
   "id": 239,
@@ -6356,7 +7326,14 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "Booster",
   "imageUrl": "https://incidecoder-content.storage.googleapis.com/1ecc3e6b-92ab-46f0-8c98-af6f0f4f84e5/products/etude-house-soon-jung-panthensoside-sheet-mask/etude-house-soon-jung-panthensoside-sheet-mask_front_photo_original.jpeg",
-  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/1ecc3e6b-92ab-46f0-8c98-af6f0f4f84e5/products/etude-house-soon-jung-panthensoside-sheet-mask/etude-house-soon-jung-panthensoside-sheet-mask_front_photo_300x300@1x.jpeg"
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/1ecc3e6b-92ab-46f0-8c98-af6f0f4f84e5/products/etude-house-soon-jung-panthensoside-sheet-mask/etude-house-soon-jung-panthensoside-sheet-mask_front_photo_300x300@1x.jpeg",
+  "functionTags": [
+   "calming",
+   "redness support",
+   "recovery safe",
+   "device recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe"]
  },
  {
   "id": 240,
@@ -6381,7 +7358,14 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามที่สำคัญ (สูตรอ่อนโยน เป็นมิตรกับผิวเป็นสิว) ควรหลีกเลี่ยงใช้ชั้นเดียวกับกรด AHA/BHA เข้มข้นหรือเรตินอย์เพื่อลดการระคายเคือง",
   "medicubeMode": "None",
   "imageUrl": "https://doctoraltheaglobal.com/cdn/shop/files/gentlevitamincserum.jpg?v=1756369887",
-  "thumbnailUrl": "https://doctoraltheaglobal.com/cdn/shop/files/gentlevitamincserum.jpg?v=1756369887&width=400"
+  "thumbnailUrl": "https://doctoraltheaglobal.com/cdn/shop/files/gentlevitamincserum.jpg?v=1756369887&width=400",
+  "functionTags": [
+   "calming",
+   "glow support",
+   "recovery safe",
+   "device recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 245,
@@ -6408,7 +7392,14 @@ var PRODUCT_DB=[
   "makeupPrep": false,
   "sourceUrl": "https://bentoncosmetics.com/product/aloe-propolis-soothing-gel-100ml/748/",
   "imageUrl": "https://cafe24img.poxo.com/bentoncos/web/product/big/202406/29af3a3be24ee08ecbe4014c5daf54de.jpg",
-  "thumbnailUrl": "https://cafe24img.poxo.com/bentoncos/web/product/small/202406/62c9e4d1bb9d96891813cf8fd3f1eccd.jpg"
+  "thumbnailUrl": "https://cafe24img.poxo.com/bentoncos/web/product/small/202406/62c9e4d1bb9d96891813cf8fd3f1eccd.jpg",
+  "functionTags": [
+   "calming",
+   "redness support",
+   "recovery safe",
+   "device recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 246,
@@ -6423,7 +7414,8 @@ var PRODUCT_DB=[
    "ceramides",
    "centella",
    "panthenol",
-   "niacinamide"
+   "niacinamide",
+   "hyaluronic acid"
   ],
   "description": "A soothing ceramide-and-centella barrier cream. Ceramide NP (10,000 ppm) with centella actives and panthenol calms redness and reinforces a compromised moisture barrier, in a non-greasy matte-balm texture. Note: contains bergamot fruit oil, so not fragrance-/EO-free.",
   "descriptionTH": "ครีมฟื้นบำรุงเกราะผิวสูตรเซราไมด์ผสมใบบัวบก Ceramide NP (10,000 ppm) ช่วยลดรอยแดงและเสริมเกราะผิวที่อ่อนแอ เนื้อบาล์มแมตต์ไม่เหนอะ หมายเหตุ: มีน้ำมันเบอร์กามอต จึงไม่ปราศจากน้ำหอม/น้ำมันหอมระเหย",
@@ -6435,7 +7427,12 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ครีมทาทิ้งไว้ ใช้ทับสารออกฤทธิ์ได้ แต่มีน้ำมันเบอร์กามอต หากผิวไวมากเลี่ยงใช้ร่วมขั้นตอนเดียวกับ AHA/BHA เข้มข้นหรือเรตินอยด์",
   "medicubeMode": "None",
   "imageUrl": "https://www.cosrx.com/cdn/shop/files/balancium-comfort-ceramide-cream-cosrx-official-1_1200x1200.jpg?v=1724836862",
-  "thumbnailUrl": "https://www.cosrx.com/cdn/shop/files/balancium-comfort-ceramide-cream-cosrx-official-1.jpg?v=1724836862&width=400"
+  "thumbnailUrl": "https://www.cosrx.com/cdn/shop/files/balancium-comfort-ceramide-cream-cosrx-official-1.jpg?v=1724836862&width=400",
+  "functionTags": [
+   "barrier support",
+   "redness support",
+   "calming"
+  ]
  },
  {
   "id": 247,
@@ -6460,7 +7457,13 @@ var PRODUCT_DB=[
   "medicubeMode": "None",
   "imageUrl": "https://kiokii.com/cdn/shop/files/salicylic-acid-daily-gentle-cleansercosrxkiokii-and-837450.webp?v=1771616533",
   "thumbnailUrl": "https://kiokii.com/cdn/shop/files/salicylic-acid-daily-gentle-cleansercosrxkiokii-and-837450.webp?v=1771616533&width=400",
-  "exfoliationIntensity": "gentle exfoliant"
+  "exfoliationIntensity": "gentle exfoliant",
+  "functionTags": [
+   "pore care"
+  ],
+  "safetyTags": [
+   "comedone-safe"
+  ]
  },
  {
   "id": 248,
@@ -6486,7 +7489,13 @@ var PRODUCT_DB=[
   "medicubeMode": "None",
   "imageUrl": "https://anua.com/cdn/shop/files/anua-us-cleanser-heartleaf-quercetinol-pore-deep-cleansing-foam-1239193718.jpg?v=1779181814",
   "thumbnailUrl": "https://anua.com/cdn/shop/files/anua-us-cleanser-heartleaf-quercetinol-pore-deep-cleansing-foam-1239193718.jpg?v=1779181814&width=400",
-  "exfoliationIntensity": "gentle exfoliant"
+  "exfoliationIntensity": "gentle exfoliant",
+  "functionTags": [
+   "pore care"
+  ],
+  "safetyTags": [
+   "comedone-safe"
+  ]
  },
  {
   "id": 249,
@@ -6513,7 +7522,15 @@ var PRODUCT_DB=[
   "doNotCombineTH": "เป็นมิตรกับเกราะผิว ใช้ทับสารออกฤทธิ์ส่วนใหญ่ได้ มีสารสกัดเปเปอร์มินต์ อาจรู้สึกซ่าเล็กน้อยในผิวที่ไวมาก",
   "medicubeMode": "None",
   "imageUrl": "https://www.skin1004.com/cdn/shop/products/skin1004-cream-centella-soothing-cream-38642833588470.png?v=1677149426",
-  "thumbnailUrl": "https://www.skin1004.com/cdn/shop/products/skin1004-cream-centella-soothing-cream-38642833588470.png?v=1677149426&width=400"
+  "thumbnailUrl": "https://www.skin1004.com/cdn/shop/products/skin1004-cream-centella-soothing-cream-38642833588470.png?v=1677149426&width=400",
+  "functionTags": [
+   "redness support",
+   "calming",
+   "barrier support",
+   "recovery safe",
+   "device recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 250,
@@ -6539,7 +7556,12 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้าม เป็นสูตรเติมน้ำล้วน ใช้ทับสารออกฤทธิ์ได้ทุกชนิด (วิตามินซี ไนอาซินาไมด์ เรตินอยด์ กรด)",
   "medicubeMode": "None",
   "imageUrl": "https://cdn-image.oliveyoung.com/prdtImg/1776/e17e5607-66fe-4043-8c1f-cc54aa76db56.jpg",
-  "thumbnailUrl": "https://cdn-image.oliveyoung.com/prdtImg/1776/e17e5607-66fe-4043-8c1f-cc54aa76db56.jpg?RS=400x400"
+  "thumbnailUrl": "https://cdn-image.oliveyoung.com/prdtImg/1776/e17e5607-66fe-4043-8c1f-cc54aa76db56.jpg?RS=400x400",
+  "functionTags": [
+   "hydration support",
+   "recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 251,
@@ -6555,7 +7577,9 @@ var PRODUCT_DB=[
    "niacinamide",
    "peptides",
    "panthenol",
-   "madecassoside"
+   "madecassoside",
+   "ceramides",
+   "hyaluronic acid"
   ],
   "description": "The renewed successor to the Centella Green Level Buffet Serum. A high-dose centella asiatica (~34,685 ppm, TECA + CICASOME nano-delivery) serum with niacinamide, four palmitoyl peptides, adenosine and Ceramide NP to rapidly soothe redness, refine texture and support the barrier. Note: this scented version contains bergamot, pine, rosemary and lavender oils, so it is not fragrance-/EO-free — an Unscented version exists for sensitive skin.",
   "descriptionTH": "รุ่นปรับสูตรที่มาแทน Centella Green Level Buffet Serum เซรั่มใบบัวบกเข้มข้น (~34,685 ppm สูตร TECA + CICASOME) ผสมไนอาซินาไมด์ เปปไทด์ 4 ชนิด อะดีโนซีน และ Ceramide NP ช่วยลดรอยแดงอย่างรวดเร็ว ปรับผิวเรียบเนียนและเสริมเกราะผิว หมายเหตุ: สูตรนี้มีน้ำมันเบอร์กามอต/สน/โรสแมรี/ลาเวนเดอร์ จึงไม่ปราศจากน้ำหอม/น้ำมันหอมระเหย (มีสูตร Unscented สำหรับผิวบอบบาง)",
@@ -6567,7 +7591,13 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไนอาซินาไมด์ + เปปไทด์ใช้ร่วมกับสารอื่นได้กว้าง เลี่ยงใช้ร่วมขั้นตอนเดียวกับ AHA/BHA ค่า pH ต่ำหรือวิตามินซีบริสุทธิ์เพื่อลดการระคาย มีน้ำมันหอมระเหย ควรระวังในผิวไว (เลือกสูตร Unscented หากผิวบอบบางมาก)",
   "medicubeMode": "None",
   "imageUrl": "https://purito.com/wp-content/uploads/2024/02/centella_serum-new-x2.png",
-  "thumbnailUrl": "https://purito.com/wp-content/uploads/2024/02/centella_serum-new-x2.png"
+  "thumbnailUrl": "https://purito.com/wp-content/uploads/2024/02/centella_serum-new-x2.png",
+  "functionTags": [
+   "redness support",
+   "elasticity support",
+   "calming"
+  ],
+  "safetyTags": ["comedone-safe", "oily-safe"]
  },
  {
   "id": 252,
@@ -6582,7 +7612,8 @@ var PRODUCT_DB=[
    "aha",
    "bha",
    "pha",
-   "centella"
+   "centella",
+   "hyaluronic acid"
   ],
   "description": "A low-strength multi-acid treatment toner built on centella asiatica and aloe water, combining gluconolactone (PHA), glycolic acid (AHA) and salicylic acid (BHA) at gentle levels with tea tree and houttuynia to decongest pores without heavy stripping. Note: contains lavender oil, tea tree leaf oil and linalool, so it is NOT fragrance-/essential-oil-free.",
   "descriptionTH": "โทนเนอร์ผลัดเซลล์ผิวสูตรอ่อนโยนผสมใบบัวบกและว่านหางจระเข้ รวมกรด PHA, AHA และ BHA ในระดับต่ำ ช่วยลดการอุดตันของรูขุมขน มีทีทรีและพลูคาว หมายเหตุ: มีน้ำมันลาเวนเดอร์และทีทรี จึงไม่ปราศจากน้ำหอมและน้ำมันหอมระเหย",
@@ -6596,7 +7627,12 @@ var PRODUCT_DB=[
   "imageUrl": "https://incidecoder-content.storage.googleapis.com/f7ea2714-adec-4a87-97db-841c16a9c53b/products/axis-y-daily-purifying-treatment-toner-renewed/axis-y-daily-purifying-treatment-toner-renewed_front_photo_original.jpeg",
   "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/f7ea2714-adec-4a87-97db-841c16a9c53b/products/axis-y-daily-purifying-treatment-toner-renewed/axis-y-daily-purifying-treatment-toner-renewed_front_photo_300x300@2x.jpeg",
   "ingredientResearchNote": "Formula-Score coverage 100% (38/38 ingredients resolved). All ingredients now have a research profile in the Glowphase ingredient DB (gap closed 2026-07-20).",
-  "exfoliationIntensity": "gentle exfoliant"
+  "exfoliationIntensity": "gentle exfoliant",
+  "functionTags": [
+   "pore care",
+   "calming"
+  ],
+  "safetyTags": ["comedone-safe", "oily-safe"]
  },
  {
   "id": 253,
@@ -6611,7 +7647,8 @@ var PRODUCT_DB=[
    "zinc oxide",
    "titanium dioxide",
    "niacinamide",
-   "squalane"
+   "squalane",
+   "peptides"
   ],
   "description": "A 100% mineral (zinc oxide + titanium dioxide) sunscreen aimed at reactive skin, buffered with niacinamide, squalane, allantoin, chamomile water and cardiospermum for a low-stress finish. Fragrance-free and essential-oil-free, making it a safe daily SPF for barrier-repair and post-actives routines.",
   "descriptionTH": "ครีมกันแดดสูตรฟิสิคัล 100% (ซิงก์ออกไซด์ + ไทเทเนียมไดออกไซด์) สำหรับผิวแพ้ง่าย ผสมไนอาซินาไมด์ สควาเลน และอัลลันโทอิน ปราศจากน้ำหอมและน้ำมันหอมระเหย",
@@ -6625,7 +7662,8 @@ var PRODUCT_DB=[
   "imageUrl": "https://incidecoder-content.storage.googleapis.com/8fd01932-d514-4546-8c0b-1f4deb4866dd/products/axis-y-complete-no-stress-physical-sunscreen/axis-y-complete-no-stress-physical-sunscreen_front_photo_original.jpeg",
   "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/8fd01932-d514-4546-8c0b-1f4deb4866dd/products/axis-y-complete-no-stress-physical-sunscreen/axis-y-complete-no-stress-physical-sunscreen_front_photo_300x300@2x.jpeg",
   "ingredientResearchNote": "Formula-Score coverage 100% (41/41 ingredients resolved). All ingredients now have a research profile in the Glowphase ingredient DB (gap closed 2026-07-20).",
-  "daytimeOnly": true
+  "daytimeOnly": true,
+  "safetyTags": ["comedone-safe", "oily-safe"]
  },
  {
   "id": 254,
@@ -6653,7 +7691,15 @@ var PRODUCT_DB=[
   "medicubeMode": "Booster",
   "imageUrl": "https://incidecoder-content.storage.googleapis.com/b658a2d7-d3af-42cf-9892-fe58fd7208d7/products/axis-y-artichoke-intensive-skin-barrier-ampoule/axis-y-artichoke-intensive-skin-barrier-ampoule_front_photo_original.jpeg",
   "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/b658a2d7-d3af-42cf-9892-fe58fd7208d7/products/axis-y-artichoke-intensive-skin-barrier-ampoule/axis-y-artichoke-intensive-skin-barrier-ampoule_front_photo_300x300@2x.jpeg",
-  "ingredientResearchNote": "Formula-Score coverage 100% (34/34 ingredients resolved). All ingredients now have a research profile in the Glowphase ingredient DB (gap closed 2026-07-20)."
+  "ingredientResearchNote": "Formula-Score coverage 100% (34/34 ingredients resolved). All ingredients now have a research profile in the Glowphase ingredient DB (gap closed 2026-07-20).",
+  "functionTags": [
+   "redness support",
+   "calming",
+   "hydration support",
+   "recovery safe",
+   "device recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 255,
@@ -6708,7 +7754,12 @@ var PRODUCT_DB=[
   "medicubeMode": "Booster",
   "imageUrl": "https://incidecoder-content.storage.googleapis.com/86ee5642-146f-4710-aab2-b2a6293fe895/products/isntree-hyaluronic-acid-water-essence/isntree-hyaluronic-acid-water-essence_front_photo_original.jpeg",
   "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/86ee5642-146f-4710-aab2-b2a6293fe895/products/isntree-hyaluronic-acid-water-essence/isntree-hyaluronic-acid-water-essence_front_photo_300x300@2x.jpeg",
-  "ingredientResearchNote": "Formula-Score coverage 100% (37/37 ingredients resolved). All ingredients now have a research profile in the Glowphase ingredient DB (gap closed 2026-07-20)."
+  "ingredientResearchNote": "Formula-Score coverage 100% (37/37 ingredients resolved). All ingredients now have a research profile in the Glowphase ingredient DB (gap closed 2026-07-20).",
+  "functionTags": [
+   "hydration support",
+   "recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 257,
@@ -6723,7 +7774,8 @@ var PRODUCT_DB=[
    "green tea",
    "centella",
    "beta-glucan",
-   "allantoin"
+   "allantoin",
+   "hyaluronic acid"
   ],
   "description": "A minimalist, fragrance-free soothing toner led by green tea extract rather than water, with ginkgo, centella and white willow bark. Very short ingredient list, low irritation risk. Note: contains white willow bark (a natural salicylate source) — light exfoliating/sebum-regulating effect rather than a true BHA treatment.",
   "descriptionTH": "โทนเนอร์ปลอบประโลมสูตรเรียบง่ายปราศจากน้ำหอม มีสารสกัดชาเขียวเป็นส่วนผสมแรก ร่วมกับแปะก๊วย ใบบัวบก และเปลือกวิลโลว์ ความเสี่ยงระคายเคืองต่ำมาก",
@@ -6736,7 +7788,14 @@ var PRODUCT_DB=[
   "medicubeMode": "Booster",
   "imageUrl": "https://incidecoder-content.storage.googleapis.com/78b1fc08-288b-4c9d-ae1a-95077da67ff0/products/isntree-green-tea-fresh-toner-4/isntree-green-tea-fresh-toner-4_front_photo_original.jpeg",
   "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/78b1fc08-288b-4c9d-ae1a-95077da67ff0/products/isntree-green-tea-fresh-toner-4/isntree-green-tea-fresh-toner-4_front_photo_300x300@2x.jpeg",
-  "ingredientResearchNote": "Formula-Score coverage 100% (17/17 ingredients resolved). All ingredients now have a research profile in the Glowphase ingredient DB (gap closed 2026-07-20)."
+  "ingredientResearchNote": "Formula-Score coverage 100% (17/17 ingredients resolved). All ingredients now have a research profile in the Glowphase ingredient DB (gap closed 2026-07-20).",
+  "functionTags": [
+   "redness support",
+   "calming",
+   "recovery safe",
+   "device recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 258,
@@ -6765,7 +7824,16 @@ var PRODUCT_DB=[
   "medicubeMode": "Derma Shot",
   "imageUrl": "https://incidecoder-content.storage.googleapis.com/4937d1ba-74c5-4e81-b7b5-48f44dcab329/products/isntree-hyaluronic-acid-moist-cream/isntree-hyaluronic-acid-moist-cream_front_photo_original.jpeg",
   "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/4937d1ba-74c5-4e81-b7b5-48f44dcab329/products/isntree-hyaluronic-acid-moist-cream/isntree-hyaluronic-acid-moist-cream_front_photo_300x300@2x.jpeg",
-  "ingredientResearchNote": "Formula-Score coverage 100% (50/50 ingredients resolved). All ingredients now have a research profile in the Glowphase ingredient DB (gap closed 2026-07-20)."
+  "ingredientResearchNote": "Formula-Score coverage 100% (50/50 ingredients resolved). All ingredients now have a research profile in the Glowphase ingredient DB (gap closed 2026-07-20).",
+  "functionTags": [
+   "hydration support",
+   "elasticity support",
+   "barrier support",
+   "recovery safe"
+  ],
+  "safetyTags": [
+   "recovery-safe"
+  ]
  },
  {
   "id": 259,
@@ -6793,7 +7861,13 @@ var PRODUCT_DB=[
   "imageUrl": "https://incidecoder-content.storage.googleapis.com/caaa95d7-286d-4f02-805f-36a3aa9a57ad/products/isntree-chestnut-bha-2-clear-liquid/isntree-chestnut-bha-2-clear-liquid_front_photo_original.jpeg",
   "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/caaa95d7-286d-4f02-805f-36a3aa9a57ad/products/isntree-chestnut-bha-2-clear-liquid/isntree-chestnut-bha-2-clear-liquid_front_photo_300x300@2x.jpeg",
   "ingredientResearchNote": "Formula-Score coverage 100% (21/21 ingredients resolved). All ingredients now have a research profile in the Glowphase ingredient DB (gap closed 2026-07-20).",
-  "exfoliationIntensity": "moderate exfoliant"
+  "exfoliationIntensity": "moderate exfoliant",
+  "functionTags": [
+   "pore care"
+  ],
+  "safetyTags": [
+   "comedone-safe"
+  ]
  },
  {
   "id": 260,
@@ -6849,7 +7923,13 @@ var PRODUCT_DB=[
   "imageUrl": "https://incidecoder-content.storage.googleapis.com/1710e700-99b4-47ad-9116-ae627fbde6fc/products/torriden-balanceful-cica-cleansing-gel/torriden-balanceful-cica-cleansing-gel_front_photo_original.jpeg",
   "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/1710e700-99b4-47ad-9116-ae627fbde6fc/products/torriden-balanceful-cica-cleansing-gel/torriden-balanceful-cica-cleansing-gel_front_photo_300x300@2x.jpeg",
   "ingredientResearchNote": "Formula-Score coverage 100% (41/41 ingredients resolved). INCI CORRECTED 2026-07-20: the label text \"Dipotassium Glyceride\" has been replaced with the correct INCI \"Dipotassium Glycyrrhizate\" (licorice soother). The label name is not valid INCI in CosIng/COSMILE/KCIA, and Torriden spells it correctly on the Balanceful Cica Calming Serum. Original label string preserved in the Ingredient Analysis Log. Brand confirmation still outstanding.",
-  "isExfoliant": false
+  "isExfoliant": false,
+  "functionTags": [
+   "pore care"
+  ],
+  "safetyTags": [
+   "comedone-safe"
+  ]
  },
  {
   "id": 262,
@@ -6865,7 +7945,8 @@ var PRODUCT_DB=[
    "madecassoside",
    "hyaluronic acid",
    "panthenol",
-   "allantoin"
+   "allantoin",
+   "peptides"
   ],
   "description": "A fragrance-free centella calming serum layering the full TECA acid set with a seven-weight hyaluronic acid complex, panthenol and allantoin. A trace of capryloyl salicylic acid gives light pore support without acting as a true exfoliant, and dipeptide-2 adds mild de-puffing. Strong Phase 1/2 soother for reactive, redness-prone skin.",
   "descriptionTH": "เซรั่มปลอบประโลมสูตรใบบัวบกปราศจากน้ำหอม ผสมกรดใบบัวบกครบชุด (TECA) ร่วมกับไฮยาลูรอนิก 7 ชนิด แพนทีนอล และอัลลันโทอิน เหมาะกับผิวแดงและผิวไวต่อการระคายเคือง",
@@ -6878,7 +7959,14 @@ var PRODUCT_DB=[
   "medicubeMode": "Booster",
   "imageUrl": "https://incidecoder-content.storage.googleapis.com/51ae4af7-1e0f-4b3c-b3b5-ce316e9c1932/products/torriden-balanceful-cica-calming-serum/torriden-balanceful-cica-calming-serum_front_photo_original.jpeg",
   "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/51ae4af7-1e0f-4b3c-b3b5-ce316e9c1932/products/torriden-balanceful-cica-calming-serum/torriden-balanceful-cica-calming-serum_front_photo_300x300@2x.jpeg",
-  "ingredientResearchNote": "Formula-Score coverage 100% (45/45 ingredients resolved). All ingredients now have a research profile in the Glowphase ingredient DB (gap closed 2026-07-20)."
+  "ingredientResearchNote": "Formula-Score coverage 100% (45/45 ingredients resolved). All ingredients now have a research profile in the Glowphase ingredient DB (gap closed 2026-07-20).",
+  "functionTags": [
+   "redness support",
+   "calming",
+   "hydration support",
+   "recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 263,
@@ -6933,7 +8021,14 @@ var PRODUCT_DB=[
   "medicubeMode": "Derma Shot",
   "imageUrl": "https://incidecoder-content.storage.googleapis.com/e4e1fddd-5f7d-4374-868b-0940f7bcb2cb/products/torriden-cellmazing-firming-cream/torriden-cellmazing-firming-cream_front_photo_original.jpeg",
   "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/e4e1fddd-5f7d-4374-868b-0940f7bcb2cb/products/torriden-cellmazing-firming-cream/torriden-cellmazing-firming-cream_front_photo_300x300@2x.jpeg",
-  "ingredientResearchNote": "Formula-Score coverage 100% (58/58 ingredients resolved). All ingredients now have a research profile in the Glowphase ingredient DB (gap closed 2026-07-20)."
+  "ingredientResearchNote": "Formula-Score coverage 100% (58/58 ingredients resolved). All ingredients now have a research profile in the Glowphase ingredient DB (gap closed 2026-07-20).",
+  "functionTags": [
+   "elasticity support",
+   "overnight repair",
+   "hydration support",
+   "recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe"]
  },
  {
   "id": 265,
@@ -6963,7 +8058,11 @@ var PRODUCT_DB=[
   "imageUrl": "https://incidecoder-content.storage.googleapis.com/092ce699-4f72-48de-a515-8422178a313e/products/torriden-cellmazing-firming-eye-cream/torriden-cellmazing-firming-eye-cream_front_photo_original.jpeg",
   "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/092ce699-4f72-48de-a515-8422178a313e/products/torriden-cellmazing-firming-eye-cream/torriden-cellmazing-firming-eye-cream_front_photo_300x300@2x.jpeg",
   "ingredientResearchNote": "Formula-Score coverage 100% (56/56 ingredients resolved). All ingredients now have a research profile in the Glowphase ingredient DB (gap closed 2026-07-20).",
-  "retinoidIntensity": "moderate retinoid"
+  "retinoidIntensity": "moderate retinoid",
+  "functionTags": [
+   "elasticity support",
+   "hydration support"
+  ]
  },
  {
   "id": 266,
@@ -6990,7 +8089,14 @@ var PRODUCT_DB=[
   "medicubeMode": "Booster",
   "imageUrl": "https://incidecoder-content.storage.googleapis.com/0f69fb09-594d-4f7a-a2e3-1aaf9706e339/products/mixsoon-bean-toner/mixsoon-bean-toner_front_photo_original.jpeg",
   "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/0f69fb09-594d-4f7a-a2e3-1aaf9706e339/products/mixsoon-bean-toner/mixsoon-bean-toner_front_photo_300x300@2x.jpeg",
-  "ingredientResearchNote": "Formula-Score coverage 100% (18/18 ingredients resolved). All ingredients now have a research profile in the Glowphase ingredient DB (gap closed 2026-07-20)."
+  "ingredientResearchNote": "Formula-Score coverage 100% (18/18 ingredients resolved). All ingredients now have a research profile in the Glowphase ingredient DB (gap closed 2026-07-20).",
+  "functionTags": [
+   "calming",
+   "hydration support",
+   "recovery safe",
+   "device recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 267,
@@ -7015,7 +8121,8 @@ var PRODUCT_DB=[
   "medicubeMode": "Booster",
   "imageUrl": "https://incidecoder-content.storage.googleapis.com/7f79d7e1-78b1-4a18-996f-6c8d8087d421/products/mixsoon-bifida-ferment-essence-2/mixsoon-bifida-ferment-essence-2_front_photo_original.jpeg",
   "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/7f79d7e1-78b1-4a18-996f-6c8d8087d421/products/mixsoon-bifida-ferment-essence-2/mixsoon-bifida-ferment-essence-2_front_photo_300x300@2x.jpeg",
-  "ingredientResearchNote": "Formula-Score coverage 100% (4/4 ingredients resolved). All ingredients now have a research profile in the Glowphase ingredient DB (gap closed 2026-07-20)."
+  "ingredientResearchNote": "Formula-Score coverage 100% (4/4 ingredients resolved). All ingredients now have a research profile in the Glowphase ingredient DB (gap closed 2026-07-20).",
+  "safetyTags": ["comedone-safe", "oily-safe"]
  },
  {
   "id": 268,
@@ -7040,7 +8147,14 @@ var PRODUCT_DB=[
   "medicubeMode": "Booster",
   "imageUrl": "https://incidecoder-content.storage.googleapis.com/a4773ec9-62f6-448d-84d1-764c2c9297c2/products/mixsoon-beta-glucan-essence/mixsoon-beta-glucan-essence_front_photo_original.jpeg",
   "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/a4773ec9-62f6-448d-84d1-764c2c9297c2/products/mixsoon-beta-glucan-essence/mixsoon-beta-glucan-essence_front_photo_300x300@2x.jpeg",
-  "ingredientResearchNote": "Formula-Score coverage 100% (4/4 ingredients resolved). All ingredients now have a research profile in the Glowphase ingredient DB (gap closed 2026-07-20)."
+  "ingredientResearchNote": "Formula-Score coverage 100% (4/4 ingredients resolved). All ingredients now have a research profile in the Glowphase ingredient DB (gap closed 2026-07-20).",
+  "functionTags": [
+   "calming",
+   "hydration support",
+   "recovery safe",
+   "device recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "id": 269,
@@ -7065,7 +8179,8 @@ var PRODUCT_DB=[
   "medicubeMode": "Booster",
   "imageUrl": "https://incidecoder-content.storage.googleapis.com/33644e14-acc2-4dd0-9beb-bdba32cba808/products/mixsoon-galactomyces-ferment-essence/mixsoon-galactomyces-ferment-essence_front_photo_original.jpeg",
   "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/33644e14-acc2-4dd0-9beb-bdba32cba808/products/mixsoon-galactomyces-ferment-essence/mixsoon-galactomyces-ferment-essence_front_photo_300x300@2x.jpeg",
-  "ingredientResearchNote": "Formula-Score coverage 100% (2/2 ingredients resolved). All ingredients now have a research profile in the Glowphase ingredient DB (gap closed 2026-07-20)."
+  "ingredientResearchNote": "Formula-Score coverage 100% (2/2 ingredients resolved). All ingredients now have a research profile in the Glowphase ingredient DB (gap closed 2026-07-20).",
+  "safetyTags": ["comedone-safe", "oily-safe"]
  },
  {
   "id": 270,
@@ -7092,7 +8207,13 @@ var PRODUCT_DB=[
   "medicubeMode": "MC",
   "imageUrl": "https://incidecoder-content.storage.googleapis.com/a342b8bd-a934-4d27-826f-45255d1fd831/products/mixsoon-bean-eye-cream-2/mixsoon-bean-eye-cream-2_front_photo_original.jpeg",
   "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/a342b8bd-a934-4d27-826f-45255d1fd831/products/mixsoon-bean-eye-cream-2/mixsoon-bean-eye-cream-2_front_photo_300x300@2x.jpeg",
-  "ingredientResearchNote": "Formula-Score coverage 100% (28/28 ingredients resolved). All ingredients now have a research profile in the Glowphase ingredient DB (gap closed 2026-07-20)."
+  "ingredientResearchNote": "Formula-Score coverage 100% (28/28 ingredients resolved). All ingredients now have a research profile in the Glowphase ingredient DB (gap closed 2026-07-20).",
+  "functionTags": [
+   "calming",
+   "recovery safe",
+   "device recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe"]
  },
  {
   "id": 271,
@@ -7186,7 +8307,14 @@ var PRODUCT_DB=[
   "imageUrl": "https://incidecoder-content.storage.googleapis.com/e76c5256-fcc6-4498-81d5-7a6efbab4a5b/products/skintific-5x-ceramide-barrier-moisture-gel-light-texture/skintific-5x-ceramide-barrier-moisture-gel-light-texture_front_photo_original.jpeg",
   "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/e76c5256-fcc6-4498-81d5-7a6efbab4a5b/products/skintific-5x-ceramide-barrier-moisture-gel-light-texture/skintific-5x-ceramide-barrier-moisture-gel-light-texture_front_photo_300x300@1x.jpeg",
   "daytimeOnly": false,
-  "ingredientResearchNote": "Added 2026-07-22 as the LIGHT-TEXTURE companion to the 5X Ceramide Barrier Repair Moisture Gel (id 216). Distinct real SKINTIFIC SKU, INCI transcribed from INCIDecoder. KEY DIFFERENCE from id 216: this variant is fragranceFree AND contains NO essential oils (id 216 contains bitter orange/bergamot/lemon oils). Lighter gel for normal/combination/oily skin. Contains Lactic Acid low in the list (trace pH-level, not an exfoliant) and Ascorbyl Palmitate (vit C ester)."
+  "ingredientResearchNote": "Added 2026-07-22 as the LIGHT-TEXTURE companion to the 5X Ceramide Barrier Repair Moisture Gel (id 216). Distinct real SKINTIFIC SKU, INCI transcribed from INCIDecoder. KEY DIFFERENCE from id 216: this variant is fragranceFree AND contains NO essential oils (id 216 contains bitter orange/bergamot/lemon oils). Lighter gel for normal/combination/oily skin. Contains Lactic Acid low in the list (trace pH-level, not an exfoliant) and Ascorbyl Palmitate (vit C ester).",
+  "functionTags": [
+   "barrier support",
+   "calming",
+   "recovery safe",
+   "device recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "brand": "Purito",
@@ -7220,7 +8348,12 @@ var PRODUCT_DB=[
   "makeupPrep": false,
   "daytimeOnly": false,
   "ingredientResearchNote": "Added 2026-07-22 at Bow's request (Purito high-concentration serum series, sibling of the TXA 6 Niacinamide 10 Retinal Serum). INCI + image from INCIDecoder; verified real product. ** eoFree=FALSE: contains Melaleuca Alternifolia (Tea Tree) Leaf OIL. ** Azelaic + kojic + glutathione for pigment; tea tree + malachite for blemishes.",
-  "id": 274
+  "id": 274,
+  "functionTags": [
+   "glow support",
+   "redness support"
+  ],
+  "safetyTags": ["comedone-safe", "oily-safe"]
  },
  {
   "brand": "Purito",
@@ -7239,9 +8372,7 @@ var PRODUCT_DB=[
    "ceramides"
   ],
   "retinoidIntensity": "moderate retinoid",
-  "safetyTags": [
-   "avoid-damaged-barrier"
-  ],
+  "safetyTags": ["avoid-damaged-barrier", "comedone-safe", "oily-safe"],
   "bestFor": "Fine lines & wrinkles, Loss of firmness, Uneven texture, Dullness, Mature skin",
   "bestForTH": "ริ้วรอยเล็กๆ, ผิวหย่อนคล้อย, ผิวไม่เรียบเนียน, ผิวหมองคล้ำ, ผิววัย",
   "howOften": "PM only (start 2-3x/week)",
@@ -7258,7 +8389,10 @@ var PRODUCT_DB=[
   "makeupPrep": false,
   "daytimeOnly": false,
   "ingredientResearchNote": "Added 2026-07-22 at Bow's request (Purito high-concentration serum series). Full INCI + clean product image sourced from Ohlolly (retailer listing the complete ingredient list and fragrance-free flag); cross-checked against Amazon/YesStyle naming. Also sold as \"Retinol 0.1% + Retinal 0.1% Anti-Aging Facial Serum\". Fragrance-free, essential-oil-free. Dual retinoid -> retinoidIntensity moderate, avoid-damaged-barrier.",
-  "id": 275
+  "id": 275,
+  "functionTags": [
+   "barrier support"
+  ]
  },
  {
   "brand": "Purito",
@@ -7274,11 +8408,10 @@ var PRODUCT_DB=[
    "ceramides",
    "centella",
    "phytosterols",
-   "panthenol"
+   "panthenol",
+   "peptides"
   ],
-  "safetyTags": [
-   "sensitive-skin-safe"
-  ],
+  "safetyTags": ["sensitive-skin-safe", "recovery-safe", "comedone-safe", "oily-safe"],
   "bestFor": "Dullness & dryness, Loss of firmness & elasticity, Glass-skin radiance, Sensitive & mature skin, Barrier support",
   "bestForTH": "ผิวหมองและแห้ง, ผิวหย่อนคล้อยและขาดความยืดหยุ่น, ผิวกระจ่างใสแบบกลาสกิน, ผิวแพ้ง่ายและผิววัย, เสริมเกราะป้องกันผิว",
   "howOften": "AM and PM",
@@ -7295,7 +8428,14 @@ var PRODUCT_DB=[
   "makeupPrep": false,
   "daytimeOnly": false,
   "ingredientResearchNote": "Added 2026-07-22 at Bow's request (Purito high-concentration serum series). Full INCI + clean product image sourced from Ohlolly (retailer listing the complete ingredient list and scent-free flag); key actives cross-checked against Jolse. Fragrance-free, essential-oil-free, PEG-free. PDRN = Sodium DNA; EGF = sh-Oligopeptide-1 (2ppm).",
-  "id": 276
+  "id": 276,
+  "functionTags": [
+   "elasticity support",
+   "redness support",
+   "barrier support",
+   "recovery safe",
+   "device recovery safe"
+  ]
  },
  {
   "brand": "Isntree",
@@ -7311,9 +8451,7 @@ var PRODUCT_DB=[
    "hyaluronic acid",
    "zinc"
   ],
-  "safetyTags": [
-   "avoid-damaged-barrier"
-  ],
+  "safetyTags": ["avoid-damaged-barrier", "recovery-safe", "comedone-safe", "oily-safe"],
   "description": "A high-strength brightening serum delivering 20% niacinamide plus arbutin to fade dark spots, post-acne marks and uneven tone, with zinc PCA for oil control and seven forms of hyaluronic acid for hydration. Fragrance-, alcohol- and essential-oil-free. The high vitamin-B3 level can tingle on reactive skin, so patch test and build up slowly.",
   "descriptionTH": "เซรั่มไนอาซินาไมด์เข้มข้น 20% ผสมอาร์บูติน ช่วยลดจุดด่างดำ รอยสิว และปรับสีผิวให้สม่ำเสมอ พร้อมสังกะสี PCA ควบคุมความมัน และไฮยาลูรอน 7 ชนิดเพิ่มความชุ่มชื้น ปราศจากน้ำหอม แอลกอฮอล์ และน้ำมันหอมระเหย ความเข้มข้นสูงอาจแสบเล็กน้อยสำหรับผิวบอบบาง ควรทดสอบและค่อยๆ เพิ่มความถี่",
   "bestFor": "dullness, hyperpigmentation, oily & combination, uneven tone",
@@ -7328,7 +8466,13 @@ var PRODUCT_DB=[
   "makeupPrep": false,
   "sourceUrl": "https://incidecoder.com/products/isntree-hyper-niacinamide-20-serum",
   "ingredientResearchNote": "Added 2026-07-27 (weekly maintenance, thin-brand fill). INCI + product image sourced from INCIDecoder (Tier 2 — the expected normal for unattended runs); INCI read verbatim from the product page, image URL read from the rendered page (never constructed). Official brand INCI + official-image upgrade pending an interactive run with Chrome.",
-  "id": 277
+  "id": 277,
+  "functionTags": [
+   "pore care",
+   "glow support",
+   "hydration support",
+   "recovery safe"
+  ]
  },
  {
   "brand": "Isntree",
@@ -7341,9 +8485,7 @@ var PRODUCT_DB=[
   "activeIngredients": [
    "vitamin c"
   ],
-  "safetyTags": [
-   "avoid-damaged-barrier"
-  ],
+  "safetyTags": ["avoid-damaged-barrier", "comedone-safe", "oily-safe"],
   "description": "A high-potency antioxidant serum with 23% pure L-ascorbic acid plus stable ethyl ascorbic acid and vitamin E to brighten, support collagen and defend against daytime free-radical damage. Best used each morning under sunscreen. The high concentration and low pH can tingle, so introduce slowly and avoid on a damaged barrier.",
   "descriptionTH": "เซรั่มต้านอนุมูลอิสระเข้มข้นด้วยวิตามินซีบริสุทธิ์ 23% พร้อมเอทิลแอสคอร์บิกแอซิดที่เสถียรและวิตามินอี ช่วยให้ผิวกระจ่างใส เสริมคอลลาเจน และปกป้องผิวจากอนุมูลอิสระในเวลากลางวัน ใช้ตอนเช้าใต้กันแดด ความเข้มข้นสูงและ pH ต่ำอาจแสบ ควรค่อยๆ เริ่มและเลี่ยงใช้บนผิวที่เกราะเสีย",
   "bestFor": "dullness, hyperpigmentation, loss of firmness, normal & resilient skin",
@@ -7358,7 +8500,11 @@ var PRODUCT_DB=[
   "makeupPrep": false,
   "sourceUrl": "https://incidecoder.com/products/isntree-hyper-vitamin-c-23-serum",
   "ingredientResearchNote": "Added 2026-07-27 (weekly maintenance, thin-brand fill). INCI + product image sourced from INCIDecoder (Tier 2 — the expected normal for unattended runs); INCI read verbatim from the product page, image URL read from the rendered page (never constructed). Official brand INCI + official-image upgrade pending an interactive run with Chrome.",
-  "id": 278
+  "id": 278,
+  "functionTags": [
+   "elasticity support",
+   "glow support"
+  ]
  },
  {
   "brand": "Isntree",
@@ -7404,9 +8550,7 @@ var PRODUCT_DB=[
    "hyaluronic acid",
    "centella"
   ],
-  "safetyTags": [
-   "sensitive-skin-safe"
-  ],
+  "safetyTags": ["sensitive-skin-safe", "recovery-safe"],
   "subcategory": "ampoule",
   "description": "A watery, fast-absorbing hydration ampoule combining eight molecular weights of hyaluronic acid with a full centella (Cica) complex — madecassoside, asiaticoside, asiatic and madecassic acids — plus evening primrose, elm and kudzu extracts to soothe and plump. Fragrance-, alcohol- and essential-oil-free; a gentle daily hydrator for dehydrated or sensitive skin.",
   "descriptionTH": "แอมพูลเติมน้ำเนื้อบางซึมไว รวมไฮยาลูรอน 8 ขนาดโมเลกุลกับคอมเพล็กซ์เซนเทลลาครบ (madecassoside, asiaticoside, asiatic และ madecassic acid) พร้อมสารสกัดอีฟนิ่งพริมโรส เอล์ม และกวาวเครือ ช่วยปลอบประโลมและเติมความอิ่มน้ำ ปราศจากน้ำหอม แอลกอฮอล์ และน้ำมันหอมระเหย เหมาะเป็นตัวเติมความชุ่มชื้นประจำวันสำหรับผิวขาดน้ำหรือผิวบอบบาง",
@@ -7422,7 +8566,14 @@ var PRODUCT_DB=[
   "makeupPrep": true,
   "sourceUrl": "https://incidecoder.com/products/axis-y-advanced-aqua-boosting-ampoule",
   "ingredientResearchNote": "Added 2026-07-27 (weekly maintenance, thin-brand fill). INCI + product image sourced from INCIDecoder (Tier 2 — the expected normal for unattended runs); INCI read verbatim from the product page, image URL read from the rendered page (never constructed). Official brand INCI + official-image upgrade pending an interactive run with Chrome.",
-  "id": 280
+  "id": 280,
+  "functionTags": [
+   "hydration support",
+   "redness support",
+   "calming",
+   "recovery safe",
+   "device recovery safe"
+  ]
  },
  {
   "brand": "AXIS-Y",
@@ -7436,11 +8587,10 @@ var PRODUCT_DB=[
    "centella",
    "niacinamide",
    "ceramides",
-   "beta-glucan"
+   "beta-glucan",
+   "hyaluronic acid"
   ],
-  "safetyTags": [
-   "avoid-damaged-barrier"
-  ],
+  "safetyTags": ["avoid-damaged-barrier", "comedone-safe"],
   "subcategory": "wash-off mask",
   "description": "A wash-off gel treatment mask packed with centella, niacinamide, ceramide NP, beta-glucan and a large botanical blend to soothe, hydrate and revive dull skin. Note: it is scented with several essential oils (lavender, grapefruit, rosemary, chamomile, rosewood), so it is not fragrance-free and is best avoided on a compromised or reactive barrier.",
   "descriptionTH": "มาสก์เจลล้างออกอุดมด้วยเซนเทลลา ไนอาซินาไมด์ เซราไมด์ NP เบต้ากลูแคน และสารสกัดจากพืชหลากชนิด ช่วยปลอบประโลม เติมน้ำ และฟื้นผิวหมองคล้ำ ข้อควรทราบ: มีการแต่งกลิ่นด้วยน้ำมันหอมระเหยหลายชนิด (ลาเวนเดอร์ เกรปฟรุต โรสแมรี่ คาโมมายล์ โรสวูด) จึงไม่ปราศจากน้ำหอมและควรเลี่ยงใช้บนผิวที่เกราะเสียหรือผิวแพ้ง่าย",
@@ -7471,9 +8621,7 @@ var PRODUCT_DB=[
    "niacinamide",
    "hyaluronic acid"
   ],
-  "safetyTags": [
-   "sensitive-skin-safe"
-  ],
+  "safetyTags": ["sensitive-skin-safe", "recovery-safe", "comedone-safe", "oily-safe"],
   "description": "A soothing, lightly brightening toner led by 84% Centella asiatica extract with niacinamide, hyaluronic acid and a gentle dose of gluconolactone (PHA) that smooths and refreshes without the sting of stronger acids. Fragrance-, alcohol- and essential-oil-free — a calm first hydration step suitable for sensitive skin.",
   "descriptionTH": "โทนเนอร์ปลอบประโลมและช่วยให้ผิวกระจ่างเล็กน้อย นำด้วยสารสกัดเซนเทลลา 84% พร้อมไนอาซินาไมด์ ไฮยาลูรอน และกลูโคโนแลกโตน (PHA) ปริมาณอ่อนโยน ช่วยให้ผิวเรียบเนียนสดชื่นโดยไม่แสบเหมือนกรดเข้มข้น ปราศจากน้ำหอม แอลกอฮอล์ และน้ำมันหอมระเหย เหมาะเป็นขั้นเติมความชุ่มชื้นแรกสำหรับผิวบอบบาง",
   "bestFor": "sensitive, redness-prone, dull, dehydrated",
@@ -7488,7 +8636,13 @@ var PRODUCT_DB=[
   "makeupPrep": true,
   "sourceUrl": "https://incidecoder.com/products/skin1004-madagascar-centella-toning-toner",
   "ingredientResearchNote": "Added 2026-07-27 (weekly maintenance, thin-brand fill). INCI + product image sourced from INCIDecoder (Tier 2 — the expected normal for unattended runs); INCI read verbatim from the product page, image URL read from the rendered page (never constructed). Official brand INCI + official-image upgrade pending an interactive run with Chrome.",
-  "id": 282
+  "id": 282,
+  "functionTags": [
+   "redness support",
+   "glow support",
+   "calming",
+   "recovery safe"
+  ]
  },
  {
   "brand": "SKIN1004",
@@ -7502,7 +8656,8 @@ var PRODUCT_DB=[
    "centella",
    "niacinamide",
    "tranexamic acid",
-   "squalane"
+   "squalane",
+   "hyaluronic acid"
   ],
   "description": "A nourishing brightening cream with 60% Centella asiatica extract, niacinamide, tranexamic acid and alpha-bisabolol to even tone and calm, buffered by squalane, shea butter and madecassoside for lasting moisture. Fragrance-, alcohol- and essential-oil-free — a comforting final step for dry, dull or uneven skin.",
   "descriptionTH": "ครีมบำรุงเข้มข้นช่วยให้ผิวกระจ่าง ด้วยสารสกัดเซนเทลลา 60% ไนอาซินาไมด์ ทรานเอกซามิกแอซิด และแอลฟา-บิซาโบลอล ช่วยปรับสีผิวและปลอบประโลม พร้อมสควาเลน เชียบัตเตอร์ และ madecassoside เพื่อความชุ่มชื้นยาวนาน ปราศจากน้ำหอม แอลกอฮอล์ และน้ำมันหอมระเหย เหมาะเป็นขั้นสุดท้ายสำหรับผิวแห้ง หมองคล้ำ หรือสีผิวไม่สม่ำเสมอ",
@@ -7518,7 +8673,17 @@ var PRODUCT_DB=[
   "makeupPrep": false,
   "sourceUrl": "https://incidecoder.com/products/skin1004-madagascar-centella-tone-brightening-capsule-cream",
   "ingredientResearchNote": "Added 2026-07-27 (weekly maintenance, thin-brand fill). INCI + product image sourced from INCIDecoder (Tier 2 — the expected normal for unattended runs); INCI read verbatim from the product page, image URL read from the rendered page (never constructed). Official brand INCI + official-image upgrade pending an interactive run with Chrome.",
-  "id": 283
+  "id": 283,
+  "functionTags": [
+   "redness support",
+   "glow support",
+   "calming",
+   "recovery safe",
+   "device recovery safe"
+  ],
+  "safetyTags": [
+   "recovery-safe"
+  ]
  },
  {
   "brand": "Anua",
@@ -7533,9 +8698,7 @@ var PRODUCT_DB=[
    "panthenol",
    "allantoin"
   ],
-  "safetyTags": [
-   "sensitive-skin-safe"
-  ],
+  "safetyTags": ["sensitive-skin-safe", "recovery-safe", "comedone-safe", "oily-safe"],
   "description": "A hydrating booster serum built on 70% Japanese white-birch juice with allantoin, betaine, cucumber extract, panthenol and ten forms of hyaluronic acid to replenish moisture and support the barrier. Fragrance-, alcohol- and essential-oil-free — gentle enough for sensitive, dehydrated skin, day or night.",
   "descriptionTH": "เซรั่มบูสเตอร์เติมน้ำ ด้วยน้ำเบิร์ชขาวญี่ปุ่น 70% พร้อมอัลแลนทอยน์ เบทาอีน สารสกัดแตงกวา แพนทีนอล และไฮยาลูรอน 10 รูปแบบ ช่วยเติมความชุ่มชื้นและเสริมเกราะผิว ปราศจากน้ำหอม แอลกอฮอล์ และน้ำมันหอมระเหย อ่อนโยนพอสำหรับผิวบอบบางและผิวขาดน้ำ ใช้ได้ทั้งเช้าและกลางคืน",
   "bestFor": "dehydrated, sensitive, dry, dull",
@@ -7550,7 +8713,12 @@ var PRODUCT_DB=[
   "makeupPrep": true,
   "sourceUrl": "https://incidecoder.com/products/anua-birch-moisture-boosting-serum",
   "ingredientResearchNote": "Added 2026-07-27 (weekly maintenance, thin-brand fill). INCI + product image sourced from INCIDecoder (Tier 2 — the expected normal for unattended runs); INCI read verbatim from the product page, image URL read from the rendered page (never constructed). Official brand INCI + official-image upgrade pending an interactive run with Chrome.",
-  "id": 284
+  "id": 284,
+  "functionTags": [
+   "hydration support",
+   "calming",
+   "recovery safe"
+  ]
  },
  {
   "brand": "numbuzin",
@@ -7565,7 +8733,8 @@ var PRODUCT_DB=[
    "niacinamide",
    "allantoin",
    "centella",
-   "arbutin"
+   "arbutin",
+   "hyaluronic acid"
   ],
   "description": "A soothing serum centred on pro-vitamin B5 (panthenol plus pantothenic acid) with niacinamide, allantoin, centella, alpha-arbutin and a broad calming botanical blend to reduce the look of redness and reinforce hydration. Fragrance-, alcohol- and essential-oil-free. Very botanical-heavy, so patch test if you are reactive to plant extracts.",
   "descriptionTH": "เซรั่มปลอบประโลมที่เน้นโปรวิตามินบี5 (แพนทีนอลและกรดแพนโทเทนิก) พร้อมไนอาซินาไมด์ อัลแลนทอยน์ เซนเทลลา แอลฟา-อาร์บูติน และสารสกัดพืชปลอบผิวหลากชนิด ช่วยลดเลือนรอยแดงและเสริมความชุ่มชื้น ปราศจากน้ำหอม แอลกอฮอล์ และน้ำมันหอมระเหย มีสารสกัดพืชจำนวนมาก ควรทดสอบก่อนหากผิวแพ้ง่ายต่อพืช",
@@ -7581,7 +8750,16 @@ var PRODUCT_DB=[
   "makeupPrep": true,
   "sourceUrl": "https://incidecoder.com/products/numbuzin-no-1-pantothenic-b5-active-soothing-serum-2",
   "ingredientResearchNote": "Added 2026-07-27 (weekly maintenance, thin-brand fill). INCI + product image sourced from INCIDecoder (Tier 2 — the expected normal for unattended runs); INCI read verbatim from the product page, image URL read from the rendered page (never constructed). Official brand INCI + official-image upgrade pending an interactive run with Chrome.",
-  "id": 285
+  "id": 285,
+  "functionTags": [
+   "calming",
+   "redness support",
+   "recovery safe",
+   "device recovery safe"
+  ],
+  "safetyTags": [
+   "recovery-safe"
+  ]
  },
  {
   "brand": "numbuzin",
@@ -7595,7 +8773,8 @@ var PRODUCT_DB=[
    "peptides",
    "niacinamide",
    "pdrn",
-   "glutathione"
+   "glutathione",
+   "ceramides"
   ],
   "description": "A glow-boosting anti-aging toner combining NAD+ and its precursors, PDRN (Sodium DNA), niacinamide, resveratrol, glutathione and an unusually deep peptide complex (dozens of signal and collagen/elastin peptides) to firm, smooth and add radiance. Fragrance- and essential-oil-free; a lightweight first-step treatment for mature or dull skin.",
   "descriptionTH": "โทนเนอร์ต้านวัยเพิ่มความกระจ่างใส รวม NAD+ และสารตั้งต้น PDRN (Sodium DNA) ไนอาซินาไมด์ เรสเวอราทรอล กลูตาไธโอน และคอมเพล็กซ์เปปไทด์จำนวนมาก (เปปไทด์สื่อสารและคอลลาเจน/อีลาสตินหลายสิบชนิด) ช่วยให้ผิวกระชับ เรียบเนียน และเปล่งปลั่ง ปราศจากน้ำหอมและน้ำมันหอมระเหย เป็นทรีตเมนต์ขั้นแรกเนื้อบางสำหรับผิววัยผู้ใหญ่หรือผิวหมองคล้ำ",
@@ -7611,7 +8790,12 @@ var PRODUCT_DB=[
   "makeupPrep": true,
   "sourceUrl": "https://incidecoder.com/products/numbuzin-no-9-nad-pdrn-glow-boosting-toner",
   "ingredientResearchNote": "Added 2026-07-27 (weekly maintenance, thin-brand fill). INCI + product image sourced from INCIDecoder (Tier 2 — the expected normal for unattended runs); INCI read verbatim from the product page, image URL read from the rendered page (never constructed). Official brand INCI + official-image upgrade pending an interactive run with Chrome.",
-  "id": 286
+  "id": 286,
+  "functionTags": [
+   "glow support",
+   "elasticity support"
+  ],
+  "safetyTags": ["comedone-safe", "oily-safe"]
  },
  {
   "brand": "La Glace",
@@ -7628,9 +8812,7 @@ var PRODUCT_DB=[
    "ectoin",
    "polyglutamic acid"
   ],
-  "safetyTags": [
-   "sensitive-skin-safe"
-  ],
+  "safetyTags": ["sensitive-skin-safe", "recovery-safe", "comedone-safe", "oily-safe"],
   "description": "A serum-in-mist that doubles as a barrier treatment: mineral-rich onsen (hot-spring) water, five ceramides plus phytosphingosine and cholesterol, centella, ectoin, polyglutamic acid, panthenol and snow-mushroom deeply hydrate and reinforce a weak, dehydrated barrier. Spray to refresh and prep before makeup, revive a cracked finish, or press in as a serum. Fragrance-, alcohol- and essential-oil-free.",
   "descriptionTH": "เซรั่มมิสต์ที่เป็นทรีตเมนต์เสริมเกราะผิวในตัว ด้วยน้ำแร่ออนเซ็น เซราไมด์ 5 ชนิดพร้อมไฟโตสฟิงโกซีนและคอเลสเตอรอล เซนเทลลา เอคโทอิน โพลีกลูตามิกแอซิด แพนทีนอล และเห็ดหิมะ เติมความชุ่มชื้นล้ำลึกและเสริมเกราะผิวที่อ่อนแอขาดน้ำ ฉีดเพื่อความสดชื่น เตรียมผิวก่อนแต่งหน้า ฟื้นเมกอัพที่แตกลาย หรือกดแบบเซรั่ม ปราศจากน้ำหอม แอลกอฮอล์ และน้ำมันหอมระเหย",
   "bestFor": "dehydrated, sensitive, dry, barrier-compromised",
@@ -7645,7 +8827,11 @@ var PRODUCT_DB=[
   "makeupPrep": true,
   "sourceUrl": "https://www.watsons.co.th/en/la-glace-la-glace-barrier-shield-jellyspray-90ml/p/BP_326938",
   "ingredientResearchNote": "Added 2026-08-01 (La Glace expansion, Bow request). La Glace is a Thai brand (not on INCIDecoder); full INCI + product image taken from the official Watsons Thailand retailer page, read verbatim (INCI reconstructed with standard commas from the retailer's comma-less listing; no ingredient invented). Official-brand INCI/image recheck still welcome.",
-  "id": 287
+  "id": 287,
+  "functionTags": [
+   "barrier support",
+   "recovery safe"
+  ]
  },
  {
   "brand": "La Glace",
@@ -7660,11 +8846,10 @@ var PRODUCT_DB=[
    "centella",
    "panthenol",
    "ceramides",
-   "polyglutamic acid"
+   "polyglutamic acid",
+   "peptides"
   ],
-  "safetyTags": [
-   "sensitive-skin-safe"
-  ],
+  "safetyTags": ["sensitive-skin-safe", "recovery-safe", "comedone-safe", "oily-safe"],
   "description": "The antioxidant counterpart to La Glace's barrier mist: kombucha (black-tea ferment) plus a Pollustop-style anti-pollution complex, charcoal, licorice, rose and green-tea extracts, copper tripeptide, onsen water, ceramide NP and polyglutamic acid to shield tired, city-stressed skin from PM2.5, smoke and UV while replenishing moisture. Use as a refreshing prep mist or press-in serum. Fragrance-, alcohol- and essential-oil-free.",
   "descriptionTH": "มิสต์คู่แฝดสูตรต้านอนุมูลอิสระของลากลาส ด้วยคอมบูฉะ (หมักชาดำ) และคอมเพล็กซ์กันมลภาวะ ชาร์โคล ชะเอมเทศ สารสกัดกุหลาบและชาเขียว คอปเปอร์ไตรเปปไทด์ น้ำแร่ออนเซ็น เซราไมด์ NP และโพลีกลูตามิกแอซิด ช่วยปกป้องผิวที่อ่อนล้าจาก PM2.5 ควัน และแสงแดด พร้อมเติมความชุ่มชื้น ใช้เป็นมิสต์เตรียมผิวหรือกดแบบเซรั่ม ปราศจากน้ำหอม แอลกอฮอล์ และน้ำมันหอมระเหย",
   "bestFor": "dull & tired skin, pollution-exposed, dehydrated, normal",
@@ -7679,7 +8864,11 @@ var PRODUCT_DB=[
   "makeupPrep": true,
   "sourceUrl": "https://www.watsons.co.th/en/la-glace-la-glace-first-serum-in-mist-kombucha-jelly-burst-aox-biome-shield-90ml./p/BP_327014",
   "ingredientResearchNote": "Added 2026-08-01 (La Glace expansion, Bow request). La Glace is a Thai brand (not on INCIDecoder); full INCI + product image taken from the official Watsons Thailand retailer page, read verbatim (INCI reconstructed with standard commas from the retailer's comma-less listing; no ingredient invented). Official-brand INCI/image recheck still welcome.",
-  "id": 288
+  "id": 288,
+  "functionTags": [
+   "barrier support",
+   "recovery safe"
+  ]
  },
  {
   "brand": "La Glace",
@@ -7709,7 +8898,15 @@ var PRODUCT_DB=[
   "makeupPrep": true,
   "sourceUrl": "https://incidecoder.com/products/la-glace-daily-brightening-pads-triple-vit-c-peptide-luminous-complex",
   "ingredientResearchNote": "Added 2026-08-01 (La Glace expansion, Bow request). INCI + image from INCIDecoder, read verbatim from the product page. Official-brand recheck welcome.",
-  "id": 289
+  "id": 289,
+  "functionTags": [
+   "glow support",
+   "elasticity support",
+   "calming",
+   "recovery safe",
+   "device recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "brand": "La Glace",
@@ -7725,9 +8922,7 @@ var PRODUCT_DB=[
    "beta-glucan",
    "hyaluronic acid"
   ],
-  "safetyTags": [
-   "sensitive-skin-safe"
-  ],
+  "safetyTags": ["sensitive-skin-safe", "recovery-safe", "comedone-safe", "oily-safe"],
   "description": "A microbiome-supporting barrier toner pad with five ceramides, Lactobacillus and Galactomyces ferments, beta-glucan, ectoin, cholesterol, an extensive peptide complex and a multi-molecular-weight hyaluronic blend to calm, hydrate and rebuild a stressed skin barrier. A gentle daily prep step; fragrance-, alcohol- and essential-oil-free.",
   "descriptionTH": "โทนเนอร์แพดเสริมเกราะผิวและสมดุลไมโครไบโอม ด้วยเซราไมด์ 5 ชนิด เฟอร์เมนต์แลคโตบาซิลลัสและกาแลกโตไมซีส เบต้ากลูแคน เอคโทอิน คอเลสเตอรอล คอมเพล็กซ์เปปไทด์จำนวนมาก และไฮยาลูรอนหลายขนาดโมเลกุล ช่วยปลอบประโลม เติมน้ำ และฟื้นเกราะผิวที่อ่อนแอ เป็นขั้นเตรียมผิวอ่อนโยนใช้ประจำวัน ปราศจากน้ำหอม แอลกอฮอล์ และน้ำมันหอมระเหย",
   "bestFor": "barrier-compromised, sensitive, dehydrated, redness-prone",
@@ -7742,7 +8937,14 @@ var PRODUCT_DB=[
   "makeupPrep": true,
   "sourceUrl": "https://incidecoder.com/products/la-glace-ultra-biome-skin-barrier-daily-pads-aqua-ceramide-complex",
   "ingredientResearchNote": "Added 2026-08-01 (La Glace expansion, Bow request). INCI + image from INCIDecoder, read verbatim from the product page. Official-brand recheck welcome.",
-  "id": 290
+  "id": 290,
+  "functionTags": [
+   "barrier support",
+   "elasticity support",
+   "calming",
+   "recovery safe",
+   "device recovery safe"
+  ]
  },
  {
   "brand": "Dr. Althea",
@@ -7757,9 +8959,7 @@ var PRODUCT_DB=[
    "niacinamide",
    "panthenol"
   ],
-  "safetyTags": [
-   "avoid-damaged-barrier"
-  ],
+  "safetyTags": ["avoid-damaged-barrier", "comedone-safe"],
   "description": "Dr. Althea's popular glow/tone-up cream pairing glutathione (2 ppm), niacinamide, licorice and Kakadu plum for brightening with a soft titanium-dioxide tone-up finish. Effective and well-loved, but note it is fragranced (contains Lilial and several fragrance allergens), so it is NOT fragrance-free and is best avoided on reactive or compromised skin.",
   "descriptionTH": "ครีมกระจ่างใส/โทนอัพยอดนิยมของ Dr. Althea ผสานกลูตาไธโอน (2 ppm) ไนอาซินาไมด์ ชะเอมเทศ และคาคาดูพลัม เพื่อความกระจ่างใส พร้อมไทเทเนียมไดออกไซด์ให้ผิวดูสว่างขึ้น มีประสิทธิภาพและเป็นที่นิยม แต่มีการแต่งกลิ่น (มี Lilial และสารก่อภูมิแพ้จากน้ำหอม) จึงไม่ปราศจากน้ำหอมและควรเลี่ยงบนผิวแพ้ง่าย",
   "bestFor": "dullness, uneven tone, normal skin (NOT for fragrance-sensitive skin)",
@@ -7774,7 +8974,10 @@ var PRODUCT_DB=[
   "makeupPrep": false,
   "sourceUrl": "https://incidecoder.com/products/dr-althea-niathione-cream",
   "ingredientResearchNote": "Added 2026-08-01 (Dr. Althea curated wave, Bow request). INCI + image from INCIDecoder, read verbatim. Fragrance/EO/alcohol status flagged honestly. Official-brand recheck welcome.",
-  "id": 291
+  "id": 291,
+  "functionTags": [
+   "glow support"
+  ]
  },
  {
   "brand": "Dr. Althea",
@@ -7789,9 +8992,7 @@ var PRODUCT_DB=[
    "ceramides",
    "hyaluronic acid"
   ],
-  "safetyTags": [
-   "sensitive-skin-safe"
-  ],
+  "safetyTags": ["sensitive-skin-safe", "recovery-safe", "comedone-safe", "oily-safe"],
   "description": "A light, soothing toner led by 85.56% Centella asiatica with green tea, houttuynia, licorice, allantoin, hyaluronic acid and a touch of ceramide NP + cholesterol to calm redness and support the barrier. Fragrance-, alcohol- and essential-oil-free — an ideal gentle first hydration step for sensitive, reactive skin.",
   "descriptionTH": "โทนเนอร์เนื้อบางปลอบประโลม นำด้วยเซนเทลลา 85.56% พร้อมชาเขียว พลูคาว ชะเอมเทศ อัลแลนทอยน์ ไฮยาลูรอน และเซราไมด์ NP + คอเลสเตอรอลเล็กน้อย ช่วยลดรอยแดงและเสริมเกราะผิว ปราศจากน้ำหอม แอลกอฮอล์ และน้ำมันหอมระเหย เหมาะเป็นขั้นเติมความชุ่มชื้นแรกสำหรับผิวบอบบาง",
   "bestFor": "sensitive, redness-prone, dehydrated, acne-prone",
@@ -7806,7 +9007,14 @@ var PRODUCT_DB=[
   "makeupPrep": true,
   "sourceUrl": "https://incidecoder.com/products/dr-althea-cica-skin-calming-toner",
   "ingredientResearchNote": "Added 2026-08-01 (Dr. Althea curated wave, Bow request). INCI + image from INCIDecoder, read verbatim. Fragrance/EO/alcohol status flagged honestly. Official-brand recheck welcome.",
-  "id": 292
+  "id": 292,
+  "functionTags": [
+   "redness support",
+   "calming",
+   "barrier support",
+   "recovery safe",
+   "device recovery safe"
+  ]
  },
  {
   "brand": "Dr. Althea",
@@ -7822,9 +9030,7 @@ var PRODUCT_DB=[
    "panthenol",
    "ceramides"
   ],
-  "safetyTags": [
-   "avoid-damaged-barrier"
-  ],
+  "safetyTags": ["avoid-damaged-barrier", "comedone-safe", "oily-safe"],
   "description": "A soothing, hydrating essence with centella, baobab, edelweiss callus, resurrection plant (Anastatica), multiple hyaluronic acids, panthenol, squalane and ceramide 3. Effective barrier hydration — but note it contains phototoxic bergamot fruit oil (plus limonene/linalool), so it is not fragrance-free and is best used at night with daytime SPF.",
   "descriptionTH": "เอสเซนส์ปลอบประโลมและเติมความชุ่มชื้น ด้วยเซนเทลลา เบาบับ เอเดลไวส์ ต้นคืนชีพ (Anastatica) ไฮยาลูรอนหลายชนิด แพนทีนอล สควาเลน และเซราไมด์ 3 เติมความชุ่มชื้นได้ดี แต่มีน้ำมันเบอร์กามอตที่ไวต่อแสง (พร้อมลิโมนีน/ลินาลูล) จึงไม่ปราศจากน้ำหอมและควรใช้กลางคืนพร้อมทากันแดดกลางวัน",
   "bestFor": "dehydrated, dull, normal (NOT for reactive skin; PM use)",
@@ -7839,7 +9045,12 @@ var PRODUCT_DB=[
   "makeupPrep": true,
   "sourceUrl": "https://incidecoder.com/products/dr-althea-skin-relief-essence",
   "ingredientResearchNote": "Added 2026-08-01 (Dr. Althea curated wave, Bow request). INCI + image from INCIDecoder, read verbatim. Fragrance/EO/alcohol status flagged honestly. Official-brand recheck welcome.",
-  "id": 293
+  "id": 293,
+  "functionTags": [
+   "barrier support",
+   "calming",
+   "redness support"
+  ]
  },
  {
   "brand": "Dr. Althea",
@@ -7853,7 +9064,8 @@ var PRODUCT_DB=[
    "niacinamide",
    "peptides",
    "hyaluronic acid",
-   "centella"
+   "centella",
+   "ceramides"
   ],
   "safetyTags": [
    "avoid-damaged-barrier"
@@ -7872,7 +9084,12 @@ var PRODUCT_DB=[
   "makeupPrep": false,
   "sourceUrl": "https://incidecoder.com/products/dr-althea-multi-action-infusion-serum",
   "ingredientResearchNote": "Added 2026-08-01 (Dr. Althea curated wave, Bow request). INCI + image from INCIDecoder, read verbatim. Fragrance/EO/alcohol status flagged honestly. Official-brand recheck welcome.",
-  "id": 294
+  "id": 294,
+  "functionTags": [
+   "elasticity support",
+   "glow support",
+   "hydration support"
+  ]
  },
  {
   "brand": "Dr. Althea",
@@ -7886,7 +9103,10 @@ var PRODUCT_DB=[
    "vitamin c",
    "niacinamide",
    "tranexamic acid",
-   "arbutin"
+   "arbutin",
+   "ceramides",
+   "centella",
+   "hyaluronic acid"
   ],
   "description": "A well-tolerated brightening serum built on sea-buckthorn and centella waters with niacinamide, tranexamic acid, stable 3-O-ethyl ascorbic acid + a touch of pure vitamin C, alpha-arbutin, CoQ10, bisabolol and ceramide NP to fade dullness and marks gently. Fragrance-, alcohol- and essential-oil-free — a soft everyday vitamin C for sensitive skin.",
   "descriptionTH": "เซรั่มกระจ่างใสที่อ่อนโยน ด้วยน้ำซีบัคธอร์นและเซนเทลลา ผสมไนอาซินาไมด์ ทรานเอกซามิกแอซิด เอทิลแอสคอร์บิกแอซิดที่เสถียร + วิตามินซีบริสุทธิ์เล็กน้อย แอลฟา-อาร์บูติน โคเอนไซม์คิวเทน บิซาโบลอล และเซราไมด์ NP ช่วยลดความหมองคล้ำและรอยดำอย่างนุ่มนวล ปราศจากน้ำหอม แอลกอฮอล์ และน้ำมันหอมระเหย เหมาะกับผิวบอบบาง",
@@ -7902,7 +9122,12 @@ var PRODUCT_DB=[
   "makeupPrep": false,
   "sourceUrl": "https://incidecoder.com/products/dr-althea-vitamin-c-boosting-serum-2",
   "ingredientResearchNote": "Added 2026-08-01 (Dr. Althea curated wave, Bow request). INCI + image from INCIDecoder, read verbatim. Fragrance/EO/alcohol status flagged honestly. Official-brand recheck welcome.",
-  "id": 295
+  "id": 295,
+  "functionTags": [
+   "glow support",
+   "calming"
+  ],
+  "safetyTags": ["comedone-safe", "oily-safe"]
  },
  {
   "brand": "Dr. Althea",
@@ -7931,7 +9156,10 @@ var PRODUCT_DB=[
   "makeupPrep": false,
   "sourceUrl": "https://incidecoder.com/products/dr-althea-green-relief-amino-gel-cleanser",
   "ingredientResearchNote": "Added 2026-08-01 (Dr. Althea curated wave, Bow request). INCI + image from INCIDecoder, read verbatim. Fragrance/EO/alcohol status flagged honestly. Official-brand recheck welcome.",
-  "id": 296
+  "id": 296,
+  "safetyTags": [
+   "comedone-safe"
+  ]
  },
  {
   "brand": "Dr. Althea",
@@ -7943,11 +9171,10 @@ var PRODUCT_DB=[
   "eoFree": false,
   "activeIngredients": [
    "niacinamide",
-   "centella"
+   "centella",
+   "hyaluronic acid"
   ],
-  "safetyTags": [
-   "avoid-damaged-barrier"
-  ],
+  "safetyTags": ["avoid-damaged-barrier", "comedone-safe", "oily-safe"],
   "daytimeOnly": true,
   "description": "A lightweight chemical SPF50+ PA++++ essence-type sunscreen with modern filters (Tinosorb S, Uvinul A Plus, Uvinul T150), niacinamide and centella. Two caveats for a sensitive-skin app: it is alcohol-based and contains bergamot + lavender essential oils — and bergamot oil is phototoxic, which is a notable choice in a sun product. Not fragrance-, alcohol- or EO-free; best for resilient skin.",
   "descriptionTH": "กันแดดเคมีเนื้อเอสเซนส์บางเบา SPF50+ PA++++ ด้วยฟิลเตอร์รุ่นใหม่ (Tinosorb S, Uvinul A Plus, Uvinul T150) ไนอาซินาไมด์ และเซนเทลลา ข้อควรระวังสำหรับแอปผิวบอบบาง: มีแอลกอฮอล์และน้ำมันเบอร์กามอต + ลาเวนเดอร์ ซึ่งน้ำมันเบอร์กามอตไวต่อแสง เป็นการเลือกที่น่าสังเกตในผลิตภัณฑ์กันแดด ไม่ปราศจากน้ำหอม แอลกอฮอล์ หรือน้ำมันหอมระเหย เหมาะกับผิวแข็งแรง",
@@ -7963,7 +9190,11 @@ var PRODUCT_DB=[
   "makeupPrep": false,
   "sourceUrl": "https://incidecoder.com/products/dr-althea-cica-relief-sun-essence-spf50-pa",
   "ingredientResearchNote": "Added 2026-08-01 (Dr. Althea curated wave, Bow request). INCI + image from INCIDecoder, read verbatim. Fragrance/EO/alcohol status flagged honestly. Official-brand recheck welcome.",
-  "id": 297
+  "id": 297,
+  "functionTags": [
+   "redness support",
+   "calming"
+  ]
  },
  {
   "brand": "Dr. Althea",
@@ -7978,9 +9209,7 @@ var PRODUCT_DB=[
    "panthenol",
    "zinc"
   ],
-  "safetyTags": [
-   "sensitive-skin-safe"
-  ],
+  "safetyTags": ["sensitive-skin-safe", "recovery-safe", "comedone-safe", "oily-safe"],
   "description": "A cooling, calming toner pad on a stretchy fit-any-area sheet, with erythritol for a cooling feel, 1% panthenol, centella (plus asiaticoside/madecassoside), green tea, zinc PCA and willow bark to soothe overheated, sensitive or blemish-prone skin and reinforce the barrier. Fragrance-, alcohol- and essential-oil-free.",
   "descriptionTH": "โทนเนอร์แพดสูตรเย็นปลอบประโลม บนแผ่นยืดหยุ่นแนบทุกส่วนของผิว ด้วยอิริทริทอลให้ความรู้สึกเย็น แพนทีนอล 1% เซนเทลลา (พร้อม asiaticoside/madecassoside) ชาเขียว ซิงค์ PCA และเปลือกวิลโลว์ ช่วยปลอบผิวที่ร้อน บอบบาง หรือเป็นสิวง่าย และเสริมเกราะผิว ปราศจากน้ำหอม แอลกอฮอล์ และน้ำมันหอมระเหย",
   "bestFor": "sensitive, redness-prone, overheated, acne-prone",
@@ -7995,7 +9224,14 @@ var PRODUCT_DB=[
   "makeupPrep": true,
   "sourceUrl": "https://incidecoder.com/products/dr-althea-stretchfit-calming-pad",
   "ingredientResearchNote": "Added 2026-08-01 (Dr. Althea curated wave, Bow request). INCI + image from INCIDecoder, read verbatim. Fragrance/EO/alcohol status flagged honestly. Official-brand recheck welcome.",
-  "id": 298
+  "id": 298,
+  "functionTags": [
+   "calming",
+   "redness support",
+   "pore care",
+   "recovery safe",
+   "device recovery safe"
+  ]
  },
  {
   "brand": "Dr. Althea",
@@ -8028,7 +9264,10 @@ var PRODUCT_DB=[
   "makeupPrep": false,
   "sourceUrl": "https://incidecoder.com/products/dr-althea-0-1-gentle-retinol-serum",
   "ingredientResearchNote": "Added 2026-08-01 (Dr. Althea wave 2, Bow request). INCI + image from INCIDecoder, read verbatim. Alcohol/fragrance/EO status flagged honestly per the include-all policy.",
-  "id": 299
+  "id": 299,
+  "functionTags": [
+   "calming"
+  ]
  },
  {
   "brand": "Dr. Althea",
@@ -8042,9 +9281,7 @@ var PRODUCT_DB=[
    "hyaluronic acid",
    "allantoin"
   ],
-  "safetyTags": [
-   "sensitive-skin-safe"
-  ],
+  "safetyTags": ["sensitive-skin-safe", "recovery-safe", "comedone-safe", "oily-safe"],
   "description": "A soothing, deeply hydrating toner led by resurrection plant (Anastatica hierochuntica) with prickly pear, purslane, chamomile, malt and a full multi-molecular-weight hyaluronic complex to replenish moisture and calm. Fragrance-, alcohol- and essential-oil-free — a gentle first hydration step for sensitive, dehydrated skin.",
   "descriptionTH": "โทนเนอร์ปลอบประโลมและเติมความชุ่มชื้นล้ำลึก นำด้วยต้นคืนชีพ (Anastatica) พร้อมกระบองเพชร เพอร์สเลน คาโมมายล์ มอลต์ และไฮยาลูรอนหลายขนาดโมเลกุลครบสูตร ช่วยเติมน้ำและปลอบผิว ปราศจากน้ำหอม แอลกอฮอล์ และน้ำมันหอมระเหย เหมาะเป็นขั้นเติมความชุ่มชื้นแรกสำหรับผิวบอบบางขาดน้ำ",
   "bestFor": "dehydrated, sensitive, dull, dry",
@@ -8059,7 +9296,14 @@ var PRODUCT_DB=[
   "makeupPrep": true,
   "sourceUrl": "https://incidecoder.com/products/dr-althea-anastatica-skin-conditioning-toner",
   "ingredientResearchNote": "Added 2026-08-01 (Dr. Althea wave 2, Bow request). INCI + image from INCIDecoder, read verbatim. Alcohol/fragrance/EO status flagged honestly per the include-all policy.",
-  "id": 300
+  "id": 300,
+  "functionTags": [
+   "calming",
+   "hydration support",
+   "redness support",
+   "recovery safe",
+   "device recovery safe"
+  ]
  },
  {
   "brand": "Dr. Althea",
@@ -8074,9 +9318,7 @@ var PRODUCT_DB=[
    "hyaluronic acid",
    "panthenol"
   ],
-  "safetyTags": [
-   "avoid-damaged-barrier"
-  ],
+  "safetyTags": ["avoid-damaged-barrier", "comedone-safe", "oily-safe"],
   "description": "A lightweight gel-cream with resurrection plant (Anastatica), hyaluronic acid, ceramide NP, green tea and calendula for fresh, non-greasy hydration and barrier support. Note: it contains lavender oil, so it is not fragrance-/EO-free — comfortable for most, but patch test if you are reactive.",
   "descriptionTH": "เจลครีมเนื้อบางเบา ด้วยต้นคืนชีพ (Anastatica) ไฮยาลูรอน เซราไมด์ NP ชาเขียว และดาวเรือง ให้ความชุ่มชื้นสดชื่นไม่เหนอะหนะและเสริมเกราะผิว ข้อควรทราบ: มีน้ำมันลาเวนเดอร์ จึงไม่ปราศจากน้ำหอม/น้ำมันหอมระเหย เหมาะกับคนส่วนใหญ่ แต่ควรทดสอบหากผิวแพ้ง่าย",
   "bestFor": "dehydrated, dry, normal (NOT for fragrance-sensitive skin)",
@@ -8091,7 +9333,12 @@ var PRODUCT_DB=[
   "makeupPrep": false,
   "sourceUrl": "https://incidecoder.com/products/dr-althea-anastatica-gel-cream",
   "ingredientResearchNote": "Added 2026-08-01 (Dr. Althea wave 2, Bow request). INCI + image from INCIDecoder, read verbatim. Alcohol/fragrance/EO status flagged honestly per the include-all policy.",
-  "id": 301
+  "id": 301,
+  "functionTags": [
+   "barrier support",
+   "hydration support",
+   "calming"
+  ]
  },
  {
   "brand": "Dr. Althea",
@@ -8105,7 +9352,9 @@ var PRODUCT_DB=[
    "ceramides",
    "centella",
    "squalane",
-   "panthenol"
+   "panthenol",
+   "peptides",
+   "hyaluronic acid"
   ],
   "safetyTags": [
    "avoid-damaged-barrier"
@@ -8124,7 +9373,12 @@ var PRODUCT_DB=[
   "makeupPrep": false,
   "sourceUrl": "https://incidecoder.com/products/dr-althea-azulene-147ha-intensive-soothing-cream-2",
   "ingredientResearchNote": "Added 2026-08-01 (Dr. Althea wave 2, Bow request). INCI + image from INCIDecoder, read verbatim. Alcohol/fragrance/EO status flagged honestly per the include-all policy.",
-  "id": 302
+  "id": 302,
+  "functionTags": [
+   "calming",
+   "redness support",
+   "barrier support"
+  ]
  },
  {
   "brand": "Dr. Althea",
@@ -8140,9 +9394,7 @@ var PRODUCT_DB=[
    "hyaluronic acid",
    "panthenol"
   ],
-  "safetyTags": [
-   "avoid-damaged-barrier"
-  ],
+  "safetyTags": ["avoid-damaged-barrier", "comedone-safe", "oily-safe"],
   "description": "A glow-boosting ferment essence with niacinamide, glutathione, Kakadu plum, a Lactococcus/Lactobacillus/Bifida ferment complex and multi-weight hyaluronic acid to brighten and hydrate. Note: it contains grapefruit peel oil (mildly phototoxic), so it is not fragrance-free and is best used at night with daytime SPF.",
   "descriptionTH": "เอสเซนส์เฟอร์เมนต์เพิ่มความกระจ่างใส ด้วยไนอาซินาไมด์ กลูตาไธโอน คาคาดูพลัม คอมเพล็กซ์เฟอร์เมนต์ (Lactococcus/Lactobacillus/Bifida) และไฮยาลูรอนหลายขนาด ช่วยให้ผิวกระจ่างและชุ่มชื้น ข้อควรทราบ: มีน้ำมันเปลือกเกรปฟรุต (ไวต่อแสงเล็กน้อย) จึงไม่ปราศจากน้ำหอมและควรใช้กลางคืนพร้อมทากันแดดกลางวัน",
   "bestFor": "dullness, uneven tone, dehydrated (NOT for fragrance-sensitive skin)",
@@ -8157,7 +9409,12 @@ var PRODUCT_DB=[
   "makeupPrep": true,
   "sourceUrl": "https://incidecoder.com/products/dr-althea-natural-radiance-essence",
   "ingredientResearchNote": "Added 2026-08-01 (Dr. Althea wave 2, Bow request). INCI + image from INCIDecoder, read verbatim. Alcohol/fragrance/EO status flagged honestly per the include-all policy.",
-  "id": 303
+  "id": 303,
+  "functionTags": [
+   "glow support",
+   "overnight repair",
+   "hydration support"
+  ]
  },
  {
   "brand": "Dr. Althea",
@@ -8171,7 +9428,8 @@ var PRODUCT_DB=[
    "peptides",
    "adenosine",
    "centella",
-   "ceramides"
+   "ceramides",
+   "hyaluronic acid"
   ],
   "safetyTags": [
    "avoid-damaged-barrier"
@@ -8190,7 +9448,12 @@ var PRODUCT_DB=[
   "makeupPrep": false,
   "sourceUrl": "https://incidecoder.com/products/dr-althea-eyeconic-eye-serum",
   "ingredientResearchNote": "Added 2026-08-01 (Dr. Althea wave 2, Bow request). INCI + image from INCIDecoder, read verbatim. Alcohol/fragrance/EO status flagged honestly per the include-all policy.",
-  "id": 304
+  "id": 304,
+  "functionTags": [
+   "elasticity support",
+   "barrier support",
+   "calming"
+  ]
  },
  {
   "brand": "Dr. Althea",
@@ -8218,7 +9481,10 @@ var PRODUCT_DB=[
   "makeupPrep": false,
   "sourceUrl": "https://incidecoder.com/products/dr-althea-ultra-gentle-cleansing-water",
   "ingredientResearchNote": "Added 2026-08-01 (Dr. Althea wave 2, Bow request). INCI + image from INCIDecoder, read verbatim. Alcohol/fragrance/EO status flagged honestly per the include-all policy.",
-  "id": 305
+  "id": 305,
+  "safetyTags": [
+   "comedone-safe"
+  ]
  },
  {
   "brand": "Dr. Althea",
@@ -8249,7 +9515,14 @@ var PRODUCT_DB=[
   "makeupPrep": true,
   "sourceUrl": "https://incidecoder.com/products/dr-althea-aqua-glowing-sunscreen",
   "ingredientResearchNote": "Added 2026-08-01 (Dr. Althea wave 2, Bow request). INCI + image from INCIDecoder, read verbatim. Alcohol/fragrance/EO status flagged honestly per the include-all policy.",
-  "id": 306
+  "id": 306,
+  "functionTags": [
+   "hydration support",
+   "barrier support",
+   "elasticity support",
+   "recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "brand": "Dr. Althea",
@@ -8264,7 +9537,8 @@ var PRODUCT_DB=[
    "niacinamide",
    "panthenol",
    "hyaluronic acid",
-   "tea tree"
+   "tea tree",
+   "ceramides"
   ],
   "description": "The serum step of Dr. Althea's cult 345 Relief line — a lightweight, tea-tree-water and Cica serum that calms redness and reinforces the barrier with niacinamide, panthenol and a full ceramide/cholesterol set. Fragrance-free and made for reactive, blemish-prone skin.",
   "descriptionTH": "เซรั่มจากไลน์ 345 Relief ยอดฮิตของ Dr. Althea — เนื้อบางเบา ผสมน้ำ Tea Tree และ Cica ช่วยลดรอยแดงและเสริมเกราะผิวด้วย niacinamide, panthenol และเซราไมด์/คอเลสเตอรอลครบชุด ปราศจากน้ำหอม เหมาะกับผิวแพ้ง่ายและเป็นสิว",
@@ -8280,7 +9554,14 @@ var PRODUCT_DB=[
   "makeupPrep": true,
   "sourceUrl": "https://doctoraltheaglobal.com/products/345-relief-serum",
   "ingredientResearchNote": "INCI: INCIDecoder (dr-althea-345-relief-serum, meta-description). Image: official Dr. Althea CDN. Wave 3 2026-08-02; include-all-flagged.",
-  "id": 307
+  "id": 307,
+  "functionTags": [
+   "calming",
+   "redness support",
+   "recovery safe",
+   "device recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "brand": "Dr. Althea",
@@ -8309,7 +9590,12 @@ var PRODUCT_DB=[
   "makeupPrep": true,
   "sourceUrl": "https://doctoraltheaglobal.com/products/15-niacinamide-purity-serum",
   "ingredientResearchNote": "INCI: INCIDecoder (dr-althea-pro-lab-15-niacinamide-purity-serum, meta-description). Flagged EO/fragrance (rosemary+tea tree oils, limonene, linalool). Wave 3 2026-08-02; include-all-flagged.",
-  "id": 308
+  "id": 308,
+  "functionTags": [
+   "pore care",
+   "glow support"
+  ],
+  "safetyTags": ["comedone-safe", "oily-safe"]
  },
  {
   "brand": "Dr. Althea",
@@ -8342,7 +9628,13 @@ var PRODUCT_DB=[
   "makeupPrep": false,
   "sourceUrl": "https://doctoraltheaglobal.com/products/retinol-0-15-cream",
   "ingredientResearchNote": "INCI: Skinsort (dr-althea/pure-retinol-0-15-cream). Retinol 1500ppm -> retinoidIntensity medium. Image: official Dr. Althea CDN. Wave 3 2026-08-02; include-all-flagged.",
-  "id": 309
+  "id": 309,
+  "functionTags": [
+   "barrier support",
+   "overnight repair",
+   "elasticity support"
+  ],
+  "safetyTags": ["comedone-safe", "oily-safe"]
  },
  {
   "brand": "Dr. Althea",
@@ -8355,7 +9647,8 @@ var PRODUCT_DB=[
   "activeIngredients": [
    "peptides",
    "collagen",
-   "coenzyme q10"
+   "coenzyme q10",
+   "hyaluronic acid"
   ],
   "description": "A rich firming/anti-aging cream loaded with hydrolyzed collagen, coenzyme Q10, edelweiss and shea for bounce and elasticity. It contains bergamot fruit oil (a phototoxic citrus essential oil), so it's flagged not fragrance-free — best used at night and always followed by daytime SPF.",
   "descriptionTH": "ครีมบำรุงเนื้อเข้มข้นเพื่อความกระชับและลดเลือนริ้วรอย อัดแน่นด้วยคอลลาเจนไฮโดรไลซ์ โคเอนไซม์คิวเทน เอเดลไวส์ และเชียบัตเตอร์ เพิ่มความยืดหยุ่น มีน้ำมันเบอร์กามอต (น้ำมันหอมระเหยตระกูลส้มที่ไวแสง) จึงไม่ปราศจากน้ำหอม ควรใช้กลางคืนและทา SPF ตอนกลางวันเสมอ",
@@ -8371,7 +9664,11 @@ var PRODUCT_DB=[
   "makeupPrep": false,
   "sourceUrl": "https://doctoraltheaglobal.com/products/rapid-firm-sculpting-cream",
   "ingredientResearchNote": "INCI: WebSearch (whatsinmyjar/skinsort). Flagged EO/fragrance (bergamot fruit oil, phototoxic). Image: official Dr. Althea CDN. Wave 3 2026-08-02; include-all-flagged.",
-  "id": 310
+  "id": 310,
+  "functionTags": [
+   "elasticity support",
+   "overnight repair"
+  ]
  },
  {
   "brand": "Dr. Althea",
@@ -8402,7 +9699,13 @@ var PRODUCT_DB=[
   "makeupPrep": false,
   "sourceUrl": "https://doctoraltheaglobal.com/products/15-calamine-spot-powder",
   "ingredientResearchNote": "INCI: INCIDecoder (dr-althea-15-calamine-spot-powder). Flagged AF=No (Alcohol) + exfoliant acids. Category 'treatment' (spot-use). Image: official Dr. Althea CDN. Wave 3 2026-08-02; include-all-flagged.",
-  "id": 311
+  "id": 311,
+  "functionTags": [
+   "overnight repair"
+  ],
+  "safetyTags": [
+   "comedone-safe"
+  ]
  },
  {
   "brand": "Dr. Althea",
@@ -8432,7 +9735,14 @@ var PRODUCT_DB=[
   "makeupPrep": true,
   "sourceUrl": "https://doctoraltheaglobal.com/products/green-tea-fresh-sunscreen",
   "ingredientResearchNote": "INCI: INCIDecoder (dr-althea-green-tea-fresh-sunscreen). daytimeOnly. Image: official Dr. Althea CDN. Wave 3 2026-08-02; include-all-flagged.",
-  "id": 312
+  "id": 312,
+  "functionTags": [
+   "redness support",
+   "calming",
+   "recovery safe",
+   "device recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "brand": "Dr. Althea",
@@ -8474,7 +9784,8 @@ var PRODUCT_DB=[
    "niacinamide",
    "tranexamic acid",
    "ceramides",
-   "licorice"
+   "licorice",
+   "hyaluronic acid"
   ],
   "description": "A gentle brightening moisturizer built around a niacinamide + tranexamic acid + licorice trio that targets dark spots, post-acne marks and uneven tone without acids or retinoids — so it layers easily even on sensitive skin. Fragrance-, alcohol- and essential-oil-free, with hyaluronic acid and ceramide for hydration.",
   "descriptionTH": "ครีมบำรุงเพื่อความกระจ่างใสแบบอ่อนโยน ด้วยสูตร niacinamide + tranexamic acid + ชะเอมเทศ ช่วยลดจุดด่างดำ รอยสิว และผิวสีไม่สม่ำเสมอ โดยไม่มีกรดหรือเรตินอยด์ จึงใช้ได้แม้ผิวแพ้ง่าย ปราศจากน้ำหอม แอลกอฮอล์ และน้ำมันหอมระเหย เติมความชุ่มชื้นด้วยไฮยาลูรอนิกและเซราไมด์",
@@ -8490,7 +9801,13 @@ var PRODUCT_DB=[
   "makeupPrep": true,
   "sourceUrl": "https://doctoraltheaglobal.com/products/melaclear-cream",
   "ingredientResearchNote": "INCI: official Dr. Althea listing (no INCIDecoder page; cross-checked Skinsort). Image: official Dr. Althea CDN. Wave 3 2026-08-02; include-all-flagged.",
-  "id": 314
+  "id": 314,
+  "functionTags": [
+   "glow support",
+   "barrier support",
+   "recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"]
  },
  {
   "brand": "Dr. Althea",
@@ -8506,7 +9823,8 @@ var PRODUCT_DB=[
    "peptides",
    "ceramides",
    "centella",
-   "ectoin"
+   "ectoin",
+   "hyaluronic acid"
   ],
   "description": "A barrier-recovery cream dosed with salmon PDRN (2,000ppm), soothing ectoin and 5% panthenol, plus EGF-type peptides, ceramide and Centella — aimed at tired, irritated, dehydrated skin that needs calming and repair. Fragrance-, alcohol- and essential-oil-free.",
   "descriptionTH": "ครีมฟื้นเกราะผิว ผสม salmon PDRN 2,000ppm, ectoin ปลอบผิว และ panthenol 5% พร้อมเปปไทด์กลุ่ม EGF, เซราไมด์ และ Centella เหมาะกับผิวอ่อนล้า ระคายเคือง และขาดน้ำที่ต้องการการปลอบและซ่อมแซม ปราศจากน้ำหอม แอลกอฮอล์ และน้ำมันหอมระเหย",
@@ -8522,7 +9840,17 @@ var PRODUCT_DB=[
   "makeupPrep": false,
   "sourceUrl": "https://doctoraltheaglobal.com/products/pdrn-reju-2000-cream",
   "ingredientResearchNote": "INCI: Skinsort (dr-althea/pdrn-reju-2000-cream). C14-22 Alcohols are fatty alcohols (AF=Yes). Image: official Dr. Althea CDN. Wave 3 2026-08-02; include-all-flagged.",
-  "id": 315
+  "id": 315,
+  "functionTags": [
+   "redness support",
+   "elasticity support",
+   "barrier support",
+   "recovery safe",
+   "device recovery safe"
+  ],
+  "safetyTags": [
+   "recovery-safe"
+  ]
  },
  {
   "brand": "Dr. Althea",
@@ -8580,7 +9908,10 @@ var PRODUCT_DB=[
   "makeupPrep": false,
   "sourceUrl": "https://doctoraltheaglobal.com/products/pore-refresh-grinding-cleansing-balm",
   "ingredientResearchNote": "INCI: INCIDecoder (dr-althea-pore-refresh-grinding-cleansing-balm). Image: official Dr. Althea CDN. Wave 3 2026-08-02; include-all-flagged.",
-  "id": 317
+  "id": 317,
+  "functionTags": [
+   "pore care"
+  ]
  },
  {
   "brand": "Dr. Althea",
@@ -8592,7 +9923,8 @@ var PRODUCT_DB=[
   "eoFree": false,
   "activeIngredients": [
    "ceramides",
-   "bisabolol"
+   "bisabolol",
+   "hyaluronic acid"
   ],
   "description": "A low-pH amino-acid bubble cleanser: coconut- and amino-acid-derived surfactants plus a full amino-acid complex, ceramide and bisabolol lift away impurities while respecting the barrier. It contains a small amount of orange peel oil, so it is flagged not fragrance-free.",
   "descriptionTH": "เจลล้างหน้าสูตรกรดอ่อน amino acid สารทำความสะอาดจากมะพร้าวและกรดอะมิโน พร้อมคอมเพล็กซ์กรดอะมิโนครบ เซราไมด์ และ bisabolol ทำความสะอาดโดยไม่ทำร้ายเกราะผิว มีน้ำมันเปลือกส้มเล็กน้อย จึงไม่ปราศจากน้ำหอม",
@@ -8608,7 +9940,10 @@ var PRODUCT_DB=[
   "makeupPrep": false,
   "sourceUrl": "https://doctoraltheaglobal.com/products/amino-acid-gentle-bubble-cleanser",
   "ingredientResearchNote": "INCI: INCIDecoder (dr-althea-amino-acid-gentle-bubble-cleanser). Flagged EO/fragrance (orange peel oil). Image: official Dr. Althea CDN. Wave 3 2026-08-02; include-all-flagged.",
-  "id": 318
+  "id": 318,
+  "safetyTags": [
+   "comedone-safe"
+  ]
  },
  {
   "brand": "Dr. Althea",
@@ -8636,7 +9971,12 @@ var PRODUCT_DB=[
   "makeupPrep": false,
   "sourceUrl": "https://doctoraltheaglobal.com/products/jelly-seal-repair-mask",
   "ingredientResearchNote": "INCI: INCIDecoder (listed as 'Jelly Seal Repair Mask'). Image: official Dr. Althea CDN. Wave 3 2026-08-02; include-all-flagged.",
-  "id": 319
+  "id": 319,
+  "functionTags": [
+   "hydration support",
+   "recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe"]
  },
  {
   "brand": "Dr. Althea",
@@ -8664,7 +10004,13 @@ var PRODUCT_DB=[
   "makeupPrep": false,
   "sourceUrl": "https://doctoraltheaglobal.com/products/vita-glow-mask-pack-of-4",
   "ingredientResearchNote": "INCI: official Dr. Althea listing (23-ingredient authoritative list). Image: official Dr. Althea CDN. Wave 3 2026-08-02; include-all-flagged.",
-  "id": 320
+  "id": 320,
+  "functionTags": [
+   "glow support"
+  ],
+  "safetyTags": [
+   "comedone-safe"
+  ]
  },
  {
   "brand": "Dr. Althea",
@@ -8692,7 +10038,14 @@ var PRODUCT_DB=[
   "makeupPrep": false,
   "sourceUrl": "https://doctoraltheaglobal.com/products/cushion-veil-calming-mask",
   "ingredientResearchNote": "INCI: INCIDecoder (dr-althea-cushion-veil-calming-mask). Image: official Dr. Althea CDN. Wave 3 2026-08-02; include-all-flagged.",
-  "id": 321
+  "id": 321,
+  "functionTags": [
+   "calming",
+   "redness support",
+   "recovery safe",
+   "device recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe"]
  },
  {
   "brand": "Dr. Althea",
@@ -8707,7 +10060,8 @@ var PRODUCT_DB=[
    "niacinamide",
    "ceramides",
    "panthenol",
-   "tea tree"
+   "tea tree",
+   "hyaluronic acid"
   ],
   "description": "The sheet-mask version of the 345 Relief system — a creamy, tea-tree-water and Cica essence with niacinamide, ceramide and cholesterol that calms redness and reinforces the barrier in one sitting. Fragrance-, alcohol- and essential-oil-free.",
   "descriptionTH": "แผ่นมาสก์เวอร์ชันของระบบ 345 Relief เอสเซนส์เนื้อครีม น้ำ Tea Tree และ Cica ผสม niacinamide เซราไมด์ และคอเลสเตอรอล ช่วยลดรอยแดงและเสริมเกราะผิวในครั้งเดียว ปราศจากน้ำหอม แอลกอฮอล์ และน้ำมันหอมระเหย",
@@ -8723,7 +10077,15 @@ var PRODUCT_DB=[
   "makeupPrep": false,
   "sourceUrl": "https://doctoraltheaglobal.com/products/345-relief-cream-mask-4pcs",
   "ingredientResearchNote": "INCI: INCIDecoder (listed as '345 Cream Sheet Mask'). Image: official Dr. Althea CDN. Wave 3 2026-08-02; include-all-flagged.",
-  "id": 322
+  "id": 322,
+  "functionTags": [
+   "barrier support",
+   "calming",
+   "redness support",
+   "recovery safe",
+   "device recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe"]
  },
  {
   "brand": "Dr. Althea",
@@ -8751,7 +10113,14 @@ var PRODUCT_DB=[
   "makeupPrep": false,
   "sourceUrl": "https://doctoraltheaglobal.com/products/dr-althea-aqua-blue-hydration-mask",
   "ingredientResearchNote": "INCI: Skinsort (dr-althea/aqua-blue-hydration-mask). Image: official Dr. Althea CDN. Wave 3 2026-08-02; include-all-flagged.",
-  "id": 323
+  "id": 323,
+  "functionTags": [
+   "calming",
+   "glow support",
+   "recovery safe",
+   "device recovery safe"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe"]
  },
  {
   "brand": "Medicube",
@@ -8765,7 +10134,9 @@ var PRODUCT_DB=[
    "pdrn",
    "peptides",
    "niacinamide",
-   "pha"
+   "pha",
+   "centella",
+   "hyaluronic acid"
   ],
   "description": "A watery peptide toner from Medicube's viral Pink PDRN line — salmon PDRN (Sodium DNA), a copper-tripeptide + Matrixyl peptide stack and a touch of PHA/niacinamide to hydrate, plump and gently refine. Fragrance- and alcohol-free, so it layers well even on sensitive skin.",
   "descriptionTH": "โทนเนอร์เนื้อน้ำผสมเปปไทด์จากไลน์ Pink PDRN ยอดฮิตของ Medicube — PDRN จากแซลมอน (Sodium DNA) เปปไทด์คอปเปอร์ + Matrixyl และ PHA/niacinamide เล็กน้อย เติมน้ำ เพิ่มความอิ่มฟู และปรับผิวอย่างอ่อนโยน ปราศจากน้ำหอมและแอลกอฮอล์ ใช้ได้แม้ผิวแพ้ง่าย",
@@ -8781,7 +10152,12 @@ var PRODUCT_DB=[
   "makeupPrep": false,
   "sourceUrl": "https://medicube.us/products/pdrn-pink-peptide-toner-1",
   "ingredientResearchNote": "INCI: Skinsort (medicube pdrn-pink-peptide-toner). Image: official Medicube CDN. Medicube wave 2026-08-02; include-all-flagged.",
-  "id": 324
+  "id": 324,
+  "functionTags": [
+   "elasticity support",
+   "calming"
+  ],
+  "safetyTags": ["comedone-safe", "oily-safe"]
  },
  {
   "brand": "Medicube",
@@ -8795,7 +10171,9 @@ var PRODUCT_DB=[
    "pdrn",
    "ceramides",
    "peptides",
-   "niacinamide"
+   "niacinamide",
+   "centella",
+   "hyaluronic acid"
   ],
   "description": "The cream in the Pink PDRN line — a barrier-focused moisturizer with a full five-ceramide + cholesterol/phytosphingosine complex, PDRN and peptides to plump, firm and reinforce the skin barrier. Contains a small amount of fragrance (Parfum), so it's flagged not fragrance-free.",
   "descriptionTH": "ครีมในไลน์ Pink PDRN — มอยส์เจอไรเซอร์เน้นเกราะผิว ผสมเซราไมด์ครบ 5 ชนิด + คอเลสเตอรอล/ไฟโตสฟิงโกซีน พร้อม PDRN และเปปไทด์ ช่วยเพิ่มความอิ่มฟู กระชับ และเสริมเกราะผิว มีน้ำหอม (Parfum) เล็กน้อย จึงไม่ปราศจากน้ำหอม",
@@ -8811,7 +10189,11 @@ var PRODUCT_DB=[
   "makeupPrep": false,
   "sourceUrl": "https://medicube.us/products/pdrn-pink-peptide-cream",
   "ingredientResearchNote": "INCI: Skinsort (medicube pdrn-pink-peptide-cream). Flagged fragrance (Parfum). Image: official Medicube CDN. Medicube wave 2026-08-02; include-all-flagged.",
-  "id": 325
+  "id": 325,
+  "functionTags": [
+   "elasticity support",
+   "barrier support"
+  ]
  },
  {
   "brand": "Medicube",
@@ -8825,7 +10207,9 @@ var PRODUCT_DB=[
    "pdrn",
    "ceramides",
    "peptides",
-   "glutathione"
+   "glutathione",
+   "niacinamide",
+   "hyaluronic acid"
   ],
   "description": "A pink capsule cream blending salmon PDRN with brightening glutathione, antioxidant thioctic (alpha-lipoic) acid, ceramide and peptides for plump, glowing, even-toned skin. Fragrance- and alcohol-free.",
   "descriptionTH": "ครีมแคปซูลสีชมพู ผสม PDRN จากแซลมอน กับกลูตาไธโอนเพื่อความกระจ่างใส กรดไทออกติก (อัลฟาไลโปอิก) ต้านอนุมูลอิสระ เซราไมด์ และเปปไทด์ เพื่อผิวอิ่มฟู กระจ่างใส สีผิวสม่ำเสมอ ปราศจากน้ำหอมและแอลกอฮอล์",
@@ -8841,7 +10225,16 @@ var PRODUCT_DB=[
   "makeupPrep": false,
   "sourceUrl": "https://medicube.us/products/pdrn-pink-collagen-capsule-cream",
   "ingredientResearchNote": "INCI: INCIDecoder (medicube pdrn-pink-collagen-capsule-cream). Image: official Medicube CDN. Medicube wave 2026-08-02; include-all-flagged.",
-  "id": 326
+  "id": 326,
+  "functionTags": [
+   "elasticity support",
+   "glow support",
+   "barrier support",
+   "recovery safe"
+  ],
+  "safetyTags": [
+   "recovery-safe"
+  ]
  },
  {
   "brand": "Medicube",
@@ -8854,7 +10247,8 @@ var PRODUCT_DB=[
   "activeIngredients": [
    "niacinamide",
    "pdrn",
-   "collagen"
+   "collagen",
+   "hyaluronic acid"
   ],
   "description": "Medicube's viral bouncy jelly cream — freeze-dried multi-form collagen with niacinamide, elastin and antioxidant botanicals for a 24-hour hydrated, lifted, glass-glow finish. Light and gel-like; contains fragrance so it's flagged not fragrance-free.",
   "descriptionTH": "เจลลี่ครีมเนื้อเด้งสุดไวรัลของ Medicube — คอลลาเจนหลายรูปแบบแบบฟรีซดราย ผสม niacinamide, อีลาสติน และสารสกัดต้านอนุมูลอิสระ ให้ผิวชุ่มชื้น กระชับ ฉ่ำวาวแบบ glass skin นาน 24 ชม. เนื้อเจลบางเบา มีน้ำหอม จึงไม่ปราศจากน้ำหอม",
@@ -8870,7 +10264,14 @@ var PRODUCT_DB=[
   "makeupPrep": false,
   "sourceUrl": "https://medicube.us/products/collagen-niacinamide-jelly-cream",
   "ingredientResearchNote": "INCI: INCIDecoder (medicube collagen-niacinamide-jelly-cream). Flagged fragrance. Category gel cream (jelly texture). Image: official Medicube CDN. Medicube wave 2026-08-02; include-all-flagged.",
-  "id": 327
+  "id": 327,
+  "functionTags": [
+   "elasticity support",
+   "glow support"
+  ],
+  "safetyTags": [
+   "comedone-safe"
+  ]
  },
  {
   "brand": "Medicube",
@@ -8899,7 +10300,13 @@ var PRODUCT_DB=[
   "makeupPrep": false,
   "sourceUrl": "https://medicube.us/products/deep-erasing-cream",
   "ingredientResearchNote": "INCI: INCIDecoder (= Deep Erasing Cream). Flagged AF=No (Alcohol) + fragrance allergens. Image: official Medicube CDN. Medicube wave 2026-08-02; include-all-flagged.",
-  "id": 328
+  "id": 328,
+  "functionTags": [
+   "elasticity support"
+  ],
+  "safetyTags": [
+   "comedone-safe"
+  ]
  },
  {
   "brand": "Medicube",
@@ -8913,7 +10320,9 @@ var PRODUCT_DB=[
    "aha",
    "bha",
    "niacinamide",
-   "pha"
+   "pha",
+   "centella",
+   "hyaluronic acid"
   ],
   "description": "A potent 'one-day' pore-refining serum built on a ~15% multi-acid blend — PHA (gluconolactone), BHA (salicylic acid) and AHAs (glycolic/lactic/citric) — buffered with niacinamide, hyaluronic acid and Centella. Genuinely exfoliating: use occasionally, keep it away from other acids/retinoids, and wear SPF.",
   "descriptionTH": "เซรั่มกระชับรูขุมขนสูตรเข้มข้น ด้วยกรดผสม ~15% — PHA (gluconolactone), BHA (salicylic acid) และ AHA (glycolic/lactic/citric) เสริม niacinamide, ไฮยาลูรอนิก และ Centella ผลัดผิวจริง ใช้เป็นครั้งคราว เลี่ยงใช้ร่วมกรด/เรตินอยด์อื่น และทา SPF",
@@ -8929,7 +10338,11 @@ var PRODUCT_DB=[
   "makeupPrep": false,
   "sourceUrl": "https://medicube.us/products/zero-pore-one-day-serum",
   "ingredientResearchNote": "INCI: INCIDecoder (medicube zero-pore-one-day-serum). Strong multi-acid (~15%) exfoliant. Image: official Medicube CDN. Medicube wave 2026-08-02; include-all-flagged.",
-  "id": 329
+  "id": 329,
+  "functionTags": [
+   "pore care"
+  ],
+  "safetyTags": ["comedone-safe", "oily-safe"]
  },
  {
   "brand": "Medicube",
@@ -8943,7 +10356,9 @@ var PRODUCT_DB=[
    "bha",
    "niacinamide",
    "panthenol",
-   "beta-glucan"
+   "beta-glucan",
+   "peptides",
+   "hyaluronic acid"
   ],
   "description": "A pore-care moisturizer that pairs a low level of BHA (salicylic acid) with panthenol, niacinamide and beta-glucan to smooth texture and calm without over-drying. Contains fragrance, so flagged not fragrance-free.",
   "descriptionTH": "ครีมบำรุงดูแลรูขุมขน ผสม BHA (salicylic acid) ปริมาณน้อยกับ panthenol, niacinamide และเบต้ากลูแคน ปรับผิวเรียบเนียนและปลอบผิวโดยไม่ทำให้แห้งเกินไป มีน้ำหอม จึงไม่ปราศจากน้ำหอม",
@@ -8959,7 +10374,12 @@ var PRODUCT_DB=[
   "makeupPrep": false,
   "sourceUrl": "https://medicube.us/products/zero-pore-one-day-cream",
   "ingredientResearchNote": "INCI: INCIDecoder (medicube zero-pore-one-day-cream). Flagged fragrance; low BHA. Image: official Medicube CDN. Medicube wave 2026-08-02; include-all-flagged.",
-  "id": 330
+  "id": 330,
+  "functionTags": [
+   "pore care",
+   "calming",
+   "hydration support"
+  ]
  },
  {
   "brand": "Medicube",
@@ -8973,7 +10393,8 @@ var PRODUCT_DB=[
    "bha",
    "niacinamide",
    "centella",
-   "turmeric"
+   "turmeric",
+   "hyaluronic acid"
   ],
   "description": "A blackhead-focused cleansing oil on a blend of light plant oils, with LHA (capryloyl salicylic acid), niacinamide, turmeric and Centella to melt sebum plugs and makeup while calming. Contains fragrance, so flagged not fragrance-free.",
   "descriptionTH": "ออยล์ล้างหน้าเน้นสิวเสี้ยน เบสน้ำมันพืชบางเบา ผสม LHA (capryloyl salicylic acid), niacinamide, ขมิ้น และ Centella ช่วยละลายสิวอุดตันและเมคอัพพร้อมปลอบผิว มีน้ำหอม จึงไม่ปราศจากน้ำหอม",
@@ -8989,7 +10410,10 @@ var PRODUCT_DB=[
   "makeupPrep": false,
   "sourceUrl": "https://medicube.us/products/zero-pore-blackhead-deep-cleansing-oil",
   "ingredientResearchNote": "INCI: INCIDecoder (medicube zero-pore-blackhead-deep-cleansing-oil). Flagged fragrance. Image: official Medicube CDN. Medicube wave 2026-08-02; include-all-flagged.",
-  "id": 331
+  "id": 331,
+  "functionTags": [
+   "pore care"
+  ]
  },
  {
   "brand": "Medicube",
@@ -9003,7 +10427,9 @@ var PRODUCT_DB=[
    "vitamin c",
    "aha",
    "niacinamide",
-   "pha"
+   "pha",
+   "peptides",
+   "hyaluronic acid"
   ],
   "description": "Brightening toner pads soaked in a sea-buckthorn-water essence with a stable vitamin C derivative (3-O-ethyl ascorbic acid), PHA/lactic acid and niacinamide to wipe away dullness and even tone. Contains palmarosa/citronella/litsea essential oils and fragrance allergens (geraniol, citronellol, linalool), so flagged not fragrance-free.",
   "descriptionTH": "แผ่นโทนเนอร์เพื่อความกระจ่างใส ชุ่มด้วยเอสเซนส์น้ำซีบัคธอร์น อนุพันธ์วิตามินซี (3-O-ethyl ascorbic acid), PHA/lactic acid และ niacinamide ช่วยเช็ดผิวหมองและปรับสีผิว มีน้ำมันหอมระเหย (palmarosa/citronella/litsea) และสารก่อภูมิแพ้ (geraniol, citronellol, linalool) จึงไม่ปราศจากน้ำหอม",
@@ -9019,7 +10445,11 @@ var PRODUCT_DB=[
   "makeupPrep": false,
   "sourceUrl": "https://medicube.us/products/deep-vita-c-pad",
   "ingredientResearchNote": "INCI: INCIDecoder (medicube deep-vita-c-pad). Flagged EO/fragrance (palmarosa/citronella/litsea oils + allergens). Vit C = derivative (not LAA). Image: official Medicube CDN. Medicube wave 2026-08-02; include-all-flagged.",
-  "id": 332
+  "id": 332,
+  "functionTags": [
+   "glow support"
+  ],
+  "safetyTags": ["comedone-safe", "oily-safe"]
  },
  {
   "brand": "Medicube",
@@ -9034,7 +10464,9 @@ var PRODUCT_DB=[
    "retinol",
    "niacinamide",
    "centella",
-   "bakuchiol"
+   "bakuchiol",
+   "ceramides",
+   "hyaluronic acid"
   ],
   "retinoidIntensity": "medium",
   "description": "A multi-retinoid anti-aging serum stacking retinal, retinol, HPR and retinyl esters with soothing bakuchiol, Centella, ceramide and nourishing oils to deliver renewal with lower irritation. Still a real retinoid: PM only, build up slowly, and always wear SPF. Contains fragrance (Parfum).",
@@ -9051,7 +10483,11 @@ var PRODUCT_DB=[
   "makeupPrep": false,
   "sourceUrl": "https://medicube.us/products/deep-reviving-bakuchiol-retinol-serum",
   "ingredientResearchNote": "INCI: INCIDecoder (medicube deep-reviving-bakuchiol-retinol-serum). Multi-retinoid -> retinoidIntensity medium; flagged fragrance. Image: official Medicube CDN. Medicube wave 2026-08-02; include-all-flagged.",
-  "id": 333
+  "id": 333,
+  "functionTags": [
+   "redness support",
+   "calming"
+  ]
  },
  {
   "brand": "Medicube",
@@ -9080,7 +10516,13 @@ var PRODUCT_DB=[
   "makeupPrep": false,
   "sourceUrl": "https://medicube.us/products/red-succinic-acid-panthenol-pads",
   "ingredientResearchNote": "INCI: INCIDecoder (= Red Succinic Acid Peeling Pad, US-renamed). Flagged AF=No (Alcohol) + EO (peppermint/bergamot/rosemary/cedar/lavender; bergamot phototoxic). Image: official Medicube CDN. Medicube wave 2026-08-02; include-all-flagged.",
-  "id": 334
+  "id": 334,
+  "functionTags": [
+   "pore care",
+   "overnight repair",
+   "calming"
+  ],
+  "safetyTags": ["comedone-safe", "oily-safe"]
  },
  {
   "brand": "Medicube",
@@ -9122,7 +10564,10 @@ var PRODUCT_DB=[
    "niacinamide",
    "centella",
    "octisalate",
-   "collagen"
+   "collagen",
+   "ceramides",
+   "peptides",
+   "hyaluronic acid"
   ],
   "daytimeOnly": true,
   "description": "A no-white-cast chemical SPF50 with a glowy, hydrating finish — niacinamide, collagen, ceramide and Centella make it feel like skincare rather than sunscreen. Fragrance- and alcohol-free, and a great glowy makeup base.",
@@ -9139,7 +10584,11 @@ var PRODUCT_DB=[
   "makeupPrep": true,
   "sourceUrl": "https://medicube.us/products/no-cast-just-glow-collagen-sunscreen",
   "ingredientResearchNote": "INCI: INCIDecoder (medicube no-cast-just-glow-collagen-sunscreen SPF50). daytimeOnly. Image: official Medicube CDN. Medicube wave 2026-08-02; include-all-flagged.",
-  "id": 336
+  "id": 336,
+  "functionTags": [
+   "elasticity support"
+  ],
+  "safetyTags": ["comedone-safe", "oily-safe"]
  },
  {
   "brand": "Medicube",
@@ -9153,7 +10602,9 @@ var PRODUCT_DB=[
    "vitamin c",
    "retinol",
    "kojic acid",
-   "turmeric"
+   "turmeric",
+   "niacinamide",
+   "hyaluronic acid"
   ],
   "retinoidIntensity": "low",
   "description": "An overnight peel-off 'wrapping' mask targeting dark spots and dullness with kojic acid, pure vitamin C (ascorbic acid), a little retinol, turmeric and niacinamide — you wake to brighter, smoother skin. Fragrance- and essential-oil-free. Because it contains retinol + vitamin C, keep other strong actives out of the same night.",
@@ -9170,7 +10621,11 @@ var PRODUCT_DB=[
   "makeupPrep": false,
   "sourceUrl": "https://medicube.us/products/kojic-acid-tumeric-overnight-wrapping-mask",
   "ingredientResearchNote": "INCI: INCIDecoder (medicube kojic-acid-turmeric-night-wrapping-mask). Contains Retinol (low) + Ascorbic Acid. Category sleeping mask (overnight leave-on). Image: official Medicube CDN. Medicube wave 2026-08-02; include-all-flagged.",
-  "id": 337
+  "id": 337,
+  "functionTags": [
+   "glow support"
+  ],
+  "safetyTags": ["comedone-safe", "oily-safe"]
  },
  {
   "brand": "Medicube",
@@ -9184,7 +10639,9 @@ var PRODUCT_DB=[
    "arbutin",
    "niacinamide",
    "glutathione",
-   "collagen"
+   "collagen",
+   "ceramides",
+   "centella"
   ],
   "description": "A daytime peel-off glow mask that leaves a soft milky, luminous veil — alpha-arbutin and glutathione brighten while collagen, niacinamide and a hint of titanium dioxide give an instant tone-up glow. Works as a radiant makeup base. Contains anise and lemongrass oils, so flagged not fragrance-free.",
   "descriptionTH": "มาสก์ลอกออกกลางวันให้ผิวฉ่ำวาวเหมือนเคลือบน้ำนม — alpha-arbutin และกลูตาไธโอนเพิ่มความกระจ่างใส คอลลาเจน niacinamide และ titanium dioxide เล็กน้อยให้ผิวสว่างขึ้นทันที ใช้เป็นเบสเมคอัพผิวเรืองแสงได้ มีน้ำมันโป๊ยกั๊กและตะไคร้ จึงไม่ปราศจากน้ำหอม",
@@ -9200,7 +10657,11 @@ var PRODUCT_DB=[
   "makeupPrep": true,
   "sourceUrl": "https://medicube.us/products/collagen-milk-toning-wrapping-mask",
   "ingredientResearchNote": "INCI: Skinsort (medicube collagen milky glow daytime wrapping mask). Flagged EO (anise, lemongrass). Category moisturizer (daytime leave-on). Image: official Medicube CDN. Medicube wave 2026-08-02; include-all-flagged.",
-  "id": 338
+  "id": 338,
+  "functionTags": [
+   "elasticity support",
+   "glow support"
+  ]
  },
  {
   "brand": "Medicube",
@@ -9213,7 +10674,9 @@ var PRODUCT_DB=[
   "activeIngredients": [
    "pdrn",
    "vitamin c",
-   "peptides"
+   "peptides",
+   "niacinamide",
+   "hyaluronic acid"
   ],
   "description": "An overnight peel-off wrapping mask in the Pink PDRN line — caffeine to de-puff, salmon PDRN, vitamin C and a big peptide + amino-acid complex to firm and brighten while you sleep. Contains a little rose flower oil, so flagged not fragrance-free.",
   "descriptionTH": "มาสก์ลอกออกข้ามคืนในไลน์ Pink PDRN — คาเฟอีนลดบวม PDRN จากแซลมอน วิตามินซี และคอมเพล็กซ์เปปไทด์ + กรดอะมิโนช่วยกระชับและเพิ่มความกระจ่างใสระหว่างนอน มีน้ำมันดอกกุหลาบเล็กน้อย จึงไม่ปราศจากน้ำหอม",
@@ -9229,7 +10692,15 @@ var PRODUCT_DB=[
   "makeupPrep": false,
   "sourceUrl": "https://medicube.us/products/pdrn-wrapping-mask",
   "ingredientResearchNote": "INCI: INCIDecoder (medicube pdrn caffeine overnight wrapping mask). Flagged EO (rose flower oil). Category sleeping mask. Image: official Medicube CDN. Medicube wave 2026-08-02; include-all-flagged.",
-  "id": 339
+  "id": 339,
+  "functionTags": [
+   "overnight repair",
+   "elasticity support",
+   "glow support"
+  ],
+  "safetyTags": [
+   "comedone-safe"
+  ]
  },
  {
   "brand": "Medicube",
@@ -9243,7 +10714,8 @@ var PRODUCT_DB=[
    "vitamin c",
    "pdrn",
    "peptides",
-   "collagen"
+   "collagen",
+   "niacinamide"
   ],
   "description": "Medicube's viral jelly gel sheet mask — a pink-to-clear jelly loaded with salmon PDRN, vitamin C, collagen and an unusually deep peptide complex to smooth wrinkles and boost elasticity and glow in one use. Contains fragrance, so flagged not fragrance-free.",
   "descriptionTH": "แผ่นมาสก์เจลลี่สุดไวรัลของ Medicube — เจลลี่เปลี่ยนจากสีชมพูเป็นใส อัดแน่นด้วย PDRN จากแซลมอน วิตามินซี คอลลาเจน และคอมเพล็กซ์เปปไทด์เข้มข้น ช่วยลดริ้วรอยและเพิ่มความยืดหยุ่นและความฉ่ำวาวในครั้งเดียว มีน้ำหอม จึงไม่ปราศจากน้ำหอม",
@@ -9259,7 +10731,14 @@ var PRODUCT_DB=[
   "makeupPrep": false,
   "sourceUrl": "https://medicube.us/products/pdrn-pink-collagen-gel-mask",
   "ingredientResearchNote": "INCI: INCIDecoder (medicube pdrn-pink-collagen-gel-mask-sheet). Flagged fragrance. Image: INCIDecoder CDN (not on Medicube bestsellers page). Medicube wave 2026-08-02; include-all-flagged.",
-  "id": 340
+  "id": 340,
+  "functionTags": [
+   "elasticity support",
+   "glow support"
+  ],
+  "safetyTags": [
+   "comedone-safe"
+  ]
  },
  {
   "brand": "Medicube",
@@ -9273,7 +10752,8 @@ var PRODUCT_DB=[
    "vitamin c",
    "pdrn",
    "niacinamide",
-   "collagen"
+   "collagen",
+   "hyaluronic acid"
   ],
   "description": "A brightening 'vita coating' sheet mask from the Pink PDRN line — vitamin C, salmon PDRN, niacinamide and collagen leave skin glowy and even-toned with a light coated finish. Contains fragrance, so flagged not fragrance-free.",
   "descriptionTH": "แผ่นมาสก์เพื่อความกระจ่างใสในไลน์ Pink PDRN — วิตามินซี PDRN จากแซลมอน niacinamide และคอลลาเจน ให้ผิวฉ่ำวาวและสีสม่ำเสมอพร้อมสัมผัสเคลือบผิวบางเบา มีน้ำหอม จึงไม่ปราศจากน้ำหอม",
@@ -9289,7 +10769,14 @@ var PRODUCT_DB=[
   "makeupPrep": false,
   "sourceUrl": "https://medicube.us/products/pdrn-pink-vita-coating-sheet-mask",
   "ingredientResearchNote": "INCI: INCIDecoder (medicube pdrn-pink-vita-coating-mask). Flagged fragrance. Image: official Medicube CDN. Medicube wave 2026-08-02; include-all-flagged.",
-  "id": 341
+  "id": 341,
+  "functionTags": [
+   "elasticity support",
+   "glow support"
+  ],
+  "safetyTags": [
+   "comedone-safe"
+  ]
  },
  {
   "brand": "Medicube",
@@ -9301,7 +10788,8 @@ var PRODUCT_DB=[
   "eoFree": true,
   "activeIngredients": [
    "centella",
-   "tea tree"
+   "tea tree",
+   "hyaluronic acid"
   ],
   "description": "A vegan daily calming sheet mask packed with 88% Centella (Cica) plus tea-tree leaf extract, aloe and hyaluronic acid to soothe redness and hydrate — gentle enough for everyday use. Fragrance-, alcohol- and essential-oil-free.",
   "descriptionTH": "แผ่นมาสก์ปลอบผิวใช้ประจำวันสูตรวีแกน อัดแน่นด้วย Centella (Cica) 88% พร้อมสารสกัดใบทีทรี ว่านหางจระเข้ และไฮยาลูรอนิก ช่วยลดรอยแดงและเติมความชุ่มชื้น อ่อนโยนพอสำหรับใช้ทุกวัน ปราศจากน้ำหอม แอลกอฮอล์ และน้ำมันหอมระเหย",
@@ -9317,7 +10805,16 @@ var PRODUCT_DB=[
   "makeupPrep": false,
   "sourceUrl": "https://medicube.us/products/super-cica-daily-quick-mask",
   "ingredientResearchNote": "INCI: Skinsort (medicube super-cica-daily-quick-mask). Tea tree = leaf extract (not oil). Category sheet mask. Image: official Medicube CDN. Medicube wave 2026-08-02; include-all-flagged.",
-  "id": 342
+  "id": 342,
+  "functionTags": [
+   "redness support",
+   "calming",
+   "recovery safe",
+   "device recovery safe"
+  ],
+  "safetyTags": [
+   "recovery-safe"
+  ]
  },
  {
   "brand": "Medicube",
@@ -9347,6 +10844,2342 @@ var PRODUCT_DB=[
   "makeupPrep": false,
   "sourceUrl": "https://medicube.us/products/deep-vita-c-daily-quick-masks",
   "ingredientResearchNote": "INCI: INCIDecoder (medicube deep-vita-c-daily-quick-masks). Contains Retinol (low) + Ascorbic Acid; trailing 'BHA' = antioxidant, not acid. Flagged fragrance. Image: official Medicube CDN. Medicube wave 2026-08-02; include-all-flagged.",
-  "id": 343
+  "id": 343,
+  "functionTags": [
+   "glow support"
+  ],
+  "safetyTags": [
+   "comedone-safe"
+  ]
+ }
+,
+ {
+  "brand": "SKIN1004",
+  "name": "Madagascar Centella Azelaic Acid 10 Ampoule",
+  "category": "treatment",
+  "ingredients": "Water, Azelaic Acid, Hydroxypropyl Cyclodextrin, Disodium Phosphate, Pentylene Glycol, Propanediol, Potassium Azeloyl Diglycinate, Maltodextrin, Azelamide MEA, Panthenol, Butylene Glycol, 1,2-Hexanediol, Glycerin, Ethylhexylglycerin, Allantoin, Centella Asiatica Extract, Melia Azadirachta Leaf Extract, Biosaccharide Gum-1, Sodium Hyaluronate, Melia Azadirachta Flower Extract, Beta-Glucan, Centella Asiatica Leaf Extract, Phellinus Linteus Extract, Tocopherol, Citric Acid, Sodium Citrate, Glycyrrhiza Glabra (Licorice) Root Extract",
+  "fragranceFree": true,
+  "alcoholFree": true,
+  "eoFree": true,
+  "activeIngredients": [
+   "azelaic acid",
+   "centella",
+   "licorice",
+   "hyaluronic acid"
+  ],
+  "safetyTags": ["comedone-safe", "oily-safe"],
+  "description": "A gentle 3× azelaic complex — 10% azelaic acid with potassium azeloyl diglycinate and azelamide MEA — buffered with centella, panthenol, hyaluronic acid, beta-glucan and licorice. Targets breakouts, post-acne marks (PIH) and redness in one soothing step, fragrance-, alcohol- and essential-oil-free, suited to sensitive, blemish-prone skin.",
+  "descriptionTH": "คอมเพล็กซ์อะเซลาอิก 3 ชนิดแบบอ่อนโยน — กรดอะเซลาอิก 10% ร่วมกับ potassium azeloyl diglycinate และ azelamide MEA — เสริมด้วยเซนเทลลา แพนทีนอล ไฮยาลูรอน เบต้ากลูแคน และชะเอมเทศ ช่วยจัดการสิว รอยดำหลังสิว (PIH) และรอยแดงในขั้นตอนเดียว ปราศจากน้ำหอม แอลกอฮอล์ และน้ำมันหอมระเหย เหมาะกับผิวบอบบางที่เป็นสิวง่าย",
+  "bestFor": "acne-prone, redness-prone, dark spots / PIH, sensitive",
+  "bestForTH": "ผิวเป็นสิว, ผิวแดงง่าย, รอยดำ/รอยสิว, ผิวบอบบาง",
+  "howOften": "PM daily (AM optional); start every other day if sensitive",
+  "howOftenTH": "กลางคืนทุกวัน (เช้าได้ตามต้องการ); เริ่มวันเว้นวันหากผิวบอบบาง",
+  "doNotCombine": "A gentle 10% azelaic complex (azelaic acid + potassium azeloyl diglycinate + azelamide MEA). Layers well with niacinamide, hyaluronic acid and ceramides. Introduce gradually — it can lightly tingle. If your skin is reactive, avoid stacking it with strong AHA/BHA or retinal the same night.",
+  "doNotCombineTH": "คอมเพล็กซ์อะเซลาอิก 10% แบบอ่อนโยน เข้ากันได้ดีกับไนอาซินาไมด์ ไฮยาลูรอน และเซราไมด์ ค่อย ๆ เริ่มใช้ อาจรู้สึกซ่าเล็กน้อย หากผิวไวเลี่ยงใช้คืนเดียวกับ AHA/BHA เข้มข้นหรือเรตินัล",
+  "medicubeMode": "MC",
+  "imageUrl": "https://incidecoder-content.storage.googleapis.com/4a8ac796-b144-4e80-95c4-7e931612b4e9/products/skin1004-azelaic-acid-10-ampoule/skin1004-azelaic-acid-10-ampoule_front_photo_original.jpeg",
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/4a8ac796-b144-4e80-95c4-7e931612b4e9/products/skin1004-azelaic-acid-10-ampoule/skin1004-azelaic-acid-10-ampoule_front_photo_300x300@1x.jpeg",
+  "makeupPrep": false,
+  "sourceUrl": "https://incidecoder.com/products/skin1004-azelaic-acid-10-ampoule",
+  "ingredientResearchNote": "Added 2026-08-10 (weekly maintenance; SKIN1004 line expansion requested by Bow, led by the azelaic ampoule). INCI read verbatim from the INCIDecoder product page (Tier 2 — the expected normal for unattended runs); image URL read from the rendered page, never constructed. Official-brand INCI + official image pending an interactive run with Chrome.",
+  "id": 344,
+  "functionTags": [
+   "redness support",
+   "calming",
+   "hydration support"
+  ]
+ },
+ {
+  "brand": "SKIN1004",
+  "name": "Madagascar Centella Ampoule Foam",
+  "category": "cleanser",
+  "ingredients": "Centella Asiatica Extract, Sodium Cocoyl Isethionate, Glycerin, Water, Sodium Methyl Cocoyl Taurate, Coco-Betaine, Potassium Cocoyl Glycinate, 1,2-Hexanediol, Sodium Chloride, Potassium Cocoate, Potassium Benzoate, Polyquaternium-67, Citric Acid, Dextrin, Sodium Bicarbonate, Theobroma Cacao (Cocoa) Extract, Disodium EDTA, Sodium Acetate, Butylene Glycol, Coptis Chinensis Root Extract, Sodium Hyaluronate, Eclipta Prostrata Extract, Coccinia Indica Fruit Extract",
+  "fragranceFree": true,
+  "alcoholFree": true,
+  "eoFree": true,
+  "activeIngredients": [
+   "centella",
+   "hyaluronic acid",
+   "glycerin"
+  ],
+  "safetyTags": ["sensitive-skin-safe", "recovery-safe", "comedone-safe"],
+  "description": "A soft, low-pH (~5) foaming cleanser built on mild amino-acid and isethionate surfactants with centella asiatica and hyaluronic acid, so it lifts away dirt and sunscreen without stripping the barrier. Fragrance-, alcohol- and essential-oil-free — a calm daily cleanse for sensitive skin.",
+  "descriptionTH": "โฟมล้างหน้าค่า pH ต่ำ (~5) เนื้อนุ่ม ใช้สารทำความสะอาดกลุ่มกรดอะมิโนและไอเซทิโอเนตที่อ่อนโยน ผสมเซนเทลลาและไฮยาลูรอน ชำระสิ่งสกปรกและกันแดดโดยไม่ทำลายเกราะผิว ปราศจากน้ำหอม แอลกอฮอล์ และน้ำมันหอมระเหย เหมาะล้างหน้าประจำวันสำหรับผิวบอบบาง",
+  "bestFor": "sensitive, redness-prone, normal to combination",
+  "bestForTH": "ผิวบอบบาง, ผิวแดงง่าย, ผิวธรรมดาถึงผสม",
+  "howOften": "AM and PM",
+  "howOftenTH": "เช้าและกลางคืน",
+  "doNotCombine": "A low-pH (~5) amino-acid/isethionate foaming cleanser led by centella. Massage onto damp skin and rinse. Gentle enough for daily AM/PM use; no conflicts.",
+  "doNotCombineTH": "โฟมล้างหน้า pH ต่ำ (~5) กลุ่มกรดอะมิโน นำด้วยเซนเทลลา นวดบนผิวหมาด ๆ แล้วล้างออก อ่อนโยนพอสำหรับใช้เช้า-กลางคืนทุกวัน ไม่มีข้อห้ามใช้ร่วม",
+  "medicubeMode": "None",
+  "imageUrl": "https://incidecoder-content.storage.googleapis.com/db90db0c-4105-48f0-b3a1-565509744710/products/skin1004-madagascar-centella-ampoule-foam/skin1004-madagascar-centella-ampoule-foam_front_photo_original.jpeg",
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/db90db0c-4105-48f0-b3a1-565509744710/products/skin1004-madagascar-centella-ampoule-foam/skin1004-madagascar-centella-ampoule-foam_front_photo_300x300@1x.jpeg",
+  "makeupPrep": false,
+  "sourceUrl": "https://incidecoder.com/products/skin1004-madagascar-centella-ampoule-foam",
+  "ingredientResearchNote": "Added 2026-08-10 (weekly maintenance; SKIN1004 line expansion requested by Bow, led by the azelaic ampoule). INCI read verbatim from the INCIDecoder product page (Tier 2 — the expected normal for unattended runs); image URL read from the rendered page, never constructed. Official-brand INCI + official image pending an interactive run with Chrome.",
+  "id": 345,
+  "functionTags": [
+   "redness support",
+   "calming",
+   "hydration support",
+   "recovery safe",
+   "device recovery safe"
+  ]
+ },
+ {
+  "brand": "SKIN1004",
+  "name": "Madagascar Centella Poremizing Fresh Ampoule",
+  "category": "serum",
+  "ingredients": "Centella Asiatica Extract (50.47%), Water, Butylene Glycol, Propanediol, 1,2-Hexanediol, Aloe Barbadensis Leaf Extract, Glycereth-26, Hydroxyacetophenone, Glycerin, Carbomer, Tromethamine, Panthenol, Ethylhexylglycerin, Disodium EDTA, Dipotassium Glycyrrhizate, Ammonium Polyacryloyldimethyl Taurate, Biosaccharide Gum-1, Hyaluronic Acid, Hydrolyzed Hyaluronic Acid, Sodium Hyaluronate, Hydroxyethylcellulose, Chamomilla Recutita (Matricaria) Flower Extract, Mineral Salts, Tripeptide-3, Acetyl Hexapeptide-8, Acetyl Octapeptide-3, Copper Tripeptide-1, Palmitoyl Pentapeptide-4, Palmitoyl Tetrapeptide-7, Palmitoyl Tripeptide-1, Tripeptide-1, Tripeptide-2",
+  "fragranceFree": true,
+  "alcoholFree": true,
+  "eoFree": true,
+  "activeIngredients": [
+   "centella",
+   "peptides",
+   "hyaluronic acid",
+   "aloe"
+  ],
+  "safetyTags": ["sensitive-skin-safe", "recovery-safe", "comedone-safe", "oily-safe"],
+  "description": "A lightweight, watery ampoule led by 50% centella asiatica with aloe, hyaluronic acid and a peptide blend to calm redness and support a smoother, refined-looking complexion. Despite the 'Poremizing' name it contains no acids — a gentle, fragrance-, alcohol- and essential-oil-free daily soothing step.",
+  "descriptionTH": "แอมพูลเนื้อบางเบา นำด้วยเซนเทลลา 50% ผสมว่านหางจระเข้ ไฮยาลูรอน และเปปไทด์ ช่วยลดรอยแดงและทำให้ผิวดูเรียบเนียนกระจ่างขึ้น แม้ชื่อ 'Poremizing' แต่ไม่มีกรด เป็นขั้นตอนปลอบประโลมประจำวันที่อ่อนโยน ปราศจากน้ำหอม แอลกอฮอล์ และน้ำมันหอมระเหย",
+  "bestFor": "sensitive, redness-prone, congestion / enlarged-pores, dehydrated",
+  "bestForTH": "ผิวบอบบาง, ผิวแดงง่าย, รูขุมขนกว้าง/อุดตัน, ผิวขาดน้ำ",
+  "howOften": "AM and PM",
+  "howOftenTH": "เช้าและกลางคืน",
+  "doNotCombine": "A soothing, watery centella + peptide ampoule (no acids despite the 'Poremizing' name). Layer after toner, before cream. No conflicts; safe for daily use.",
+  "doNotCombineTH": "แอมพูลเซนเทลลา + เปปไทด์ เนื้อน้ำ ปลอบประโลม (ไม่มีกรดแม้ชื่อ Poremizing) ใช้หลังโทนเนอร์ก่อนครีม ไม่มีข้อห้ามใช้ร่วม ใช้ได้ทุกวัน",
+  "medicubeMode": "Booster",
+  "imageUrl": "https://incidecoder-content.storage.googleapis.com/6590c04d-8216-40fa-9a8f-1d757712494d/products/skin1004-madagascar-centella-poremizing-fresh-ampoule/skin1004-madagascar-centella-poremizing-fresh-ampoule_front_photo_original.jpeg",
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/6590c04d-8216-40fa-9a8f-1d757712494d/products/skin1004-madagascar-centella-poremizing-fresh-ampoule/skin1004-madagascar-centella-poremizing-fresh-ampoule_front_photo_300x300@1x.jpeg",
+  "makeupPrep": true,
+  "sourceUrl": "https://incidecoder.com/products/skin1004-madagascar-centella-poremizing-fresh-ampoule",
+  "ingredientResearchNote": "Added 2026-08-10 (weekly maintenance; SKIN1004 line expansion requested by Bow, led by the azelaic ampoule). INCI read verbatim from the INCIDecoder product page (Tier 2 — the expected normal for unattended runs); image URL read from the rendered page, never constructed. Official-brand INCI + official image pending an interactive run with Chrome.",
+  "id": 346,
+  "functionTags": [
+   "redness support",
+   "elasticity support",
+   "calming",
+   "recovery safe",
+   "device recovery safe"
+  ]
+ },
+ {
+  "brand": "SKIN1004",
+  "name": "Madagascar Centella Hyalu-Cica Blue Serum",
+  "category": "serum",
+  "ingredients": "Water, Centella Asiatica Leaf Water (38%), Butylene Glycol, 1,2-Hexanediol, Niacinamide, Glycerin, Pantolactone, Hibiscus Esculentus Fruit Extract, Sodium Hyaluronate, Hydrolyzed Hyaluronic Acid, Hyaluronic Acid, Methylpropanediol, Panthenol, Cetearyl Olivate, Carbomer, Arginine, Sorbitan Olivate, Caprylic/Capric Triglyceride, Pyrus Communis (Pear) Fruit Extract, Pentylene Glycol, Adenosine, Polyglutamic Acid, Rosa Damascena Flower Water, Artemisia Princeps Leaf Extract, Cucumis Melo (Melon) Fruit Extract, Iris Florentina Root Extract, Ethylhexylglycerin, Hedera Helix (Ivy) Leaf/Stem Extract, Sodium Phytate, Xanthan Gum, Maltodextrin, Hydrolyzed Gardenia Florida Fruit Extract, Hydrogenated Lecithin, Ceramide NP, Sodium Hyaluronate Crosspolymer, Hydrolyzed Sodium Hyaluronate",
+  "fragranceFree": true,
+  "alcoholFree": true,
+  "eoFree": true,
+  "activeIngredients": [
+   "centella",
+   "niacinamide",
+   "hyaluronic acid",
+   "ceramides"
+  ],
+  "safetyTags": ["sensitive-skin-safe", "recovery-safe", "comedone-safe", "oily-safe"],
+  "description": "A hydrating, barrier-supporting serum built on centella asiatica leaf water with niacinamide, multi-weight hyaluronic acid, ceramide NP and panthenol to plump, calm and even out tone. Fragrance-, alcohol- and essential-oil-free — an easy daily hydration and glow step for sensitive skin.",
+  "descriptionTH": "เซรั่มเติมความชุ่มชื้นและเสริมเกราะผิว นำด้วยน้ำใบเซนเทลลา ผสมไนอาซินาไมด์ ไฮยาลูรอนหลายขนาดโมเลกุล เซราไมด์ NP และแพนทีนอล ช่วยเติมน้ำ ปลอบผิว และปรับสีผิวให้สม่ำเสมอ ปราศจากน้ำหอม แอลกอฮอล์ และน้ำมันหอมระเหย ใช้ได้ทุกวันสำหรับผิวบอบบาง",
+  "bestFor": "sensitive, dehydrated, redness-prone, dull",
+  "bestForTH": "ผิวบอบบาง, ผิวขาดน้ำ, ผิวแดงง่าย, ผิวหมองคล้ำ",
+  "howOften": "AM and PM",
+  "howOftenTH": "เช้าและกลางคืน",
+  "doNotCombine": "A hydrating centella + niacinamide + ceramide serum. Layers under moisturiser and SPF; pairs well with most actives. No conflicts.",
+  "doNotCombineTH": "เซรั่มเซนเทลลา + ไนอาซินาไมด์ + เซราไมด์ ทาก่อนครีมและกันแดด เข้ากันได้กับสารบำรุงส่วนใหญ่ ไม่มีข้อห้ามใช้ร่วม",
+  "medicubeMode": "Booster",
+  "imageUrl": "https://incidecoder-content.storage.googleapis.com/ce36a080-965d-4e56-b77f-e5c4e688be3c/products/skin1004-madagascar-centella-hyalu-cica-blue-serum/skin1004-madagascar-centella-hyalu-cica-blue-serum_front_photo_original.jpeg",
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/ce36a080-965d-4e56-b77f-e5c4e688be3c/products/skin1004-madagascar-centella-hyalu-cica-blue-serum/skin1004-madagascar-centella-hyalu-cica-blue-serum_front_photo_300x300@1x.jpeg",
+  "makeupPrep": true,
+  "sourceUrl": "https://incidecoder.com/products/skin1004-madagascar-centella-hyalu-cica-blue-serum",
+  "ingredientResearchNote": "Added 2026-08-10 (weekly maintenance; SKIN1004 line expansion requested by Bow, led by the azelaic ampoule). INCI read verbatim from the INCIDecoder product page (Tier 2 — the expected normal for unattended runs); image URL read from the rendered page, never constructed. Official-brand INCI + official image pending an interactive run with Chrome.",
+  "id": 347,
+  "functionTags": [
+   "redness support",
+   "glow support",
+   "barrier support",
+   "recovery safe",
+   "device recovery safe"
+  ]
+ },
+ {
+  "brand": "SKIN1004",
+  "name": "Madagascar Centella Air-Fit Suncream Plus SPF50+ PA++++",
+  "category": "sunscreen",
+  "ingredients": "Centella Asiatica (Gotu Kola) Extract (35.8%), Cyclopentasiloxane, Zinc Oxide, Butyloctyl Salicylate, Titanium Oxide, Propanediol, Benzotriazolyl Dodecyl P-Cresol, Coptis Chinensis Root Extract, PEG-10 Dimethicone, Niacinamide, Disteardimonium Hectorite, Butylene Glycol, Magnesium Sulfate, 1,2-Hexanediol, Caprylic/Capric Glycerides, Dimethicone, VP/Hexadecene Copolymer, Polymethylsilsesquioxane, Aluminum Hydroxide, Stearic Acid, Sorbitan Sesquioleate, Triethoxycaprylylsilane, Dimethicone Crosspolymer, Dimethicone/Vinyl Dimethicone Crosspolymer, Dextrin, Theobroma Cacao (Cocoa) Extract, Pelargonium Graveolens Flower Oil, Water, Citrus Aurantium Bergamia (Bergamot) Fruit Oil, Betaine, Scutellaria Baicalensis Root Extract, Polygonum Cuspidatum Root Extract, Glycyrrhiza Glabra (Licorice) Root Extract, Camellia Sinensis Leaf Extract, Sodium Hyaluronate, Rosmarinus Officinalis (Rosemary) Leaf Extract, Chamomilla Recutita (Matricaria) Flower Extract, Rosa Damascena Flower Oil, Pentylene Glycol, Madecassoside, Citronellol, Geraniol, Linalool",
+  "fragranceFree": false,
+  "alcoholFree": true,
+  "eoFree": false,
+  "activeIngredients": [
+   "centella",
+   "niacinamide",
+   "zinc",
+   "hyaluronic acid"
+  ],
+  "daytimeOnly": true,
+  "safetyTags": ["avoid-damaged-barrier", "comedone-safe", "oily-safe"],
+  "description": "A lightweight hybrid sunscreen (zinc oxide + titanium dioxide with organic filters) giving SPF50+ PA++++, cushioned with 35.8% centella and niacinamide. Note: this formula is scented with essential oils (geranium, bergamot, rose, rosemary) and contains fragrance allergens, so it is not fragrance-free and is best avoided on reactive or fragrance-sensitive skin.",
+  "descriptionTH": "กันแดดเนื้อบางเบาแบบไฮบริด (ซิงก์ออกไซด์ + ไทเทเนียมไดออกไซด์ ร่วมกับฟิลเตอร์เคมี) SPF50+ PA++++ ผสมเซนเทลลา 35.8% และไนอาซินาไมด์ หมายเหตุ: สูตรนี้มีน้ำมันหอมระเหย (เจอเรเนียม เบอร์กามอต กุหลาบ โรสแมรี) และสารก่อภูมิแพ้จากน้ำหอม จึงไม่ปราศจากน้ำหอม ควรเลี่ยงในผิวไวง่ายหรือแพ้น้ำหอม",
+  "bestFor": "normal to combination; NOT for reactive, broken or fragrance-sensitive skin",
+  "bestForTH": "ผิวธรรมดาถึงผสม; ไม่เหมาะกับผิวไวง่าย ผิวมีแผล หรือผิวแพ้น้ำหอม",
+  "howOften": "AM, as the last skincare step; reapply through the day",
+  "howOftenTH": "เช้า เป็นขั้นตอนสุดท้าย และทาซ้ำระหว่างวัน",
+  "doNotCombine": "Hybrid mineral + organic SPF50+ PA++++. Contains essential oils — geranium, bergamot fruit oil (phototoxic in high-level leave-on), rose and rosemary — plus the fragrance allergens citronellol, geraniol and linalool. Not fragrance-free; avoid on reactive, broken or fragrance-sensitive skin. Daytime use only; reapply through the day.",
+  "doNotCombineTH": "กันแดดไฮบริด SPF50+ PA++++ มีน้ำมันหอมระเหย (เจอเรเนียม เบอร์กามอตซึ่งไวแสง กุหลาบ โรสแมรี) และสารก่อภูมิแพ้ (citronellol, geraniol, linalool) ไม่ปราศจากน้ำหอม เลี่ยงในผิวไวง่าย/มีแผล/แพ้น้ำหอม ใช้กลางวันเท่านั้นและทาซ้ำ",
+  "medicubeMode": "None",
+  "imageUrl": "https://incidecoder-content.storage.googleapis.com/c2f22512-07c6-4e11-94fc-876690e875ea/products/skin1004-madagascar-centella-air-fit-suncream-plus/skin1004-madagascar-centella-air-fit-suncream-plus_front_photo_original.jpeg",
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/c2f22512-07c6-4e11-94fc-876690e875ea/products/skin1004-madagascar-centella-air-fit-suncream-plus/skin1004-madagascar-centella-air-fit-suncream-plus_front_photo_300x300@1x.jpeg",
+  "makeupPrep": true,
+  "sourceUrl": "https://incidecoder.com/products/skin1004-madagascar-centella-air-fit-suncream-plus",
+  "ingredientResearchNote": "Added 2026-08-10 (weekly maintenance; SKIN1004 line expansion requested by Bow, led by the azelaic ampoule). INCI read verbatim from the INCIDecoder product page (Tier 2 — the expected normal for unattended runs); image URL read from the rendered page, never constructed. Official-brand INCI + official image pending an interactive run with Chrome.",
+  "id": 348,
+  "functionTags": [
+   "calming"
+  ]
+ },
+ {
+  "brand": "SKIN1004",
+  "name": "Madagascar Centella Poremizing Deep Cleansing Foam",
+  "category": "cleanser",
+  "ingredients": "Myristic Acid, Centella Asiatica Extract (20.97%), Glycerin, Potassium Hydroxide, Stearic Acid, Glyceryl Monostearate, Palmitic Acid, Cocamidopropyl Betaine, Sodium C14-16 Olefin Sulfonate, Butylene Glycol, Glucose, 1,2-Hexanediol, Sodium Chloride, Sorbitol, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Rosmarinus Officinalis (Rosemary) Leaf Oil, Cetearyl Alcohol, Potassium Benzoate, Polyquaternium-67, Papain, Hydrogenated Polydecene, Arachidic Acid, Lauric Acid, Aloe Barbadensis Leaf Extract, Sodium Citrate, Propanediol, Citrus Limon Fruit Extract, Pyrus Malus (Apple) Fruit Extract, Vinegar, Coccinia Indica Fruit Extract, Eclipta Prostrata Extract, Trisodium Ethylenediamine Disuccinate, Oleic Acid, Kaolin, Mineral Salts, Citric Acid, Oenothera Biennis (Evening Primrose) Flower Extract, Pueraria Lobata Root Extract, Pinus Palustris Leaf Extract, Ulmus Davidiana Root Extract, Disodium EDTA",
+  "fragranceFree": false,
+  "alcoholFree": true,
+  "eoFree": false,
+  "activeIngredients": [
+   "centella",
+   "papaya",
+   "aloe"
+  ],
+  "safetyTags": ["avoid-damaged-barrier", "comedone-safe"],
+  "description": "A deep-cleansing foam with kaolin clay, a touch of papain enzyme and centella to clear excess oil and buildup, aimed at oily and congestion-prone skin. Note: it uses a soap-type base and contains rosemary leaf oil (an essential oil), so it is not essential-oil-free and is best skipped by very dry, reactive or fragrance-sensitive users.",
+  "descriptionTH": "โฟมทำความสะอาดล้ำลึกผสมดินขาว (kaolin) เอนไซม์ปาเปนเล็กน้อย และเซนเทลลา ช่วยขจัดความมันและสิ่งอุดตัน เหมาะกับผิวมันและอุดตันง่าย หมายเหตุ: ใช้เบสสบู่และมีน้ำมันโรสแมรี (น้ำมันหอมระเหย) จึงไม่ปราศจากน้ำมันหอมระเหย ควรเลี่ยงในผิวแห้งมาก ผิวไวง่าย หรือแพ้น้ำหอม",
+  "bestFor": "oily, combination, congestion-prone; NOT for very dry, reactive or fragrance-sensitive skin",
+  "bestForTH": "ผิวมัน, ผิวผสม, ผิวอุดตันง่าย; ไม่เหมาะกับผิวแห้งมาก ผิวไวง่าย หรือแพ้น้ำหอม",
+  "howOften": "PM daily or as needed for a deeper clean",
+  "howOftenTH": "กลางคืนทุกวันหรือเมื่อต้องการทำความสะอาดล้ำลึก",
+  "doNotCombine": "A deeper soap-type foaming cleanser with kaolin and a trace of papain enzyme. Contains rosemary leaf oil (an essential oil) — not essential-oil-free; patch test and avoid on reactive or fragrance-sensitive skin. Rinse well, then follow with a gentle toner and moisturiser.",
+  "doNotCombineTH": "โฟมล้างหน้าเบสสบู่ทำความสะอาดล้ำลึก ผสมดินขาวและเอนไซม์ปาเปนเล็กน้อย มีน้ำมันโรสแมรี (น้ำมันหอมระเหย) ไม่ปราศจากน้ำมันหอมระเหย ทดสอบการแพ้ก่อน เลี่ยงในผิวไวง่าย/แพ้น้ำหอม ล้างออกให้สะอาดแล้วตามด้วยโทนเนอร์และมอยส์เจอไรเซอร์อ่อนโยน",
+  "medicubeMode": "None",
+  "imageUrl": "https://incidecoder-content.storage.googleapis.com/53c3f80a-47f1-4ea1-a69b-ee737b5a29c0/products/skin-1004-madagascar-centella-poremizing-deep-cleansing-foam/skin-1004-madagascar-centella-poremizing-deep-cleansing-foam_front_photo_original.jpeg",
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/53c3f80a-47f1-4ea1-a69b-ee737b5a29c0/products/skin-1004-madagascar-centella-poremizing-deep-cleansing-foam/skin-1004-madagascar-centella-poremizing-deep-cleansing-foam_front_photo_300x300@1x.jpeg",
+  "makeupPrep": false,
+  "sourceUrl": "https://incidecoder.com/products/skin-1004-madagascar-centella-poremizing-deep-cleansing-foam",
+  "ingredientResearchNote": "Added 2026-08-10 (weekly maintenance; SKIN1004 line expansion requested by Bow, led by the azelaic ampoule). INCI read verbatim from the INCIDecoder product page (Tier 2 — the expected normal for unattended runs); image URL read from the rendered page, never constructed. Official-brand INCI + official image pending an interactive run with Chrome.",
+  "id": 349,
+  "functionTags": [
+   "pore care"
+  ]
+ },
+ {
+  "brand": "SKIN1004",
+  "name": "Madagascar Centella Poremizing Clear Toner",
+  "category": "toner",
+  "ingredients": "Centella Asiatica Extract (50.47%), Water, Propanediol, 1,2-Hexanediol, Glycerin, Hydroxyacetophenone, Betaine, Mineral Salts, Panthenol, Ethylhexylglycerin, Sodium Polyacryloyldimethyl Taurate, Disodium EDTA, Butylene Glycol, Salix Alba (Willow) Bark Extract, Castanea Crenata (Chestnut) Shell Extract, Lavandula Angustifolia (Lavender) Flower Extract, Hyaluronic Acid, Hydrolyzed Hyaluronic Acid, Sodium Hyaluronate, Allantoin, Citric Acid, Capryloyl Salicylic Acid, Gluconolactone, Sodium Citrate, Salicylic Acid, Glycolic Acid",
+  "fragranceFree": true,
+  "alcoholFree": true,
+  "eoFree": true,
+  "activeIngredients": [
+   "bha",
+   "aha",
+   "centella",
+   "pha",
+   "hyaluronic acid"
+  ],
+  "exfoliationIntensity": "gentle exfoliant",
+  "safetyTags": ["avoid-damaged-barrier", "comedone-safe", "oily-safe"],
+  "description": "A pore-refining exfoliating toner combining BHA (salicylic + capryloyl salicylic/LHA), AHA (glycolic) and gentle PHA (gluconolactone) with centella and hyaluronic acid to smooth texture, clear congestion and refine the look of pores. Fragrance-, alcohol- and essential-oil-free — but a genuine acid step, so introduce it slowly and pair with daytime SPF.",
+  "descriptionTH": "โทนเนอร์ผลัดเซลล์ปรับรูขุมขน ผสม BHA (ซาลิไซลิก + LHA), AHA (ไกลโคลิก) และ PHA อ่อนโยน (กลูโคโนแลกโตน) ร่วมกับเซนเทลลาและไฮยาลูรอน ช่วยให้ผิวเรียบเนียน ลดการอุดตัน และกระชับรูขุมขน ปราศจากน้ำหอม แอลกอฮอล์ และน้ำมันหอมระเหย แต่เป็นขั้นตอนกรดจริง ควรค่อย ๆ เริ่มและใช้กันแดดกลางวัน",
+  "bestFor": "oily, combination, congestion / enlarged-pores, blackhead-prone; not for a fragile / compromised barrier",
+  "bestForTH": "ผิวมัน, ผิวผสม, รูขุมขนกว้าง/อุดตัน, มีสิวเสี้ยน; ไม่เหมาะกับผิวที่เกราะบอบบาง",
+  "howOften": "PM, 2–4x per week to start (contains multiple acids)",
+  "howOftenTH": "กลางคืน 2–4 ครั้งต่อสัปดาห์ในช่วงแรก (มีกรดหลายชนิด)",
+  "doNotCombine": "An exfoliating pore toner with salicylic acid, capryloyl salicylic acid (LHA), glycolic acid and gluconolactone (PHA). Use PM; start 2–4x/week. Do NOT layer the same night as retinal, benzoyl peroxide or another AHA/BHA product, and don't pair it with a Medicube device session. Always wear SPF the next morning.",
+  "doNotCombineTH": "โทนเนอร์ผลัดเซลล์ที่มีซาลิไซลิก, LHA, ไกลโคลิก และ PHA ใช้กลางคืน เริ่ม 2–4 ครั้ง/สัปดาห์ ห้ามใช้คืนเดียวกับเรตินัล เบนโซอิลเพอร์ออกไซด์ หรือ AHA/BHA ตัวอื่น และไม่ใช้ร่วมกับการทำทรีตเมนต์ด้วยอุปกรณ์ Medicube ทากันแดดทุกเช้า",
+  "medicubeMode": "None",
+  "imageUrl": "https://incidecoder-content.storage.googleapis.com/5039da2c-e79c-4c35-8850-d56d38d82fdc/products/skin1004-madagascar-centella-poremizing-clear-toner/skin1004-madagascar-centella-poremizing-clear-toner_front_photo_original.jpeg",
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/5039da2c-e79c-4c35-8850-d56d38d82fdc/products/skin1004-madagascar-centella-poremizing-clear-toner/skin1004-madagascar-centella-poremizing-clear-toner_front_photo_300x300@1x.jpeg",
+  "makeupPrep": false,
+  "sourceUrl": "https://incidecoder.com/products/skin1004-madagascar-centella-poremizing-clear-toner",
+  "ingredientResearchNote": "Added 2026-08-10 (weekly maintenance; SKIN1004 line expansion requested by Bow, led by the azelaic ampoule). INCI read verbatim from the INCIDecoder product page (Tier 2 — the expected normal for unattended runs); image URL read from the rendered page, never constructed. Official-brand INCI + official image pending an interactive run with Chrome.",
+  "id": 350,
+  "functionTags": [
+   "pore care",
+   "calming"
+  ]
+ },
+ {
+  "brand": "SKIN1004",
+  "name": "Madagascar Centella Hyalu-Cica Moisture Cream",
+  "category": "moisturizer",
+  "ingredients": "Centella Asiatica (Gotu Kola) Extract (50%), Water, Glycerin, 1,2-Hexanediol, Pentaerythrityl Tetraisostearate, Caprylic/Capric Triglyceride, Niacinamide, Cetearyl Alcohol, Glyceryl Stearate, Polyglyceryl-2 Triisostearate, Butylene Glycol, Stearyl Alcohol, Propanediol, Carbomer, Polyglyceryl-3 Methylglucose Distearate, Sorbitol, Tromethamine, Polyglyceryl-3 Distearate, Sedum Sarmentosum Extract, Ethylhexylglycerin, Citric Acid, Glyceryl Stearate Citrate, Adenosine, Musa Sapientum (Banana) Flower Extract, Rosa Damascena Flower Water, Disodium EDTA, Melia Azadirachta Leaf Extract, Pyrus Communis (Pear) Fruit Extract, Melia Azadirachta Flower Extract, Prunus Domestica Fruit Extract, Biosaccharide Gum-1, Cucumis Melo (Melon) Fruit Extract, Coccinia Indica Fruit Extract, Sodium Hyaluronate, Hyaluronic Acid, Hydrolyzed Hyaluronic Acid, Hedera Helix (Ivy) Leaf/Stem Extract, Hydrolyzed Collagen, Solanum Melongena Fruit Extract, Adansonia Digitata Seed Extract, Equisetum Arvense Extract, Olea Europaea (Olive) Leaf Extract, Vaccinium Macrocarpon (Cranberry) Fruit Extract, Fructan, Ocimum Sanctum Leaf Extract, Sophora Japonica Flower Extract, Curcuma Longa (Turmeric) Root Extract, Corallina Officinalis Extract",
+  "fragranceFree": true,
+  "alcoholFree": true,
+  "eoFree": true,
+  "activeIngredients": [
+   "centella",
+   "niacinamide",
+   "hyaluronic acid",
+   "collagen"
+  ],
+  "safetyTags": ["sensitive-skin-safe", "recovery-safe"],
+  "description": "A cushiony moisturiser led by 50% centella asiatica with niacinamide, multi-weight hyaluronic acid, hydrolyzed collagen and adenosine to deeply hydrate, plump and support the barrier. Fragrance-, alcohol- and essential-oil-free — a comforting daily seal for sensitive, dehydrated skin.",
+  "descriptionTH": "ครีมบำรุงเนื้อนุ่ม นำด้วยเซนเทลลา 50% ผสมไนอาซินาไมด์ ไฮยาลูรอนหลายขนาดโมเลกุล ไฮโดรไลซ์คอลลาเจน และอะดีโนซีน เติมความชุ่มชื้นล้ำลึก เพิ่มความอิ่มเอิบ และเสริมเกราะผิว ปราศจากน้ำหอม แอลกอฮอล์ และน้ำมันหอมระเหย เป็นขั้นตอนล็อกความชุ่มชื้นประจำวันสำหรับผิวบอบบางที่ขาดน้ำ",
+  "bestFor": "sensitive, dehydrated, normal to dry, dull",
+  "bestForTH": "ผิวบอบบาง, ผิวขาดน้ำ, ผิวธรรมดาถึงแห้ง, ผิวหมองคล้ำ",
+  "howOften": "AM and PM",
+  "howOftenTH": "เช้าและกลางคืน",
+  "doNotCombine": "A rich centella + niacinamide moisturiser with hyaluronic acid and hydrolyzed collagen. Use as your last PM step (before SPF in the AM). No conflicts.",
+  "doNotCombineTH": "ครีมเซนเทลลา + ไนอาซินาไมด์ เนื้อเข้มข้น ผสมไฮยาลูรอนและไฮโดรไลซ์คอลลาเจน ใช้เป็นขั้นตอนสุดท้ายกลางคืน (เช้าตามด้วยกันแดด) ไม่มีข้อห้ามใช้ร่วม",
+  "medicubeMode": "Booster",
+  "imageUrl": "https://incidecoder-content.storage.googleapis.com/2585293e-54d5-41fd-ab53-321d1fb2a803/products/skin1004-madagascar-centella-hyalu-cica-moisture-cream-2/skin1004-madagascar-centella-hyalu-cica-moisture-cream-2_front_photo_original.jpeg",
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/2585293e-54d5-41fd-ab53-321d1fb2a803/products/skin1004-madagascar-centella-hyalu-cica-moisture-cream-2/skin1004-madagascar-centella-hyalu-cica-moisture-cream-2_front_photo_300x300@1x.jpeg",
+  "makeupPrep": true,
+  "sourceUrl": "https://incidecoder.com/products/skin1004-madagascar-centella-hyalu-cica-moisture-cream-2",
+  "ingredientResearchNote": "Added 2026-08-10 (weekly maintenance; SKIN1004 line expansion requested by Bow, led by the azelaic ampoule). INCI read verbatim from the INCIDecoder product page (Tier 2 — the expected normal for unattended runs); image URL read from the rendered page, never constructed. Official-brand INCI + official image pending an interactive run with Chrome.",
+  "id": 351,
+  "functionTags": [
+   "redness support",
+   "hydration support",
+   "elasticity support",
+   "recovery safe",
+   "device recovery safe"
+  ]
+ },
+ {
+  "brand": "SKIN1004",
+  "name": "Madagascar Centella Poremizing Light Gel Cream",
+  "category": "moisturizer",
+  "ingredients": "Centella Asiatica Extract, Water, Propanediol, Aloe Barbadensis Leaf Extract, 1,2-Hexanediol, Niacinamide, Glycerin, Xylitol, Butylene Glycol, Carbomer, Tromethamine, Sodium Polyacryloyldimethyl Taurate, Biosaccharide Gum-1, Betaine, PVP, Sedum Sarmentosum Extract, Hydrogenated Polydecene, Ethylhexylglycerin, Adenosine, Hydroxyethylcellulose, Coccinia Indica Fruit Extract, Eclipta Prostrata Extract, Hydrolyzed Gardenia Florida Extract, Hydrolyzed Malt Extract, Disodium EDTA, Hydrolyzed Viola Tricolor Extract, Melia Azadirachta Flower Extract, Ocimum Sanctum Leaf Extract, Melia Azadirachta Leaf Extract, Trideceth-10, Sea Water, Panthenol, Curcuma Longa (Turmeric) Root Extract, Hyaluronic Acid, Hydrolyzed Hyaluronic Acid, Sodium Hyaluronate, Xylitylglucoside, Corallina Officinalis Extract, Anhydroxylitol, Oenothera Biennis (Evening Primrose) Flower Extract, Pueraria Lobata Root Extract, Pinus Palustris Leaf Extract, Ulmus Davidiana Root Extract, Castanea Crenata (Chestnut) Shell Extract, Hamamelis Virginiana (Witch Hazel) Leaf Water, Lavandula Angustifolia (Lavender) Flower Extract, Chamaecyparis Obtusa Water, Chenopodium Quinoa Seed Extract, Allantoin, Kaolin, Mineral Salts",
+  "fragranceFree": true,
+  "alcoholFree": true,
+  "eoFree": true,
+  "activeIngredients": [
+   "centella",
+   "niacinamide",
+   "hyaluronic acid",
+   "aloe"
+  ],
+  "safetyTags": ["sensitive-skin-safe", "recovery-safe", "comedone-safe", "oily-safe"],
+  "description": "An oil-free-feel gel cream with centella asiatica, aloe, niacinamide and hyaluronic acid that hydrates and lightly mattifies without heaviness — ideal for oily and combination skin. Fragrance-, alcohol- and essential-oil-free, a breathable daily moisturiser.",
+  "descriptionTH": "เจลครีมสัมผัสไร้ความมัน ผสมเซนเทลลา ว่านหางจระเข้ ไนอาซินาไมด์ และไฮยาลูรอน เติมน้ำและช่วยคุมมันเล็กน้อยโดยไม่หนักผิว เหมาะกับผิวมันและผิวผสม ปราศจากน้ำหอม แอลกอฮอล์ และน้ำมันหอมระเหย เป็นมอยส์เจอไรเซอร์บางเบาใช้ได้ทุกวัน",
+  "bestFor": "oily, combination, congestion-prone, dehydrated",
+  "bestForTH": "ผิวมัน, ผิวผสม, ผิวอุดตันง่าย, ผิวขาดน้ำ",
+  "howOften": "AM and PM",
+  "howOftenTH": "เช้าและกลางคืน",
+  "doNotCombine": "A light, fast-absorbing gel-cream with centella, aloe and niacinamide for oily/combination skin. Use as your moisturiser step. No conflicts.",
+  "doNotCombineTH": "เจลครีมบางเบาซึมไว ผสมเซนเทลลา ว่านหางจระเข้ และไนอาซินาไมด์ สำหรับผิวมัน/ผสม ใช้เป็นขั้นตอนมอยส์เจอไรเซอร์ ไม่มีข้อห้ามใช้ร่วม",
+  "medicubeMode": "Booster",
+  "imageUrl": "https://incidecoder-content.storage.googleapis.com/78e5c122-8430-41e7-a1d9-36b2ff2e27de/products/skin1004-madagascar-centella-poremizing-light-gel-cream/skin1004-madagascar-centella-poremizing-light-gel-cream_front_photo_original.jpeg",
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/78e5c122-8430-41e7-a1d9-36b2ff2e27de/products/skin1004-madagascar-centella-poremizing-light-gel-cream/skin1004-madagascar-centella-poremizing-light-gel-cream_front_photo_300x300@1x.jpeg",
+  "makeupPrep": true,
+  "sourceUrl": "https://incidecoder.com/products/skin1004-madagascar-centella-poremizing-light-gel-cream",
+  "ingredientResearchNote": "Added 2026-08-10 (weekly maintenance; SKIN1004 line expansion requested by Bow, led by the azelaic ampoule). INCI read verbatim from the INCIDecoder product page (Tier 2 — the expected normal for unattended runs); image URL read from the rendered page, never constructed. Official-brand INCI + official image pending an interactive run with Chrome.",
+  "id": 352,
+  "functionTags": [
+   "hydration support",
+   "recovery safe"
+  ]
+ },
+ {
+  "brand": "SKIN1004",
+  "name": "Madagascar Centella Teca Ampoule",
+  "category": "serum",
+  "ingredients": "Water, Centella Asiatica Extract, Methylpropanediol, Glycerin, 1,2-Hexanediol, Niacinamide, Butylene Glycol, Pentylene Glycol, Hydroxyethylcellulose, Hydrogenated Lecithin, Xanthan Gum, Asiaticoside, Madecassic Acid, Ethylhexylglycerin, Allantoin, Adenosine, Bifida Ferment Lysate, Disodium EDTA, Sodium Phytate, Asiatic Acid, Gluconolactone, Sodium DNA, Sodium Citrate, Sodium Hyaluronate, Madecassoside, Carbomer, Sodium Lactate, Glyceryl Glucoside, Polysorbate 20, Polyglutamic Acid, Soluble Collagen, Lecithin, Dipotassium Glycyrrhizate, Sodium PCA, Tocopherol, Palmitoyl Tripeptide-1, Arginine, Ceramide NP, Palmitoyl Tetrapeptide-7, Palmitoyl Pentapeptide-4",
+  "fragranceFree": true,
+  "alcoholFree": true,
+  "eoFree": true,
+  "activeIngredients": [
+   "centella",
+   "ceramides",
+   "peptides",
+   "niacinamide",
+   "hyaluronic acid"
+  ],
+  "safetyTags": ["sensitive-skin-safe", "recovery-safe", "comedone-safe", "oily-safe"],
+  "description": "A concentrated barrier-repair ampoule delivering the four purified centella actives (TECA: asiaticoside, madecassoside, asiatic and madecassic acids) alongside ceramide NP, peptides, niacinamide and bifida ferment to calm, strengthen and restore stressed skin. Fragrance-, alcohol- and essential-oil-free — a daily recovery step for sensitive, barrier-compromised skin.",
+  "descriptionTH": "แอมพูลฟื้นบำรุงเกราะผิวเข้มข้น ให้สารเซนเทลลาบริสุทธิ์ 4 ชนิด (TECA: asiaticoside, madecassoside, asiatic และ madecassic acid) ร่วมกับเซราไมด์ NP เปปไทด์ ไนอาซินาไมด์ และบิฟิดาเฟอร์เมนต์ ช่วยปลอบ เสริมความแข็งแรง และฟื้นฟูผิวที่อ่อนล้า ปราศจากน้ำหอม แอลกอฮอล์ และน้ำมันหอมระเหย เป็นขั้นตอนฟื้นบำรุงประจำวันสำหรับผิวบอบบางที่เกราะผิวเสีย",
+  "bestFor": "sensitive, compromised-barrier, redness-prone, dehydrated",
+  "bestForTH": "ผิวบอบบาง, เกราะผิวเสีย, ผิวแดงง่าย, ผิวขาดน้ำ",
+  "howOften": "AM and PM",
+  "howOftenTH": "เช้าและกลางคืน",
+  "doNotCombine": "A concentrated centella (TECA) repair ampoule with ceramide NP, peptides, niacinamide and bifida ferment. Layer after toner. Gentle for daily use; no conflicts (it contains only trace gluconolactone — this is not an exfoliation step).",
+  "doNotCombineTH": "แอมพูลฟื้นบำรุงเซนเทลลา (TECA) เข้มข้น ผสมเซราไมด์ NP เปปไทด์ ไนอาซินาไมด์ และบิฟิดาเฟอร์เมนต์ ใช้หลังโทนเนอร์ อ่อนโยนใช้ได้ทุกวัน ไม่มีข้อห้ามใช้ร่วม (มีกลูโคโนแลกโตนปริมาณน้อยมาก ไม่ใช่ขั้นตอนผลัดเซลล์)",
+  "medicubeMode": "Derma Shot",
+  "imageUrl": "https://incidecoder-content.storage.googleapis.com/73555e29-1cc5-4dd2-a352-3fe06e0e90d4/products/skin1004-madagascar-centella-teca-ampoule/skin1004-madagascar-centella-teca-ampoule_front_photo_original.jpeg",
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/73555e29-1cc5-4dd2-a352-3fe06e0e90d4/products/skin1004-madagascar-centella-teca-ampoule/skin1004-madagascar-centella-teca-ampoule_front_photo_300x300@1x.jpeg",
+  "makeupPrep": true,
+  "sourceUrl": "https://incidecoder.com/products/skin1004-madagascar-centella-teca-ampoule",
+  "ingredientResearchNote": "Added 2026-08-10 (weekly maintenance; SKIN1004 line expansion requested by Bow, led by the azelaic ampoule). INCI read verbatim from the INCIDecoder product page (Tier 2 — the expected normal for unattended runs); image URL read from the rendered page, never constructed. Official-brand INCI + official image pending an interactive run with Chrome.",
+  "id": 353,
+  "functionTags": [
+   "redness support",
+   "elasticity support",
+   "barrier support",
+   "recovery safe"
+  ]
+ }
+,
+ {
+  "brand": "Etude",
+  "name": "SoonJung pH 5.5 Relief Toner",
+  "category": "toner",
+  "ingredients": "Water, Propanediol, Glycerin, Betaine, Panthenol, Madecassoside, Camellia Sinensis Leaf Extract, Scutellaria Baicalensis Root Extract, 1,2-Hexanediol, Butylene Glycol, Ethylhexylglycerin, Carbomer, Polyglycerin-3, Disodium EDTA",
+  "fragranceFree": true,
+  "alcoholFree": true,
+  "eoFree": true,
+  "activeIngredients": [
+   "centella",
+   "panthenol",
+   "green tea"
+  ],
+  "safetyTags": ["sensitive-skin-safe", "recovery-safe", "comedone-safe", "oily-safe"],
+  "description": "A low-pH (5.5), weakly-acidic relief toner made with 97% naturally-derived ingredients, led by panthenol, madecassoside (cica), green tea and skullcap root to hydrate and calm skin heated or irritated by external stress. Fragrance-, alcohol- and essential-oil-free — a gentle first hydration step for reactive, sensitive skin.",
+  "descriptionTH": "โทนเนอร์ปลอบประโลมค่า pH ต่ำ (5.5) ส่วนผสมจากธรรมชาติ 97% นำด้วยแพนทีนอล มาเดคาสโซไซด์ (cica) ชาเขียว และรากสกัลแคป ช่วยเติมน้ำและปลอบผิวที่ร้อนหรือระคายจากภายนอก ปราศจากน้ำหอม แอลกอฮอล์ และน้ำมันหอมระเหย เป็นขั้นตอนเติมความชุ่มชื้นแรกที่อ่อนโยนสำหรับผิวไวและบอบบาง",
+  "bestFor": "sensitive, redness-prone, dehydrated, easily-irritated",
+  "bestForTH": "ผิวบอบบาง, ผิวแดงง่าย, ผิวขาดน้ำ, ผิวระคายเคืองง่าย",
+  "howOften": "AM and PM",
+  "howOftenTH": "เช้าและกลางคืน",
+  "doNotCombine": "A gentle weakly-acidic soothing toner. Apply after cleansing, before serums. No conflicts — layer-friendly with anything.",
+  "doNotCombineTH": "โทนเนอร์ปลอบประโลมอ่อนโยน ทาหลังล้างหน้า ก่อนเซรั่ม ไม่มีข้อห้ามใช้ร่วม เข้ากันได้กับทุกขั้นตอน",
+  "medicubeMode": "Booster",
+  "imageUrl": "https://incidecoder-content.storage.googleapis.com/a89c6d12-8c85-4b7c-9d5d-e2642626b10c/products/etude-house-soonjung-ph5-5-relief-toner/etude-house-soonjung-ph5-5-relief-toner_front_photo_original.jpeg",
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/a89c6d12-8c85-4b7c-9d5d-e2642626b10c/products/etude-house-soonjung-ph5-5-relief-toner/etude-house-soonjung-ph5-5-relief-toner_front_photo_300x300@1x.jpeg",
+  "makeupPrep": true,
+  "sourceUrl": "https://incidecoder.com/products/etude-house-soonjung-ph5-5-relief-toner",
+  "ingredientResearchNote": "Added 2026-08-12 (Etude House Soon Jung line, Bow request). INCI read verbatim from the INCIDecoder product page (Tier 2 — expected normal for unattended runs); image URL read from the rendered page, never constructed. Official-brand INCI + official image pending an interactive run with Chrome.",
+  "id": 354,
+  "functionTags": [
+   "calming",
+   "redness support",
+   "recovery safe",
+   "device recovery safe"
+  ]
+ },
+ {
+  "brand": "Etude",
+  "name": "SoonJung 2x Barrier Intensive Cream",
+  "category": "moisturizer",
+  "ingredients": "Purified Water, Propanediol, Pentaerythrityl Tetraethylhexanoate, Caprylic/Capric Triglyceride, Sunflower Seed Oil, Polyglyceryl-3 Methylglucose Distearate, Hydrogenated Vegetable Oil, Cetearyl Alcohol, Panthenol, 1,2-Hexanediol, Carbomer, Xanthan Gum, Glyceryl Caprylate, Tromethamine, Ethylhexylglycerin, Disodium EDTA, Madecassoside, Lecithin, Butylene Glycol, Tocopherol, Green Tea Extract",
+  "fragranceFree": true,
+  "alcoholFree": true,
+  "eoFree": true,
+  "activeIngredients": [
+   "centella",
+   "panthenol",
+   "green tea"
+  ],
+  "safetyTags": ["sensitive-skin-safe", "recovery-safe"],
+  "description": "A rich, hypoallergenic barrier cream (92% naturally-derived) that soothes irritated skin and strengthens the moisture barrier with panthenol, madecassoside, sunflower seed oil and green tea. Fragrance-, alcohol- and essential-oil-free — a nourishing seal for dry, sensitive, barrier-stressed skin.",
+  "descriptionTH": "ครีมบำรุงเกราะผิวเนื้อเข้มข้น (ส่วนผสมธรรมชาติ 92%) ปลอบผิวที่ระคายและเสริมเกราะความชุ่มชื้นด้วยแพนทีนอล มาเดคาสโซไซด์ น้ำมันเมล็ดทานตะวัน และชาเขียว ปราศจากน้ำหอม แอลกอฮอล์ และน้ำมันหอมระเหย เป็นครีมล็อกความชุ่มชื้นสำหรับผิวแห้งบอบบางที่เกราะผิวอ่อนแอ",
+  "bestFor": "sensitive, dry, redness-prone, compromised-barrier",
+  "bestForTH": "ผิวบอบบาง, ผิวแห้ง, ผิวแดงง่าย, เกราะผิวเสีย",
+  "howOften": "AM and PM",
+  "howOftenTH": "เช้าและกลางคืน",
+  "doNotCombine": "A rich barrier-repair cream. Use as your last PM step (before SPF in the AM). No conflicts.",
+  "doNotCombineTH": "ครีมฟื้นเกราะผิวเนื้อเข้มข้น ใช้เป็นขั้นตอนสุดท้ายกลางคืน (เช้าตามด้วยกันแดด) ไม่มีข้อห้ามใช้ร่วม",
+  "medicubeMode": "Booster",
+  "imageUrl": "https://incidecoder-content.storage.googleapis.com/0458675d-00e0-4c2f-beb2-ebbff9d3fcb9/products/etude-house-soon-jung-2x-barrier-intensive-cream-2023-new-formulation/etude-house-soon-jung-2x-barrier-intensive-cream-2023-new-formulation_front_photo_original.jpeg",
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/0458675d-00e0-4c2f-beb2-ebbff9d3fcb9/products/etude-house-soon-jung-2x-barrier-intensive-cream-2023-new-formulation/etude-house-soon-jung-2x-barrier-intensive-cream-2023-new-formulation_front_photo_300x300@1x.jpeg",
+  "makeupPrep": true,
+  "sourceUrl": "https://incidecoder.com/products/etude-house-soon-jung-2x-barrier-intensive-cream-2023-new-formulation",
+  "ingredientResearchNote": "Added 2026-08-12 (Etude House Soon Jung line, Bow request). INCI read verbatim from the INCIDecoder product page (Tier 2 — expected normal for unattended runs); image URL read from the rendered page, never constructed. Official-brand INCI + official image pending an interactive run with Chrome.",
+  "id": 355,
+  "functionTags": [
+   "calming",
+   "redness support",
+   "recovery safe",
+   "device recovery safe"
+  ]
+ },
+ {
+  "brand": "Etude",
+  "name": "SoonJung 10-Free Moist Emulsion",
+  "category": "moisturizer",
+  "ingredients": "Water/Aqua/Eau, Glycerin, Propanediol, Pentaerythrityl Tetraethylhexanoate, 1,2-Hexanediol, Squalane, Panthenol, Cetearyl Alcohol, Bis-Diglyceryl Polyacyladipate-2, Glyceryl Stearate, Polyglyceryl-3 Methylglucose Distearate, Ammonium Acryloyldimethyltaurate/VP Copolymer, Hydrogenated Lecithin, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Xanthan Gum, Glyceryl Caprylate, Hydroxypropyl Starch Phosphate, Disodium EDTA, Ethylhexylglycerin, Madecassoside, Tromethamine, Butylene Glycol, Tocopherol, Camellia Sinensis Leaf Extract",
+  "fragranceFree": true,
+  "alcoholFree": true,
+  "eoFree": true,
+  "activeIngredients": [
+   "centella",
+   "panthenol",
+   "squalane"
+  ],
+  "safetyTags": ["sensitive-skin-safe", "recovery-safe", "comedone-safe", "oily-safe"],
+  "description": "A lightweight emulsion (93% naturally-derived) that layers panthenol, squalane, madecassoside and green tea for light, non-greasy hydration and elasticity on even the most sensitive skin. Fragrance-, alcohol- and essential-oil-free — a breathable daily moisture step.",
+  "descriptionTH": "อิมัลชันเนื้อบางเบา (ส่วนผสมธรรมชาติ 93%) ผสมแพนทีนอล สควาเลน มาเดคาสโซไซด์ และชาเขียว เติมความชุ่มชื้นแบบบางเบาไม่เหนียวเหนอะและเพิ่มความยืดหยุ่น เหมาะแม้ผิวบอบบางที่สุด ปราศจากน้ำหอม แอลกอฮอล์ และน้ำมันหอมระเหย เป็นขั้นตอนบำรุงบางเบาประจำวัน",
+  "bestFor": "sensitive, normal to combination, dehydrated, redness-prone",
+  "bestForTH": "ผิวบอบบาง, ผิวธรรมดาถึงผสม, ผิวขาดน้ำ, ผิวแดงง่าย",
+  "howOften": "AM and PM",
+  "howOftenTH": "เช้าและกลางคืน",
+  "doNotCombine": "A light daily emulsion. Layer after toner/serum, before cream (or alone on oilier days). No conflicts.",
+  "doNotCombineTH": "อิมัลชันบางเบาใช้ประจำวัน ทาหลังโทนเนอร์/เซรั่ม ก่อนครีม (หรือใช้เดี่ยวในวันที่ผิวมัน) ไม่มีข้อห้ามใช้ร่วม",
+  "medicubeMode": "Booster",
+  "imageUrl": "https://incidecoder-content.storage.googleapis.com/e20bca5c-a43f-45a6-accf-7e85a4f4b932/products/etude-house-soonjung-10-free-moist-emulsion-2023/etude-house-soonjung-10-free-moist-emulsion-2023_front_photo_original.jpeg",
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/e20bca5c-a43f-45a6-accf-7e85a4f4b932/products/etude-house-soonjung-10-free-moist-emulsion-2023/etude-house-soonjung-10-free-moist-emulsion-2023_front_photo_300x300@1x.jpeg",
+  "makeupPrep": true,
+  "sourceUrl": "https://incidecoder.com/products/etude-house-soonjung-10-free-moist-emulsion-2023",
+  "ingredientResearchNote": "Added 2026-08-12 (Etude House Soon Jung line, Bow request). INCI read verbatim from the INCIDecoder product page (Tier 2 — expected normal for unattended runs); image URL read from the rendered page, never constructed. Official-brand INCI + official image pending an interactive run with Chrome.",
+  "id": 356,
+  "functionTags": [
+   "calming",
+   "recovery safe",
+   "device recovery safe"
+  ]
+ },
+ {
+  "brand": "Etude",
+  "name": "SoonJung pH 6.5 Whip Cleanser",
+  "category": "cleanser",
+  "ingredients": "Water, Glycerin, Sorbitol, Propanediol, Lauryl Glucoside, Disodium Cocoyl Glutamate, Panthenol, Madecassoside, Camellia Sinensis Leaf Extract, Butylene Glycol, Citric Acid, Glyceryl Caprylate, Ethylhexylglycerin",
+  "fragranceFree": true,
+  "alcoholFree": true,
+  "eoFree": true,
+  "activeIngredients": [
+   "centella",
+   "panthenol",
+   "green tea"
+  ],
+  "safetyTags": ["sensitive-skin-safe", "comedone-safe"],
+  "description": "A soft, weakly-acidic whip cleanser (98% naturally-derived) using mild glucoside and amino-acid surfactants with panthenol, madecassoside and green tea, so it cleanses gently without tightness or stripping. Fragrance-, alcohol- and essential-oil-free — a calm daily cleanse for sensitive skin.",
+  "descriptionTH": "โฟมล้างหน้าเนื้อวิปนุ่มค่า pH อ่อน (ส่วนผสมธรรมชาติ 98%) ใช้สารทำความสะอาดกลุ่มกลูโคไซด์และกรดอะมิโนที่อ่อนโยน ผสมแพนทีนอล มาเดคาสโซไซด์ และชาเขียว ทำความสะอาดอย่างนุ่มนวลโดยไม่ทำให้ผิวตึงหรือแห้ง ปราศจากน้ำหอม แอลกอฮอล์ และน้ำมันหอมระเหย",
+  "bestFor": "sensitive, redness-prone, normal to dry",
+  "bestForTH": "ผิวบอบบาง, ผิวแดงง่าย, ผิวธรรมดาถึงแห้ง",
+  "howOften": "AM and PM",
+  "howOftenTH": "เช้าและกลางคืน",
+  "doNotCombine": "A gentle weakly-acidic cleanser. Massage onto damp skin and rinse; fine for daily AM/PM use. No conflicts.",
+  "doNotCombineTH": "โฟมล้างหน้าอ่อนโยนค่า pH อ่อน นวดบนผิวหมาด ๆ แล้วล้างออก ใช้ได้เช้า-กลางคืนทุกวัน ไม่มีข้อห้ามใช้ร่วม",
+  "medicubeMode": "None",
+  "imageUrl": "https://incidecoder-content.storage.googleapis.com/9c1e5e13-c624-41ae-a2ca-b5d1ecf51c70/products/etude-house-soonjung-ph-6-5-whip-cleanser/etude-house-soonjung-ph-6-5-whip-cleanser_front_photo_original.jpeg",
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/9c1e5e13-c624-41ae-a2ca-b5d1ecf51c70/products/etude-house-soonjung-ph-6-5-whip-cleanser/etude-house-soonjung-ph-6-5-whip-cleanser_front_photo_300x300@1x.jpeg",
+  "makeupPrep": false,
+  "sourceUrl": "https://incidecoder.com/products/etude-house-soonjung-ph-6-5-whip-cleanser",
+  "ingredientResearchNote": "Added 2026-08-12 (Etude House Soon Jung line, Bow request). INCI read verbatim from the INCIDecoder product page (Tier 2 — expected normal for unattended runs); image URL read from the rendered page, never constructed. Official-brand INCI + official image pending an interactive run with Chrome.",
+  "id": 357
+ },
+ {
+  "brand": "Etude",
+  "name": "SoonJung Hydro Barrier Cream",
+  "category": "moisturizer",
+  "ingredients": "Water/Aqua/Eau, Glycerin, Propanediol, Panthenol, Pentaerythrityl Tetraethylhexanoate, Hydrogenated Poly(C6-14 Olefin), 1,2-Hexanediol, Polymethylsilsesquioxane, Ammonium Acryloyldimethyltaurate/VP Copolymer, Trehalose, Glyceryl Stearate Citrate, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, C14-22 Alcohols, Arachidyl Alcohol, Glyceryl Stearate, Glyceryl Caprylate, Behenyl Alcohol, C12-20 Alkyl Glucoside, Ethylhexylglycerin, Arachidyl Glucoside, Butylene Glycol, Disodium EDTA, Sorbitan Isostearate, Allantoin, Madecassoside, Scutellaria Baicalensis Root Extract, Glucose, Camellia Sinensis Leaf Extract, Tocopherol",
+  "fragranceFree": true,
+  "alcoholFree": true,
+  "eoFree": true,
+  "activeIngredients": [
+   "centella",
+   "panthenol",
+   "green tea"
+  ],
+  "safetyTags": ["sensitive-skin-safe", "recovery-safe", "comedone-safe", "oily-safe"],
+  "description": "A gel-cream barrier moisturiser (92.5% moisturising ingredients) with a light, non-greasy finish, combining panthenol, madecassoside, trehalose and allantoin to hydrate and soothe while reinforcing the barrier. Fragrance-, alcohol- and essential-oil-free — a lightweight daily seal for sensitive skin.",
+  "descriptionTH": "ครีมเจลบำรุงเกราะผิว (สารเพิ่มความชุ่มชื้น 92.5%) สัมผัสบางเบาไม่เหนียว ผสมแพนทีนอล มาเดคาสโซไซด์ ทรีฮาโลส และอัลลันโทอิน ช่วยเติมน้ำ ปลอบผิว และเสริมเกราะผิว ปราศจากน้ำหอม แอลกอฮอล์ และน้ำมันหอมระเหย เป็นครีมล็อกความชุ่มชื้นบางเบาสำหรับผิวบอบบาง",
+  "bestFor": "sensitive, normal to combination, dehydrated, redness-prone",
+  "bestForTH": "ผิวบอบบาง, ผิวธรรมดาถึงผสม, ผิวขาดน้ำ, ผิวแดงง่าย",
+  "howOften": "AM and PM",
+  "howOftenTH": "เช้าและกลางคืน",
+  "doNotCombine": "A light gel-type barrier cream. Use as your moisturiser step, AM and PM. No conflicts.",
+  "doNotCombineTH": "ครีมเจลบำรุงเกราะผิวเนื้อบางเบา ใช้เป็นขั้นตอนมอยส์เจอไรเซอร์ เช้าและกลางคืน ไม่มีข้อห้ามใช้ร่วม",
+  "medicubeMode": "Booster",
+  "imageUrl": "https://incidecoder-content.storage.googleapis.com/bd128438-5c03-4c8f-9c2c-ed77aabc39f2/products/etude-house-soon-jung-hydro-barrier-cream/etude-house-soon-jung-hydro-barrier-cream_front_photo_original.jpeg",
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/bd128438-5c03-4c8f-9c2c-ed77aabc39f2/products/etude-house-soon-jung-hydro-barrier-cream/etude-house-soon-jung-hydro-barrier-cream_front_photo_300x300@1x.jpeg",
+  "makeupPrep": true,
+  "sourceUrl": "https://incidecoder.com/products/etude-house-soonjung-hydro-barrier-cream",
+  "ingredientResearchNote": "Added 2026-08-12 (Etude House Soon Jung line, Bow request). INCI read verbatim from the INCIDecoder product page (Tier 2 — expected normal for unattended runs); image URL read from the rendered page, never constructed. Official-brand INCI + official image pending an interactive run with Chrome.",
+  "id": 358,
+  "functionTags": [
+   "calming",
+   "redness support",
+   "recovery safe",
+   "device recovery safe"
+  ]
+ },
+ {
+  "brand": "Etude",
+  "name": "SoonJung 5-Panthensoside Cica Balm",
+  "category": "moisturizer",
+  "ingredients": "Water, Propanediol, Panthenol, Squalane, Cetearyl Alcohol, 1,2-Hexanediol, Diisostearyl Malate, Polyglyceryl-10 Stearate, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Tromethamine, Glyceryl Stearate, Cetearyl Glucoside, Stearic Acid, Hydrogenated Lecithin, Polyglyceryl-3 Methylglucose Distearate, Disodium EDTA, Sorbitan Isostearate, Madecassoside, Butylene Glycol, Glucose, Camellia Sinensis Leaf Extract",
+  "fragranceFree": true,
+  "alcoholFree": true,
+  "eoFree": true,
+  "activeIngredients": [
+   "centella",
+   "panthenol",
+   "squalane"
+  ],
+  "safetyTags": ["sensitive-skin-safe", "recovery-safe", "comedone-safe"],
+  "description": "A gel-like cica balm starring 5% Panthensoside (a panthenol + madecassoside soothing complex) with squalane and green tea to calm redness and lock in moisture without an oily feel. Fragrance-, alcohol- and essential-oil-free — use all over or as a spot-soothing balm on stressed skin.",
+  "descriptionTH": "บาล์มเนื้อเจล cica นำด้วย Panthensoside 5% (คอมเพล็กซ์แพนทีนอล + มาเดคาสโซไซด์) ผสมสควาเลนและชาเขียว ช่วยลดรอยแดงและกักเก็บความชุ่มชื้นโดยไม่รู้สึกมัน ปราศจากน้ำหอม แอลกอฮอล์ และน้ำมันหอมระเหย ใช้ได้ทั่วหน้าหรือแต้มปลอบผิวเฉพาะจุด",
+  "bestFor": "sensitive, redness-prone, irritated / stressed skin, dry patches",
+  "bestForTH": "ผิวบอบบาง, ผิวแดงง่าย, ผิวระคาย/อ่อนล้า, ผิวเป็นขุยแห้ง",
+  "howOften": "AM and PM, or as a targeted soothing balm on stressed areas",
+  "howOftenTH": "เช้าและกลางคืน หรือแต้มปลอบผิวเฉพาะจุดที่ระคาย",
+  "doNotCombine": "A soothing gel-balm. Use all over as a light moisturiser or dab onto irritated areas. No conflicts.",
+  "doNotCombineTH": "บาล์มเจลปลอบประโลม ใช้ได้ทั่วหน้าเป็นมอยส์เจอไรเซอร์บางเบา หรือแต้มบริเวณที่ระคาย ไม่มีข้อห้ามใช้ร่วม",
+  "medicubeMode": "Booster",
+  "imageUrl": "https://incidecoder-content.storage.googleapis.com/9527f71d-eead-424a-8f1c-b10d2e6db51e/products/etude-house-soonjung-5-panthensoside-cica-balm-21ad/etude-house-soonjung-5-panthensoside-cica-balm-21ad_front_photo_original.jpeg",
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/9527f71d-eead-424a-8f1c-b10d2e6db51e/products/etude-house-soonjung-5-panthensoside-cica-balm-21ad/etude-house-soonjung-5-panthensoside-cica-balm-21ad_front_photo_300x300@1x.jpeg",
+  "makeupPrep": true,
+  "sourceUrl": "https://incidecoder.com/products/etude-house-soonjung-5-panthensoside-cica-balm-21ad",
+  "ingredientResearchNote": "Added 2026-08-12 (Etude House Soon Jung line, Bow request). INCI read verbatim from the INCIDecoder product page (Tier 2 — expected normal for unattended runs); image URL read from the rendered page, never constructed. Official-brand INCI + official image pending an interactive run with Chrome.",
+  "id": 359,
+  "functionTags": [
+   "redness support",
+   "calming",
+   "recovery safe",
+   "device recovery safe"
+  ]
+ },
+ {
+  "brand": "Laneige",
+  "name": "Water Bank Blue Hyaluronic Serum",
+  "category": "serum",
+  "ingredients": "Water, Butylene Glycol, Dipropylene Glycol, Glycerin, Squalane, 1,2-Hexanediol, Ammonium Acryloyldimethyltaurate/VP Copolymer, Propanediol, Carbomer, Cetearyl Alcohol, Tromethamine, Polyglyceryl-3 Methylglucose Distearate, Dextrin, Hydrogenated Lecithin, Ethylhexylglycerin, Fragrance, Glyceryl Stearate Citrate, Disodium EDTA, Betaine, Hydrolyzed Hyaluronic Acid, Beta-Glucan, Xylitylglucoside, Anhydroxylitol, Xylitol, Lactobacillus Ferment Lysate, Glucose, Tocopherol, Magnesium Chloride, Tetradecyl Aminobutyroylvalylaminobutyric Urea Trifluoroacetate, Undaria Pinnatifida Extract",
+  "fragranceFree": true,
+  "alcoholFree": true,
+  "eoFree": true,
+  "activeIngredients": [
+   "hyaluronic acid",
+   "peptides",
+   "squalane",
+   "beta-glucan"
+  ],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"],
+  "description": "A lightweight, soft-melting hydrating serum built on Laneige's Blue Hyaluronic complex — hydrolyzed hyaluronic acid with beta-glucan, squalane and a firming tripeptide (SYN-HYCAN) — to flood skin with moisture and leave it bouncy. Contains fragrance, so patch-test if your skin is very reactive.",
+  "descriptionTH": "เซรั่มเติมความชุ่มชื้นเนื้อบางเบาละลายไว จากคอมเพล็กซ์ Blue Hyaluronic ของ Laneige — ไฮยาลูรอนิกแบบไฮโดรไลซ์ ผสมเบตากลูแคน สควาเลน และไตรเปปไทด์กระชับผิว (SYN-HYCAN) เติมน้ำให้ผิวอิ่มเด้ง มีน้ำหอม หากผิวแพ้ง่ายมากควรทดสอบก่อนใช้",
+  "bestFor": "dehydrated, normal to combination skin wanting lightweight hydration and bounce",
+  "bestForTH": "ผิวขาดน้ำ ผิวธรรมดาถึงผิวผสม ที่ต้องการความชุ่มชื้นบางเบาและความเด้ง",
+  "howOften": "AM and/or PM, after toner and before moisturiser",
+  "howOftenTH": "เช้าและ/หรือกลางคืน หลังโทนเนอร์ ก่อนมอยส์เจอไรเซอร์",
+  "doNotCombine": "Layers happily under any moisturiser. Contains fragrance; if your barrier is compromised, reach for the fragrance-free hydrators first.",
+  "doNotCombineTH": "เลเยอร์ใต้มอยส์เจอไรเซอร์ได้ทุกชนิด มีน้ำหอม หากผิวเกราะเสียควรเลือกตัวเติมน้ำที่ปราศจากน้ำหอมก่อน",
+  "medicubeMode": "Booster",
+  "imageUrl": "https://incidecoder-content.storage.googleapis.com/9755902e-f3a7-452e-a5a4-403828d3f3fa/products/laneige-water-bank-blue-hyaluronic-serum/laneige-water-bank-blue-hyaluronic-serum_front_photo_original.jpeg",
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/9755902e-f3a7-452e-a5a4-403828d3f3fa/products/laneige-water-bank-blue-hyaluronic-serum/laneige-water-bank-blue-hyaluronic-serum_front_photo_300x300@1x.jpeg",
+  "makeupPrep": true,
+  "sourceUrl": "https://incidecoder.com/products/laneige-water-bank-blue-hyaluronic-serum",
+  "ingredientResearchNote": "Added 2026-09-13 (Laneige batch of 10 — completing a thin priority brand, weekly maintenance run). INCI read verbatim from the INCIDecoder product page (Tier 2 — expected normal for unattended runs); image URL read from the rendered page, never constructed. Official-brand INCI + official image pending an interactive Chrome run. Coverage: all INCI tokens resolve (synonyms/cards added this run).",
+  "id": 360,
+  "functionTags": [
+   "hydration support",
+   "elasticity support",
+   "recovery safe"
+  ]
+ },
+ {
+  "brand": "Laneige",
+  "name": "Cream Skin Toner & Moisturizer",
+  "category": "toner",
+  "ingredients": "Water, Butylene Glycol, Glycerin, Limnanthes Alba (Meadowfoam) Seed Oil, 1,2-Hexanediol, Polyglyceryl-10 Stearate, Glyceryl Stearate Citrate, Sodium Stearoyl Glutamate, Inulin Lauryl Carbamate, Glyceryl Caprylate, Ethylhexylglycerin, Propanediol, Disodium EDTA, Camellia Sinensis Leaf Extract, Tocopherol",
+  "fragranceFree": true,
+  "alcoholFree": true,
+  "eoFree": true,
+  "activeIngredients": [
+   "green tea",
+   "glycerin"
+  ],
+  "safetyTags": ["sensitive-skin-safe", "recovery-safe", "comedone-safe", "oily-safe"],
+  "description": "A milky 'cream skin' toner that works as a hydrating toner and a lightweight moisturiser in one, powered by white leaf tea water, green tea and meadowfoam oil to soften and comfort. Fragrance-, alcohol- and essential-oil-free — a gentle pick for sensitive, dehydrated skin.",
+  "descriptionTH": "โทนเนอร์เนื้อน้ำนม 'ครีมสกิน' ที่เป็นทั้งโทนเนอร์เติมน้ำและมอยส์เจอไรเซอร์บางเบาในขวดเดียว ด้วยน้ำใบชาขาว ชาเขียว และน้ำมันเมโดว์โฟม ช่วยให้ผิวนุ่มสบาย ปราศจากน้ำหอม แอลกอฮอล์ และน้ำมันหอมระเหย เหมาะกับผิวบอบบางและขาดน้ำ",
+  "bestFor": "sensitive, dry to normal, dehydrated skin wanting simple hydration",
+  "bestForTH": "ผิวบอบบาง ผิวแห้งถึงธรรมดา ผิวขาดน้ำ ที่ต้องการความชุ่มชื้นแบบเรียบง่าย",
+  "howOften": "AM and PM after cleansing; can be used alone as a light moisturiser",
+  "howOftenTH": "เช้าและกลางคืนหลังล้างหน้า ใช้เดี่ยวๆ เป็นมอยส์เจอไรเซอร์บางเบาก็ได้",
+  "doNotCombine": "No conflicts — a gentle hydrating base layer. Fragrance-free, friendly for reactive skin.",
+  "doNotCombineTH": "ไม่มีข้อห้ามใช้ร่วม เป็นชั้นเติมความชุ่มชื้นที่อ่อนโยน ปราศจากน้ำหอม เหมาะกับผิวแพ้ง่าย",
+  "medicubeMode": "Booster",
+  "imageUrl": "https://incidecoder-content.storage.googleapis.com/b71e5b80-be33-412a-b0ed-7dd72b2ab1d6/products/laneige-cream-skin-refiner/laneige-cream-skin-refiner_front_photo_original.jpeg",
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/b71e5b80-be33-412a-b0ed-7dd72b2ab1d6/products/laneige-cream-skin-refiner/laneige-cream-skin-refiner_front_photo_300x300@1x.jpeg",
+  "makeupPrep": true,
+  "sourceUrl": "https://incidecoder.com/products/laneige-cream-skin-refiner",
+  "ingredientResearchNote": "Added 2026-09-13 (Laneige batch of 10 — completing a thin priority brand, weekly maintenance run). INCI read verbatim from the INCIDecoder product page (Tier 2 — expected normal for unattended runs); image URL read from the rendered page, never constructed. Official-brand INCI + official image pending an interactive Chrome run. Coverage: all INCI tokens resolve (synonyms/cards added this run).",
+  "id": 361,
+  "functionTags": [
+   "calming",
+   "recovery safe",
+   "device recovery safe"
+  ]
+ },
+ {
+  "brand": "Laneige",
+  "name": "Radian-C Cream",
+  "category": "moisturizer",
+  "ingredients": "Water/Aqua/Eau, 3-O-Ethyl Ascorbic Acid (8.5%), Glycerin, Cetearyl Alcohol, Caprylic/Capric Triglyceride, Propanediol, Methyl Trimethicone, Hydrogenated Poly(C6-14 Olefin), Pentaerythrityl Tetraethylhexanoate, Cetearyl Olivate, Potassium Cetyl Phosphate, 1,2-Hexanediol, Sorbitan Olivate, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Limonene, Polymethyl Methacrylate, Ammonium Acryloyldimethyltaurate/Beheneth-25 Methacrylate Crosspolymer, Citric Acid, Fragrance/Parfum, Thymol Trimethoxycinnamate, Disodium EDTA, Ethylhexylglycerin, Sorbitan Isostearate, Sodium Citrate, Linalool, Tocopherol, Madecassoside, Citral, Geraniol",
+  "fragranceFree": false,
+  "alcoholFree": true,
+  "eoFree": true,
+  "activeIngredients": [
+   "vitamin c",
+   "vitamin e",
+   "centella"
+  ],
+  "safetyTags": ["avoid-damaged-barrier", "comedone-safe"],
+  "description": "A brightening daily cream with 8.5% 3-O-ethyl ascorbic acid (a stable vitamin C derivative) plus vitamin E and madecassoside to target dullness and uneven tone while moisturising. Note: contains fragrance and the fragrance allergens limonene, linalool, citral and geraniol — best avoided on a compromised barrier or very reactive skin.",
+  "descriptionTH": "ครีมบำรุงเพื่อความกระจ่างใสรายวัน ผสม 3-O-Ethyl Ascorbic Acid 8.5% (อนุพันธ์วิตามินซีที่เสถียร) วิตามินอี และมาเดคาสโซไซด์ ช่วยลดความหมองคล้ำและสีผิวไม่สม่ำเสมอพร้อมเติมความชุ่มชื้น หมายเหตุ: มีน้ำหอมและสารก่อภูมิแพ้ในน้ำหอม (ลิโมนีน ลินาลูล ซิทรัล เจอรานิออล) ควรเลี่ยงหากผิวเกราะเสียหรือแพ้ง่ายมาก",
+  "bestFor": "dull, uneven-tone, normal skin wanting daily brightening (not for a reactive or compromised barrier)",
+  "bestForTH": "ผิวหมองคล้ำ สีผิวไม่สม่ำเสมอ ผิวธรรมดา ที่ต้องการความกระจ่างใสรายวัน (ไม่เหมาะกับผิวแพ้ง่ายหรือเกราะเสีย)",
+  "howOften": "AM (with SPF) and/or PM; introduce slowly",
+  "howOftenTH": "เช้า (ควบคู่กันแดด) และ/หรือกลางคืน ค่อยๆ เริ่มใช้",
+  "doNotCombine": "Vitamin C pairs well with vitamin E and SPF. Space it apart from strong exfoliating acids or retinoids to limit irritation. Contains fragrance allergens — patch-test and avoid on a damaged barrier.",
+  "doNotCombineTH": "วิตามินซีเข้ากับวิตามินอีและกันแดดได้ดี เว้นระยะจากกรดผลัดเซลล์แรงๆ หรือเรตินอยด์เพื่อลดการระคาย มีสารก่อภูมิแพ้ในน้ำหอม ควรทดสอบก่อนและเลี่ยงเมื่อผิวเกราะเสีย",
+  "medicubeMode": "Derma Shot",
+  "imageUrl": "https://incidecoder-content.storage.googleapis.com/68c0627d-2efd-42a4-99d9-8eeed38569f5/products/laneige-radiance-c-cream/laneige-radiance-c-cream_front_photo_original.jpeg",
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/68c0627d-2efd-42a4-99d9-8eeed38569f5/products/laneige-radiance-c-cream/laneige-radiance-c-cream_front_photo_300x300@1x.jpeg",
+  "makeupPrep": true,
+  "sourceUrl": "https://incidecoder.com/products/laneige-radiance-c-cream",
+  "ingredientResearchNote": "Added 2026-09-13 (Laneige batch of 10 — completing a thin priority brand, weekly maintenance run). INCI read verbatim from the INCIDecoder product page (Tier 2 — expected normal for unattended runs); image URL read from the rendered page, never constructed. Official-brand INCI + official image pending an interactive Chrome run. Coverage: all INCI tokens resolve (synonyms/cards added this run).",
+  "id": 362,
+  "functionTags": [
+   "glow support"
+  ]
+ },
+ {
+  "brand": "Laneige",
+  "name": "Lip Glowy Balm",
+  "category": "lip care",
+  "ingredients": "Hydrogenated Polyisobutene, Phytosteryl/Isostearyl/Cetyl/Stearyl/Behenyl Dimer Dilinoleate, Diisostearyl Malate, Hydrogenated Poly(C6-14 Olefin), Polybutene, Phytosteryl Isostearyl Dimer Dilinoleate, Microcrystalline Wax, Butyrospermum Parkii (Shea) Butter, Sucrose Tetrastearate Triacetate, Ethylene/Propylene/Styrene Copolymer, Mica, Euphorbia Cerifera (Candelilla) Wax, Astrocaryum Murumuru Seed Butter, Synthetic Wax, Fragrance/Parfum, Candelilla Wax Esters, Butylene/Ethylene/Styrene Copolymer, Methicone, Dehydroacetic Acid, Polyglyceryl-2 Triisostearate, Red 7 Lake (CI 15850), Copernicia Cerifera (Carnauba) Wax, Red 6 (CI 15850), Pentaerythrityl Tetra-Di-T-Butyl Hydroxyhydrocinnamate, Tocopherol, Water/Aqua/Eau, Propanediol, Lycium Chinense Fruit Extract, Rubus Idaeus (Raspberry) Fruit Extract, Vaccinium Angustifolium (Blueberry) Fruit Extract, Coffea Arabica (Coffee) Seed Extract, Sapindus Mukorossi Fruit Extract, Vaccinium Macrocarpon (Cranberry) Fruit Extract, Fragaria Chiloensis (Strawberry) Fruit Extract, Rubus Chamaemorus Seed Extract, Phenoxyethanol",
+  "fragranceFree": false,
+  "alcoholFree": true,
+  "eoFree": true,
+  "activeIngredients": [
+   "vitamin e"
+  ],
+  "safetyTags": [],
+  "description": "A glossy, non-sticky lip balm with shea and murumuru butters plus a berry-fruit antioxidant blend and vitamin E to soften and add shine. A lip-care product (non-facial); contains fragrance.",
+  "descriptionTH": "ลิปบาล์มเนื้อวาวไม่เหนียวเหนอะ ผสมเชียบัตเตอร์และมูรูมูรูบัตเตอร์ พร้อมสารต้านอนุมูลอิสระจากผลเบอร์รีและวิตามินอี ช่วยให้ริมฝีปากนุ่มและเงางาม เป็นผลิตภัณฑ์สำหรับริมฝีปาก (ไม่ใช่ผลิตภัณฑ์สำหรับใบหน้า) มีน้ำหอม",
+  "bestFor": "dry lips wanting gloss and softening care",
+  "bestForTH": "ริมฝีปากแห้งที่ต้องการความเงางามและความนุ่ม",
+  "howOften": "Anytime, on lips as needed",
+  "howOftenTH": "ใช้บนริมฝีปากได้ทุกเวลาตามต้องการ",
+  "doNotCombine": "Lip-only product — no facial routine conflicts. Contains fragrance.",
+  "doNotCombineTH": "ผลิตภัณฑ์สำหรับริมฝีปากเท่านั้น ไม่มีข้อห้ามใช้ร่วมกับรูทีนใบหน้า มีน้ำหอม",
+  "medicubeMode": "None",
+  "imageUrl": "https://incidecoder-content.storage.googleapis.com/86dc4a0f-8caa-4734-9763-58869b6dc708/products/laneige-lip-glowy-balm/laneige-lip-glowy-balm_front_photo_original.jpeg",
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/86dc4a0f-8caa-4734-9763-58869b6dc708/products/laneige-lip-glowy-balm/laneige-lip-glowy-balm_front_photo_300x300@1x.jpeg",
+  "makeupPrep": true,
+  "isFaceProduct": false,
+  "sourceUrl": "https://incidecoder.com/products/laneige-lip-glowy-balm",
+  "ingredientResearchNote": "Added 2026-09-13 (Laneige batch of 10 — completing a thin priority brand, weekly maintenance run). INCI read verbatim from the INCIDecoder product page (Tier 2 — expected normal for unattended runs); image URL read from the rendered page, never constructed. Official-brand INCI + official image pending an interactive Chrome run. Coverage: all INCI tokens resolve (synonyms/cards added this run).",
+  "id": 363
+ },
+ {
+  "brand": "Laneige",
+  "name": "Water Bank Blue Hyaluronic Revitalizing Toner",
+  "category": "toner",
+  "ingredients": "Water/Aqua/Eau, Butylene Glycol, Glycerin, Glycereth-26, Dipropylene Glycol, 1,2-Hexanediol, Panthenol, Polyquaternium-51, Propanediol, PPG-13-Decyltetradeceth-24, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Ethylhexylglycerin, Tromethamine, Cellulose Gum, Disodium EDTA, Hydrolyzed Hyaluronic Acid, Fragrance/Parfum, Beta-Glucan, Sodium Hyaluronate, Lactobacillus Ferment Lysate, Tocopherol, Undaria Pinnatifida Extract",
+  "fragranceFree": false,
+  "alcoholFree": true,
+  "eoFree": true,
+  "activeIngredients": [
+   "hyaluronic acid",
+   "panthenol",
+   "beta-glucan"
+  ],
+  "safetyTags": ["comedone-safe", "oily-safe"],
+  "description": "A refreshing hydrating toner with the Blue Hyaluronic complex (hydrolyzed HA + sodium hyaluronate), panthenol and beta-glucan to soothe, support the skin-barrier feel and prep skin for the next steps. Contains fragrance.",
+  "descriptionTH": "โทนเนอร์เติมความชุ่มชื้นสดชื่น ด้วยคอมเพล็กซ์ Blue Hyaluronic (ไฮยาลูรอนิกไฮโดรไลซ์ + โซเดียมไฮยาลูโรเนต) แพนทีนอล และเบตากลูแคน ช่วยปลอบประโลม เสริมสัมผัสเกราะผิว และเตรียมผิวสำหรับขั้นตอนถัดไป มีน้ำหอม",
+  "bestFor": "dehydrated, normal to combination skin wanting a hydrating first-step toner",
+  "bestForTH": "ผิวขาดน้ำ ผิวธรรมดาถึงผิวผสม ที่ต้องการโทนเนอร์เติมน้ำเป็นสเต็ปแรก",
+  "howOften": "AM and PM after cleansing, before serum",
+  "howOftenTH": "เช้าและกลางคืนหลังล้างหน้า ก่อนเซรั่ม",
+  "doNotCombine": "Layer freely under serums and moisturisers. Contains fragrance; sensitive users can choose the fragrance-free Cream Skin toner instead.",
+  "doNotCombineTH": "เลเยอร์ใต้เซรั่มและมอยส์เจอไรเซอร์ได้อิสระ มีน้ำหอม ผิวบอบบางเลือกโทนเนอร์ Cream Skin ที่ปราศจากน้ำหอมแทนได้",
+  "medicubeMode": "Booster",
+  "imageUrl": "https://incidecoder-content.storage.googleapis.com/6375c71a-3ce1-4d16-8cd1-7d51d194044b/products/laneige-water-bank-blue-hyaluronic-revitalizing-toner/laneige-water-bank-blue-hyaluronic-revitalizing-toner_front_photo_original.jpeg",
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/6375c71a-3ce1-4d16-8cd1-7d51d194044b/products/laneige-water-bank-blue-hyaluronic-revitalizing-toner/laneige-water-bank-blue-hyaluronic-revitalizing-toner_front_photo_300x300@1x.jpeg",
+  "makeupPrep": true,
+  "sourceUrl": "https://incidecoder.com/products/laneige-water-bank-blue-hyaluronic-revitalizing-toner",
+  "ingredientResearchNote": "Added 2026-09-13 (Laneige batch of 10 — completing a thin priority brand, weekly maintenance run). INCI read verbatim from the INCIDecoder product page (Tier 2 — expected normal for unattended runs); image URL read from the rendered page, never constructed. Official-brand INCI + official image pending an interactive Chrome run. Coverage: all INCI tokens resolve (synonyms/cards added this run).",
+  "id": 364,
+  "functionTags": [
+   "hydration support",
+   "calming"
+  ]
+ },
+ {
+  "brand": "Laneige",
+  "name": "Water Bank Blue Hyaluronic Eye Cream",
+  "category": "eye",
+  "ingredients": "Water/Aqua/Eau, Glycerin, Dimethicone, Butylene Glycol, Pentaerythrityl Tetraethylhexanoate, Dipropylene Glycol, Methyl Trimethicone, Glyceryl Polymethacrylate, Phenyl Trimethicone, PCA Dimethicone, Caprylyl Methicone, Hydrogenated Polyisobutene, Niacinamide, Polysilicone-11, 1,2-Hexanediol, Polysorbate 20, Cetearyl Alcohol, Propanediol, Caffeine, Glyceryl Stearate Citrate, Polyacrylate-13, Glyceryl Stearate, C14-22 Alcohols, Dimethiconol, Ammonium Acryloyldimethyltaurate/VP Copolymer, Stearic Acid, Malpighia Emarginata (Acerola) Fruit Extract, Ammonium Acryloyldimethyltaurate/Beheneth-25 Methacrylate Crosspolymer, Polyisobutene, Palmitic Acid, Euterpe Oleracea Fruit Extract, Hydrogenated Lecithin, Cocos Nucifera (Coconut) Oil, Glyceryl Caprylate, Arachidyl Alcohol, C12-20 Alkyl Glucoside, Polyglyceryl-3 Methylglucose Distearate, Ethylhexylglycerin, Fragrance/Parfum, Sodium Hyaluronate, Behenyl Alcohol, Arachidyl Glucoside, Sorbitan Isostearate, Disodium EDTA, Hydrolyzed Hyaluronic Acid, Beta-Glucan, Sodium Magnesium Silicate, Glucose, Myristic Acid, Lauric Acid, Glutathione, Tocopherol, Undaria Pinnatifida Extract",
+  "fragranceFree": false,
+  "alcoholFree": true,
+  "eoFree": true,
+  "activeIngredients": [
+   "niacinamide",
+   "hyaluronic acid",
+   "glutathione",
+   "beta-glucan"
+  ],
+  "safetyTags": ["comedone-safe"],
+  "description": "A silky eye cream with niacinamide, caffeine, hyaluronic acid, beta-glucan and glutathione to hydrate, visibly brighten and de-puff the under-eye. Contains fragrance and a little coconut oil.",
+  "descriptionTH": "อายครีมเนื้อซิลกี้ ผสมไนอาซินาไมด์ คาเฟอีน ไฮยาลูรอนิก เบตากลูแคน และกลูตาไธโอน ช่วยเติมความชุ่มชื้น ให้ความกระจ่างใส และลดความบวมใต้ตา มีน้ำหอมและน้ำมันมะพร้าวเล็กน้อย",
+  "bestFor": "under-eye dryness, dullness and puffiness",
+  "bestForTH": "ผิวใต้ตาแห้ง หมองคล้ำ และบวม",
+  "howOften": "AM and PM, patted gently around the eye",
+  "howOftenTH": "เช้าและกลางคืน แตะเบาๆ รอบดวงตา",
+  "doNotCombine": "Fine alongside the rest of your routine. Contains fragrance — keep away from the lash line if sensitive.",
+  "doNotCombineTH": "ใช้ร่วมกับรูทีนอื่นได้ มีน้ำหอม หากบอบบางควรเลี่ยงบริเวณขอบขนตา",
+  "medicubeMode": "Booster",
+  "imageUrl": "https://incidecoder-content.storage.googleapis.com/9b6f223e-c2ca-4b76-803e-1ab2732af1ee/products/laneige-water-bank-blue-hyaluronic-eye-cream/laneige-water-bank-blue-hyaluronic-eye-cream_front_photo_original.jpeg",
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/9b6f223e-c2ca-4b76-803e-1ab2732af1ee/products/laneige-water-bank-blue-hyaluronic-eye-cream/laneige-water-bank-blue-hyaluronic-eye-cream_front_photo_300x300@1x.jpeg",
+  "makeupPrep": true,
+  "sourceUrl": "https://incidecoder.com/products/laneige-water-bank-blue-hyaluronic-eye-cream",
+  "ingredientResearchNote": "Added 2026-09-13 (Laneige batch of 10 — completing a thin priority brand, weekly maintenance run). INCI read verbatim from the INCIDecoder product page (Tier 2 — expected normal for unattended runs); image URL read from the rendered page, never constructed. Official-brand INCI + official image pending an interactive Chrome run. Coverage: all INCI tokens resolve (synonyms/cards added this run).",
+  "id": 365,
+  "functionTags": [
+   "hydration support",
+   "glow support"
+  ]
+ },
+ {
+  "brand": "Laneige",
+  "name": "Glowy Makeup Serum",
+  "category": "serum",
+  "ingredients": "Water/Aqua/Eau, Glycerin, PEG/PPG-17/6 Copolymer, Diglycerin, Methyl Gluceth-20, Propanediol, Dimethicone, 1,2-Hexanediol, Betaine, Undecane, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Tromethamine, Caprylyl Methicone, Tridecane, Saccharide Hydrolysate, Fructooligosaccharides, Silica Dimethyl Silylate, Mica, Xanthan Gum, C30-45 Alkyl Cetearyl Dimethicone Crosspolymer, Pullulan, Titanium Dioxide (CI 77891), Eclipta Prostrata Extract, Olea Europaea (Olive) Fruit Oil, Lauryl Dimethicone, Synthetic Fluorphlogopite, Melia Azadirachta Leaf Extract, Carmine (CI 75470), Diamond Powder, Caesalpinia Spinosa Fruit Extract, Melia Azadirachta Flower Extract, Moringa Oleifera Seed Oil, Butylene Glycol, Coccinia Indica Fruit Extract, Kappaphycus Alvarezii Extract, Tocopherol, Tin Oxide, Aloe Barbadensis Flower Extract, Solanum Melongena (Eggplant) Fruit Extract, Caprylic/Capric Triglyceride, Simmondsia Chinensis (Jojoba) Seed Oil, Phosphatidylcholine, Corallina Officinalis Extract, Ocimum Sanctum Leaf Extract, Curcuma Longa (Turmeric) Root Extract, Ceramide NP, Glycine, Serine, Glutamic Acid, Lysine, Alanine, Proline, Threonine",
+  "fragranceFree": true,
+  "alcoholFree": true,
+  "eoFree": true,
+  "activeIngredients": [
+   "ceramides",
+   "turmeric",
+   "aloe"
+  ],
+  "safetyTags": ["sensitive-skin-safe", "recovery-safe"],
+  "description": "A dewy primer-serum hybrid that hydrates with glycerin and betaine and adds a soft luminous finish from light-reflecting minerals, with ceramide NP, turmeric and aloe for skin comfort. Fragrance-, alcohol- and essential-oil-free; contains mica and carmine for glow.",
+  "descriptionTH": "เซรั่มไพรเมอร์ลุคฉ่ำวาว เติมความชุ่มชื้นด้วยกลีเซอรีนและเบทาอีน พร้อมเพิ่มความเปล่งประกายนุ่มนวลจากแร่สะท้อนแสง ผสมเซราไมด์ NP ขมิ้น และว่านหางจระเข้เพื่อความสบายผิว ปราศจากน้ำหอม แอลกอฮอล์ และน้ำมันหอมระเหย มีไมกาและคาร์ไมน์เพื่อความวาว",
+  "bestFor": "dull or dry skin wanting a hydrating glow base under or instead of makeup",
+  "bestForTH": "ผิวหมองหรือแห้ง ที่ต้องการเบสฉ่ำวาวใต้เมคอัพหรือใช้แทนเมคอัพ",
+  "howOften": "AM as a last skincare / first makeup step; can be mixed with foundation",
+  "howOftenTH": "เช้า เป็นสเต็ปสกินแคร์สุดท้าย/เมคอัพแรก ผสมกับรองพื้นได้",
+  "doNotCombine": "No actives to clash — layer over moisturiser and under SPF/makeup. Contains colour minerals (mica, carmine).",
+  "doNotCombineTH": "ไม่มีสารแอคทีฟที่ตีกัน เลเยอร์ทับมอยส์เจอไรเซอร์และใต้กันแดด/เมคอัพ มีแร่ให้สี (ไมกา คาร์ไมน์)",
+  "medicubeMode": "Booster",
+  "imageUrl": "https://incidecoder-content.storage.googleapis.com/d3afc9c0-39f0-4e33-bc26-b7dcf7010228/products/laneige-glowy-makeup-serum/laneige-glowy-makeup-serum_front_photo_original.jpeg",
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/d3afc9c0-39f0-4e33-bc26-b7dcf7010228/products/laneige-glowy-makeup-serum/laneige-glowy-makeup-serum_front_photo_300x300@1x.jpeg",
+  "makeupPrep": true,
+  "sourceUrl": "https://incidecoder.com/products/laneige-glowy-makeup-serum",
+  "ingredientResearchNote": "Added 2026-09-13 (Laneige batch of 10 — completing a thin priority brand, weekly maintenance run). INCI read verbatim from the INCIDecoder product page (Tier 2 — expected normal for unattended runs); image URL read from the rendered page, never constructed. Official-brand INCI + official image pending an interactive Chrome run. Coverage: all INCI tokens resolve (synonyms/cards added this run).",
+  "id": 366,
+  "functionTags": [
+   "barrier support",
+   "recovery safe"
+  ]
+ },
+ {
+  "brand": "Laneige",
+  "name": "Cica Sleeping Mask",
+  "category": "treatment",
+  "ingredients": "Water/Aqua/Eau, Propanediol, Cetyl Ethylhexanoate, Squalane, Hydrogenated Poly(C6-14 Olefin), Glycerin, Panthenol, Cetearyl Alcohol, Butyrospermum Parkii (Shea) Butter, Glyceryl Stearate Citrate, 1,2-Hexanediol, Polyglyceryl-3 Methylglucose Distearate, Polyglyceryl-10 Stearate, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Butylene Glycol, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Glyceryl Caprylate, Ethylhexylglycerin, Disodium EDTA, Asiaticoside, Madecassic Acid, Sorbitan Isostearate, Asiatic Acid, Melaleuca Alternifolia (Tea Tree) Leaf Oil, Aureobasidium Pullulans Ferment, Chamaecyparis Obtusa Leaf Extract, Cymbopogon Martini Oil, Tocopherol",
+  "fragranceFree": true,
+  "alcoholFree": true,
+  "eoFree": false,
+  "activeIngredients": [
+   "centella",
+   "panthenol",
+   "squalane",
+   "tea tree"
+  ],
+  "safetyTags": [
+   "avoid-damaged-barrier"
+  ],
+  "description": "An overnight soothing mask with centella (asiaticoside, madecassic and asiatic acids), squalane, shea butter and panthenol to calm and moisturise stressed skin while you sleep. Note: contains tea tree and palmarosa essential oils — patch-test and avoid on a compromised barrier.",
+  "descriptionTH": "สลีปปิ้งมาส์กปลอบประโลมข้ามคืน ผสมเซนเทลลา (อะเซียติโคไซด์ กรดมาเดคาสสิก และกรดอะเซียติก) สควาเลน เชียบัตเตอร์ และแพนทีนอล ช่วยปลอบและเติมความชุ่มชื้นให้ผิวอ่อนล้าระหว่างนอน หมายเหตุ: มีน้ำมันหอมระเหยทีทรีและพาลมาโรซา ควรทดสอบก่อนและเลี่ยงเมื่อผิวเกราะเสีย",
+  "bestFor": "stressed, redness-prone, dehydrated skin wanting overnight calming (avoid if barrier is damaged or EO-sensitive)",
+  "bestForTH": "ผิวอ่อนล้า แดงง่าย ขาดน้ำ ที่ต้องการการปลอบข้ามคืน (เลี่ยงหากผิวเกราะเสียหรือแพ้น้ำมันหอมระเหย)",
+  "howOften": "PM, 2-3x a week as the last night step",
+  "howOftenTH": "กลางคืน 2-3 ครั้งต่อสัปดาห์ เป็นสเต็ปสุดท้ายของคืน",
+  "doNotCombine": "Use as the final PM step over your treatments. Contains essential oils (tea tree, palmarosa) — don't layer over other strong actives on the same night and skip on an irritated barrier.",
+  "doNotCombineTH": "ใช้เป็นสเต็ปสุดท้ายของกลางคืนทับทรีตเมนต์ มีน้ำมันหอมระเหย (ทีทรี พาลมาโรซา) อย่าเลเยอร์ทับสารแอคทีฟแรงๆ ในคืนเดียวกัน และงดใช้เมื่อผิวระคาย",
+  "medicubeMode": "Booster",
+  "imageUrl": "https://incidecoder-content.storage.googleapis.com/bcf2b9a5-7f85-4d59-8e28-94a8e6552fba/products/laneige-cica-sleeping-mask/laneige-cica-sleeping-mask_front_photo_original.jpeg",
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/bcf2b9a5-7f85-4d59-8e28-94a8e6552fba/products/laneige-cica-sleeping-mask/laneige-cica-sleeping-mask_front_photo_300x300@1x.jpeg",
+  "makeupPrep": false,
+  "sourceUrl": "https://incidecoder.com/products/laneige-cica-sleeping-mask",
+  "ingredientResearchNote": "Added 2026-09-13 (Laneige batch of 10 — completing a thin priority brand, weekly maintenance run). INCI read verbatim from the INCIDecoder product page (Tier 2 — expected normal for unattended runs); image URL read from the rendered page, never constructed. Official-brand INCI + official image pending an interactive Chrome run. Coverage: all INCI tokens resolve (synonyms/cards added this run).",
+  "id": 367,
+  "functionTags": [
+   "redness support",
+   "overnight repair",
+   "barrier support"
+  ]
+ },
+ {
+  "brand": "Laneige",
+  "name": "Water Bank Blue Hyaluronic Cleansing Gel",
+  "category": "cleanser",
+  "ingredients": "Water, Glycerin, Caprylyl/Capryl Glucoside, Lauryl Glucoside, Lauryl Betaine, Propanediol, Disodium Cocoyl Glutamate, Xanthan Gum, Citric Acid, Fragrance, Sodium Methyl Cocoyl Taurate, Potassium Cocoyl Glycinate, 1,2-Hexanediol, Sodium Chloride, Disodium EDTA, Ethylhexylglycerin, Hydrolyzed Hyaluronic Acid, Arginine, Aspartic Acid, Glutamic Acid, Tetrasodium EDTA, Tocopherol, Undaria Pinnatifida Extract",
+  "fragranceFree": false,
+  "alcoholFree": true,
+  "eoFree": true,
+  "activeIngredients": [
+   "hyaluronic acid",
+   "glycerin"
+  ],
+  "safetyTags": ["comedone-safe"],
+  "description": "A mild amino-acid gel cleanser (glucoside and cocoyl surfactants) that foams softly and rinses clean without stripping, leaving skin hydrated with hydrolyzed HA and amino acids. Contains fragrance.",
+  "descriptionTH": "เจลล้างหน้าสูตรกรดอะมิโนที่อ่อนโยน (สารลดแรงตึงผิวกลุ่มกลูโคไซด์และโคคอยล์) ให้ฟองนุ่มและล้างออกสะอาดโดยไม่ทำให้ผิวแห้งตึง ทิ้งความชุ่มชื้นด้วยไฮยาลูรอนิกไฮโดรไลซ์และกรดอะมิโน มีน้ำหอม",
+  "bestFor": "dry to sensitive-normal skin wanting a gentle non-stripping daily cleanser",
+  "bestForTH": "ผิวแห้งถึงผิวธรรมดา-บอบบาง ที่ต้องการคลีนเซอร์อ่อนโยนไม่ทำให้ผิวแห้งตึง",
+  "howOften": "AM and PM as the first (or second) cleansing step",
+  "howOftenTH": "เช้าและกลางคืน เป็นขั้นล้างหน้าขั้นแรก (หรือขั้นที่สอง)",
+  "doNotCombine": "No conflicts. Contains fragrance; fragrance-avoidant users can choose a fragrance-free cleanser.",
+  "doNotCombineTH": "ไม่มีข้อห้ามใช้ร่วม มีน้ำหอม ผู้ที่เลี่ยงน้ำหอมเลือกคลีนเซอร์ปราศจากน้ำหอมแทนได้",
+  "medicubeMode": "Booster",
+  "imageUrl": "https://incidecoder-content.storage.googleapis.com/3c220758-6f80-4a7e-9164-3841a1d726b9/products/laneige-water-bank-blue-hyaluronic-cleansing-gel/laneige-water-bank-blue-hyaluronic-cleansing-gel_front_photo_original.jpeg",
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/3c220758-6f80-4a7e-9164-3841a1d726b9/products/laneige-water-bank-blue-hyaluronic-cleansing-gel/laneige-water-bank-blue-hyaluronic-cleansing-gel_front_photo_300x300@1x.jpeg",
+  "makeupPrep": false,
+  "sourceUrl": "https://incidecoder.com/products/laneige-water-bank-blue-hyaluronic-cleansing-gel",
+  "ingredientResearchNote": "Added 2026-09-13 (Laneige batch of 10 — completing a thin priority brand, weekly maintenance run). INCI read verbatim from the INCIDecoder product page (Tier 2 — expected normal for unattended runs); image URL read from the rendered page, never constructed. Official-brand INCI + official image pending an interactive Chrome run. Coverage: all INCI tokens resolve (synonyms/cards added this run).",
+  "id": 368
+ },
+ {
+  "brand": "Laneige",
+  "name": "Perfect Renew 3X Signature Serum",
+  "category": "serum",
+  "ingredients": "Water/Aqua/Eau, Glycerin, Butylene Glycol, Glyceryl Polymethacrylate, Dipropylene Glycol, 1,2-Hexanediol, Xylitol, Polyacrylate Crosspolymer-6, Lactobacillus Ferment, Ammonium Acryloyldimethyltaurate/VP Copolymer, Sodium Polyacryloyldimethyl Taurate, Haberlea Rhodopensis Leaf Extract, Propanediol, Tranexamic Acid, Dextrin, Theobroma Cacao (Cocoa) Extract, Disodium EDTA, Ethylhexylglycerin, Adenosine, Dipotassium Glycyrrhizate, Bioflavonoids, T-Butyl Alcohol, Ferulic Acid, Inonotus Obliquus (Mushroom) Extract, Tocopherol, Dimethicone, Polysilicone-11, PEG-10 Dimethicone, Pentaerythrityl Tetraethylhexanoate, Dimethicone/Vinyl Dimethicone Crosspolymer, Vinyl Dimethicone/Methicone Silsesquioxane Crosspolymer, Dimethiconol, Polysorbate 20, Boron Nitride, Sclerotium Gum, Ammonium Acryloyldimethyltaurate/Beheneth-25 Methacrylate Crosspolymer, Sodium Polyacryloyldimethyl Taurate, Glyceryl Caprylate, Caprylyl Glycol, Hydrolyzed Collagen, Acetyl Tetrapeptide-2, Diphenyl Dimethicone, Diphenylsiloxy Phenyl Trimethicone, Glycine Soja (Soybean) Oil, Gellan Gum, Helianthus Annuus (Sunflower) Seed Oil, Xanthan Gum, Fragrance/Parfum, Sodium Chloride, Daucus Carota Sativa (Carrot) Root Extract, Silica Dimethyl Silylate, Magnesium Sulfate, Gold, Retinol, Ascorbyl Tetraisopalmitate, BHT, Beta-Carotene, Ceramide NP",
+  "fragranceFree": false,
+  "alcoholFree": true,
+  "eoFree": true,
+  "activeIngredients": [
+   "retinol",
+   "peptides",
+   "collagen",
+   "tranexamic acid",
+   "ceramides"
+  ],
+  "safetyTags": [
+   "avoid-damaged-barrier"
+  ],
+  "description": "A three-phase anti-ageing serum combining retinol, peptides (hydrolyzed collagen + acetyl tetrapeptide-2), tranexamic acid, adenosine and antioxidants to target wrinkles, firmness and radiance. Because it contains retinol and fragrance, use PM only, introduce slowly, and pair with daily SPF.",
+  "descriptionTH": "เซรั่มลดเลือนริ้วรอยสามเฟส ผสมเรตินอล เปปไทด์ (ไฮโดรไลซ์คอลลาเจน + อะเซทิลเตตราเปปไทด์-2) กรดทรานเซซามิก อะดีโนซีน และสารต้านอนุมูลอิสระ ช่วยเรื่องริ้วรอย ความกระชับ และความกระจ่างใส เนื่องจากมีเรตินอลและน้ำหอม ควรใช้เฉพาะกลางคืน ค่อยๆ เริ่ม และควบคู่กันแดดทุกวัน",
+  "bestFor": "mature or ageing skin targeting wrinkles, firmness and dullness (not for a reactive or compromised barrier, or during pregnancy)",
+  "bestForTH": "ผิวสูงวัยหรือเริ่มมีอายุ ที่ต้องการดูแลริ้วรอย ความกระชับ และความหมองคล้ำ (ไม่เหมาะกับผิวแพ้ง่าย ผิวเกราะเสีย หรือช่วงตั้งครรภ์)",
+  "howOften": "PM only, start 2-3x a week and build up; always wear SPF the next day",
+  "howOftenTH": "เฉพาะกลางคืน เริ่ม 2-3 ครั้งต่อสัปดาห์แล้วค่อยเพิ่ม และทากันแดดทุกเช้าถัดไป",
+  "doNotCombine": "Retinoid: do NOT layer with exfoliating acids (AHA/BHA), vitamin C or benzoyl peroxide in the same routine — alternate nights instead. Avoid during pregnancy/breastfeeding. Contains fragrance; avoid on a damaged barrier.",
+  "doNotCombineTH": "เรตินอยด์: ห้ามเลเยอร์ร่วมกับกรดผลัดเซลล์ (AHA/BHA) วิตามินซี หรือเบนโซอิลเพอร์ออกไซด์ในรูทีนเดียวกัน ให้สลับคืนแทน เลี่ยงช่วงตั้งครรภ์/ให้นมบุตร มีน้ำหอม เลี่ยงเมื่อผิวเกราะเสีย",
+  "medicubeMode": "MC",
+  "imageUrl": "https://incidecoder-content.storage.googleapis.com/b5fbe250-ac00-493e-b1a9-41258cbc565a/products/laneige-perfect-renew-3x-signature-serum/laneige-perfect-renew-3x-signature-serum_front_photo_original.jpeg",
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/b5fbe250-ac00-493e-b1a9-41258cbc565a/products/laneige-perfect-renew-3x-signature-serum/laneige-perfect-renew-3x-signature-serum_front_photo_300x300@1x.jpeg",
+  "makeupPrep": true,
+  "sourceUrl": "https://incidecoder.com/products/laneige-perfect-renew-3x-signature-serum",
+  "ingredientResearchNote": "Added 2026-09-13 (Laneige batch of 10 — completing a thin priority brand, weekly maintenance run). INCI read verbatim from the INCIDecoder product page (Tier 2 — expected normal for unattended runs); image URL read from the rendered page, never constructed. Official-brand INCI + official image pending an interactive Chrome run. Coverage: all INCI tokens resolve (synonyms/cards added this run).",
+  "id": 369,
+  "functionTags": [
+   "elasticity support",
+   "glow support"
+  ]
+ },
+ {
+  "brand": "Isntree",
+  "name": "C-Niacin Toning Ampoule",
+  "category": "ampoule",
+  "ingredients": "Hippophae Rhamnoides Fruit Extract, Butylene Glycol, Pentylene Glycol, Glycerin, Betaine, Water, Niacinamide, Propanediol, Aloe Barbadensis Leaf Extract, Melia Azadirachta Flower Extract, Melia Azadirachta Leaf Extract, Cucurbita Pepo (Pumpkin) Fruit Extract, Physalis Alkekengi Fruit Extract, Sodium Hyaluronate, Dipotassium Glycyrrhizate, Ocimum Sanctum Leaf Extract, Beta-Glucan, Curcuma Longa (Turmeric) Root Extract, Corallina Officinalis Extract, Brassica Oleracea Italica (Broccoli) Extract, Coccinia Indica Fruit Extract, Moringa Oleifera Seed Oil, Boswellia Serrata Resin Extract, Bioflavonoids, Panthenol, Allantoin, Sodium Polyacrylate, Ammonium Acryloyldimethyltaurate/VP Copolymer, 3-O-Ethyl Ascorbic Acid, Ethyl Hexanediol, Polysorbate 80, 1,2-Hexanediol",
+  "fragranceFree": true,
+  "alcoholFree": true,
+  "eoFree": true,
+  "activeIngredients": ["vitamin c", "niacinamide",
+   "hyaluronic acid"],
+  "safetyTags": ["comedone-safe", "oily-safe"],
+  "description": "A gentle brightening ampoule built on a sea-buckthorn (Hippophae) base with a stable vitamin C derivative (3-O-ethyl ascorbic acid), niacinamide and a large soothing botanical blend. Aimed at dullness and uneven tone without the sting of pure L-ascorbic acid, so it suits sensitive skin easing into vitamin C.",
+  "descriptionTH": "แอมพูลเพื่อความกระจ่างใสอย่างอ่อนโยน มีเบสสารสกัดซีบัคธอร์น (Hippophae) ผสมอนุพันธ์วิตามินซีแบบเสถียร (3-O-ethyl ascorbic acid) ไนอาซินาไมด์ และสารสกัดพืชปลอบผิวจำนวนมาก ช่วยเรื่องผิวหมองคล้ำและสีผิวไม่สม่ำเสมอโดยไม่แสบเหมือนวิตามินซีบริสุทธิ์ จึงเหมาะกับผิวแพ้ง่ายที่เริ่มใช้วิตามินซี",
+  "bestFor": "dull, uneven-tone or sensitive skin easing into vitamin C and niacinamide brightening",
+  "bestForTH": "ผิวหมองคล้ำ สีผิวไม่สม่ำเสมอ หรือผิวแพ้ง่ายที่เริ่มใช้วิตามินซีและไนอาซินาไมด์",
+  "howOften": "AM and/or PM after toner, before moisturiser",
+  "howOftenTH": "เช้าและ/หรือกลางคืน หลังโทนเนอร์ ก่อนมอยส์เจอไรเซอร์",
+  "doNotCombine": "No hard conflicts — the vitamin C here is a gentle derivative (3-O-ethyl ascorbic acid), not pure L-ascorbic acid. As with any brightening layer, introduce alongside other actives one at a time; pair AM use with SPF.",
+  "doNotCombineTH": "ไม่มีข้อห้ามชัดเจน — วิตามินซีในสูตรนี้เป็นอนุพันธ์อ่อนโยน (3-O-ethyl ascorbic acid) ไม่ใช่แอล-แอสคอร์บิกบริสุทธิ์ ควรเริ่มแอคทีฟทีละตัว และทากันแดดเมื่อใช้ตอนเช้า",
+  "medicubeMode": "Booster",
+  "imageUrl": "https://incidecoder-content.storage.googleapis.com/48f54695-d71f-4abd-bc45-94638fa1cd03/products/isntree-c-niacin-toning-ampoule-new-version/isntree-c-niacin-toning-ampoule-new-version_front_photo_original.jpeg",
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/48f54695-d71f-4abd-bc45-94638fa1cd03/products/isntree-c-niacin-toning-ampoule-new-version/isntree-c-niacin-toning-ampoule-new-version_front_photo_300x300@1x.jpeg",
+  "makeupPrep": false,
+  "sourceUrl": "https://incidecoder.com/products/isntree-c-niacin-toning-ampoule",
+  "ingredientResearchNote": "Added 2026-09-14 (Isntree batch of 10 — completing a thin priority brand, weekly maintenance run). INCI read verbatim from the INCIDecoder product page (Tier 2 — expected normal for unattended runs); image URL read from the rendered page, never constructed. Official-brand INCI + official image pending an interactive Chrome run. Coverage: all INCI tokens resolve (synonyms/cards added this run).",
+  "id": 370,
+  "functionTags": [
+   "glow support"
+  ]
+ },
+ {
+  "brand": "Isntree",
+  "name": "Chestnut AHA 8% Clear Essence",
+  "category": "exfoliant",
+  "ingredients": "Water, Glycerin, Butylene Glycol, Potassium Hydroxide, Portulaca Oleracea Extract, Sodium Hyaluronate, Glyceryl Caprylate, Panthenol, Madecassoside, Allantoin, 1,2-Hexanediol, Hydroxyethylcellulose, Lavandula Angustifolia (Lavender) Flower/Leaf/Stem Extract, Aloe Barbadensis Leaf Juice Powder, Glycolic Acid, Rosmarinus Officinalis (Rosemary) Leaf Extract, Dextrin, Lactic Acid, Dipotassium Glycyrrhizate, Glycyrrhiza Glabra (Licorice) Root Extract, Sucrose Stearate, Camellia Sinensis Leaf Extract, Aloe Barbadensis Leaf Extract, Asiaticoside, Glycereth-25 PCA Isostearate, Hydrogenated Phosphatidylcholine, Madecassic Acid, Ethylhexylglycerin, Centella Asiatica Extract, Calendula Officinalis Flower Extract, Castanea Crenata (Chestnut) Shell Extract, Paeonia Suffruticosa Root Extract, Asiatic Acid, Chamomilla Recutita (Matricaria) Flower Extract, Caprylic/Capric Triglyceride, Cetearyl Alcohol",
+  "fragranceFree": true,
+  "alcoholFree": true,
+  "eoFree": true,
+  "activeIngredients": ["aha", "centella",
+   "hyaluronic acid"],
+  "safetyTags": ["avoid-damaged-barrier", "comedone-safe"],
+  "exfoliationIntensity": "moderate exfoliant",
+  "description": "A leave-on AHA essence (glycolic + lactic acid, roughly 8% total) buffered with centella, panthenol and soothing botanicals to smooth texture and brighten while limiting sting. A moderate exfoliation step for the treatment phase, not a daily basic.",
+  "descriptionTH": "เอสเซนส์ AHA แบบทิ้งไว้ (กรดไกลโคลิก + แลกติก รวมประมาณ 8%) ปรับสมดุลด้วยเซนเทลลา แพนทีนอล และสารสกัดปลอบผิว ช่วยผลัดผิวให้เรียบเนียนและกระจ่างใสโดยลดการแสบ เป็นสเต็ปผลัดผิวระดับปานกลางสำหรับเฟสทรีตเมนต์ ไม่ใช่ของใช้ประจำทุกวัน",
+  "bestFor": "normal to resilient skin targeting rough texture, dullness and clogged pores (not for a reactive or compromised barrier)",
+  "bestForTH": "ผิวปกติถึงผิวแข็งแรง ที่ต้องการดูแลผิวหยาบกร้าน หมองคล้ำ และรูขุมขนอุดตัน (ไม่เหมาะกับผิวแพ้ง่ายหรือเกราะผิวเสีย)",
+  "howOften": "PM, 2-3 nights a week; build up slowly and always wear SPF the next day",
+  "howOftenTH": "กลางคืน สัปดาห์ละ 2-3 ครั้ง ค่อยๆ เพิ่ม และทากันแดดทุกเช้าถัดไป",
+  "doNotCombine": "Exfoliating acid: do NOT layer with retinoids, vitamin C or other AHA/BHA in the same routine — alternate nights instead. Ease off on a damaged or stinging barrier. Contains lavender and rosemary leaf extracts (potential fragrance allergens) — patch test if reactive.",
+  "doNotCombineTH": "กรดผลัดเซลล์: ห้ามเลเยอร์ร่วมกับเรตินอยด์ วิตามินซี หรือ AHA/BHA อื่นในรูทีนเดียวกัน ให้สลับคืนแทน ลดการใช้เมื่อผิวเกราะเสียหรือแสบ มีสารสกัดลาเวนเดอร์และโรสแมรี (อาจเป็นสารก่อภูมิแพ้จากน้ำหอม) ควรทดสอบการแพ้หากผิวไว",
+  "medicubeMode": "None",
+  "imageUrl": "https://incidecoder-content.storage.googleapis.com/586dfc1c-5a5a-4b3c-b36f-5dd2f195676f/products/isntree-chestnut-aha-8-clear-essence/isntree-chestnut-aha-8-clear-essence_front_photo_original.jpeg",
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/586dfc1c-5a5a-4b3c-b36f-5dd2f195676f/products/isntree-chestnut-aha-8-clear-essence/isntree-chestnut-aha-8-clear-essence_front_photo_300x300@1x.jpeg",
+  "makeupPrep": false,
+  "sourceUrl": "https://incidecoder.com/products/isntree-chestnut-aha-8-clear-essence",
+  "ingredientResearchNote": "Added 2026-09-14 (Isntree batch of 10 — completing a thin priority brand, weekly maintenance run). INCI read verbatim from the INCIDecoder product page (Tier 2 — expected normal for unattended runs); image URL read from the rendered page, never constructed. Official-brand INCI + official image pending an interactive Chrome run. Coverage: all INCI tokens resolve (synonyms/cards added this run). Contains lavender & rosemary leaf extracts (fragrance allergens) — flagged in Do Not Combine.",
+  "id": 371
+ },
+ {
+  "brand": "Isntree",
+  "name": "Chestnut PHA 5% Clear Cream",
+  "category": "exfoliant",
+  "ingredients": "Water, Glycerin, Gluconolactone, 1,2-Hexanediol, Tromethamine, Cetyl Ethylhexanoate, Simmondsia Chinensis (Jojoba) Seed Oil, Polyglyceryl-3 Methylglucose Distearate, Betaine, Castanea Crenata (Chestnut) Shell Extract, Ethylhexyl Stearate, Hydrogenated Poly(C6-14 Olefin), Centella Asiatica Extract, Chenopodium Quinoa Seed Extract, Calendula Officinalis Flower Extract, Hydrogenated Lecithin, Cetearyl Alcohol, Polyacrylate Crosspolymer-6, Sorbitan Stearate, Butyrospermum Parkii (Shea) Butter, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Palmitic Acid, Xanthan Gum, Stearic Acid, Cetearyl Olivate, Sorbitan Olivate, Hydroxypropyl Starch Phosphate, Panthenol, Disodium EDTA, Sorbitan Isostearate, T-Butyl Alcohol, Sodium PCA, Myristic Acid, Beta-Glucan, Ceramide NP, Propanediol, Madecassoside, Ethylhexylglycerin",
+  "fragranceFree": true,
+  "alcoholFree": true,
+  "eoFree": true,
+  "activeIngredients": ["pha", "ceramides", "centella"],
+  "safetyTags": [],
+  "exfoliationIntensity": "barrier-safe exfoliant",
+  "description": "A moisturising exfoliating cream built on 5% gluconolactone (PHA) — the gentlest acid class — with ceramide NP, shea butter, jojoba and centella to buffer it. It smooths and refines while supporting the barrier, so it exfoliates without the sting of an AHA/BHA.",
+  "descriptionTH": "ครีมผลัดผิวเพิ่มความชุ่มชื้น สูตรกลูโคโนแลกโทน 5% (PHA) ซึ่งเป็นกรดกลุ่มอ่อนโยนที่สุด เสริมด้วยเซราไมด์ NP เชียบัตเตอร์ โจโจบา และเซนเทลลาเพื่อลดการระคายเคือง ช่วยปรับผิวให้เรียบเนียนพร้อมดูแลเกราะผิว จึงผลัดผิวได้โดยไม่แสบเหมือน AHA/BHA",
+  "bestFor": "sensitive or texture-prone skin wanting the gentlest (PHA) exfoliation with barrier support",
+  "bestForTH": "ผิวแพ้ง่ายหรือผิวไม่เรียบเนียน ที่ต้องการการผลัดผิวที่อ่อนโยนที่สุด (PHA) พร้อมดูแลเกราะผิว",
+  "howOften": "PM, every 2-3 nights to start; can build toward more frequent use as tolerated",
+  "howOftenTH": "กลางคืน เริ่มทุก 2-3 คืน แล้วค่อยเพิ่มความถี่ตามที่ผิวรับได้",
+  "doNotCombine": "Gentlest acid class (PHA). Still an exfoliation step — avoid stacking it with retinoids, vitamin C or other AHA/BHA on the same night; alternate instead. Layer-friendly on non-treatment nights.",
+  "doNotCombineTH": "เป็นกรดกลุ่มอ่อนโยนที่สุด (PHA) แต่ยังถือเป็นสเต็ปผลัดผิว เลี่ยงการใช้ซ้อนกับเรตินอยด์ วิตามินซี หรือ AHA/BHA ในคืนเดียวกัน ให้สลับแทน ใช้เลเยอร์ร่วมกับตัวอื่นได้ในคืนที่ไม่ทรีตเมนต์",
+  "medicubeMode": "None",
+  "imageUrl": "https://incidecoder-content.storage.googleapis.com/0d4b3075-7cf7-4adf-81df-dad822180613/products/isntree-chestnut-pha-5-clear-cream/isntree-chestnut-pha-5-clear-cream_front_photo_original.jpeg",
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/0d4b3075-7cf7-4adf-81df-dad822180613/products/isntree-chestnut-pha-5-clear-cream/isntree-chestnut-pha-5-clear-cream_front_photo_300x300@1x.jpeg",
+  "makeupPrep": false,
+  "sourceUrl": "https://incidecoder.com/products/isntree-chestnut-pha-5-clear-cream",
+  "ingredientResearchNote": "Added 2026-09-14 (Isntree batch of 10 — completing a thin priority brand, weekly maintenance run). INCI read verbatim from the INCIDecoder product page (Tier 2 — expected normal for unattended runs); image URL read from the rendered page, never constructed. Official-brand INCI + official image pending an interactive Chrome run. Coverage: all INCI tokens resolve (synonyms/cards added this run).",
+  "id": 372
+ },
+ {
+  "brand": "Isntree",
+  "name": "Cica Relief Ampoule",
+  "category": "ampoule",
+  "ingredients": "Centella Asiatica Extract, Butylene Glycol, Glycerin, 1,2-Hexanediol, Water, Xylitylglucoside, Anhydroxylitol, Xylitol, Melia Azadirachta Leaf Extract, Melia Azadirachta Flower Extract, Asiaticoside, Madecassoside, Curcuma Longa (Turmeric) Root Extract, Coccinia Indica Fruit Extract, Ocimum Sanctum Leaf Extract, Aloe Barbadensis Flower Extract, Madecassic Acid, Asiatic Acid, Pentylene Glycol, Solanum Melongena (Eggplant) Fruit Extract, Corallina Officinalis Extract, Glucose, Dextrin, Polyglycerin-3, Betaine, Panthenol, Leontopodium Alpinum Callus Culture Extract, Caprylic/Capric Triglyceride, Sodium Hyaluronate, Hydrogenated Lecithin, Polyacrylate Crosspolymer-6, Sodium Acrylates Copolymer, Polyglyceryl-10 Laurate, Phytosteryl/Octyldodecyl Lauroyl Glutamate, Ceramide NP, SH-Oligopeptide-2, SH-Polypeptide-1, SH-Oligopeptide-1, Lecithin, Allantoin, Phosphatidylcholine, Dipotassium Glycyrrhizate, Adenosine, Caprylyl Glycol, Polysorbate 20, Ethylhexylglycerin",
+  "fragranceFree": true,
+  "alcoholFree": true,
+  "eoFree": true,
+  "activeIngredients": ["centella", "peptides",
+   "ceramides",
+   "hyaluronic acid"],
+  "safetyTags": ["sensitive-skin-safe", "recovery-safe", "comedone-safe", "oily-safe"],
+  "description": "A soothing ampoule led by a high dose of centella asiatica (asiaticoside, madecassoside, asiatic + madecassic acids) with EGF-style peptides, ceramide NP and adenosine to calm redness and reinforce the barrier. A good first treatment layer for reactive, irritated skin.",
+  "descriptionTH": "แอมพูลปลอบผิวที่เน้นเซนเทลลาปริมาณสูง (asiaticoside, madecassoside, asiatic + madecassic acid) ผสมเปปไทด์กลุ่ม EGF เซราไมด์ NP และอะดีโนซีน ช่วยลดรอยแดงและเสริมเกราะผิว เหมาะเป็นทรีตเมนต์ชั้นแรกสำหรับผิวแพ้ง่ายที่ระคายเคือง",
+  "bestFor": "reactive, red or irritated skin needing calming and barrier support",
+  "bestForTH": "ผิวแพ้ง่าย มีรอยแดง หรือระคายเคือง ที่ต้องการการปลอบประโลมและเสริมเกราะผิว",
+  "howOften": "AM and PM after toner, before moisturiser",
+  "howOftenTH": "เช้าและกลางคืน หลังโทนเนอร์ ก่อนมอยส์เจอไรเซอร์",
+  "doNotCombine": "No hard conflicts — a calming, layer-friendly step. If pairing with an exfoliant or retinoid routine, use this as the soothing buffer rather than on top of the active at the same time.",
+  "doNotCombineTH": "ไม่มีข้อห้ามชัดเจน เป็นสเต็ปปลอบผิวที่ใช้เลเยอร์ร่วมได้ หากใช้ร่วมกับรูทีนกรดหรือเรตินอยด์ ให้ใช้ตัวนี้เป็นตัวปลอบผิว ไม่ใช่ทับบนแอคทีฟพร้อมกัน",
+  "medicubeMode": "Booster",
+  "imageUrl": "https://incidecoder-content.storage.googleapis.com/fbb9f934-9628-4113-a25f-a66f865999e6/products/isntree-cica-relief-ampoule/isntree-cica-relief-ampoule_front_photo_original.jpeg",
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/fbb9f934-9628-4113-a25f-a66f865999e6/products/isntree-cica-relief-ampoule/isntree-cica-relief-ampoule_front_photo_300x300@1x.jpeg",
+  "makeupPrep": false,
+  "sourceUrl": "https://incidecoder.com/products/isntree-cica-relief-ampoule",
+  "ingredientResearchNote": "Added 2026-09-14 (Isntree batch of 10 — completing a thin priority brand, weekly maintenance run). INCI read verbatim from the INCIDecoder product page (Tier 2 — expected normal for unattended runs); image URL read from the rendered page, never constructed. Official-brand INCI + official image pending an interactive Chrome run. Coverage: all INCI tokens resolve (synonyms/cards added this run).",
+  "id": 373,
+  "functionTags": [
+   "redness support",
+   "calming",
+   "elasticity support",
+   "recovery safe",
+   "device recovery safe"
+  ]
+ },
+ {
+  "brand": "Isntree",
+  "name": "Cica Relief Cream",
+  "category": "moisturizer",
+  "ingredients": "Water, Centella Asiatica Extract, Dipropylene Glycol, Caprylic/Capric Triglyceride, Glycerin, Hydrogenated Polydecene, Cetearyl Alcohol, Beeswax, Coco-Caprylate/Caprate, 1,2-Hexanediol, Cetearyl Olivate, Glyceryl Stearate, Leontopodium Alpinum Callus Culture Extract, Melia Azadirachta Leaf Extract, Melia Azadirachta Flower Extract, Coccinia Indica Fruit Extract, Amber Powder, Solanum Melongena (Eggplant) Fruit Extract, Curcuma Longa (Turmeric) Root Extract, Ocimum Sanctum Leaf Extract, Corallina Officinalis Extract, Hydrogenated Lecithin, Glyceryl Caprylate, Moringa Oleifera Seed Oil, Asiaticoside, SH-Oligopeptide-1, Acetyl Hexapeptide-8, Palmitoyl Tripeptide-1, Copper Tripeptide-1, Phosphatidylcholine, Panthenol, Allantoin, Palmitic Acid, Cetearyl Glucoside, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Adenosine, Xanthan Gum, C12-16 Alcohols, Microcrystalline Cellulose, Cellulose Gum, Dextrin, Sorbitan Olivate, Butylene Glycol, Ethylhexylglycerin",
+  "fragranceFree": true,
+  "alcoholFree": true,
+  "eoFree": true,
+  "activeIngredients": ["centella", "peptides"],
+  "safetyTags": ["sensitive-skin-safe", "recovery-safe", "comedone-safe"],
+  "description": "A cushiony centella cream that pairs a high dose of cica actives with a peptide complex (copper tripeptide-1, acetyl hexapeptide-8, palmitoyl tripeptide-1) and adenosine to calm, hydrate and firm. A comforting moisturiser for dry, reactive or post-treatment skin. Contains beeswax, so it is not vegan.",
+  "descriptionTH": "ครีมเซนเทลลาเนื้อนุ่มฟู ผสมสารกลุ่มซิก้าปริมาณสูงกับคอมเพล็กซ์เปปไทด์ (copper tripeptide-1, acetyl hexapeptide-8, palmitoyl tripeptide-1) และอะดีโนซีน ช่วยปลอบผิว เพิ่มความชุ่มชื้น และกระชับผิว เป็นมอยส์เจอไรเซอร์ปลอบผิวสำหรับผิวแห้ง แพ้ง่าย หรือหลังทำทรีตเมนต์ มีส่วนผสมของไขผึ้งจึงไม่ใช่วีแกน",
+  "bestFor": "dry, reactive or post-treatment skin wanting a calming, barrier-supporting cream",
+  "bestForTH": "ผิวแห้ง แพ้ง่าย หรือหลังทำทรีตเมนต์ ที่ต้องการครีมปลอบผิวและเสริมเกราะผิว",
+  "howOften": "AM and/or PM as the moisturiser step",
+  "howOftenTH": "เช้าและ/หรือกลางคืน ในสเต็ปมอยส์เจอไรเซอร์",
+  "doNotCombine": "No hard conflicts — a soothing cream that layers over most routines and seals in treatment steps.",
+  "doNotCombineTH": "ไม่มีข้อห้ามชัดเจน เป็นครีมปลอบผิวที่ใช้ทับรูทีนส่วนใหญ่ได้และช่วยล็อกสเต็ปทรีตเมนต์",
+  "medicubeMode": "Derma Shot",
+  "imageUrl": "https://incidecoder-content.storage.googleapis.com/37f92c74-939d-4ebb-9e49-7b6c639535bc/products/isntree-cica-relief-cream/isntree-cica-relief-cream_front_photo_original.jpeg",
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/37f92c74-939d-4ebb-9e49-7b6c639535bc/products/isntree-cica-relief-cream/isntree-cica-relief-cream_front_photo_300x300@1x.jpeg",
+  "makeupPrep": false,
+  "sourceUrl": "https://incidecoder.com/products/isntree-cica-relief-cream",
+  "ingredientResearchNote": "Added 2026-09-14 (Isntree batch of 10 — completing a thin priority brand, weekly maintenance run). INCI read verbatim from the INCIDecoder product page (Tier 2 — expected normal for unattended runs); image URL read from the rendered page, never constructed. Official-brand INCI + official image pending an interactive Chrome run. Coverage: all INCI tokens resolve (synonyms/cards added this run). Contains beeswax (not vegan).",
+  "id": 374,
+  "functionTags": [
+   "redness support",
+   "calming",
+   "elasticity support",
+   "recovery safe",
+   "device recovery safe"
+  ]
+ },
+ {
+  "brand": "Isntree",
+  "name": "Hyaluronic Acid Aqua Gel Cream",
+  "category": "moisturizer",
+  "ingredients": "Water, Methylpropanediol, Methyl Trimethicone, Cyclohexasiloxane, 1,2-Hexanediol, Glycerin, Dimethicone/Vinyl Dimethicone Crosspolymer, Betaine, Ammonium Acryloyldimethyltaurate/VP Copolymer, Trehalose, Sodium Hyaluronate, Hydrolyzed Hyaluronic Acid, Centella Asiatica Extract, Polygonum Cuspidatum Root Extract, Scutellaria Baicalensis Root Extract, Glycyrrhiza Glabra (Licorice) Root Extract, Camellia Sinensis Leaf Extract, Portulaca Oleracea Extract, Houttuynia Cordata Extract, Rosmarinus Officinalis (Rosemary) Leaf Extract, Chamomilla Recutita (Matricaria) Flower Extract, Aloe Barbadensis Leaf Juice, Isostearyl Alcohol, Butylene Glycol Cocoate, Hydroxypropyltrimonium Hyaluronate, Cetearyl Olivate, Sorbitan Olivate, Sodium PCA, Sodium Acetylated Hyaluronate, Butylene Glycol, Allantoin, Ascorbyl Propyl Hyaluronate, Xanthan Gum, Hydroxyethyl Urea, Ethyl Cellulose, Squalane, Propanediol",
+  "fragranceFree": true,
+  "alcoholFree": true,
+  "eoFree": true,
+  "activeIngredients": ["hyaluronic acid", "centella", "green tea"],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"],
+  "description": "A lightweight water-gel moisturiser layering multiple hyaluronic-acid weights with trehalose and squalane for lasting hydration, plus centella, green tea and heartleaf to calm. Absorbs fast and sits well under makeup, so it suits normal, combination or dehydrated skin.",
+  "descriptionTH": "มอยส์เจอไรเซอร์เนื้อวอเตอร์เจลบางเบา ผสมไฮยาลูรอนหลายขนาดโมเลกุลกับทรีฮาโลสและสควาเลนเพื่อความชุ่มชื้นยาวนาน พร้อมเซนเทลลา ชาเขียว และพลูคาวช่วยปลอบผิว ซึมไว ทาใต้เครื่องสำอางได้ดี เหมาะกับผิวปกติ ผิวผสม หรือผิวขาดน้ำ",
+  "bestFor": "normal, combination or dehydrated skin wanting lightweight, layer-friendly hydration",
+  "bestForTH": "ผิวปกติ ผิวผสม หรือผิวขาดน้ำ ที่ต้องการความชุ่มชื้นบางเบาและใช้เลเยอร์ได้",
+  "howOften": "AM and/or PM as the moisturiser step",
+  "howOftenTH": "เช้าและ/หรือกลางคืน ในสเต็ปมอยส์เจอไรเซอร์",
+  "doNotCombine": "No conflicts — a hydrating gel that layers under or over most actives and works well as a makeup base.",
+  "doNotCombineTH": "ไม่มีข้อห้าม เป็นเจลเพิ่มความชุ่มชื้นที่ใช้เลเยอร์ร่วมกับแอคทีฟส่วนใหญ่ได้ และใช้เป็นเบสรองเครื่องสำอางได้ดี",
+  "medicubeMode": "Booster",
+  "imageUrl": "https://incidecoder-content.storage.googleapis.com/481a230f-b18c-453f-8f16-2e8165ca1cd3/products/isntree-hyaluronic-acid-aqua-gel-cream/isntree-hyaluronic-acid-aqua-gel-cream_front_photo_original.jpeg",
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/481a230f-b18c-453f-8f16-2e8165ca1cd3/products/isntree-hyaluronic-acid-aqua-gel-cream/isntree-hyaluronic-acid-aqua-gel-cream_front_photo_300x300@1x.jpeg",
+  "makeupPrep": true,
+  "sourceUrl": "https://incidecoder.com/products/isntree-hyaluronic-acid-aqua-gel-cream",
+  "ingredientResearchNote": "Added 2026-09-14 (Isntree batch of 10 — completing a thin priority brand, weekly maintenance run). INCI read verbatim from the INCIDecoder product page (Tier 2 — expected normal for unattended runs); image URL read from the rendered page, never constructed. Official-brand INCI + official image pending an interactive Chrome run. Coverage: all INCI tokens resolve (synonyms/cards added this run). Source page listed several extracts by common name (skullcap/licorice/green tea/purslane/rosemary/chamomile/aloe/squalane); normalised to standard INCI.",
+  "id": 375,
+  "functionTags": [
+   "hydration support",
+   "redness support",
+   "calming",
+   "recovery safe",
+   "device recovery safe"
+  ]
+ },
+ {
+  "brand": "Isntree",
+  "name": "Hyaluronic Acid Low-pH Cleansing Foam",
+  "category": "cleanser",
+  "ingredients": "Water, Sodium Cocoyl Isethionate, Glycerin, Sodium Methyl Cocoyl Taurate, Glycol Distearate, Potassium Cocoate, Potassium Cocoyl Glycinate, Caprylyl/Capryl Glucoside, Sodium Hyaluronate, Hydrolyzed Hyaluronic Acid, Hydroxypropyltrimonium Hyaluronate, Sodium Hyaluronate Crosspolymer, Hyaluronic Acid, Sodium Acetylated Hyaluronate, Hydrolyzed Sodium Hyaluronate, Potassium Hyaluronate, Butylene Glycol, Eclipta Prostrata Leaf Extract, Laminaria Japonica Extract, Amaranthus Caudatus Seed Extract, Centella Asiatica Extract, Ficus Carica (Fig) Fruit Extract, Ulmus Davidiana Root Extract, 1,2-Hexanediol, Glycine, Serine, Glutamic Acid, Aspartic Acid, Leucine, Alanine, Arginine, Lysine, Isoleucine, Phenylalanine, Proline, Threonine, Tyrosine, Valine, Histidine, Cysteine, Methionine, Dipotassium Glycyrrhizate, Beta-Glucan, Panthenol, Ceramide NP, Hydrogenated Lecithin, Fructooligosaccharides, Allantoin, Oryza Sativa (Rice) Bran Extract, Pentylene Glycol, Sodium Chloride, Hydroxyacetophenone, Citric Acid, Disodium EDTA, Polyquaternium-39, Decylene Glycol, Ethylhexylglycerin",
+  "fragranceFree": true,
+  "alcoholFree": true,
+  "eoFree": true,
+  "activeIngredients": ["hyaluronic acid", "ceramides",
+   "centella"],
+  "safetyTags": ["comedone-safe"],
+  "description": "A low-pH amino-acid and mild-surfactant foam cleanser layered with multiple hyaluronic-acid forms, ceramide NP, amino acids and beta-glucan so it cleans without stripping. A gentle daily face wash for dehydrated or sensitive skin.",
+  "descriptionTH": "โฟมล้างหน้าค่า pH ต่ำ สูตรกรดอะมิโนและสารทำความสะอาดอ่อนโยน เสริมไฮยาลูรอนหลายรูปแบบ เซราไมด์ NP กรดอะมิโน และเบต้ากลูแคน ทำความสะอาดโดยไม่ทำให้ผิวแห้งตึง เป็นคลีนเซอร์ประจำวันที่อ่อนโยนสำหรับผิวขาดน้ำหรือผิวแพ้ง่าย",
+  "bestFor": "dehydrated or sensitive skin wanting a gentle, non-stripping low-pH daily cleanser",
+  "bestForTH": "ผิวขาดน้ำหรือผิวแพ้ง่าย ที่ต้องการคลีนเซอร์ pH ต่ำอ่อนโยน ไม่ทำให้ผิวแห้งตึง",
+  "howOften": "AM and/or PM as the cleansing step (second cleanse after an oil cleanser at night)",
+  "howOftenTH": "เช้าและ/หรือกลางคืน ในสเต็ปทำความสะอาด (ล้างที่สองหลังคลีนซิ่งออยล์ตอนกลางคืน)",
+  "doNotCombine": "No conflicts — a rinse-off cleanser suitable for daily use.",
+  "doNotCombineTH": "ไม่มีข้อห้าม เป็นคลีนเซอร์แบบล้างออกที่ใช้ได้ทุกวัน",
+  "medicubeMode": "None",
+  "imageUrl": "https://incidecoder-content.storage.googleapis.com/6dd4944e-3894-4c0b-a5d0-d0eec5558516/products/isntree-hyaluronic-acid-low-ph-cleansing-foam/isntree-hyaluronic-acid-low-ph-cleansing-foam_front_photo_original.jpeg",
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/6dd4944e-3894-4c0b-a5d0-d0eec5558516/products/isntree-hyaluronic-acid-low-ph-cleansing-foam/isntree-hyaluronic-acid-low-ph-cleansing-foam_front_photo_300x300@1x.jpeg",
+  "makeupPrep": false,
+  "sourceUrl": "https://incidecoder.com/products/isntree-hyaluronic-acid-low-ph-cleansing-foam",
+  "ingredientResearchNote": "Added 2026-09-14 (Isntree batch of 10 — completing a thin priority brand, weekly maintenance run). INCI read verbatim from the INCIDecoder product page (Tier 2 — expected normal for unattended runs); image URL read from the rendered page, never constructed. Official-brand INCI + official image pending an interactive Chrome run. Coverage: all INCI tokens resolve (synonyms/cards added this run).",
+  "id": 376
+ },
+ {
+  "brand": "Isntree",
+  "name": "Hyaluronic Acid Natural Sun Cream SPF50+",
+  "category": "sunscreen",
+  "ingredients": "Water, Zinc Oxide, Cyclohexasiloxane, Butyloctyl Salicylate, Propanediol, Propylheptyl Caprylate, Isododecane, Polyglyceryl-3 Polydimethylsiloxyethyl Dimethicone, Niacinamide, Caprylyl Methicone, Methyl Methacrylate Crosspolymer, Disteardimonium Hectorite, Magnesium Sulfate, Triethoxycaprylylsilane, 1,2-Hexanediol, Polyglyceryl-2 Dipolyhydroxystearate, Lauryl Polyglyceryl-3 Polydimethylsiloxyethyl Dimethicone, Glyceryl Caprylate, Caprylyl Glycol, Ethylhexylglycerin, Adenosine, Tocopherol, Sodium Hyaluronate, Betaine, Inositol, Panthenol",
+  "fragranceFree": true,
+  "alcoholFree": true,
+  "eoFree": true,
+  "activeIngredients": ["zinc", "niacinamide", "hyaluronic acid"],
+  "safetyTags": ["recovery-safe", "comedone-safe", "oily-safe"],
+  "daytimeOnly": true,
+  "description": "A mineral (zinc-oxide) SPF50+ sunscreen in a lightweight silicone base, with niacinamide, hyaluronic acid and adenosine to hydrate and support tone. Fragrance-free and suited to sensitive or reactive skin that prefers a physical filter.",
+  "descriptionTH": "กันแดดแร่ธาตุ (ซิงค์ออกไซด์) SPF50+ เนื้อซิลิโคนบางเบา ผสมไนอาซินาไมด์ ไฮยาลูรอน และอะดีโนซีนเพื่อเพิ่มความชุ่มชื้นและดูแลสีผิว ปราศจากน้ำหอม เหมาะกับผิวแพ้ง่ายที่ชอบกันแดดแบบฟิสิคัล",
+  "bestFor": "sensitive or reactive skin wanting a fragrance-free mineral SPF50+ daily sunscreen",
+  "bestForTH": "ผิวแพ้ง่ายหรือผิวไว ที่ต้องการกันแดดแร่ธาตุ SPF50+ ปราศจากน้ำหอมสำหรับใช้ทุกวัน",
+  "howOften": "AM as the last skincare step; reapply through the day when exposed to sun",
+  "howOftenTH": "ตอนเช้าเป็นสเต็ปสุดท้ายของสกินแคร์ และทาซ้ำระหว่างวันเมื่อโดนแดด",
+  "doNotCombine": "No conflicts — daytime SPF layers over your morning routine. Use as the final step and reapply as needed.",
+  "doNotCombineTH": "ไม่มีข้อห้าม กันแดดกลางวันใช้ทับรูทีนตอนเช้า ใช้เป็นสเต็ปสุดท้ายและทาซ้ำตามต้องการ",
+  "medicubeMode": "None",
+  "imageUrl": "https://incidecoder-content.storage.googleapis.com/7ac6de8b-4b59-419d-b02f-b3620ef4a83b/products/isntree-hyaluronic-acid-natural-sun-cream-spf50-pa/isntree-hyaluronic-acid-natural-sun-cream-spf50-pa_front_photo_original.jpeg",
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/7ac6de8b-4b59-419d-b02f-b3620ef4a83b/products/isntree-hyaluronic-acid-natural-sun-cream-spf50-pa/isntree-hyaluronic-acid-natural-sun-cream-spf50-pa_front_photo_300x300@1x.jpeg",
+  "makeupPrep": true,
+  "sourceUrl": "https://incidecoder.com/products/isntree-hyaluronic-acid-natural-sun-cream-spf50-pa",
+  "ingredientResearchNote": "Added 2026-09-14 (Isntree batch of 10 — completing a thin priority brand, weekly maintenance run). INCI read verbatim from the INCIDecoder product page (Tier 2 — expected normal for unattended runs); image URL read from the rendered page, never constructed. Official-brand INCI + official image pending an interactive Chrome run. Coverage: all INCI tokens resolve (synonyms/cards added this run).",
+  "id": 377,
+  "functionTags": [
+   "hydration support",
+   "recovery safe"
+  ]
+ },
+ {
+  "brand": "Isntree",
+  "name": "Hyaluronic Acid Watery Sun Gel",
+  "category": "sunscreen",
+  "ingredients": "Water, Butylene Glycol, Ethylhexyl Salicylate, Homosalate, Dibutyl Adipate, Niacinamide, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Cyclopentasiloxane, Methylene Bis-Benzotriazolyl Tetramethylbutylphenol, Polysilicone-15, Diethylamino Hydroxybenzoyl Hexyl Benzoate, 1,2-Hexanediol, Pentylene Glycol, Pinus Pinaster Bark Extract, Ceramide NP, Centella Asiatica Extract, Glycerin, Portulaca Oleracea Extract, Houttuynia Cordata Extract, Olea Europaea (Olive) Fruit Oil, Ficus Carica (Fig) Fruit Extract, Sodium Hyaluronate, Ceteth-10, Hydrogenated Lecithin, Decyl Glucoside, Propanediol, Tocopherol, Astaxanthin, Hyaluronic Acid, Sodium Hyaluronate Crosspolymer, Ascorbyl Propyl Hyaluronate, Hydrolyzed Hyaluronic Acid, Hydroxypropyltrimonium Hyaluronate, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Sodium Acetylated Hyaluronate, Hydrolyzed Sodium Hyaluronate, Adenosine, Xanthan Gum, Cetyl PEG/PPG-10/1 Dimethicone, Tromethamine, Carbomer, Propylene Glycol, Ethylhexylglycerin",
+  "fragranceFree": true,
+  "alcoholFree": true,
+  "eoFree": true,
+  "activeIngredients": ["niacinamide", "centella", "hyaluronic acid",
+   "ceramides"],
+  "safetyTags": ["recovery-safe"],
+  "daytimeOnly": true,
+  "description": "A lightweight chemical SPF50+ sun gel (Uvinul, Tinosorb-type filters) with a watery finish, backed by niacinamide, hyaluronic acid, centella and pine-bark and astaxanthin antioxidants. Comfortable under makeup; note it contains a little olive fruit oil, which very acne-prone users may prefer to avoid.",
+  "descriptionTH": "กันแดดเคมี SPF50+ เนื้อเจลบางเบา (ฟิลเตอร์กลุ่ม Uvinul/Tinosorb) สัมผัสน้ำ เสริมไนอาซินาไมด์ ไฮยาลูรอน เซนเทลลา และสารต้านอนุมูลอิสระจากเปลือกสนและแอสตาแซนธิน ทาใต้เครื่องสำอางสบายผิว มีน้ำมันมะกอกเล็กน้อย ผู้ที่เป็นสิวง่ายมากอาจเลี่ยง",
+  "bestFor": "normal to dry skin wanting a lightweight, hydrating daily chemical sunscreen",
+  "bestForTH": "ผิวปกติถึงผิวแห้ง ที่ต้องการกันแดดเคมีบางเบาเพิ่มความชุ่มชื้นสำหรับใช้ทุกวัน",
+  "howOften": "AM as the last skincare step; reapply through the day when exposed to sun",
+  "howOftenTH": "ตอนเช้าเป็นสเต็ปสุดท้ายของสกินแคร์ และทาซ้ำระหว่างวันเมื่อโดนแดด",
+  "doNotCombine": "No conflicts — daytime SPF layers over your morning routine. Contains olive fruit oil (mildly comedogenic); very breakout-prone skin may prefer the mineral option.",
+  "doNotCombineTH": "ไม่มีข้อห้าม กันแดดกลางวันใช้ทับรูทีนตอนเช้า มีน้ำมันมะกอก (ก่อสิวเล็กน้อย) ผู้ที่เป็นสิวง่ายมากอาจเลือกสูตรแร่ธาตุแทน",
+  "medicubeMode": "None",
+  "imageUrl": "https://incidecoder-content.storage.googleapis.com/16ca9d46-7b24-4e3e-a349-bc87383d333b/products/isntree-hyaluronic-acid-watery-sun-gel/isntree-hyaluronic-acid-watery-sun-gel_front_photo_original.jpeg",
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/16ca9d46-7b24-4e3e-a349-bc87383d333b/products/isntree-hyaluronic-acid-watery-sun-gel/isntree-hyaluronic-acid-watery-sun-gel_front_photo_300x300@1x.jpeg",
+  "makeupPrep": true,
+  "sourceUrl": "https://incidecoder.com/products/isntree-hyaluronic-acid-watery-sun-gel",
+  "ingredientResearchNote": "Added 2026-09-14 (Isntree batch of 10 — completing a thin priority brand, weekly maintenance run). INCI read verbatim from the INCIDecoder product page (Tier 2 — expected normal for unattended runs); image URL read from the rendered page, never constructed. Official-brand INCI + official image pending an interactive Chrome run. Coverage: all INCI tokens resolve (synonyms/cards added this run). Contains olive fruit oil (mildly comedogenic) — noted for acne-prone.",
+  "id": 378,
+  "functionTags": [
+   "hydration support",
+   "calming",
+   "recovery safe",
+   "device recovery safe"
+  ]
+ },
+ {
+  "brand": "Isntree",
+  "name": "Hyaluronic Acid Water Sleeping Mask",
+  "category": "treatment",
+  "ingredients": "Water, Dipropylene Glycol, Methylpropanediol, Glycerin, Beta-Glucan, 1,2-Hexanediol, Butylene Glycol, Polyquaternium-51, Sodium Hyaluronate, Centella Asiatica Extract, Ficus Carica (Fig) Fruit Extract, Dioscorea Japonica Root Extract, Hydrogenated Lecithin, Glycosyl Trehalose, Hydrogenated Starch Hydrolysate, Tromethamine, Betaine, Sodium Chloride, Sodium PCA, Panthenol, Citric Acid, Trisodium EDTA, Dimethicone, Carbomer, Hydrolyzed Corn Starch, Allantoin, Sucrose, Ceramide NP, Tocopherol, Potassium Laurate, Hydroxypropyltrimonium Hyaluronate, Hydrolyzed Hyaluronic Acid, Sodium Acetylated Hyaluronate, Ascorbyl Propyl Hyaluronate, PEG-240/HDI Copolymer Bis-Decyltetradeceth-20 Ether, Ethylhexylglycerin",
+  "fragranceFree": true,
+  "alcoholFree": true,
+  "eoFree": true,
+  "activeIngredients": ["hyaluronic acid", "centella", "beta-glucan",
+   "ceramides"],
+  "safetyTags": ["recovery-safe", "comedone-safe"],
+  "description": "An overnight gel sleeping mask that seals in a heavy dose of hyaluronic acid, beta-glucan, trehalose and centella with ceramide NP, so skin wakes plumper and calmer. A weekly-to-nightly hydration boost applied as the last PM step.",
+  "descriptionTH": "สลีปปิ้งมาสก์เนื้อเจลสำหรับกลางคืน ช่วยล็อกไฮยาลูรอนปริมาณมาก เบต้ากลูแคน ทรีฮาโลส และเซนเทลลา พร้อมเซราไมด์ NP ตื่นมาผิวอิ่มฟูและสงบขึ้น เป็นตัวเพิ่มความชุ่มชื้นใช้สัปดาห์ละหลายคืนหรือทุกคืน ทาเป็นสเต็ปสุดท้ายตอนกลางคืน",
+  "bestFor": "dehydrated, tight or dull skin wanting an overnight hydration and soothing boost",
+  "bestForTH": "ผิวขาดน้ำ ตึง หรือหมองคล้ำ ที่ต้องการเพิ่มความชุ่มชื้นและปลอบผิวข้ามคืน",
+  "howOften": "PM as the final step, a few nights a week or nightly as needed",
+  "howOftenTH": "กลางคืนเป็นสเต็ปสุดท้าย สัปดาห์ละหลายคืนหรือทุกคืนตามต้องการ",
+  "doNotCombine": "No conflicts — apply as the last night-time step to lock in the routine below it.",
+  "doNotCombineTH": "ไม่มีข้อห้าม ทาเป็นสเต็ปสุดท้ายตอนกลางคืนเพื่อล็อกรูทีนที่อยู่ด้านล่าง",
+  "medicubeMode": "None",
+  "imageUrl": "https://incidecoder-content.storage.googleapis.com/6a86df44-87d2-4b42-877e-f091dc247f88/products/isntree-hyaluronic-acid-water-sleeping-mask/isntree-hyaluronic-acid-water-sleeping-mask_front_photo_original.jpeg",
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/6a86df44-87d2-4b42-877e-f091dc247f88/products/isntree-hyaluronic-acid-water-sleeping-mask/isntree-hyaluronic-acid-water-sleeping-mask_front_photo_300x300@1x.jpeg",
+  "makeupPrep": false,
+  "sourceUrl": "https://incidecoder.com/products/isntree-hyaluronic-acid-water-sleeping-mask",
+  "ingredientResearchNote": "Added 2026-09-14 (Isntree batch of 10 — completing a thin priority brand, weekly maintenance run). INCI read verbatim from the INCIDecoder product page (Tier 2 — expected normal for unattended runs); image URL read from the rendered page, never constructed. Official-brand INCI + official image pending an interactive Chrome run. Coverage: all INCI tokens resolve (synonyms/cards added this run).",
+  "id": 379,
+  "functionTags": [
+   "hydration support",
+   "redness support",
+   "calming",
+   "recovery safe",
+   "device recovery safe"
+  ]
+ },
+{
+ "id": 380,
+ "brand": "COSRX",
+ "name": "Aloe Soothing Sun Cream SPF50 PA+++",
+ "category": "sunscreen",
+ "ingredients": "Water, Ethylhexyl Methoxycinnamate, Glycerin, Propylene Glycol, Cyclopentasiloxane, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Phenylbenzimidazole Sulfonic Acid, Dicaprylyl Carbonate, Isoamyl P-Methoxycinnamate, Potassium Cetyl Phosphate, Alcohol, Dimethicone, Glyceryl Stearate, Butylene Glycol, Titanium Dioxide, C14-22 Alcohols, Polymethyl Methacrylate, Cetearyl Alcohol, Aloe Arborescens Leaf Extract, Dipotassium Glycyrrhizate, Tocopheryl Acetate, PEG-100 Stearate, Silica, C12-20 Alkyl Glucoside, Dimethicone/Vinyl Dimethicone Crosspolymer, Aluminum Hydroxide, Stearic Acid, Caprylyl Glycol, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Carbomer, Xanthan Gum, Triethanolamine, Sodium Hydroxide, Fragrance, Phenoxyethanol, Disodium EDTA",
+ "fragranceFree": false,
+ "alcoholFree": false,
+ "eoFree": true,
+ "activeIngredients": [
+  "aloe"
+ ],
+ "safetyTags": [
+  "avoid-damaged-barrier"
+ ],
+ "daytimeOnly": true,
+ "description": "A lightweight chemical SPF50+ PA+++ sun cream built on aloe leaf extract and a blend of UV filters (octinoxate, Tinosorb S, ensulizole, amiloxate) with a little titanium dioxide, plus soothing licorice derivative and vitamin E. Absorbs to a soft, non-sticky finish and sits well under makeup. Note it contains denatured alcohol and fragrance.",
+ "descriptionTH": "กันแดดเคมี SPF50+ PA+++ เนื้อบางเบา มีสารสกัดว่านหางจระเข้และฟิลเตอร์กันแดดหลายชนิด (octinoxate, Tinosorb S, ensulizole, amiloxate) ผสมไทเทเนียมไดออกไซด์เล็กน้อย พร้อมชะเอมเทศและวิตามินอี ซึมไว ไม่เหนียวเหนอะ ทาใต้เครื่องสำอางได้ดี มีแอลกอฮอล์และน้ำหอม",
+ "bestFor": "normal to combination skin wanting a lightweight, hydrating daily chemical sunscreen",
+ "bestForTH": "ผิวปกติถึงผิวผสม ที่ต้องการกันแดดเคมีบางเบาเพิ่มความชุ่มชื้นสำหรับใช้ทุกวัน",
+ "howOften": "AM as the last skincare step; reapply through the day when exposed to sun",
+ "howOftenTH": "ตอนเช้าเป็นสเต็ปสุดท้ายของสกินแคร์ และทาซ้ำระหว่างวันเมื่อโดนแดด",
+ "doNotCombine": "No routine conflicts — daytime SPF layers over your morning routine. Contains denatured alcohol and fragrance; sensitive or compromised-barrier skin may prefer a fragrance-free sunscreen.",
+ "doNotCombineTH": "ไม่มีข้อห้ามในรูทีน กันแดดกลางวันใช้ทับรูทีนตอนเช้า มีแอลกอฮอล์และน้ำหอม ผู้ที่ผิวบอบบางหรือเกราะผิวอ่อนแออาจเลือกสูตรไม่มีน้ำหอม",
+ "medicubeMode": "None",
+ "imageUrl": "https://incidecoder-content.storage.googleapis.com/d249b3c0-168e-4cf5-929d-70a7bd6db205/products/cosrx-aloe-soothing-sun-cream-spf50-pa/cosrx-aloe-soothing-sun-cream-spf50-pa_front_photo_original.jpeg",
+ "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/d249b3c0-168e-4cf5-929d-70a7bd6db205/products/cosrx-aloe-soothing-sun-cream-spf50-pa/cosrx-aloe-soothing-sun-cream-spf50-pa_front_photo_300x300@1x.jpeg",
+ "makeupPrep": true,
+ "sourceUrl": "https://incidecoder.com/products/cosrx-aloe-soothing-sun-cream-spf50-pa",
+ "ingredientResearchNote": "Added 2026-09-28 (COSRX batch of 10 — deepening a thin priority brand, weekly maintenance run). INCI read verbatim from the INCIDecoder product page (Tier 2 — expected normal for unattended runs); image URL read from the rendered page, never constructed. Official-brand INCI + official image pending an interactive Chrome run. Coverage: all INCI tokens resolve (synonyms added this run). Tier-B: contains denatured alcohol + fragrance — flagged avoid-damaged-barrier and noted for sensitive users. Contains Dipotassium Glycyrrhizate (the 2026-07 renamed ingredient).",
+ "functionTags": [
+  "hydration support",
+  "calming"
+ ]
+},
+{
+ "id": 381,
+ "brand": "COSRX",
+ "name": "Advanced Snail Peptide Eye Cream",
+ "category": "eye",
+ "ingredients": "Snail Secretion Filtrate, Butylene Glycol, Glycerin, Helianthus Annuus (Sunflower) Seed Oil, 1,2-Hexanediol, Niacinamide, Water, Palmitic Acid, Arginine, Carbomer, Stearic Acid, Betaine, Cetearyl Olivate, Sorbitan Olivate, Sodium Polyacrylate, Allantoin, Tocopheryl Acetate, Panthenol, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Sodium Hyaluronate, Adenosine, Xanthan Gum, Myristic Acid, Copper Tripeptide-1, Acetyl Hexapeptide-8, Palmitoyl Pentapeptide-4, Palmitoyl Tripeptide-1, Palmitoyl Tetrapeptide-7",
+ "fragranceFree": true,
+ "alcoholFree": true,
+ "eoFree": true,
+ "activeIngredients": [
+  "peptides",
+  "niacinamide",
+  "hyaluronic acid"
+ ],
+ "safetyTags": [
+  "recovery-safe"
+ ],
+ "description": "A double-functioning eye cream with a high dose of snail secretion filtrate, five peptides (including copper tripeptide-1), niacinamide and adenosine to visibly brighten, firm and smooth the eye area while diminishing puffiness and the look of dark circles.",
+ "descriptionTH": "อายครีมสูตรบำรุงรอบดวงตา ผสมเมือกหอยทากเข้มข้น เปปไทด์ 5 ชนิด (รวมคอปเปอร์ไตรเปปไทด์-1) ไนอาซินาไมด์ และอะดีโนซีน ช่วยให้รอบตากระจ่างใส กระชับ เรียบเนียน ลดความหมองคล้ำและอาการบวม",
+ "bestFor": "dark circles, puffiness, fine lines and early signs of aging around the eyes",
+ "bestForTH": "รอยคล้ำใต้ตา อาการบวม ริ้วรอยเล็ก ๆ และสัญญาณวัยเริ่มต้นรอบดวงตา",
+ "howOften": "AM and/or PM, patted gently around the eye area",
+ "howOftenTH": "เช้าและ/หรือเย็น แตะเบา ๆ รอบดวงตา",
+ "doNotCombine": "No significant conflicts — layers well under eye-area sunscreen (AM) or as a final PM step.",
+ "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ ใช้ก่อนกันแดดรอบดวงตาตอนเช้า หรือเป็นสเต็ปสุดท้ายตอนกลางคืน",
+ "medicubeMode": "None",
+ "imageUrl": "https://incidecoder-content.storage.googleapis.com/8b896271-29c0-45db-bfd0-91f759d239a3/products/cosrx-advanced-snail-peptide-eye-cream/cosrx-advanced-snail-peptide-eye-cream_front_photo_original.jpeg",
+ "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/8b896271-29c0-45db-bfd0-91f759d239a3/products/cosrx-advanced-snail-peptide-eye-cream/cosrx-advanced-snail-peptide-eye-cream_front_photo_300x300@1x.jpeg",
+ "makeupPrep": false,
+ "sourceUrl": "https://incidecoder.com/products/cosrx-advanced-snail-peptide-eye-cream",
+ "ingredientResearchNote": "Added 2026-09-28 (COSRX batch of 10 — deepening a thin priority brand, weekly maintenance run). INCI read verbatim from the INCIDecoder product page (Tier 2 — expected normal for unattended runs); image URL read from the rendered page, never constructed. Official-brand INCI + official image pending an interactive Chrome run. Coverage: all INCI tokens resolve (synonyms added this run). Matched Medicube Mode 'None' to the existing COSRX eye product (The Peptide Collagen Hydrogel Eye Patches).",
+ "functionTags": [
+  "barrier support",
+  "hydration support"
+ ]
+},
+{
+ "id": 382,
+ "brand": "COSRX",
+ "name": "Hydrium Triple Hyaluronic Moisture Ampoule",
+ "category": "ampoule",
+ "ingredients": "Water, Glycerin, Butylene Glycol, Dipropylene Glycol, 1,2-Hexanediol, Methyl Gluceth-10, Sodium Hyaluronate, Carbomer, Panthenol, Tromethamine, Ethylhexylglycerin, Hyaluronic Acid, Hydrolyzed Hyaluronic Acid, Gluconolactone, Lactobionic Acid",
+ "fragranceFree": true,
+ "alcoholFree": true,
+ "eoFree": true,
+ "activeIngredients": [
+  "hyaluronic acid",
+  "panthenol"
+ ],
+ "safetyTags": [
+  "recovery-safe",
+  "comedone-safe"
+ ],
+ "description": "A viscous hydrating ampoule that layers three forms of hyaluronic acid (sodium hyaluronate, hyaluronic acid and hydrolyzed HA) with panthenol for deep, lasting moisture and an immediate plumping effect. It also contains trace gluconolactone and lactobionic acid (PHAs) far down the list, so it is a hydrator, not an exfoliation step.",
+ "descriptionTH": "แอมพูลเติมความชุ่มชื้นเนื้อข้น ผสมไฮยาลูรอน 3 รูปแบบ (โซเดียมไฮยาลูโรเนต, ไฮยาลูรอนิกแอซิด, ไฮโดรไลซ์ HA) และแพนทีนอล ให้ความชุ่มชื้นล้ำลึกและอิ่มฟูทันที มี PHA (กลูโคโนแลกโตน/แลกโตไบโอนิก) ปริมาณน้อยท้ายลิสต์ จึงเป็นตัวเติมน้ำ ไม่ใช่สเต็ปผลัดผิว",
+ "bestFor": "dehydrated or dry skin wanting deep, lightweight hydration",
+ "bestForTH": "ผิวขาดน้ำหรือผิวแห้ง ที่ต้องการความชุ่มชื้นล้ำลึกแบบบางเบา",
+ "howOften": "AM + PM after toner, before your moisturizer",
+ "howOftenTH": "เช้า-เย็น หลังโทนเนอร์ ก่อนครีมบำรุง",
+ "doNotCombine": "No conflicts — a hydrating layer that plays well with every routine. The trace PHA is not an active exfoliant here.",
+ "doNotCombineTH": "ไม่มีข้อห้าม เป็นชั้นเติมความชุ่มชื้นที่ใช้ร่วมกับทุกรูทีนได้ PHA ปริมาณน้อยไม่ถือเป็นสารผลัดผิว",
+ "medicubeMode": "None",
+ "imageUrl": "https://incidecoder-content.storage.googleapis.com/c7e5ca5a-ffea-4bb0-9a26-e06bca8cbaca/products/cosrx-hydrium-triple-hyaluronic-moisture-ampoule/cosrx-hydrium-triple-hyaluronic-moisture-ampoule_front_photo_original.jpeg",
+ "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/c7e5ca5a-ffea-4bb0-9a26-e06bca8cbaca/products/cosrx-hydrium-triple-hyaluronic-moisture-ampoule/cosrx-hydrium-triple-hyaluronic-moisture-ampoule_front_photo_300x300@1x.jpeg",
+ "makeupPrep": false,
+ "sourceUrl": "https://incidecoder.com/products/cosrx-hydrium-triple-hyaluronic-moisture-ampoule",
+ "ingredientResearchNote": "Added 2026-09-28 (COSRX batch of 10 — deepening a thin priority brand, weekly maintenance run). INCI read verbatim from the INCIDecoder product page (Tier 2 — expected normal for unattended runs); image URL read from the rendered page, never constructed. Official-brand INCI + official image pending an interactive Chrome run. Coverage: all INCI tokens resolve (synonyms added this run). Trace-PHA note: gluconolactone + lactobionic acid sit at the very end of the list — kept OUT of activeIngredients so the engine does not schedule it as an exfoliation step (same call as the SKIN1004 Toning Toner trace-PHA trap).",
+ "functionTags": [
+  "hydration support",
+  "barrier support"
+ ]
+},
+{
+ "id": 383,
+ "brand": "COSRX",
+ "name": "Full Fit Propolis Light Ampule",
+ "category": "ampoule",
+ "ingredients": "Propolis Extract, Butylene Glycol, Glycerin, Betaine, 1,2-Hexanediol, Cassia Obtusifolia Seed Extract, Sodium Hyaluronate, Hydroxyethylcellulose, Carbomer, Panthenol, Arginine",
+ "fragranceFree": true,
+ "alcoholFree": true,
+ "eoFree": true,
+ "activeIngredients": [
+  "hyaluronic acid",
+  "panthenol"
+ ],
+ "safetyTags": [
+  "recovery-safe",
+  "comedone-safe"
+ ],
+ "description": "A lightweight ampoule with 83% black-bee propolis extract plus betaine, sodium hyaluronate and panthenol that gives skin a soft, non-sticky glow while supporting the barrier. A gentle, fast-absorbing hydrator for dull or stressed skin.",
+ "descriptionTH": "แอมพูลเนื้อบางเบา ผสมสารสกัดพรอพอลิสจากผึ้งดำ 83% พร้อมเบทาอีน โซเดียมไฮยาลูโรเนต และแพนทีนอล ให้ผิวเรียบเนียนกระจ่างใส ไม่เหนียวเหนอะ ช่วยเสริมเกราะผิว เหมาะกับผิวหมองคล้ำหรืออ่อนล้า",
+ "bestFor": "dull, dehydrated or stressed skin wanting a lightweight glow and barrier support",
+ "bestForTH": "ผิวหมองคล้ำ ขาดน้ำ หรืออ่อนล้า ที่ต้องการความกระจ่างใสแบบบางเบาและเสริมเกราะผิว",
+ "howOften": "AM + PM after toner",
+ "howOftenTH": "เช้า-เย็น หลังโทนเนอร์",
+ "doNotCombine": "No routine conflicts. Propolis is a bee-derived ingredient — anyone with a bee/propolis allergy should patch-test first.",
+ "doNotCombineTH": "ไม่มีข้อห้ามในรูทีน พรอพอลิสเป็นสารจากผึ้ง ผู้ที่แพ้ผึ้ง/พรอพอลิสควรทดสอบการแพ้ก่อน",
+ "medicubeMode": "None",
+ "imageUrl": "https://incidecoder-content.storage.googleapis.com/cd2405b9-50c8-460a-ac1d-7ada5d248b00/products/cosrx-propolis-light-ampule/cosrx-propolis-light-ampule_front_photo_original.jpeg",
+ "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/cd2405b9-50c8-460a-ac1d-7ada5d248b00/products/cosrx-propolis-light-ampule/cosrx-propolis-light-ampule_front_photo_300x300@1x.jpeg",
+ "makeupPrep": false,
+ "sourceUrl": "https://incidecoder.com/products/cosrx-propolis-light-ampule",
+ "ingredientResearchNote": "Added 2026-09-28 (COSRX batch of 10 — deepening a thin priority brand, weekly maintenance run). INCI read verbatim from the INCIDecoder product page (Tier 2 — expected normal for unattended runs); image URL read from the rendered page, never constructed. Official-brand INCI + official image pending an interactive Chrome run. Coverage: all INCI tokens resolve (synonyms added this run). Tier-B minor: propolis is a bee product — noted as a patch-test allergen. Follows the existing COSRX propolis convention (activeIngredients uses present labels; 'propolis' is not an ACTIVE_LABELS key).",
+ "functionTags": [
+  "hydration support",
+  "barrier support",
+  "calming"
+ ]
+},
+{
+ "id": 384,
+ "brand": "COSRX",
+ "name": "Centella Blemish Ampule",
+ "category": "ampoule",
+ "ingredients": "Centella Asiatica Leaf Water, Butylene Glycol, Glycerin, Betaine, 1,2-Hexanediol, Allantoin, PEG-60 Hydrogenated Castor Oil, Sodium Hyaluronate, Centella Asiatica Extract, Arginine, Carbomer, Hydroxyethylcellulose, Chlorophyllin-Copper Complex",
+ "fragranceFree": true,
+ "alcoholFree": true,
+ "eoFree": true,
+ "activeIngredients": [
+  "centella",
+  "hyaluronic acid"
+ ],
+ "safetyTags": [
+  "recovery-safe",
+  "comedone-safe",
+  "sensitive-skin-safe"
+ ],
+ "description": "A soothing ampoule built on 85% centella asiatica leaf water plus centella extract, allantoin and hyaluronic acid to calm inflamed, blemish-prone skin, normalize the look of redness and support the barrier without heaviness.",
+ "descriptionTH": "แอมพูลปลอบประโลมผิว ผสมน้ำใบบัวบก 85% พร้อมสารสกัดบัวบก อัลลันโทอิน และไฮยาลูรอน ช่วยลดการอักเสบของผิวที่เป็นสิวง่าย ลดรอยแดง และเสริมเกราะผิวโดยไม่หนักผิว",
+ "bestFor": "acne-prone, irritated or redness-prone skin wanting to calm blemishes",
+ "bestForTH": "ผิวเป็นสิวง่าย ระคายเคือง หรือแดงง่าย ที่ต้องการปลอบผิวและลดสิว",
+ "howOften": "AM + PM after toner, or spot-applied on irritated areas",
+ "howOftenTH": "เช้า-เย็น หลังโทนเนอร์ หรือแตะเฉพาะจุดที่ระคายเคือง",
+ "doNotCombine": "No conflicts — a calming layer safe to use alongside actives to buffer irritation.",
+ "doNotCombineTH": "ไม่มีข้อห้าม เป็นชั้นปลอบผิวที่ใช้ร่วมกับสารออกฤทธิ์เพื่อลดการระคายเคืองได้",
+ "medicubeMode": "None",
+ "imageUrl": "https://incidecoder-content.storage.googleapis.com/78f74390-9c6a-4d55-8224-bac82ffefb1b/products/cosrx-centella-blemish-ampule/cosrx-centella-blemish-ampule_front_photo_original.jpeg",
+ "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/78f74390-9c6a-4d55-8224-bac82ffefb1b/products/cosrx-centella-blemish-ampule/cosrx-centella-blemish-ampule_front_photo_300x300@1x.jpeg",
+ "makeupPrep": false,
+ "sourceUrl": "https://incidecoder.com/products/cosrx-centella-blemish-ampule",
+ "ingredientResearchNote": "Added 2026-09-28 (COSRX batch of 10 — deepening a thin priority brand, weekly maintenance run). INCI read verbatim from the INCIDecoder product page (Tier 2 — expected normal for unattended runs); image URL read from the rendered page, never constructed. Official-brand INCI + official image pending an interactive Chrome run. Coverage: all INCI tokens resolve (synonyms added this run). True-gap fix: 'Chlorophyllin-Copper Complex' was absent under every name — added to the C12 Natural colorants card (benign natural colorant/antioxidant, acne 0). INCI page redirected to inkeedecoder (rebranded INCIDecoder, same content/CDN).",
+ "functionTags": [
+  "calming",
+  "redness support",
+  "barrier support"
+ ]
+},
+{
+ "id": 385,
+ "brand": "COSRX",
+ "name": "AC Collection Calming Liquid Intensive",
+ "category": "exfoliant",
+ "ingredients": "Propolis Extract, Alcohol, Butylene Glycol, Sodium Lactate, Dimethyl Sulfone, Betaine, Lactic Acid, 1,2-Hexanediol, Glycolic Acid, Water, Betaine Salicylate, Cassia Obtusifolia Seed Extract, Panthenol, Allantoin, Sodium Hyaluronate, Polysorbate 60, Hydroxyethylcellulose, Zinc PCA, Melaleuca Alternifolia (Tea Tree) Leaf Oil, Ethyl Hexanediol, Asiaticoside, Asiatic Acid, Madecassic Acid",
+ "fragranceFree": true,
+ "alcoholFree": false,
+ "eoFree": false,
+ "activeIngredients": [
+  "bha",
+  "aha",
+  "tea tree"
+ ],
+ "safetyTags": [
+  "avoid-damaged-barrier"
+ ],
+ "exfoliationIntensity": "gentle exfoliant",
+ "description": "An acne-focused leave-on treatment liquid combining propolis (60%), low-dose AHAs (glycolic + lactic acid) and BHA (betaine salicylate) with tea tree oil and centella actives to gently exfoliate, calm and regulate sebum on breakout-prone skin.",
+ "descriptionTH": "ทรีตเมนต์น้ำสำหรับผิวเป็นสิว ผสมพรอพอลิส 60% กรด AHA อ่อน ๆ (ไกลโคลิก+แลกติก) และ BHA (เบทาอีนซาลิไซเลต) พร้อมน้ำมันทีทรีและสารบัวบก ช่วยผลัดเซลล์ผิวอย่างอ่อนโยน ปลอบผิว และควบคุมความมัน",
+ "bestFor": "oily, acne-prone skin with stubborn breakouts and congestion",
+ "bestForTH": "ผิวมัน เป็นสิวง่าย มีสิวอุดตันและสิวเรื้อรัง",
+ "howOften": "PM (or targeted AM), a few times a week to start; not on the same night as other exfoliants or retinoids",
+ "howOftenTH": "กลางคืน (หรือเฉพาะจุดตอนเช้า) เริ่มสัปดาห์ละไม่กี่ครั้ง เลี่ยงใช้คืนเดียวกับสารผลัดผิวหรือเรตินอยด์อื่น",
+ "doNotCombine": "Don't layer with other AHA/BHA exfoliants or retinoids in the same routine — space them to different nights. Contains denatured alcohol and tea tree essential oil; sensitive or compromised-barrier skin may find it drying or irritating.",
+ "doNotCombineTH": "อย่าใช้ทับกับสารผลัดผิว AHA/BHA หรือเรตินอยด์อื่นในรูทีนเดียวกัน ให้แยกวัน มีแอลกอฮอล์และน้ำมันทีทรี ผิวบอบบางหรือเกราะผิวอ่อนแออาจรู้สึกแห้งหรือระคายเคือง",
+ "medicubeMode": "None",
+ "imageUrl": "https://incidecoder-content.storage.googleapis.com/fdc8b71e-e5fc-4223-8c59-57155df3f37c/products/cosrx-calming-liquid-intensive/cosrx-calming-liquid-intensive_front_photo_original.jpeg",
+ "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/fdc8b71e-e5fc-4223-8c59-57155df3f37c/products/cosrx-calming-liquid-intensive/cosrx-calming-liquid-intensive_front_photo_300x300@1x.jpeg",
+ "makeupPrep": false,
+ "sourceUrl": "https://incidecoder.com/products/cosrx-calming-liquid-intensive",
+ "ingredientResearchNote": "Added 2026-09-28 (COSRX batch of 10 — deepening a thin priority brand, weekly maintenance run). INCI read verbatim from the INCIDecoder product page (Tier 2 — expected normal for unattended runs); image URL read from the rendered page, never constructed. Official-brand INCI + official image pending an interactive Chrome run. Coverage: all INCI tokens resolve (synonyms added this run). Tier-B: leave-on acid product (AHA 1.5% + BHA 0.9%) → exfoliationIntensity 'gentle exfoliant', activeIngredients [bha,aha]; curated-signal call, not a keyword scan. Contains denatured alcohol + tea tree EO → AF=No, EO=No, avoid-damaged-barrier + do-not-stack-with-exfoliants/retinoids warning. Headlined for Bow.",
+ "functionTags": [
+  "oil control"
+ ]
+},
+{
+ "id": 386,
+ "brand": "COSRX",
+ "name": "The Retinol 0.1 Cream",
+ "category": "moisturizer",
+ "ingredients": "Water, Caprylic/Capric Triglyceride, Propanediol, Glycerin, Tocopheryl Acetate, Cetearyl Alcohol, Trehalose, Panthenol, Butyrospermum Parkii (Shea) Butter, Glycine Soja (Soybean) Oil, Ammonium Acryloyldimethyltaurate/VP Copolymer, Dimethicone, Glyceryl Polymethacrylate, Helianthus Annuus (Sunflower) Seed Oil, Polyglyceryl-10 Stearate, Hydrogenated Lecithin, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Carbomer, Tromethamine, Glyceryl Stearate, Polysilicone-11, Sodium Sulfite, Tocopherol, Daucus Carota Sativa (Carrot) Root Extract, Retinol (0.1%), Allantoin, Glyceryl Caprylate, Oryza Sativa (Rice) Bran Wax, Tocotrienols, Stearic Acid, Polyglyceryl-3 Methylglucose Distearate, Palmitic Acid, Disodium EDTA, Ethylhexylglycerin, Adenosine, Sorbitan Isostearate, Elaeis Guineensis (Palm) Oil, BHT, Beta-Carotene, Myristic Acid, Lauric Acid, Ascorbic Acid, Limnanthes Alba (Meadowfoam) Seed Oil, 3-O-Ethyl Ascorbic Acid, Glutathione, Sodium Hyaluronate, 1,2-Hexanediol, Hydrolyzed Hyaluronic Acid, Sodium Hyaluronate Crosspolymer, Hyaluronic Acid, Sodium Acetylated Hyaluronate",
+ "fragranceFree": true,
+ "alcoholFree": true,
+ "eoFree": true,
+ "activeIngredients": [
+  "retinol"
+ ],
+ "safetyTags": [
+  "avoid-damaged-barrier"
+ ],
+ "retinoidIntensity": "moderate retinoid",
+ "description": "A gentle starter retinol cream delivering 0.1% pure retinol in a cushioning base of shea butter, panthenol, hyaluronic acid and supporting antioxidants (vitamin E, beta-carotene, glutathione). Formulated for first-time retinol users to smooth texture and soften fine lines with lower irritation.",
+ "descriptionTH": "รีตินอลครีมสูตรอ่อนโยนสำหรับผู้เริ่มต้น ให้รีตินอลบริสุทธิ์ 0.1% ในเบสบำรุงที่มีเชียบัตเตอร์ แพนทีนอล ไฮยาลูรอน และสารต้านอนุมูลอิสระ (วิตามินอี เบต้าแคโรทีน กลูตาไธโอน) ช่วยปรับผิวเรียบเนียนและลดริ้วรอยเล็ก ๆ โดยระคายเคืองน้อยลง",
+ "bestFor": "first-time retinol users targeting fine lines, texture and early signs of aging",
+ "bestForTH": "ผู้เริ่มใช้รีตินอล ที่ต้องการดูแลริ้วรอยเล็ก ๆ พื้นผิว และสัญญาณวัยเริ่มต้น",
+ "howOften": "PM only; start 2–3 nights a week and build up. Always follow with SPF in the morning",
+ "howOftenTH": "กลางคืนเท่านั้น เริ่มสัปดาห์ละ 2-3 คืนแล้วค่อยเพิ่ม และทากันแดดตอนเช้าทุกวัน",
+ "doNotCombine": "PM only — don't combine with AHA/BHA exfoliants or vitamin C in the same routine (alternate nights). Introduce slowly; daily SPF is essential. Contains palm oil (mildly comedogenic) — very breakout-prone skin should monitor.",
+ "doNotCombineTH": "ใช้กลางคืนเท่านั้น อย่าใช้ร่วมกับสารผลัดผิว AHA/BHA หรือวิตามินซีในรูทีนเดียวกัน (สลับคืน) เริ่มอย่างช้า ๆ และต้องทากันแดดทุกวัน มีน้ำมันปาล์ม (ก่อสิวเล็กน้อย) ผู้ที่เป็นสิวง่ายมากควรสังเกตอาการ",
+ "medicubeMode": "None",
+ "imageUrl": "https://incidecoder-content.storage.googleapis.com/114a0ca5-bbd5-4163-955a-20ab48b66be7/products/cosrx-the-retinol-0-1-cream-2/cosrx-the-retinol-0-1-cream-2_front_photo_original.jpeg",
+ "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/114a0ca5-bbd5-4163-955a-20ab48b66be7/products/cosrx-the-retinol-0-1-cream-2/cosrx-the-retinol-0-1-cream-2_front_photo_300x300@1x.jpeg",
+ "makeupPrep": false,
+ "sourceUrl": "https://incidecoder.com/products/cosrx-the-retinol-0-1-cream-2",
+ "ingredientResearchNote": "Added 2026-09-28 (COSRX batch of 10 — deepening a thin priority brand, weekly maintenance run). INCI read verbatim from the INCIDecoder product page (Tier 2 — expected normal for unattended runs); image URL read from the rendered page, never constructed. Official-brand INCI + official image pending an interactive Chrome run. Coverage: all INCI tokens resolve (synonyms added this run). Tier-B: retinoid → retinoidIntensity 'moderate retinoid' (0.1% retinol), PM-only + SPF + do-not-stack warning, avoid-damaged-barrier. Contains palm oil (C04 comedogenic 3) noted for acne-prone.",
+ "functionTags": [
+  "anti-aging"
+ ]
+},
+{
+ "id": 387,
+ "brand": "COSRX",
+ "name": "The Vitamin C 13 Serum",
+ "category": "serum",
+ "ingredients": "Water, Ascorbic Acid (13%), Butylene Glycol, Dipropylene Glycol, Tromethamine, 3-O-Ethyl Ascorbic Acid, Panthenol, Acetyl Glucosamine, Caffeine, Sodium Hyaluronate, Sodium Sulfite, Disodium EDTA, Glutathione, Adenosine, Gardenia Florida Fruit Extract, Allantoin, Dextrin, Squalane, Tocotrienols, Tocopherol, Elaeis Guineensis (Palm) Oil, Arginine, Niacinamide, Pentylene Glycol, Glycyrrhiza Glabra (Licorice) Root Extract",
+ "fragranceFree": true,
+ "alcoholFree": true,
+ "eoFree": true,
+ "activeIngredients": [
+  "vitamin c",
+  "niacinamide",
+  "glutathione"
+ ],
+ "safetyTags": [
+  "comedone-safe"
+ ],
+ "description": "A gentler daily vitamin C serum pairing 13% pure ascorbic acid with stabilized 3-O-ethyl ascorbic acid, niacinamide, glutathione and licorice to fade dark spots, even tone and brighten dullness with less sting than high-percentage vitamin C.",
+ "descriptionTH": "เซรั่มวิตามินซีสูตรอ่อนโยนสำหรับใช้ทุกวัน ผสมวิตามินซีบริสุทธิ์ 13% กับอนุพันธ์ที่เสถียร (3-O-ethyl ascorbic acid) ไนอาซินาไมด์ กลูตาไธโอน และชะเอมเทศ ช่วยลดจุดด่างดำ ปรับผิวสม่ำเสมอ และเพิ่มความกระจ่างใส โดยแสบน้อยกว่าสูตรเข้มข้นสูง",
+ "bestFor": "dullness, dark spots and uneven tone; a gentler daily vitamin C for sensitive skin",
+ "bestForTH": "ผิวหมองคล้ำ จุดด่างดำ และสีผิวไม่สม่ำเสมอ วิตามินซีอ่อนโยนสำหรับผิวบอบบาง",
+ "howOften": "AM (or PM), daily as tolerated; follow with SPF in the morning",
+ "howOftenTH": "เช้า (หรือเย็น) ทุกวันตามที่ผิวรับได้ และทากันแดดตอนเช้า",
+ "doNotCombine": "Introduce gradually — a little tingle is normal. Avoid layering directly with strong AHA/BHA or retinoids in the same routine (alternate). Daily SPF recommended.",
+ "doNotCombineTH": "เริ่มใช้อย่างค่อยเป็นค่อยไป อาจรู้สึกซ่าเล็กน้อยเป็นปกติ เลี่ยงใช้ทับกับ AHA/BHA เข้มข้นหรือเรตินอยด์ในรูทีนเดียวกัน (ให้สลับ) แนะนำทากันแดดทุกวัน",
+ "medicubeMode": "None",
+ "imageUrl": "https://incidecoder-content.storage.googleapis.com/2509a539-8cc9-4c04-89bd-e7c3564a3c3c/products/cosrx-the-vitamin-c-13-serum/cosrx-the-vitamin-c-13-serum_front_photo_original.jpeg",
+ "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/2509a539-8cc9-4c04-89bd-e7c3564a3c3c/products/cosrx-the-vitamin-c-13-serum/cosrx-the-vitamin-c-13-serum_front_photo_300x300@1x.jpeg",
+ "makeupPrep": false,
+ "sourceUrl": "https://incidecoder.com/products/cosrx-the-vitamin-c-13-serum",
+ "ingredientResearchNote": "Added 2026-09-28 (COSRX batch of 10 — deepening a thin priority brand, weekly maintenance run). INCI read verbatim from the INCIDecoder product page (Tier 2 — expected normal for unattended runs); image URL read from the rendered page, never constructed. Official-brand INCI + official image pending an interactive Chrome run. Coverage: all INCI tokens resolve (synonyms added this run). Matched Medicube Mode 'None' to the sibling COSRX Advanced Vitamin C 23 Serum. 13% L-AA is gentler than the 23; contains a little palm oil (matched via C04 synonym).",
+ "functionTags": [
+  "brightening",
+  "antioxidant support"
+ ]
+},
+{
+ "id": 388,
+ "brand": "COSRX",
+ "name": "Ultimate Nourishing Rice Overnight Spa Mask",
+ "category": "treatment",
+ "subcategory": "sleeping mask",
+ "ingredients": "Oryza Sativa Extract, Butylene Glycol, Glycerin, Helianthus Annuus Seed Oil, Betaine, Niacinamide, 1,2-Hexanediol, Cetearyl Olivate, Dimethicone, Sorbitan Olivate, Elaeis Guineensis Oil, Cetearyl Alcohol, Ethylhexylglycerin, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Ethyl Hexanediol, Elaeis Guineensis Kernel Oil, Arginine, Carbomer, Allantoin, Xanthan Gum, Sorbitan Isostearate, Polysorbate 60, Aqua/Water",
+ "fragranceFree": true,
+ "alcoholFree": true,
+ "eoFree": true,
+ "activeIngredients": [
+  "rice",
+  "niacinamide"
+ ],
+ "safetyTags": [],
+ "description": "A rich overnight rice mask with up to 65% rice extract plus niacinamide and nourishing sunflower/olive-derived emollients that brightens, nourishes and hydrates while you sleep. Applied as the last PM step a few nights a week.",
+ "descriptionTH": "สลีปปิ้งมาสก์ข้าวเนื้อเข้มข้นสำหรับกลางคืน มีสารสกัดข้าวสูงถึง 65% พร้อมไนอาซินาไมด์และน้ำมันบำรุงจากทานตะวัน/มะกอก ช่วยให้ผิวกระจ่างใส บำรุง และชุ่มชื้นระหว่างนอนหลับ ใช้เป็นสเต็ปสุดท้ายตอนกลางคืนสัปดาห์ละหลายคืน",
+ "bestFor": "dull, dry skin wanting overnight brightening and nourishment",
+ "bestForTH": "ผิวหมองคล้ำและแห้ง ที่ต้องการความกระจ่างใสและบำรุงข้ามคืน",
+ "howOften": "PM as the last step, a few nights a week; rinse off in the morning if you prefer",
+ "howOftenTH": "กลางคืนเป็นสเต็ปสุดท้าย สัปดาห์ละหลายคืน จะล้างออกตอนเช้าก็ได้",
+ "doNotCombine": "No active conflicts — apply as the final PM step. Contains palm and palm kernel oil (mildly comedogenic); very breakout-prone skin may prefer a lighter overnight option.",
+ "doNotCombineTH": "ไม่มีข้อห้ามด้านสารออกฤทธิ์ ทาเป็นสเต็ปสุดท้ายตอนกลางคืน มีน้ำมันปาล์มและน้ำมันเมล็ดปาล์ม (ก่อสิวเล็กน้อย) ผู้ที่เป็นสิวง่ายมากอาจเลือกมาสก์ที่บางเบากว่า",
+ "medicubeMode": "None",
+ "imageUrl": "https://incidecoder-content.storage.googleapis.com/f7abc368-f670-45bc-927a-78d2d58cecdb/products/cosrx-ultimate-nourishing-rice-overnight-spa-mask-2/cosrx-ultimate-nourishing-rice-overnight-spa-mask-2_front_photo_original.jpeg",
+ "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/f7abc368-f670-45bc-927a-78d2d58cecdb/products/cosrx-ultimate-nourishing-rice-overnight-spa-mask-2/cosrx-ultimate-nourishing-rice-overnight-spa-mask-2_front_photo_300x300@1x.jpeg",
+ "makeupPrep": false,
+ "sourceUrl": "https://incidecoder.com/products/cosrx-ultimate-nourishing-rice-overnight-spa-mask-2",
+ "ingredientResearchNote": "Added 2026-09-28 (COSRX batch of 10 — deepening a thin priority brand, weekly maintenance run). INCI read verbatim from the INCIDecoder product page (Tier 2 — expected normal for unattended runs); image URL read from the rendered page, never constructed. Official-brand INCI + official image pending an interactive Chrome run. Coverage: all INCI tokens resolve (synonyms added this run). Category resolves to 'sleeping mask' via subcategory (name 'Overnight Spa Mask' is not adjacent so normalizedCategory's /overnight mask/ rule does not fire). Alias fixes this run: 'Oryza Sativa Extract' (rice card), 'Elaeis Guineensis Oil' + 'Elaeis Guineensis Kernel Oil' (C04 palm card, comedogenic 3 — not comedone-safe).",
+ "functionTags": [
+  "brightening",
+  "hydration support"
+ ]
+},
+{
+ "id": 389,
+ "brand": "COSRX",
+ "name": "Pure Fit Cica Toner",
+ "category": "toner",
+ "ingredients": "Centella Asiatica Leaf Extract, Centella Asiatica Root Extract, Butylene Glycol, 1,2-Hexanediol, Betaine, Panthenol, Glycerin, Polyglyceryl-10 Laurate, Polyglyceryl-10 Myristate, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Ethylhexylglycerin, Allantoin, Caprylic/Capric Triglyceride, Water, Pinus Pinaster Bark Extract, Asiaticoside, Asiatic Acid, Madecassic Acid, Madecassoside",
+ "fragranceFree": true,
+ "alcoholFree": true,
+ "eoFree": true,
+ "activeIngredients": [
+  "centella"
+ ],
+ "safetyTags": [
+  "recovery-safe",
+  "comedone-safe",
+  "sensitive-skin-safe"
+ ],
+ "description": "A refreshing watery toner rich in a centella asiatica complex (leaf and root extracts plus asiaticoside, asiatic acid, madecassic acid and madecassoside) with maritime pine-bark antioxidant (pycnogenol), panthenol and allantoin to calm and soothe irritated skin while supporting the moisture barrier.",
+ "descriptionTH": "โทนเนอร์เนื้อน้ำสดชื่น อุดมด้วยสารสกัดบัวบก (ใบและราก พร้อม asiaticoside/madecassoside) และสารต้านอนุมูลอิสระจากเปลือกสนทะเล (พิคโนจีนอล) แพนทีนอล และอัลลันโทอิน ช่วยปลอบและลดการระคายเคือง พร้อมเสริมเกราะความชุ่มชื้น",
+ "bestFor": "sensitive, redness-prone or irritated skin wanting a calming daily toner",
+ "bestForTH": "ผิวบอบบาง แดงง่าย หรือระคายเคือง ที่ต้องการโทนเนอร์ปลอบผิวใช้ทุกวัน",
+ "howOften": "AM + PM after cleansing, as your first hydrating/soothing step",
+ "howOftenTH": "เช้า-เย็น หลังล้างหน้า เป็นสเต็ปเติมความชุ่มชื้น/ปลอบผิวขั้นแรก",
+ "doNotCombine": "No conflicts — a gentle first-step toner that layers under any routine.",
+ "doNotCombineTH": "ไม่มีข้อห้าม เป็นโทนเนอร์ขั้นแรกที่อ่อนโยน ใช้ก่อนรูทีนใดก็ได้",
+ "medicubeMode": "None",
+ "imageUrl": "https://incidecoder-content.storage.googleapis.com/047b5aa1-ee4c-48ee-aaeb-260f541de0a4/products/cosrx-pure-fit-cica-toner/cosrx-pure-fit-cica-toner_front_photo_original.jpeg",
+ "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/047b5aa1-ee4c-48ee-aaeb-260f541de0a4/products/cosrx-pure-fit-cica-toner/cosrx-pure-fit-cica-toner_front_photo_300x300@1x.jpeg",
+ "makeupPrep": false,
+ "sourceUrl": "https://incidecoder.com/products/cosrx-pure-fit-cica-toner",
+ "ingredientResearchNote": "Added 2026-09-28 (COSRX batch of 10 — deepening a thin priority brand, weekly maintenance run). INCI read verbatim from the INCIDecoder product page (Tier 2 — expected normal for unattended runs); image URL read from the rendered page, never constructed. Official-brand INCI + official image pending an interactive Chrome run. Coverage: all INCI tokens resolve (synonyms added this run). Label artifact normalized: INCIDecoder's slash token 'Centella Asiatica Extract/Centella Asiatica Leaf Extract' stored as 'Centella Asiatica Leaf Extract' (factual normalization to standard INCI). Maritime pine bark already scored apart from pine leaf/needle oils (2026-09-14 C13 note).",
+ "functionTags": [
+  "calming",
+  "redness support",
+  "antioxidant support"
+ ]
+},
+ {
+  "id": 390,
+  "brand": "Purito",
+  "name": "Fermented Complex 94 Boosting Essence",
+  "category": "essence",
+  "ingredients": "Butylene Glycol, Lactobacillus/Rice Ferment, Camellia Sinensis (Green Tea) Leaf Extract, Taraxacum Officinale (Dandelion) Extract, Morus Alba (White Mulberry) Bark Extract, Niacinamide, 1,2-Hexanediol, Bifida Ferment Lysate, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Allantoin, Viscum Album (Mistletoe) Leaf Extract, Arginine, Caprylyl Glycol, Nelumbo Nucifera (Sacred Lotus) Flower Extract, Portulaca Oleracea (Green Purslane) Extract, Sodium Hyaluronate, Adenosine, Perilla Ocymoides (Beefsteak Plant) Seed Extract, Glycerin, Saccharomyces/Viscum Album (Mistletoe) Ferment Extract, Saccharomyces/Imperata Cylindrica Root Ferment Extract, Lactobacillus/Soybean Ferment Extract, Dipotassium Glycyrrhizate, Disodium EDTA",
+  "fragranceFree": true,
+  "alcoholFree": true,
+  "eoFree": true,
+  "activeIngredients": [
+   "niacinamide",
+   "green tea",
+   "licorice"
+  ],
+  "safetyTags": [
+   "recovery-safe",
+   "comedone-safe"
+  ],
+  "description": "A first-step boosting essence built on a 94% fermented-and-botanical complex — rice, bifida and soybean ferments, green tea, dandelion, white mulberry bark and niacinamide — that floods skin with antioxidants and lightweight hydration while prepping it to absorb the rest of the routine. The ferment blend supports a calmer, more resilient barrier.",
+  "descriptionTH": "เอสเซนส์ขั้นแรกสูตรหมัก 94% ผสานสารสกัดหมักจากข้าว บิฟิดา และถั่วเหลือง ชาเขียว แดนดิไลออน เปลือกหม่อนขาว และไนอาซินาไมด์ เติมสารต้านอนุมูลอิสระและความชุ่มชื้นแบบบางเบา พร้อมเตรียมผิวให้ซึมซับสเต็ปถัดไปได้ดีขึ้น และช่วยเสริมเกราะผิวให้แข็งแรง",
+  "bestFor": "dull, dehydrated or tired skin wanting a lightweight antioxidant hydration boost",
+  "bestForTH": "ผิวหมองคล้ำ ขาดน้ำ หรืออ่อนล้า ที่ต้องการเติมความชุ่มชื้นและสารต้านอนุมูลอิสระแบบบางเบา",
+  "howOften": "AM + PM after cleansing/toner, as your first essence step",
+  "howOftenTH": "เช้า-เย็น หลังล้างหน้า/โทนเนอร์ เป็นเอสเซนส์สเต็ปแรก",
+  "doNotCombine": "No conflicts — a gentle first-step essence that layers under any routine.",
+  "doNotCombineTH": "ไม่มีข้อห้าม เป็นเอสเซนส์สเต็ปแรกที่อ่อนโยน ใช้ก่อนรูทีนใดก็ได้",
+  "medicubeMode": "Booster",
+  "makeupPrep": false,
+  "imageUrl": "https://incidecoder-content.storage.googleapis.com/5ebe3def-e123-458b-9c79-e6acf988779f/ingredients/purito-fermented-complex-94-boosting-essence/purito-fermented-complex-94-boosting-essence_original.jpeg",
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/5ebe3def-e123-458b-9c79-e6acf988779f/ingredients/purito-fermented-complex-94-boosting-essence/purito-fermented-complex-94-boosting-essence_original.jpeg",
+  "sourceUrl": "https://incidecoder.com/products/purito-fermented-complex-94-boosting-essence-3",
+  "ingredientResearchNote": "Added 2026-10-05 (Purito batch of 10 — deepening thin priority brand #6, weekly maintenance run; unattended, Chrome unavailable). INCI read verbatim from the INCIDecoder/INKEEDecoder product page (Tier 2 — expected normal for unattended runs); image URL read off the rendered page (incidecoder-content CDN, ingredients-path variant — the only product image on this page), never constructed. Official-brand INCI + official image pending an interactive Chrome run. Coverage: all INCI tokens resolve after this run's synonym additions (dandelion/mistletoe → C13 batch-4 benign-botanical card; the two Saccharomyces slash-ferments → C15 Saccharomyces Ferment card; parenthetical purslane/perilla/lotus/mulberry variants → their C13 cards).",
+  "functionTags": [
+   "hydration support",
+   "antioxidant support",
+   "barrier support"
+  ]
+ },
+ {
+  "id": 391,
+  "brand": "Purito",
+  "name": "Centella Green Level Buffet Serum",
+  "category": "serum",
+  "ingredients": "Centella Asiatica Extract, Water, Dipropylene Glycol, Glycerin, Butylene Glycol, 1,2-Hexanediol, Glycereth-26, Carbomer, Arginine, Sclerotium Gum, Hydrolyzed Jojoba Esters, Sodium Hyaluronate, Asiaticoside, Asiatic Acid, Madecassic Acid, Palmitoyl Hexapeptide-12, Palmitoyl Tripeptide-1, Palmitoyl Tetrapeptide-7, Palmitoyl Dipeptide-10, Caprylyl Glycol, Polyglyceryl-10 Myristate, Panthenol, Polyglyceryl-10 Laurate, Hydrogenated Lecithin, Camellia Sinensis Leaf Extract, Pancratium Maritimum Extract, Citrus Aurantium Bergamia (Bergamot) Fruit Oil, Dipotassium Glycyrrhizate, Disodium EDTA, Adenosine, Lavandula Angustifolia (Lavender) Oil, Ceramide NP",
+  "fragranceFree": false,
+  "alcoholFree": true,
+  "eoFree": false,
+  "activeIngredients": [
+   "centella",
+   "peptides",
+   "hyaluronic acid"
+  ],
+  "safetyTags": [
+   "comedone-safe"
+  ],
+  "description": "A centella-rich 'buffet' serum that pairs a full madecassoside/asiaticoside centella complex with four peptides, green tea and ceramide NP to calm redness, support firmness and reinforce the barrier. Note it is lightly scented with bergamot and lavender oils rather than fragrance-free.",
+  "descriptionTH": "เซรั่มบัวบกสูตรเข้มข้นที่รวมสารสกัดบัวบกครบ (madecassoside/asiaticoside) เข้ากับเปปไทด์ 4 ชนิด ชาเขียว และเซราไมด์ NP ช่วยลดรอยแดง เพิ่มความกระชับ และเสริมเกราะผิว หมายเหตุ: มีน้ำมันหอมระเหยเบอกาม็อตและลาเวนเดอร์ จึงไม่ใช่สูตรปราศจากน้ำหอม",
+  "bestFor": "redness-prone or dull skin wanting a soothing, firming centella serum (fragrance-tolerant users)",
+  "bestForTH": "ผิวแดงง่ายหรือหมองคล้ำ ที่ต้องการเซรั่มบัวบกช่วยปลอบและกระชับผิว (สำหรับผู้ที่ไม่แพ้น้ำหอม)",
+  "howOften": "AM + PM after toner; if used in the AM, follow with daily SPF",
+  "howOftenTH": "เช้า-เย็น หลังโทนเนอร์ หากใช้ตอนเช้าควรตามด้วยกันแดดทุกวัน",
+  "doNotCombine": "SAFETY: contains bergamot fruit oil (a phototoxic citrus oil) plus lavender oil. Keep it off a broken/compromised barrier, patch-test if fragrance-sensitive, and always wear SPF in the day. No hard actives conflict otherwise.",
+  "doNotCombineTH": "ข้อควรระวัง: มีน้ำมันเบอกาม็อต (น้ำมันส้มที่ไวแสง) และน้ำมันลาเวนเดอร์ เลี่ยงใช้บนผิวที่เกราะเสีย ทดสอบการแพ้หากแพ้น้ำหอม และทากันแดดทุกวัน นอกจากนี้ไม่มีข้อห้ามกับสารออกฤทธิ์อื่น",
+  "medicubeMode": "Booster",
+  "makeupPrep": false,
+  "imageUrl": "https://incidecoder-content.storage.googleapis.com/fba6e0d4-224c-4de7-8fbd-4f08d638527a/products/purito-centella-green-level-buffet-serum-4/purito-centella-green-level-buffet-serum-4_front_photo_original.jpeg",
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/fba6e0d4-224c-4de7-8fbd-4f08d638527a/products/purito-centella-green-level-buffet-serum-4/purito-centella-green-level-buffet-serum-4_front_photo_300x300@1x.jpeg",
+  "sourceUrl": "https://incidecoder.com/products/purito-centella-green-level-buffet-serum-4",
+  "ingredientResearchNote": "Added 2026-10-05 (Purito batch of 10, weekly run; unattended). INCI verbatim from INCIDecoder/INKEEDecoder (Tier 2); image + 300x300 thumbnail read off the rendered page, never constructed. Tier-B SAFETY: contains Citrus Aurantium Bergamia (Bergamot) Fruit Oil (phototoxic) + Lavandula (Lavender) Oil -> tagged FF=No/EO=No with an avoid-damaged-barrier + daily-SPF note (same shape as the SKIN1004 EO suncream handling). Kept per inclusion policy. Not tagged recovery-safe (fragrant EOs). Official INCI/image pending a Chrome run.",
+  "functionTags": [
+   "calming",
+   "firming support",
+   "barrier support"
+  ]
+ },
+ {
+  "id": 392,
+  "brand": "Purito",
+  "name": "Centella Green Level Recovery Cream",
+  "category": "moisturizer",
+  "ingredients": "Centella Asiatica Extract, Water, Caprylic/Capric Triglyceride, Glycerin, Squalane, Cetearyl Alcohol, Butylene Glycol, 1,2-Hexanediol, Niacinamide, Macadamia Ternifolia Seed Oil, Butyrospermum Parkii (Shea) Butter Extract, Hydrogenated Lecithin, Tribehenin, Stearic Acid, Behenic Acid, Argania Spinosa Kernel Oil, Tromethamine, Spent Grain Wax, Carbomer, Caprylyl Glycol, Tremella Fuciformis (Mushroom) Extract, Sodium Hyaluronate, Perilla Ocymoides Seed Extract, Hamamelis Virginiana (Witch Hazel) Extract, Betaine, Beta-Glucan, Citrus Aurantium Bergamia (Bergamot) Fruit Oil, Xanthan Gum, Sodium Carbomer, Hydroxyethylcellulose, Adenosine, Lavandula Angustifolia (Lavender) Oil, Asiaticoside, Asiatic Acid, Phytosphingosine, Ceramide NP, Madecassic Acid, Tocopherol",
+  "fragranceFree": false,
+  "alcoholFree": true,
+  "eoFree": false,
+  "activeIngredients": [
+   "centella",
+   "niacinamide",
+   "ceramides"
+  ],
+  "description": "A nourishing centella recovery cream with squalane, macadamia and shea, niacinamide, beta-glucan and ceramide NP that calms, hydrates and rebuilds a stressed barrier. Richer than the Wonder Releaf cream, and lightly scented with bergamot and lavender oils rather than fragrance-free.",
+  "descriptionTH": "ครีมบัวบกเนื้อบำรุงเข้มข้น ผสมสควาเลน น้ำมันแมคคาเดเมียและเชียบัตเตอร์ ไนอาซินาไมด์ เบต้ากลูแคน และเซราไมด์ NP ช่วยปลอบ เติมน้ำ และฟื้นเกราะผิวที่อ่อนล้า เนื้อเข้มข้นกว่าครีม Wonder Releaf และมีน้ำมันเบอกาม็อต/ลาเวนเดอร์ จึงไม่ใช่สูตรปราศจากน้ำหอม",
+  "bestFor": "dry, redness-prone or stressed skin wanting a rich centella barrier cream (fragrance-tolerant users)",
+  "bestForTH": "ผิวแห้ง แดงง่าย หรืออ่อนล้า ที่ต้องการครีมบัวบกเนื้อเข้มข้นฟื้นเกราะผิว (สำหรับผู้ที่ไม่แพ้น้ำหอม)",
+  "howOften": "AM + PM as your last hydrating step; if used in the AM, follow with daily SPF",
+  "howOftenTH": "เช้า-เย็น เป็นสเต็ปล็อกความชุ่มชื้นขั้นสุดท้าย หากใช้ตอนเช้าควรตามด้วยกันแดด",
+  "doNotCombine": "SAFETY: contains bergamot fruit oil (phototoxic citrus oil) and lavender oil. Avoid on a broken/compromised barrier, patch-test if fragrance-sensitive, and wear SPF in the day. No hard actives conflict otherwise.",
+  "doNotCombineTH": "ข้อควรระวัง: มีน้ำมันเบอกาม็อต (ไวแสง) และลาเวนเดอร์ เลี่ยงใช้บนผิวที่เกราะเสีย ทดสอบการแพ้หากแพ้น้ำหอม และทากันแดดในเวลากลางวัน ไม่มีข้อห้ามกับสารออกฤทธิ์อื่น",
+  "medicubeMode": "Derma Shot",
+  "makeupPrep": false,
+  "imageUrl": "https://incidecoder-content.storage.googleapis.com/b362e62a-8d3f-45b7-bae8-35167501a8f0/products/purito-centella-green-level-recovery-cream/purito-centella-green-level-recovery-cream_front_photo_original.jpeg",
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/b362e62a-8d3f-45b7-bae8-35167501a8f0/products/purito-centella-green-level-recovery-cream/purito-centella-green-level-recovery-cream_front_photo_300x300@1x.jpeg",
+  "sourceUrl": "https://incidecoder.com/products/purito-centella-green-level-recovery-cream",
+  "ingredientResearchNote": "Added 2026-10-05 (Purito batch of 10, weekly run; unattended). INCI verbatim from INCIDecoder/INKEEDecoder (Tier 2); image + thumbnail read off the rendered page. Tier-B SAFETY: bergamot fruit oil (phototoxic) + lavender oil -> FF=No/EO=No + avoid-damaged-barrier + daily-SPF note. Kept per inclusion policy. Not recovery-safe (EOs) and not comedone-safe (macadamia/argan oils mid-list). Distinct SKU from the in-DB Wonder Releaf Centella Cream (different line + INCI). Coverage: shea 'Butter Extract', Tribehenin and Spent Grain Wax added to C04/C12 cards this run. Official INCI/image pending a Chrome run.",
+  "functionTags": [
+   "barrier support",
+   "calming",
+   "hydration support"
+  ]
+ },
+ {
+  "id": 393,
+  "brand": "Purito",
+  "name": "Defence Barrier pH Cleanser",
+  "category": "cleanser",
+  "ingredients": "Water, Cocamidopropyl Betaine, Sodium Lauroyl Methyl Isethionate, Butylene Glycol, 1,2-Hexanediol, Citrus Paradisi (Grapefruit) Fruit Extract, Allantoin, Melaleuca Alternifolia (Tea Tree) Leaf Oil, Centella Asiatica Extract, Ethylhexylglycerin, Citric Acid, Disodium EDTA",
+  "fragranceFree": false,
+  "alcoholFree": true,
+  "eoFree": false,
+  "activeIngredients": [
+   "tea tree",
+   "centella"
+  ],
+  "safetyTags": [
+   "comedone-safe"
+  ],
+  "description": "A low-pH, amino-acid/betaine gel cleanser that removes sweat, sunscreen and light grime without stripping, buffered by allantoin, centella and grapefruit extract. A short, minimalist formula built around barrier-respecting surfactants.",
+  "descriptionTH": "เจลล้างหน้าค่า pH ต่ำ สูตรสารชำระล้างอ่อนโยน (กรดอะมิโน/เบทาอีน) ขจัดเหงื่อ กันแดด และสิ่งสกปรกเบา ๆ โดยไม่ทำให้ผิวแห้งตึง พร้อมอัลลันโทอิน บัวบก และสารสกัดเกรปฟรุต เป็นสูตรสั้นเรียบง่ายที่เป็นมิตรกับเกราะผิว",
+  "bestFor": "normal to combination or barrier-conscious skin wanting a gentle low-pH daily cleanser",
+  "bestForTH": "ผิวธรรมดาถึงผิวผสม หรือผู้ที่ใส่ใจเกราะผิว ที่ต้องการเจลล้างหน้า pH ต่ำแบบอ่อนโยนใช้ทุกวัน",
+  "howOften": "AM + PM as your main cleanse (or second-cleanse after an oil cleanser)",
+  "howOftenTH": "เช้า-เย็น เป็นขั้นล้างหน้าหลัก (หรือล้างขั้นที่สองหลังคลีนซิ่งออยล์)",
+  "doNotCombine": "No routine conflicts. Contains tea tree leaf oil (an essential oil) — a rinse-off exposure, but patch-test if you are sensitive to tea tree or fragrant oils.",
+  "doNotCombineTH": "ไม่มีข้อห้ามในรูทีน มีน้ำมันทีทรี (น้ำมันหอมระเหย) แม้เป็นสูตรล้างออก แต่ผู้ที่แพ้ทีทรีหรือน้ำมันหอมควรทดสอบก่อน",
+  "medicubeMode": "None",
+  "makeupPrep": false,
+  "imageUrl": "https://incidecoder-content.storage.googleapis.com/1c9d28c6-5b6d-4b2a-845a-6ac64c6d9d7e/products/purito-defence-barrier-ph-cleanser-2/purito-defence-barrier-ph-cleanser-2_front_photo_original.jpeg",
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/1c9d28c6-5b6d-4b2a-845a-6ac64c6d9d7e/products/purito-defence-barrier-ph-cleanser-2/purito-defence-barrier-ph-cleanser-2_front_photo_300x300@1x.jpeg",
+  "sourceUrl": "https://incidecoder.com/products/purito-defence-barrier-ph-cleanser-2",
+  "ingredientResearchNote": "Added 2026-10-05 (Purito batch of 10, weekly run; unattended). INCI verbatim from INCIDecoder/INKEEDecoder (Tier 2); image + thumbnail read off the rendered page. Tier-B (mild): Melaleuca (Tea Tree) Leaf Oil -> FF=No/EO=No with a rinse-off patch-test note. comedone-safe (rinse-off, no comedogenic oils); not recovery-safe (tea tree EO). Coverage: all tokens resolve. Official INCI/image pending a Chrome run.",
+  "functionTags": [
+   "gentle cleansing",
+   "calming"
+  ]
+ },
+ {
+  "id": 394,
+  "brand": "Purito",
+  "name": "Wonder Releaf Centella Toner Unscented",
+  "category": "toner",
+  "ingredients": "Water, Centella Asiatica Extract, Butylene Glycol, Pentylene Glycol, Dipropylene Glycol, 1,2-Hexanediol, Trehalose, Sodium Hyaluronate, Madecassoside, Asiaticoside, Asiatic Acid, Madecassic Acid, Panthenol, Carbomer, Allantoin, Arginine, Portulaca Oleracea Extract, Ethylhexylglycerin, Disodium EDTA",
+  "fragranceFree": true,
+  "alcoholFree": true,
+  "eoFree": true,
+  "activeIngredients": [
+   "centella",
+   "hyaluronic acid",
+   "panthenol"
+  ],
+  "safetyTags": [
+   "recovery-safe",
+   "comedone-safe"
+  ],
+  "description": "An unscented, alcohol-free first-step toner built on a full centella complex (madecassoside, asiaticoside, asiatic and madecassic acids) with panthenol, trehalose, hyaluronic acid and purslane to calm, hydrate and complete the in-DB Wonder Releaf centella line (which already has the serum and cream). Ideal for reactive, redness-prone skin.",
+  "descriptionTH": "โทนเนอร์สเต็ปแรกสูตรไร้น้ำหอมและไร้แอลกอฮอล์ ด้วยสารสกัดบัวบกครบสูตร (madecassoside, asiaticoside และกรดบัวบก) พร้อมแพนทีนอล ทรีฮาโลส ไฮยาลูรอน และสารสกัดผักเบี้ยใหญ่ ช่วยปลอบและเติมน้ำ เติมเต็มไลน์ Wonder Releaf ที่มีเซรั่มและครีมอยู่แล้ว เหมาะกับผิวบอบบางและแดงง่าย",
+  "bestFor": "sensitive, redness-prone or reactive skin wanting a calming, fragrance-free first toner",
+  "bestForTH": "ผิวบอบบาง แดงง่าย หรือแพ้ง่าย ที่ต้องการโทนเนอร์สเต็ปแรกแบบปลอบผิวและไร้น้ำหอม",
+  "howOften": "AM + PM after cleansing, as your first hydrating/soothing step",
+  "howOftenTH": "เช้า-เย็น หลังล้างหน้า เป็นสเต็ปเติมความชุ่มชื้น/ปลอบผิวขั้นแรก",
+  "doNotCombine": "No conflicts — an unscented, alcohol-free first-step toner that layers under any routine.",
+  "doNotCombineTH": "ไม่มีข้อห้าม เป็นโทนเนอร์สเต็ปแรกไร้น้ำหอมและแอลกอฮอล์ ใช้ก่อนรูทีนใดก็ได้",
+  "medicubeMode": "Booster",
+  "makeupPrep": false,
+  "imageUrl": "https://static.thcdn.com/productimg/original/13455599-2105250191517165.jpg",
+  "thumbnailUrl": "https://static.thcdn.com/productimg/original/13455599-2105250191517165.jpg",
+  "sourceUrl": "https://eu.lookfantastic.com/p/purito-wonder-releaf-centella-unscented-toner-200ml/13455599/",
+  "ingredientResearchNote": "Added 2026-10-05 (Purito batch of 10, weekly run; unattended). INCI read from the Lookfantastic retailer product page (Tier 3 — INCIDecoder page not in the WebSearch provenance set this run); image URL read off the retailer listing (thcdn CDN), never constructed. Completes the in-DB Wonder Releaf line (cream #138 + serum #139/#251 already present; this is the toner, a distinct product type — not a duplicate). FF/AF/EO all Yes; recovery-safe + comedone-safe. Official-brand INCI + official/INCIDecoder image + an image load-test pending an interactive Chrome run.",
+  "functionTags": [
+   "calming",
+   "hydration support",
+   "barrier support"
+  ]
+ },
+ {
+  "id": 395,
+  "brand": "Purito",
+  "name": "Dermide Relief Barrier Moisturizer",
+  "category": "moisturizer",
+  "ingredients": "Water, Propanediol, Glycerin, Caprylic/Capric Triglyceride, Hydrogenated Poly(C6-14 Olefin), Behenyl Alcohol, Limnanthes Alba (Meadowfoam) Seed Oil, Polyglyceryl-6 Stearate, 1,2-Hexanediol, Cetyl Alcohol, Candida/Garcinia Cambogia Ferment, Ceramide NP, Glyceryl Stearate, Ammonium Acryloyldimethyltaurate/VP Copolymer, Polyglyceryl-6 Behenate, Allantoin, Squalane, Caprylyl Glycol, Panthenol, Macadamia Ternifolia Seed Oil, Xanthan Gum, Butyrospermum Parkii (Shea) Butter, Ethylhexylglycerin, Disodium EDTA, Dipropylene Glycol, Hydrogenated Lecithin, Ceramide NS, Ceramide AS, Ceramide AP, Cholesterol, Ceramide EOP",
+  "fragranceFree": true,
+  "alcoholFree": true,
+  "eoFree": true,
+  "activeIngredients": [
+   "ceramides",
+   "squalane",
+   "panthenol"
+  ],
+  "safetyTags": [
+   "recovery-safe",
+   "comedone-safe"
+  ],
+  "description": "A fragrance-free barrier moisturizer with five ceramides plus cholesterol, squalane, meadowfoam and shea that restores the skin's lipid barrier and holds in moisture for dry, dehydrated or compromised skin. A straightforward, no-fragrance ceramide cream.",
+  "descriptionTH": "มอยส์เจอไรเซอร์ฟื้นเกราะผิวสูตรไร้น้ำหอม ผสมเซราไมด์ 5 ชนิด พร้อมคอเลสเตอรอล สควาเลน น้ำมันเมโดว์โฟม และเชียบัตเตอร์ ช่วยฟื้นเกราะไขมันของผิวและกักเก็บความชุ่มชื้น เหมาะกับผิวแห้ง ขาดน้ำ หรือเกราะผิวอ่อนแอ",
+  "bestFor": "dry, dehydrated or damaged-barrier skin wanting a fragrance-free ceramide cream",
+  "bestForTH": "ผิวแห้ง ขาดน้ำ หรือเกราะผิวเสีย ที่ต้องการครีมเซราไมด์ไร้น้ำหอม",
+  "howOften": "AM + PM as your last moisturizing step",
+  "howOftenTH": "เช้า-เย็น เป็นสเต็ปบำรุงล็อกความชุ่มชื้นขั้นสุดท้าย",
+  "doNotCombine": "No conflicts. Layers over any serum and pairs well with actives as a barrier-supporting final step.",
+  "doNotCombineTH": "ไม่มีข้อห้าม ใช้ทับเซรั่มได้ และเข้ากับสารออกฤทธิ์ได้ดีในฐานะสเต็ปฟื้นเกราะผิวขั้นสุดท้าย",
+  "medicubeMode": "Derma Shot",
+  "makeupPrep": false,
+  "imageUrl": "https://pureseoul.co.uk/cdn/shop/products/PURITO_Dermide_relief_barrier_moisturiser_pureseoul.png?v=1657015767",
+  "thumbnailUrl": "https://pureseoul.co.uk/cdn/shop/products/PURITO_Dermide_relief_barrier_moisturiser_pureseoul.png?v=1657015767",
+  "sourceUrl": "https://pureseoul.co.uk/products/dermide-relief-barrier-moisturiser-100ml",
+  "ingredientResearchNote": "Added 2026-10-05 (Purito batch of 10, weekly run; unattended). INCI read from the PureSeoul retailer product page (Tier 3 — no INCIDecoder page for this newer Dermide SKU in provenance); image URL read off the retailer listing (Shopify CDN), never constructed. Typo normalized: 'Macadamia Temifolia' -> 'Macadamia Ternifolia Seed Oil' (standard INCI). FF/AF/EO all Yes; recovery-safe + comedone-safe (calibrated 2026-10-10 against the house classifier: the only acne>=2 oil, macadamia, sits past the 60% position cutoff; meadowfoam/squalane are acne<=1). Coverage: Polyglyceryl-6 Stearate/Behenate -> C07 card; Candida/Garcinia ferment -> C15 card. Official INCI/image + image load-test pending a Chrome run.",
+  "functionTags": [
+   "barrier support",
+   "hydration support",
+   "recovery safe"
+  ]
+ },
+ {
+  "id": 396,
+  "brand": "Purito",
+  "name": "Dermide Cica Barrier Sleeping Pack",
+  "category": "sleeping mask",
+  "subcategory": "sleeping mask",
+  "ingredients": "Water, Centella Asiatica Extract, Caprylic/Capric Triglyceride, Glycerin, Squalane, Jojoba Seed Oil, Cetearyl Alcohol, Potassium Cetyl Phosphate, Sunflower Seed Oil, Butylene Glycol, Polyglyceryl-3 Methylglucose Distearate, 1,2-Hexanediol, Madecassoside, Asiaticoside, Madecassic Acid, Asiatic Acid, Panthenol, Ceramide NP, Sodium Hyaluronate, Hydroxyacetophenone, Sodium Carbomer, Hydrogenated Lecithin, Hydroxyethylcellulose, Green Tea Extract",
+  "fragranceFree": true,
+  "alcoholFree": true,
+  "eoFree": true,
+  "activeIngredients": [
+   "centella",
+   "ceramides",
+   "squalane"
+  ],
+  "safetyTags": [
+   "recovery-safe",
+   "comedone-safe"
+  ],
+  "description": "An overnight cica sleeping pack with a full centella complex, ceramide NP, squalane, jojoba and green tea that seals in moisture and calms stressed skin while you sleep. A fragrance-free nighttime barrier treatment.",
+  "descriptionTH": "สลีปปิ้งแพ็กบำรุงกลางคืนสูตรบัวบก ผสมสารสกัดบัวบกครบสูตร เซราไมด์ NP สควาเลน น้ำมันโจโจบา และชาเขียว ช่วยกักความชุ่มชื้นและปลอบผิวที่อ่อนล้าระหว่างนอนหลับ เป็นทรีตเมนต์ฟื้นเกราะผิวกลางคืนแบบไร้น้ำหอม",
+  "bestFor": "dry, dull or stressed skin wanting an overnight calming + barrier treatment",
+  "bestForTH": "ผิวแห้ง หมองคล้ำ หรืออ่อนล้า ที่ต้องการทรีตเมนต์ปลอบผิวและฟื้นเกราะผิวข้ามคืน",
+  "howOften": "PM only, 2–3 nights a week (or nightly) as the last step",
+  "howOftenTH": "เฉพาะกลางคืน 2–3 คืนต่อสัปดาห์ (หรือทุกคืน) เป็นสเต็ปสุดท้าย",
+  "doNotCombine": "No conflicts — apply as the final nighttime step over your serum/moisturizer. Leave on overnight.",
+  "doNotCombineTH": "ไม่มีข้อห้าม ใช้เป็นสเต็ปสุดท้ายของกลางคืนทับเซรั่ม/มอยส์เจอไรเซอร์ แล้วทิ้งไว้ข้ามคืน",
+  "medicubeMode": "None",
+  "makeupPrep": false,
+  "imageUrl": "https://cdn.shopify.com/s/files/1/2779/3344/files/51NX7_FXn8L._SL1080.jpg?v=1782091825",
+  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/2779/3344/files/51NX7_FXn8L._SL1080.jpg?v=1782091825",
+  "sourceUrl": "https://pureseoul.co.uk/products/dermide-cica-barrier-sleeping-pack",
+  "ingredientResearchNote": "Added 2026-10-05 (Purito batch of 10, weekly run; unattended). INCI read from the PureSeoul retailer product page (Tier 3); image URL read from the W Cosmetics retailer Shopify products.json (Tier 3), never constructed. '1, 2-Hexanediol' retailer spacing normalized to '1,2-Hexanediol'. FF/AF/EO all Yes; recovery-safe + comedone-safe (calibrated 2026-10-10: jojoba/sunflower are acne 0-1 and no acne>=2 ingredient falls in the first 60%). Category 'sleeping mask' set with subcategory 'sleeping mask' so normalizedCategory() routes it to the sleeping-mask chip (the name 'Sleeping Pack' does not match the resolver's /sleeping mask|overnight mask/ rule). Official INCI/image + image load-test pending a Chrome run.",
+  "functionTags": [
+   "barrier support",
+   "calming",
+   "hydration support"
+  ]
+ },
+ {
+  "id": 397,
+  "brand": "Purito",
+  "name": "Clear Code Superfruit Serum",
+  "category": "serum",
+  "ingredients": "Water, Butylene Glycol, Pentylene Glycol, Dipropylene Glycol, Propanediol, Morinda Citrifolia Fruit Extract, Succinic Acid, Cryptomeria Japonica Leaf Extract, Panthenol, Coptis Chinensis Root Extract, Nelumbo Nucifera Leaf Extract, Saccharomyces Ferment, Glycerin, Betaine, Caprylyl Glycol, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Arginine, Hydroxyacetophenone, Cetearyl Olivate, Dipotassium Glycyrrhizate, Allantoin, 1,2-Hexanediol, Sorbitan Olivate, Malachite Extract, Ethylhexylglycerin, Xanthan Gum, Disodium EDTA, Citric Acid, Gluconic Acid",
+  "fragranceFree": true,
+  "alcoholFree": true,
+  "eoFree": true,
+  "activeIngredients": [
+   "panthenol",
+   "licorice"
+  ],
+  "safetyTags": [
+   "comedone-safe"
+  ],
+  "description": "A lightweight pore-and-sebum serum from Purito's Clear Code line, built on a superfruit/botanical blend (noni, Japanese cedar, coptis, lotus leaf) with malachite, panthenol and trace succinic/gluconic acids to refine the look of pores and support clearer, balanced skin. A gentle daily serum — not an exfoliation step.",
+  "descriptionTH": "เซรั่มดูแลรูขุมขนและความมันเนื้อบางเบาจากไลน์ Clear Code ของ Purito ด้วยสารสกัดซูเปอร์ฟรุต/พฤกษา (โนนิ ซีดาร์ญี่ปุ่น คอปติส ใบบัว) พร้อมมาลาไคต์ แพนทีนอล และกรดซัคซินิก/กลูโคนิกปริมาณเล็กน้อย ช่วยให้รูขุมขนดูกระชับและผิวใสสมดุล เป็นเซรั่มใช้ทุกวันแบบอ่อนโยน ไม่ใช่ขั้นผลัดเซลล์ผิว",
+  "bestFor": "oily, combination or congestion-prone skin wanting a gentle pore/sebum serum",
+  "bestForTH": "ผิวมัน ผิวผสม หรือผิวที่มีสิวอุดตัน ที่ต้องการเซรั่มดูแลรูขุมขน/ความมันแบบอ่อนโยน",
+  "howOften": "AM + PM after toner",
+  "howOftenTH": "เช้า-เย็น หลังโทนเนอร์",
+  "doNotCombine": "No hard conflicts. It carries trace succinic and gluconic acids (not a dedicated exfoliant) — if you also use a strong AHA/BHA, space them out and watch for over-exfoliation.",
+  "doNotCombineTH": "ไม่มีข้อห้ามชัดเจน มีกรดซัคซินิกและกลูโคนิกปริมาณเล็กน้อย (ไม่ใช่ผลิตภัณฑ์ผลัดเซลล์ผิวโดยตรง) หากใช้ AHA/BHA เข้มข้นร่วมด้วย ควรเว้นระยะและระวังการผลัดผิวมากเกินไป",
+  "medicubeMode": "Booster",
+  "makeupPrep": false,
+  "imageUrl": "https://static.thcdn.com/productimg/original/14904064-4765278211524248.jpg",
+  "thumbnailUrl": "https://static.thcdn.com/productimg/original/14904064-4765278211524248.jpg",
+  "sourceUrl": "https://pureseoul.co.uk/products/clear-code-superfruit-serum-30ml",
+  "ingredientResearchNote": "Added 2026-10-05 (Purito batch of 10, weekly run; unattended). INCI read from the PureSeoul retailer product page (Tier 3); image URL read off the Lookfantastic retailer listing (thcdn CDN), never constructed. Curated-signal call: trace Succinic + Gluconic acids far down the list -> NOT tagged as an exfoliant (isExfoliant off; 'pha' kept out of activeIngredients) per the documented trace-acid trap; Gluconic Acid added as a synonym on the A07 Gluconolactone/PHA card for coverage only. FF/AF/EO all Yes; comedone-safe; not recovery-safe (mild acids). Official INCI/image + load-test pending a Chrome run.",
+  "functionTags": [
+   "pore care",
+   "sebum control",
+   "brightening support"
+  ]
+ },
+ {
+  "id": 398,
+  "brand": "Purito",
+  "name": "Clear Code Superfruit Cleanser",
+  "category": "cleanser",
+  "ingredients": "Water, Glycerin, Butylene Glycol, Dipropylene Glycol, Coco-Betaine, Lauryl Hydroxysultaine, Disodium Cocoamphodiacetate, Sodium Chloride, Morinda Citrifolia Fruit Extract, Sodium Methyl Cocoyl Taurate, Saccharomyces Ferment, Cryptomeria Japonica Leaf Extract, Nelumbo Nucifera Leaf Extract, Sodium Lauroyl Methyl Isethionate, Salicylic Acid, Hydroxyacetophenone, Pentylene Glycol, Hexylene Glycol, Ethylhexylglycerin, Allantoin, Disodium EDTA, Tromethamine, Malachite Extract, Coptis Chinensis Root Extract, Gluconic Acid, Pyrus Communis (Pear) Fruit Extract, Rosa Damascena Flower Water, Prunus Persica (Peach) Fruit Extract, Hedera Helix (Ivy) Leaf/Stem Extract, Pimpinella Anisum (Anise) Fruit Extract, Vanilla Planifolia Fruit Extract, Cucumis Melo (Melon) Seed Extract, 1,2-Hexanediol, Caprylyl Glycol, Citric Acid",
+  "fragranceFree": true,
+  "alcoholFree": true,
+  "eoFree": true,
+  "activeIngredients": [
+   "licorice"
+  ],
+  "safetyTags": [
+   "comedone-safe"
+  ],
+  "description": "A gentle gel cleanser from Purito's Clear Code line that pairs mild amino-acid/betaine surfactants with a superfruit-and-botanical blend (noni, pear, peach, lotus, malachite) and trace salicylic acid to cleanse, refresh and lightly clarify pores without stripping. A daily cleanser — the salicylic is a trace adjunct, not an exfoliation step.",
+  "descriptionTH": "เจลล้างหน้าอ่อนโยนจากไลน์ Clear Code ของ Purito ผสานสารชำระล้างอ่อนโยน (กรดอะมิโน/เบทาอีน) กับสารสกัดซูเปอร์ฟรุตและพฤกษา (โนนิ แพร์ พีช บัว มาลาไคต์) และกรดซาลิไซลิกปริมาณเล็กน้อย ช่วยทำความสะอาด สดชื่น และดูแลรูขุมขนโดยไม่ทำให้ผิวแห้งตึง เป็นคลีนเซอร์ใช้ทุกวัน ซาลิไซลิกเป็นเพียงส่วนผสมเสริมเล็กน้อย ไม่ใช่ขั้นผลัดเซลล์ผิว",
+  "bestFor": "oily, combination or congestion-prone skin wanting a gentle pore-clarifying daily cleanser",
+  "bestForTH": "ผิวมัน ผิวผสม หรือผิวที่มีสิวอุดตัน ที่ต้องการคลีนเซอร์ดูแลรูขุมขนแบบอ่อนโยนใช้ทุกวัน",
+  "howOften": "AM + PM as your main cleanse",
+  "howOftenTH": "เช้า-เย็น เป็นขั้นล้างหน้าหลัก",
+  "doNotCombine": "No routine conflicts. Trace salicylic acid is a rinse-off adjunct; if your skin is acid-sensitive or you layer strong actives, just monitor for dryness.",
+  "doNotCombineTH": "ไม่มีข้อห้ามในรูทีน กรดซาลิไซลิกปริมาณเล็กน้อยเป็นส่วนผสมแบบล้างออก หากผิวไวต่อกรดหรือใช้สารออกฤทธิ์เข้มข้นร่วมด้วย ให้สังเกตความแห้งของผิว",
+  "medicubeMode": "None",
+  "makeupPrep": false,
+  "imageUrl": "https://ecombe.nahdionline.com/media/catalog/product/1/0/104022634_a36ab491b72e96ebb_67726.jpg",
+  "thumbnailUrl": "https://ecombe.nahdionline.com/media/catalog/product/1/0/104022634_a36ab491b72e96ebb_67726.jpg",
+  "sourceUrl": "https://www.nahdionline.com/en-sa/purito-clear-code-superfruit-cleanser-150-ml/pdp/104022634",
+  "ingredientResearchNote": "Added 2026-10-05 (Purito batch of 10, weekly run; unattended). INCI read from the Nahdi retailer product page (Tier 3); image URL read off the retailer listing, never constructed. Curated-signal call: Salicylic Acid in a rinse-off cleanser -> NOT an exfoliant (bha kept out of activeIngredients) per the documented cleanser-BHA trap. Pimpinella Anisum (Anise) Fruit Extract added to the C13 batch-4 benign-botanical card (grouped with fennel/coriander as a mild potential-allergen Apiaceae at trace); anethole-bearing, hence the allergen caveat was extended. FF/AF/EO all Yes (rose flower water is a hydrosol, anise/vanilla are extracts not oils); comedone-safe. Official INCI/image pending a Chrome run.",
+  "functionTags": [
+   "gentle cleansing",
+   "pore care"
+  ]
+ },
+ {
+  "id": 399,
+  "brand": "Purito",
+  "name": "Daily Soft Touch Sunscreen SPF50+ PA++++",
+  "category": "sunscreen",
+  "daytimeOnly": true,
+  "ingredients": "Water, Propanediol, Dibutyl Adipate, Dicaprylyl Carbonate, Diethylamino Hydroxybenzoyl Hexyl Benzoate, Ethylhexyl Triazone, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Amylopectin, Butylene Glycol, Methylene Bis-Benzotriazolyl Tetramethylbutylphenol, Glycerin, Behenyl Alcohol, Poly C10-30 Alkyl Acrylate, Polyglyceryl-3 Methylglucose Distearate, Sodium Acrylates Crosspolymer-2, Carbomer, Tromethamine, Decyl Glucoside, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Alpha-Bisabolol, Panthenol, Caprylhydroxamic Acid, Centella Asiatica Extract, Tocopherol, Ceramide NP, Dipropylene Glycol, Cholesterol, Propylene Glycol, Xanthan Gum, Glyceryl Stearate, Ceramide AS, Ceramide AP, Ceramide NS, Hydrogenated Lecithin, Ceramide EOP",
+  "fragranceFree": true,
+  "alcoholFree": true,
+  "eoFree": true,
+  "activeIngredients": [
+   "ceramides",
+   "centella",
+   "panthenol"
+  ],
+  "safetyTags": [
+   "comedone-safe"
+  ],
+  "description": "A lightweight chemical sunscreen with a soft, non-greasy finish that gives broad-spectrum SPF50+ PA++++ from modern filters (Uvinul A Plus, Ethylhexyl Triazone, Tinosorb S and M) while ceramides, centella, panthenol and bisabolol keep skin calm and barrier-supported. A comfortable everyday facial SPF.",
+  "descriptionTH": "กันแดดเคมีเนื้อบางเบา สัมผัสนุ่มไม่เหนอะหนะ ปกป้องแบบบรอดสเปกตรัม SPF50+ PA++++ ด้วยสารกรองแสงยุคใหม่ (Uvinul A Plus, Ethylhexyl Triazone, Tinosorb S และ M) พร้อมเซราไมด์ บัวบก แพนทีนอล และบิซาโบลอล ช่วยปลอบผิวและเสริมเกราะผิว เป็นกันแดดหน้าที่ใช้สบายทุกวัน",
+  "bestFor": "all skin types wanting a lightweight, barrier-supporting daily facial sunscreen",
+  "bestForTH": "ผิวทุกประเภทที่ต้องการกันแดดหน้าเนื้อบางเบาและช่วยเสริมเกราะผิวใช้ทุกวัน",
+  "howOften": "AM only, as the last step; reapply through the day",
+  "howOftenTH": "เฉพาะตอนเช้า เป็นสเต็ปสุดท้าย และทาซ้ำระหว่างวัน",
+  "doNotCombine": "No conflicts — apply as the final morning step over moisturizer. Daytime use only; reapply for sustained sun exposure.",
+  "doNotCombineTH": "ไม่มีข้อห้าม ใช้เป็นสเต็ปสุดท้ายตอนเช้าทับมอยส์เจอไรเซอร์ ใช้เฉพาะกลางวันและทาซ้ำเมื่อต้องเจอแดดนาน",
+  "medicubeMode": "None",
+  "makeupPrep": false,
+  "imageUrl": "https://pureseoul.co.uk/cdn/shop/files/PURITO-SEOUL-Daily-Soft-Touch-Sunscreen-60ml-Korean-SPF-PURESEOUL-UK-KBeauty-Shop.png?v=1713875692",
+  "thumbnailUrl": "https://pureseoul.co.uk/cdn/shop/files/PURITO-SEOUL-Daily-Soft-Touch-Sunscreen-60ml-Korean-SPF-PURESEOUL-UK-KBeauty-Shop.png?v=1713875692",
+  "sourceUrl": "https://pureseoul.co.uk/products/purito-seoul-daily-soft-touch-sunscreen-spf-50-pa",
+  "ingredientResearchNote": "Added 2026-10-05 (Purito batch of 10, weekly run; unattended). INCI read from the PureSeoul retailer product page (Tier 3); image URL read off the retailer listing (Shopify CDN), never constructed. Confirmed current formula by its modern filter system (Uvinul A Plus / Ethylhexyl Triazone / Tinosorb S + M) — NOT the older/discontinued Centella Green Level 'Safe Sun' (the 2021 low-SPF/EO version). daytimeOnly=true (matches all 23 in-DB sunscreens). FF/AF/EO all Yes; comedone-safe; not tagged recovery-safe (chemical filters). Coverage: Amylopectin -> C04 misc-helpers card, Sodium Acrylates Crosspolymer-2 -> C08 crosspolymers card. Official INCI/image + load-test pending a Chrome run.",
+  "functionTags": [
+   "uv protection",
+   "barrier support",
+   "calming"
+  ]
+ },
+ {
+  "id": 400,
+  "brand": "Abib",
+  "name": "Heartleaf Calming Toner Skin Booster",
+  "category": "toner",
+  "ingredients": "Water, Glycerin, Butylene Glycol, Pentylene Glycol, Xylitol, Bifida Ferment Lysate, Houttuynia Cordata Extract, Sodium Hyaluronate, Glycine Soja (Soybean) Seed Extract, Centella Asiatica Extract, Hydrolyzed Hyaluronic Acid, Scutellaria Baicalensis Root Extract, Gaultheria Procumbens (Wintergreen) Leaf Extract, Lonicera Japonica (Honeysuckle) Flower Extract, Betaine, 1,2-Hexanediol, Panthenol, Ethylhexylglycerin, Octanediol, Tocopherol, Biosaccharide Gum-4, Disodium EDTA, Xanthan Gum",
+  "fragranceFree": true,
+  "alcoholFree": true,
+  "eoFree": true,
+  "activeIngredients": [
+   "houttuynia",
+   "centella",
+   "hyaluronic acid",
+   "panthenol"
+  ],
+  "safetyTags": [
+   "recovery-safe",
+   "comedone-safe"
+  ],
+  "description": "A watery, skin-booster toner from Abib's Heartleaf Calming line that floods skin with houttuynia (heartleaf), centella, bifida ferment and multi-weight hyaluronic acid to soothe redness and hydrate. A gentle daily first-step toner for sensitive, easily-flushed skin.",
+  "descriptionTH": "โทนเนื้อบางแบบสกินบูสเตอร์จากไลน์ Heartleaf Calming ของ Abib อุดมด้วยหัวใจปลา (Houttuynia) บัวบก บิฟิดาเฟอร์เมนต์ และไฮยาลูรอนิกหลายน้ำหนัก ช่วยปลอบผิวแดงและเติมความชุ่มชื้น เป็นโทนเนอร์ขั้นแรกใช้ทุกวันสำหรับผิวแพ้ง่าย",
+  "bestFor": "sensitive, redness-prone or easily-flushed skin wanting lightweight calming hydration",
+  "bestForTH": "ผิวแพ้ง่าย ผิวแดงง่าย ที่ต้องการความชุ่มชื้นแบบบางเบา",
+  "howOften": "AM + PM after cleansing as the first hydrating step",
+  "howOftenTH": "เช้า-เย็น หลังล้างหน้า เป็นสเต็ปเติมความชุ่มชื้นขั้นแรก",
+  "doNotCombine": "No routine conflicts — layers under any serum or moisturiser.",
+  "doNotCombineTH": "ไม่มีข้อห้ามในรูทีน ใช้ชั้นก่อนเซรั่มหรือมอยส์เจอร์ได้",
+  "medicubeMode": "None",
+  "makeupPrep": false,
+  "imageUrl": "https://incidecoder-content.storage.googleapis.com/15d3b2e2-6df0-418c-a404-5141ec320640/products/abib-heartleaf-calming-toner-skin-booster/abib-heartleaf-calming-toner-skin-booster_front_photo_original.jpeg",
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/15d3b2e2-6df0-418c-a404-5141ec320640/products/abib-heartleaf-calming-toner-skin-booster/abib-heartleaf-calming-toner-skin-booster_front_photo_300x300@1x.jpeg",
+  "sourceUrl": "https://inkeedecoder.com/products/abib-heartleaf-calming-toner-skin-booster",
+  "ingredientResearchNote": "Added 2026-10-12 (Abib batch of 10, weekly run; unattended). First Abib products in the DB — the authorized exception to §7.4 'complete thin existing first' per Bow's 2026-10-10 directive to start Abib. INCI + image read off the Abib product page on INCIDecoder/INKEEDecoder (Tier 2, the expected unattended normal per §4); image URL read straight off the rendered page, never constructed; thumbnail is the confirmed _front_photo_300x300@1x derivation. Tier-1 official INCI/images + image load-test pending an attended Chrome run. Classic heartleaf calming toner. Garbled source token 'Gaultgreen Leafia Procumbens Extract' corrected to its real INCI 'Gaultheria Procumbens (Wintergreen) Leaf Extract' (confirmed by the Heartleaf foam cleanser's correct spelling) — a render-glitch fix, not invention. New provisional card written for wintergreen leaf extract (C13, a0/i2/b0 PROVISIONAL). FF/AF/EO all Yes; recovery-safe + comedone-safe.",
+  "functionTags": [
+   "calming",
+   "hydration support",
+   "redness support"
+  ]
+ },
+ {
+  "id": 401,
+  "brand": "Abib",
+  "name": "Heartleaf Calming Emulsion Skin Booster",
+  "category": "emulsion",
+  "ingredients": "Water, Houttuynia Cordata Extract, Glycerin, Methylpropanediol, 1,2-Hexanediol, Ethylhexyl Stearate, Polyglyceryl-3 Distearate, Cetearyl Alcohol, Hydrogenated Coconut Oil, Sodium Hyaluronate, Cynanchum Atratum Extract, Althaea Rosea Flower Extract, Centella Asiatica Leaf Extract, Glyceryl Stearate, Caprylyl Glycol, Sodium Stearoyl Glutamate, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Glyceryl Stearate Citrate, Ethylhexylglycerin, Butylene Glycol, Sodium Phytate, Gluconolactone, Panthenol, Squalane, Madecassoside, Tocopherol, Asiaticoside, Carbomer",
+  "fragranceFree": true,
+  "alcoholFree": true,
+  "eoFree": true,
+  "activeIngredients": [
+   "houttuynia",
+   "centella",
+   "squalane",
+   "panthenol"
+  ],
+  "safetyTags": [
+   "recovery-safe"
+  ],
+  "description": "A lightweight heartleaf emulsion that layers houttuynia, a full centella complex (madecassoside/asiaticoside), squalane and panthenol into a soft, fast-absorbing lotion to calm and support the barrier. A daily moisturising step for sensitive or combination skin that dislikes heavy creams.",
+  "descriptionTH": "อิมัลชันเนื้อบางเบาสูตรหัวใจปลา ผสานสารสกัดใบบัวบกแบบครบ (มาเดคาโซไซด์/เอเชียติโซไซด์) สแควอลีน และแพนทีนอล ช่วยปลอบและเสริมเกราะผิว เนื้อบางซึมไว",
+  "bestFor": "sensitive or combination skin wanting a light, calming daily moisturiser",
+  "bestForTH": "ผิวแพ้ง่ายหรือผิวผสมที่ต้องการมอยส์เบา สบายผิว",
+  "howOften": "AM + PM after toner/serum",
+  "howOftenTH": "เช้า-เย็น หลังโทนเนอร์/เซรั่ม",
+  "doNotCombine": "No routine conflicts — a gentle moisturiser that layers with any routine.",
+  "doNotCombineTH": "ไม่มีข้อห้ามในรูทีน ใช้ร่วมกับขั้นตอนอื่นได้",
+  "medicubeMode": "None",
+  "makeupPrep": false,
+  "imageUrl": "https://incidecoder-content.storage.googleapis.com/95a73aa8-fd0a-4ce4-b2d8-9594b396c4c8/products/abib-heartleaf-calming-emulsion-skin-booster/abib-heartleaf-calming-emulsion-skin-booster_front_photo_original.jpeg",
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/95a73aa8-fd0a-4ce4-b2d8-9594b396c4c8/products/abib-heartleaf-calming-emulsion-skin-booster/abib-heartleaf-calming-emulsion-skin-booster_front_photo_300x300@1x.jpeg",
+  "sourceUrl": "https://inkeedecoder.com/products/abib-heartleaf-calming-emulsion-skin-booster",
+  "ingredientResearchNote": "Added 2026-10-12 (Abib batch of 10, weekly run; unattended). First Abib products in the DB — the authorized exception to §7.4 'complete thin existing first' per Bow's 2026-10-10 directive to start Abib. INCI + image read off the Abib product page on INCIDecoder/INKEEDecoder (Tier 2, the expected unattended normal per §4); image URL read straight off the rendered page, never constructed; thumbnail is the confirmed _front_photo_300x300@1x derivation. Tier-1 official INCI/images + image load-test pending an attended Chrome run. Full-centella heartleaf emulsion. Not comedone-safe (ethylhexyl stearate acne-2 and hydrogenated coconut oil acne-4 fall in the first 60%); recovery-safe. FF/AF/EO all Yes.",
+  "functionTags": [
+   "calming",
+   "barrier support",
+   "hydration support"
+  ]
+ },
+ {
+  "id": 402,
+  "brand": "Abib",
+  "name": "Acne Foam Cleanser Heartleaf Foam",
+  "category": "cleanser",
+  "ingredients": "Betaine, Sodium Methyl Cocoyl Taurate, Butylene Glycol, Glyceryl Stearate SE, Potassium Cocoyl Glycinate, Salicylic Acid, Sodium Chloride, Caprylyl Glycol, Houttuynia Cordata Extract, Tromethamine, 1,2-Hexanediol, Disodium EDTA, Polyquaternium-67, Panthenol, Centella Asiatica Extract, Gaultheria Procumbens (Wintergreen) Leaf Extract, Ethylhexylglycerin",
+  "fragranceFree": true,
+  "alcoholFree": true,
+  "eoFree": true,
+  "activeIngredients": [
+   "houttuynia",
+   "centella",
+   "panthenol"
+  ],
+  "safetyTags": [
+   "recovery-safe",
+   "comedone-safe"
+  ],
+  "description": "A low-irritation acne foam cleanser built on mild amino-acid/taurate surfactants with heartleaf, centella and a trace of salicylic acid to clean and lightly clarify blemish-prone skin without stripping. A daily cleanse — the salicylic is a rinse-off adjunct, not an exfoliation step.",
+  "descriptionTH": "โฟมล้างหน้าสูตรสิวอ่อนโยน ใช้สารชำระล้างกลุ่มกรดอะมิโน/เบทาอีน ผสมหัวใจปลา บัวบก และกรดซาลิไซลิกเล็กน้อย ทำความสะอาดสำหรับผิวเป็นสิวง่ายโดยไม่ทำให้ผิวแห้งตึง ซาลิไซลิกเป็นส่วนเสริมแบบล้างออก ไม่ใช่ขั้นผลัดเซลล์ผิว",
+  "bestFor": "oily, congestion- or blemish-prone skin wanting a gentle daily cleanser",
+  "bestForTH": "ผิวมัน ผิวเป็นสิว/อุดตัน ที่ต้องการคลีนเซอร์อ่อนโยนใช้ทุกวัน",
+  "howOften": "AM + PM as your main cleanse",
+  "howOftenTH": "เช้า-เย็น เป็นขั้นล้างหน้าหลัก",
+  "doNotCombine": "No routine conflicts. Trace salicylic acid is a rinse-off adjunct; if your skin is acid-sensitive or you layer strong actives, just monitor for dryness.",
+  "doNotCombineTH": "ไม่มีข้อห้ามในรูทีน กรดซาลิไซลิกปริมาณน้อยเป็นแบบล้างออก หากผิวไวต่อกรดหรือใช้สารเข้มข้น ให้สังเกตความแห้ง",
+  "medicubeMode": "None",
+  "makeupPrep": false,
+  "imageUrl": "https://incidecoder-content.storage.googleapis.com/34ebabb1-5851-49d1-bcb5-77204fbd1618/products/abib-acne-foam-cleanser-heartleaf-foam/abib-acne-foam-cleanser-heartleaf-foam_front_photo_original.jpeg",
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/34ebabb1-5851-49d1-bcb5-77204fbd1618/products/abib-acne-foam-cleanser-heartleaf-foam/abib-acne-foam-cleanser-heartleaf-foam_front_photo_300x300@1x.jpeg",
+  "sourceUrl": "https://inkeedecoder.com/products/abib-acne-foam-cleanser-heartleaf-foam",
+  "ingredientResearchNote": "Added 2026-10-12 (Abib batch of 10, weekly run; unattended). First Abib products in the DB — the authorized exception to §7.4 'complete thin existing first' per Bow's 2026-10-10 directive to start Abib. INCI + image read off the Abib product page on INCIDecoder/INKEEDecoder (Tier 2, the expected unattended normal per §4); image URL read straight off the rendered page, never constructed; thumbnail is the confirmed _front_photo_300x300@1x derivation. Tier-1 official INCI/images + image load-test pending an attended Chrome run. Curated-signal call: Salicylic Acid in a rinse-off foam cleanser is NOT an exfoliant (bha kept OUT of activeIngredients) per the documented cleanser-BHA trap. Same wintergreen render-glitch fix as the toner. FF/AF/EO all Yes; comedone-safe + recovery-safe.",
+  "functionTags": [
+   "gentle cleansing",
+   "pore care",
+   "calming"
+  ]
+ },
+ {
+  "id": 403,
+  "brand": "Abib",
+  "name": "Collagen Eye Patch Jericho Rose Jelly",
+  "category": "eye",
+  "ingredients": "Water, Acrylates Copolymer, Glycerin, Methylpropanediol, Isopentyldiol, Niacinamide, Butylene Glycol, 1,2-Hexanediol, Propanediol, Collagen Extract, Sedum Sarmentosum Extract, Chondrus Crispus Powder, Ceratonia Siliqua (Carob) Gum, Sodium Hyaluronate, Hydrolyzed Hyaluronic Acid, Hyaluronic Acid, Hydroxyethyl Urea, Glycereth-26, Hydroxyacetophenone, Allantoin, Glucomannan, Panthenol, Cellulose Gum, Potassium Chloride, Adenosine, Dextrin, Ethylhexylglycerin, Sodium Phytate, Octyldodeceth-16, Dipotassium Glycyrrhizate, Sodium Polyacrylate, Caprylyl Glycol, Tocopherol, Ascorbic Acid, Hydroxypropyltrimonium Hyaluronate, Palmitoyl Tripeptide-5, Sodium Acetylated Hyaluronate, Hydrolyzed Sodium Hyaluronate, Sodium Hyaluronate Crosspolymer, Potassium Hyaluronate, Xanthan Gum",
+  "fragranceFree": true,
+  "alcoholFree": true,
+  "eoFree": true,
+  "activeIngredients": [
+   "collagen",
+   "niacinamide",
+   "peptides",
+   "hyaluronic acid"
+  ],
+  "safetyTags": [
+   "recovery-safe",
+   "comedone-safe"
+  ],
+  "description": "Hydrogel under-eye jelly patches that press collagen, palmitoyl tripeptide-5, niacinamide, adenosine and a stack of hyaluronic-acid forms into the delicate eye area for a plumping, smoothing, brightening boost. A twice-weekly treat for tired, dehydrated under-eyes.",
+  "descriptionTH": "แผ่นเจลใต้ตาไฮโดรเจล อัดแน่นคอลลาเจน เปปไทด์ (Palmitoyl Tripeptide-5) ไนอะซินาไมด์ อะดีโนซีน และไฮยาลูรอนิกหลายน้ำหนัก ช่วยเติมน้ำ ปรับผิวใต้ตาให้ดูเรียบเนียนและกระจ่างขึ้น ใช้สัปดาห์ละ 2 ครั้ง",
+  "bestFor": "tired, dehydrated or fine-line-prone under-eyes wanting a hydrating, firming boost",
+  "bestForTH": "รอบดวงตาที่โทรม ขาดน้ำ หรือมีริ้วรอยเล็ก ที่ต้องการการเติมน้ำและกระชับ",
+  "howOften": "2-3x a week, 20-30 min on clean under-eyes",
+  "howOftenTH": "สัปดาห์ละ 2-3 ครั้ง แปะทิ้งไว้ 20-30 นาทีบนรอบดวงตาที่สะอาด",
+  "doNotCombine": "No routine conflicts — use after your essence/serum, before cream.",
+  "doNotCombineTH": "ไม่มีข้อห้ามในรูทีน ใช้หลังเอสเซนซ์/เซรั่ม ก่อนครีม",
+  "medicubeMode": "None",
+  "makeupPrep": false,
+  "imageUrl": "https://incidecoder-content.storage.googleapis.com/dc2f5461-9c70-4caf-8977-9b28c25ce365/products/abib-collagen-eye-patch-jericho-rose-jelly/abib-collagen-eye-patch-jericho-rose-jelly_front_photo_original.jpeg",
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/dc2f5461-9c70-4caf-8977-9b28c25ce365/products/abib-collagen-eye-patch-jericho-rose-jelly/abib-collagen-eye-patch-jericho-rose-jelly_front_photo_300x300@1x.jpeg",
+  "sourceUrl": "https://inkeedecoder.com/products/abib-collagen-eye-patch-jericho-rose-jelly",
+  "ingredientResearchNote": "Added 2026-10-12 (Abib batch of 10, weekly run; unattended). First Abib products in the DB — the authorized exception to §7.4 'complete thin existing first' per Bow's 2026-10-10 directive to start Abib. INCI + image read off the Abib product page on INCIDecoder/INKEEDecoder (Tier 2, the expected unattended normal per §4); image URL read straight off the rendered page, never constructed; thumbnail is the confirmed _front_photo_300x300@1x derivation. Tier-1 official INCI/images + image load-test pending an attended Chrome run. Collagen/peptide hydrogel eye patch (category 'eye'). Near-identical sister formula to the Collagen Gel Mask Sedum Jelly, which was deliberately NOT added this batch to avoid a redundant near-duplicate; the eye patch was kept as the more distinct type. FF/AF/EO all Yes; comedone-safe + recovery-safe.",
+  "functionTags": [
+   "elasticity support",
+   "hydration support",
+   "brightening"
+  ]
+ },
+ {
+  "id": 404,
+  "brand": "Abib",
+  "name": "Pore Cleansing Oil Heartleaf Oil-wash",
+  "category": "oil cleanser",
+  "ingredients": "Cetyl Ethylhexanoate, Sorbeth-30 Tetraoleate, Triethylhexanoin, Caprylic/Capric Triglyceride, Ethylhexyl Palmitate, Helianthus Annuus (Sunflower) Seed Oil, Isopropyl Palmitate, Polyisobutene, Houttuynia Cordata Extract, Simmondsia Chinensis (Jojoba) Seed Oil, Macadamia Ternifolia Seed Oil, Oryza Sativa (Rice) Bran Oil, Persea Gratissima (Avocado) Oil, Camellia Japonica Seed Oil, Gluconolactone, Castanea Crenata (Chestnut) Shell Extract, Lavandula Angustifolia (Lavender) Flower Extract, Rosmarinus Officinalis (Rosemary) Leaf Oil, Pogostemon Cablin Oil, Ethylhexylglycerin, Caprylyl Glycol, Salvia Sclarea (Clary) Oil, Anthemis Nobilis Flower Oil, Water, Butylene Glycol, 1,2-Hexanediol, Tocopherol",
+  "fragranceFree": true,
+  "alcoholFree": true,
+  "eoFree": false,
+  "activeIngredients": [
+   "houttuynia"
+  ],
+  "safetyTags": [
+   "avoid-damaged-barrier"
+  ],
+  "description": "A heartleaf cleansing oil that melts away sunscreen, makeup and sebum with a blend of light plant and ester oils, emulsifying cleanly with water. Kept per Glowphase's complete-catalogue policy: it carries several essential oils (rosemary, patchouli, clary sage, chamomile, lavender) so it is flagged EO=No and avoid-damaged-barrier for sensitive users.",
+  "descriptionTH": "คลีนซิงออยล์สูตรหัวใจปลา ช่วยละลายกันแดด เมกอัพ และความมันส่วนเกินด้วยน้ำมันพืชและอีเทอร์ออยล์เนื้อเบา ล้างออกสะอาดด้วยน้ำ เก็บไว้ตามนโยบายคลังข้อมูลครบของ Glowphase แต่มีน้ำมันหอมระเหย (โรสแมรี แพทชูลี เคลรีเซจ คาโมมายล์ ลาเวนเดอร์) จึงระบุ EO=No และควรเลี่ยงหากผิวเกราะบาง/เสีย",
+  "bestFor": "normal to oily skin wanting a first-step oil cleanse; patch-test if sensitive (essential oils)",
+  "bestForTH": "ผิวธรรมดาถึงผิวมันที่ต้องการคลีนซิงขั้นแรก ควรทดสอบก่อนหากผิวแพ้ (มีน้ำมันหอมระเหย)",
+  "howOften": "PM as the first step of a double cleanse; massage on dry skin, emulsify, rinse",
+  "howOftenTH": "กลางคืน เป็นขั้นแรกของการล้างสองขั้นตอน นวดบนผิวแห้ง แล้วล้างออก",
+  "doNotCombine": "No routine conflicts (rinse-off). Contains essential oils — avoid on a compromised/damaged barrier and follow with a water-based cleanser.",
+  "doNotCombineTH": "ไม่มีข้อห้ามในรูทีน (ล้างออก) มีน้ำมันหอมระเหย ควรเลี่ยงเมื่อเกราะผิวอ่อนแอ และล้างต่อด้วยคลีนเซอร์สูตรน้ำ",
+  "medicubeMode": "None",
+  "makeupPrep": false,
+  "imageUrl": "https://incidecoder-content.storage.googleapis.com/b9ccd4fd-ded3-4e3a-9a89-b4cf319fd04e/products/abib-pore-cleansing-oil-heartleaf-oil-wash/abib-pore-cleansing-oil-heartleaf-oil-wash_front_photo_original.jpeg",
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/b9ccd4fd-ded3-4e3a-9a89-b4cf319fd04e/products/abib-pore-cleansing-oil-heartleaf-oil-wash/abib-pore-cleansing-oil-heartleaf-oil-wash_front_photo_300x300@1x.jpeg",
+  "sourceUrl": "https://inkeedecoder.com/products/abib-pore-cleansing-oil-heartleaf-oil-wash",
+  "ingredientResearchNote": "Added 2026-10-12 (Abib batch of 10, weekly run; unattended). First Abib products in the DB — the authorized exception to §7.4 'complete thin existing first' per Bow's 2026-10-10 directive to start Abib. INCI + image read off the Abib product page on INCIDecoder/INKEEDecoder (Tier 2, the expected unattended normal per §4); image URL read straight off the rendered page, never constructed; thumbnail is the confirmed _front_photo_300x300@1x derivation. Tier-1 official INCI/images + image load-test pending an attended Chrome run. TIER-B SAFETY CALL: contains several fragrant/phototoxic-adjacent essential oils (rosemary leaf oil, patchouli oil, clary sage oil, chamomile flower oil, lavender) -> eoFree=No + avoid-damaged-barrier, same shape as SKIN1004's Light Cleansing Oil. Kept per the inclusion policy (add every real product, tag honestly). Source token 'Helianthus Annuus (Sunfl Ower) Seed Oil' corrected to 'Helianthus Annuus (Sunflower) Seed Oil' (render glitch). New provisional card: Diisobutyl Adipate was not in THIS product but Dextrin Palmitate etc.; here no new card needed. Not comedone-safe (ester/plant oils up front); not recovery-safe.",
+  "functionTags": [
+   "gentle cleansing",
+   "pore care"
+  ]
+ },
+ {
+  "id": 405,
+  "brand": "Abib",
+  "name": "Quick Sunstick Protection Bar SPF50+ PA++++",
+  "category": "sunscreen",
+  "ingredients": "Octyldodecanol, Butylene Glycol Dicaprylate/Dicaprate, Ethylhexyl Methoxycinnamate, Dibutyl Ethylhexanoyl Glutamide, Dibutyl Lauroyl Glutamide, Diisostearyl Malate, Ethylhexyl Salicylate, Diethylamino Hydroxybenzoyl Hexyl Benzoate, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Dextrin Palmitate, Octocrylene, Camellia Sinensis Leaf Extract, Centella Asiatica Extract, Aloe Barbadensis Leaf Juice, Cucumis Sativus (Cucumber) Fruit Extract, Aloe Barbadensis Leaf Extract, Glycerin, Water, Butylene Glycol, Saccharide Isomerate, Maltodextrin, Hydrolyzed Vegetable Protein, Caprylic/Capric Triglyceride, Hydrogenated Lecithin, Ethyl Hexanediol, Ceramide NP, Citric Acid, Sodium Citrate, Ethylhexylglycerin, Phenoxyethanol",
+  "fragranceFree": true,
+  "alcoholFree": true,
+  "eoFree": true,
+  "activeIngredients": [
+   "octinoxate",
+   "centella",
+   "green tea",
+   "ceramides"
+  ],
+  "safetyTags": [],
+  "description": "A twistable sunstick giving broad-spectrum SPF50+ PA++++ from a modern chemical filter blend (ethylhexyl methoxycinnamate, DHHB, Tinosorb S, octocrylene), cushioned by centella, green tea, aloe and ceramide NP. Convenient for on-the-go reapplication over or under makeup.",
+  "descriptionTH": "กันแดดแบบแท่งหมุนขึ้น ให้ค่าปกป้องแบบบรอดสเปคตรัม SPF50+ PA++++ ด้วยสารกรองแสงเคมียุคใหม่ (Ethylhexyl Methoxycinnamate, DHHB, Tinosorb S, Octocrylene) เสริมบัวบก ชาเขียว ว่านหางจระเข้ และเซราไมด์ NP สะดวกสำหรับทาซ้ำระหว่างวัน ทับได้ทั้งบนและใต้เมกอัพ",
+  "bestFor": "all skin types wanting a portable broad-spectrum facial SPF for touch-ups",
+  "bestForTH": "ผิวทุกประเภทที่ต้องการกันแดดหน้าแบบพกพาสะดวก ทาซ้ำระหว่างวัน",
+  "howOften": "AM as the last step; reapply through the day",
+  "howOftenTH": "เช้า เป็นสเต็ปสุดท้าย และทาซ้ำระหว่างวัน",
+  "doNotCombine": "No conflicts — apply as the final morning step. Daytime use only; reapply for sustained sun exposure.",
+  "doNotCombineTH": "ไม่มีข้อห้าม ใช้เป็นสเต็ปสุดท้ายตอนเช้า ใช้เฉพาะกลางวันและทาซ้ำเมื่อเจอแดดนาน",
+  "medicubeMode": "None",
+  "makeupPrep": true,
+  "imageUrl": "https://incidecoder-content.storage.googleapis.com/92c32ef8-12b9-497c-ba53-eb296ed6c565/products/abib-abib-quick-sunstick-protection-bar-spf50-pa/abib-abib-quick-sunstick-protection-bar-spf50-pa_front_photo_original.jpeg",
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/92c32ef8-12b9-497c-ba53-eb296ed6c565/products/abib-abib-quick-sunstick-protection-bar-spf50-pa/abib-abib-quick-sunstick-protection-bar-spf50-pa_front_photo_300x300@1x.jpeg",
+  "sourceUrl": "https://inkeedecoder.com/products/abib-quick-sunstick-protection-bar-spf50-pa",
+  "ingredientResearchNote": "Added 2026-10-12 (Abib batch of 10, weekly run; unattended). First Abib products in the DB — the authorized exception to §7.4 'complete thin existing first' per Bow's 2026-10-10 directive to start Abib. INCI + image read off the Abib product page on INCIDecoder/INKEEDecoder (Tier 2, the expected unattended normal per §4); image URL read straight off the rendered page, never constructed; thumbnail is the confirmed _front_photo_300x300@1x derivation. Tier-1 official INCI/images + image load-test pending an attended Chrome run. TIER-B SAFETY CALL: chemical sunscreen -> daytimeOnly=true (matches all in-DB sunscreens); not recovery-safe (chemical filters) and not comedone-safe (diisostearyl malate acne-2 in first 60%). category forced to 'sunscreen' because isSunscreenProduct's name regex does not fire on the fused 'Sunstick'/'SPF50' tokens. Image slug read off page uses the doubled 'abib-abib-...' path -> used verbatim per the image-slug-not-page-slug rule. FF/AF/EO all Yes.",
+  "functionTags": [
+   "uv protection",
+   "calming",
+   "barrier support"
+  ],
+  "daytimeOnly": true
+ },
+ {
+  "id": 406,
+  "brand": "Abib",
+  "name": "Clear Spot Serum",
+  "category": "spot treatment",
+  "ingredients": "Water, Propylene Glycol, Azelaic Acid, Sodium Hydroxide, 1,2-Hexanediol, Glycerin, Methylpropanediol, Propanediol, Betaine, Hydroxyethylcellulose, Panthenol, Succinic Acid, Chondrus Crispus Extract, Saccharum Officinarum (Sugarcane) Extract, Allantoin, Ethylhexylglycerin, Beta-Glucan, Epigallocatechin Gallate, Tocopherol, Arginine, Capryloyl Salicylic Acid, Butylene Glycol, Honokiol",
+  "fragranceFree": true,
+  "alcoholFree": true,
+  "eoFree": true,
+  "activeIngredients": [
+   "azelaic acid",
+   "beta-glucan",
+   "panthenol"
+  ],
+  "safetyTags": [
+   "comedone-safe"
+  ],
+  "description": "A targeted blemish/spot serum led by azelaic acid with capryloyl salicylic acid (LHA) and succinic acid to calm redness, clear congestion and even tone, buffered by beta-glucan, EGCG and panthenol. An active clarifying step rather than a basic hydrator.",
+  "descriptionTH": "เซรั่มลดสิว/จุดด่างพร้อมกรดอะซีไลอิกเป็นหลัก ร่วมกับ LHA (Capryloyl Salicylic Acid) และกรดซัคซินิก ช่วยลดรอยแดง จัดการการอุดตัน และปรับสีผิวให้สม่ำเสมอ เสริมด้วยเบต้ากลูแกน EGCG และแพนทีนอล เป็นสเต็ปทรีตเมนต์ออกฤทธิ์ ไม่ใช่แค่มอยส์เจอร์ธรรมดา",
+  "bestFor": "blemish-prone skin with redness or congestion wanting a targeted clarifying serum",
+  "bestForTH": "ผิวเป็นสิวง่าย มีรอยแดงหรืออุดตัน ที่ต้องการเซรั่มดูแลเฉพาะจุด",
+  "howOften": "PM (or AM/PM once tolerated); introduce gradually, start a few nights a week",
+  "howOftenTH": "กลางคืน (หรือเช้า-เย็นเมื่อผิวรับได้) ค่อยๆ เริ่มจากสัปดาห์ละไม่กี่คืน",
+  "doNotCombine": "Avoid stacking with other strong exfoliating acids or retinoids in the same application; introduce gradually and use SPF by day. An active step — not for piling onto a compromised barrier.",
+  "doNotCombineTH": "เลี่ยงใช้ร่วมกับกรดผลัดเซลล์เข้มข้นอื่นหรือเรทินอยด์ในครั้งเดียวกัน ค่อยๆ เริ่มใช้ และทากันแดดกลางวัน เป็นสเต็ปออกฤทธิ์ ไม่เหมาะกับผิวที่เกราะเสีย",
+  "medicubeMode": "None",
+  "makeupPrep": false,
+  "imageUrl": "https://incidecoder-content.storage.googleapis.com/10666a9a-e9f0-490e-bb65-0432decd4cfd/products/abib-clear-spot-serum/abib-clear-spot-serum_front_photo_original.jpeg",
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/10666a9a-e9f0-490e-bb65-0432decd4cfd/products/abib-clear-spot-serum/abib-clear-spot-serum_front_photo_300x300@1x.jpeg",
+  "sourceUrl": "https://inkeedecoder.com/products/abib-clear-spot-serum",
+  "ingredientResearchNote": "Added 2026-10-12 (Abib batch of 10, weekly run; unattended). First Abib products in the DB — the authorized exception to §7.4 'complete thin existing first' per Bow's 2026-10-10 directive to start Abib. INCI + image read off the Abib product page on INCIDecoder/INKEEDecoder (Tier 2, the expected unattended normal per §4); image URL read straight off the rendered page, never constructed; thumbnail is the confirmed _front_photo_300x300@1x derivation. Tier-1 official INCI/images + image load-test pending an attended Chrome run. TIER-B SAFETY CALL: azelaic acid + capryloyl salicylic acid (LHA) + succinic acid make this an ACTIVE clarifier. safety_tags.py computed recovery-safe=True, but that is overridden to OFF by judgment (an acid-active spot treatment should not be piled on a recovering barrier) — the defensible Tier-B call per the runbook's trace-acid/recovery-safe guidance. 'bha'/'pha' deliberately kept OUT of activeIngredients so the curated-signal engine does NOT schedule it as an exfoliation step; azelaic acid is the hero chip. comedone-safe kept. FF/AF/EO all Yes.",
+  "functionTags": [
+   "pore care",
+   "redness support",
+   "calming"
+  ]
+ },
+ {
+  "id": 407,
+  "brand": "Abib",
+  "name": "Sedum Hyaluron Pad",
+  "category": "toner pad",
+  "ingredients": "Water, Methylpropanediol, Sedum Sarmentosum Extract, Glycerin, 1,2-Hexanediol, Propanediol, Sodium Hyaluronate, Cynanchum Atratum Extract, Althaea Rosea Flower Extract, Hydrolyzed Hyaluronic Acid, Hyaluronic Acid, Dipropylene Glycol, Betaine, Trehalose, Sodium Citrate, Allantoin, Succinic Acid, Glyceryl Glucoside, Caprylyl Glycol, Polyglyceryl-10 Laurate, Ethylhexylglycerin, Gluconolactone, Butylene Glycol, Hydroxyethylcellulose, Pentylene Glycol, Acetyl Glucosamine, Glucose, Hydroxyacetophenone, Panthenol, Sorbitol, Benzyl Glycol, Hydrolyzed Glycosaminoglycans, Sodium Hyaluronate Crosspolymer, Hydroxypropyltrimonium Hyaluronate, Dipotassium Phosphate, Acetyl Glutamine, Sodium Acetylated Hyaluronate, Cellulose Gum, Caffeine, Disodium EDTA, Xanthan Gum",
+  "fragranceFree": true,
+  "alcoholFree": true,
+  "eoFree": true,
+  "activeIngredients": [
+   "hyaluronic acid",
+   "panthenol"
+  ],
+  "safetyTags": [
+   "recovery-safe",
+   "comedone-safe"
+  ],
+  "description": "Hydrating toner pads soaked in a sedum-and-hyaluronic essence with acetyl glucosamine, trehalose, caffeine and panthenol to swipe on a hit of soothing moisture and gentle refreshment. The trace gluconolactone (PHA) is a formulation aid, not an exfoliation step.",
+  "descriptionTH": "แผ่นโทนเนอร์ชุ่มน้ำชุ่มเอสเซนซ์กระทึงเซดัมและไฮยาลูรอนิกหลายน้ำหนัก เสริม Acetyl Glucosamine ทรีฮาโลส คาเฟอีน และแพนทีนอล ช่วยเติมความชุ่มชื้นและความสดชื่น กลูโคโนแลคโตน (PHA) ปริมาณเล็กน้อยเป็นส่วนผสม ไม่ใช่ขั้นผลัดเซลล์ผิว",
+  "bestFor": "dehydrated or sensitive skin wanting a soothing, hydrating pad step",
+  "bestForTH": "ผิวขาดน้ำหรือแพ้ง่าย ที่ต้องการแผ่นโทนเนอร์เติมความชุ่มชื้น",
+  "howOften": "AM and/or PM after cleansing; swipe gently, no rinse",
+  "howOftenTH": "เช้าและ/หรือเย็น หลังล้างหน้า เช็ดเบาๆ ไม่ต้องล้างออก",
+  "doNotCombine": "No routine conflicts — a hydrating pad, not an acid treatment.",
+  "doNotCombineTH": "ไม่มีข้อห้ามในรูทีน เป็นแผ่นเพิ่มความชุ่มชื้น ไม่ใช่ทรีตเมนต์กรด",
+  "medicubeMode": "None",
+  "makeupPrep": false,
+  "imageUrl": "https://incidecoder-content.storage.googleapis.com/c127fa6c-e2ec-4042-8cbc-0da1097c8c93/products/abib-sedum-hyaluron-pad/abib-sedum-hyaluron-pad_front_photo_original.jpeg",
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/c127fa6c-e2ec-4042-8cbc-0da1097c8c93/products/abib-sedum-hyaluron-pad/abib-sedum-hyaluron-pad_front_photo_300x300@1x.jpeg",
+  "sourceUrl": "https://inkeedecoder.com/products/abib-sedum-hyaluron-pad",
+  "ingredientResearchNote": "Added 2026-10-12 (Abib batch of 10, weekly run; unattended). First Abib products in the DB — the authorized exception to §7.4 'complete thin existing first' per Bow's 2026-10-10 directive to start Abib. INCI + image read off the Abib product page on INCIDecoder/INKEEDecoder (Tier 2, the expected unattended normal per §4); image URL read straight off the rendered page, never constructed; thumbnail is the confirmed _front_photo_300x300@1x derivation. Tier-1 official INCI/images + image load-test pending an attended Chrome run. Resolves to 'toner pad' via the name-word 'Pad'. Hydrating pad, NOT an exfoliant despite trace gluconolactone (PHA) — curated-signal call, pha kept out of activeIngredients (same shape as the SKIN1004 Toning Toner trace-PHA trap). New provisional card: Acetyl Glucosamine was already covered; Acetyl Glutamine (new C03 card) + nothing else new here. FF/AF/EO all Yes; recovery-safe + comedone-safe.",
+  "functionTags": [
+   "hydration support",
+   "calming",
+   "barrier support"
+  ]
+ },
+ {
+  "id": 408,
+  "brand": "Abib",
+  "name": "Ectoin Panthenol 11% Moisturizer",
+  "category": "moisturizer",
+  "ingredients": "Water, Panthenol, Propanediol, Cetyl Ethylhexanoate, Squalane, Diisobutyl Adipate, Vinyl Dimethicone, Propylheptyl Caprylate, Cetearyl Alcohol, Glyceryl Glucoside, Ectoin, 1,2-Hexanediol, Polyglyceryl-2 Stearate, Glyceryl Stearate, Glyceryl Stearate SE, Stearyl Alcohol, Hydroxyacetophenone, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Behenyl Alcohol, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Arginine, Glycerin, Hydrogenated Lecithin, Xanthan Gum, Ethylhexylglycerin, Glucose, Disodium EDTA, Cholesterol, Sorbitan Isostearate, Ceramide NP, Moringa Oleifera Seed Oil, Tocopherol, Phytosphingosine",
+  "fragranceFree": true,
+  "alcoholFree": true,
+  "eoFree": true,
+  "activeIngredients": [
+   "ectoin",
+   "panthenol",
+   "ceramides",
+   "squalane"
+  ],
+  "safetyTags": [
+   "recovery-safe"
+  ],
+  "description": "A barrier-focused cream pairing ectoin and panthenol with a biomimetic lipid set (ceramide NP, cholesterol, phytosphingosine), squalane and glyceryl glucoside to lock in moisture and strengthen stressed, dehydrated skin. A comforting daily moisturiser for compromised or sensitised barriers.",
+  "descriptionTH": "มอยส์เจอร์เน้นเกราะผิว ผสาน Ectoin และแพนทีนอลเข้ากับชุดไขมันเลียนแบบไบโอมิมิก (เซราไมด์ NP คอเลสเตอรอล ไฟโตสฟิงโกซิน) สแควอลีน และ Glyceryl Glucoside ช่วยกักเก็บความชุ่มชื้นและเสริมเกราะผิวที่อ่อนแอ เหมาะกับผิวที่เกราะเสียหรือแพ้ง่าย",
+  "bestFor": "dehydrated, sensitised or barrier-compromised skin wanting a soothing daily cream",
+  "bestForTH": "ผิวขาดน้ำ แพ้ง่าย หรือเกราะผิวอ่อนแอ ที่ต้องการครีมบำรุงผิวทุกวัน",
+  "howOften": "AM + PM as your moisturiser step",
+  "howOftenTH": "เช้า-เย็น เป็นขั้นมอยส์เจอร์",
+  "doNotCombine": "No routine conflicts — seals in actives and works under sunscreen or makeup.",
+  "doNotCombineTH": "ไม่มีข้อห้ามในรูทีน ช่วยกักเก็บสารออกฤทธิ์ และใช้ก่อนกันแดดหรือเมกอัพได้",
+  "medicubeMode": "None",
+  "makeupPrep": true,
+  "imageUrl": "https://incidecoder-content.storage.googleapis.com/b753c388-d967-4b2a-abd5-7511884b6e56/products/abib-ectoin-panthenol-11-moisturizer/abib-ectoin-panthenol-11-moisturizer_front_photo_original.jpeg",
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/b753c388-d967-4b2a-abd5-7511884b6e56/products/abib-ectoin-panthenol-11-moisturizer/abib-ectoin-panthenol-11-moisturizer_front_photo_300x300@1x.jpeg",
+  "sourceUrl": "https://inkeedecoder.com/products/abib-ectoin-panthenol-11-moisturizer",
+  "ingredientResearchNote": "Added 2026-10-12 (Abib batch of 10, weekly run; unattended). First Abib products in the DB — the authorized exception to §7.4 'complete thin existing first' per Bow's 2026-10-10 directive to start Abib. INCI + image read off the Abib product page on INCIDecoder/INKEEDecoder (Tier 2, the expected unattended normal per §4); image URL read straight off the rendered page, never constructed; thumbnail is the confirmed _front_photo_300x300@1x derivation. Tier-1 official INCI/images + image load-test pending an attended Chrome run. Barrier/ectoin cream. New provisional card: Diisobutyl Adipate (C04, a1/i0/b0 PROVISIONAL) written for this product's light adipate ester. Not comedone-safe (cetyl ethylhexanoate + propylheptyl caprylate acne-2 in first 60%); recovery-safe. FF/AF/EO all Yes.",
+  "functionTags": [
+   "barrier support",
+   "hydration support",
+   "calming"
+  ]
+ },
+ {
+  "id": 409,
+  "brand": "Abib",
+  "name": "Gummy Sheet Mask Heartleaf Sticker",
+  "category": "sheet mask",
+  "ingredients": "Water, Dipropylene Glycol, Glycerin, Glycereth-26, Houttuynia Cordata Extract, Hydroxyacetophenone, Polyglyceryl-10 Laurate, Caprylyl Glycol, Arginine, Carbomer, Xanthan Gum, Ethylhexylglycerin, 1,2-Hexanediol, Sodium Hyaluronate, Allantoin, Panthenol, Butylene Glycol, Dipotassium Glycyrrhizate, Rosmarinus Officinalis (Rosemary) Leaf Extract, Hydrogenated Lecithin, Niacinamide, Pantolactone, Melaleuca Alternifolia (Tea Tree) Extract, Asiaticoside, Asiatic Acid, Madecassic Acid, Quercetin, Bioflavonoids, Tannic Acid, Disodium EDTA",
+  "fragranceFree": true,
+  "alcoholFree": true,
+  "eoFree": true,
+  "activeIngredients": [
+   "houttuynia",
+   "centella",
+   "niacinamide",
+   "tea tree"
+  ],
+  "safetyTags": [
+   "comedone-safe",
+   "recovery-safe"
+  ],
+  "description": "A clingy 'gummy' sheet mask drenched in heartleaf, a full centella complex, niacinamide, tea-tree extract and hyaluronic acid to calm redness and flood skin with soothing moisture. A weekly reset for stressed, blemish-prone or sensitised skin.",
+  "descriptionTH": "แผ่นมาสก์แบบกัมมี่แนบกระชับผิว ชุ่มด้วยสารสกัดหัวใจปลา สารบัวบกครบสูตร ไนอะซินาไมด์ สารสกัดทีทรี และไฮยาลูรอนิก ช่วยลดรอยแดงและเติมความชุ่มชื้นให้ผิว ใช้ฟื้นฟูผิวสัปดาห์ละครั้ง",
+  "bestFor": "stressed, blemish-prone or sensitised skin wanting a calming hydration boost",
+  "bestForTH": "ผิวอ่อนล้า เป็นสิวง่าย หรือระคายเคือง ที่ต้องการเติมความชุ่มชื้นและปลอบผิว",
+  "howOften": "1-3x a week, 15-20 min after toner",
+  "howOftenTH": "สัปดาห์ละ 1-3 ครั้ง แปะทิ้งไว้ 15-20 นาทีหลังโทนเนอร์",
+  "doNotCombine": "No routine conflicts — use after toner, before cream; pat in the remaining essence.",
+  "doNotCombineTH": "ไม่มีข้อห้ามในรูทีน ใช้หลังโทนเนอร์ก่อนครีม และตบเอสเซนซ์ที่เหลือให้ซึม",
+  "medicubeMode": "None",
+  "makeupPrep": false,
+  "imageUrl": "https://incidecoder-content.storage.googleapis.com/46813cc4-d5dc-4302-9d8b-d2be4c80a07e/products/abib-gummy-sheet-mask-heartleaf-sticker-renewal/abib-gummy-sheet-mask-heartleaf-sticker-renewal_front_photo_original.jpeg",
+  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/46813cc4-d5dc-4302-9d8b-d2be4c80a07e/products/abib-gummy-sheet-mask-heartleaf-sticker-renewal/abib-gummy-sheet-mask-heartleaf-sticker-renewal_front_photo_300x300@1x.jpeg",
+  "sourceUrl": "https://inkeedecoder.com/products/abib-gummy-sheet-mask-heartleaf-sticker",
+  "ingredientResearchNote": "Added 2026-10-12 (Abib batch of 10, weekly run; unattended). First Abib products in the DB — the authorized exception to §7.4 'complete thin existing first' per Bow's 2026-10-10 directive to start Abib. INCI + image read off the Abib product page on INCIDecoder/INKEEDecoder (Tier 2, the expected unattended normal per §4); image URL read straight off the rendered page, never constructed; thumbnail is the confirmed _front_photo_300x300@1x derivation. Tier-1 official INCI/images + image load-test pending an attended Chrome run. Resolves to 'sheet mask' via the name. safety_tags.py flagged recovery-safe=False on an EO regex match, but that is a FALSE POSITIVE: the mask contains Rosemary Leaf EXTRACT and Tea Tree EXTRACT (not the essential OILS) and no fragrance/parfum — so eoFree=Yes and recovery-safe restored by judgment. comedone-safe. Image slug read off page uses the '-renewal' suffix -> used verbatim. FF/AF/EO all Yes.",
+  "functionTags": [
+   "calming",
+   "hydration support",
+   "redness support"
+  ]
  }
 ];

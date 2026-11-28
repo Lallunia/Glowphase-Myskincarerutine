@@ -1,0 +1,126 @@
+# Glowphase — Project Knowledge (for Freebuff / Codebuff)
+
+Place this file at the **root of the project folder** (next to `Glowphasebeta5.0_working/`). Freebuff reads `knowledge.md` automatically. Run `/init` first if it asks, then replace its starter file with this one.
+
+Full notes archive: `Docs/claude_memory_export/` (45 detailed notes from Claude's project memory). Read the relevant note before touching that subsystem.
+
+---
+
+## 1. What this is
+**Glowphase** is a skincare routine web app (Korean-skincare inspired). It builds a personalised, phased routine from the products the user **owns**, with a rolling real-dated calendar, safety/conflict checks, weekly + daily skin check-ins, a product library (**~368 products**), and a Skin Knowledge page.
+
+- Static site. **No backend, no bundler, no modules, no fetch.** Runs from `file://` or a local server.
+- Plain HTML / CSS / JS. English + Thai (i18n).
+- Owner goes by **Bow** (speaks Swedish, English, Thai). Keep replies short, clear headings, bold the key numbers.
+
+## 2. Role & hard rules
+You are a senior frontend developer, UX designer and skincare product strategist.
+- Keep components reusable, mobile-first, responsive.
+- **Preserve existing structure and never break working functionality.**
+- Clean HTML/CSS/JS only.
+- **Engine changes = `script.js` night-planning/scoring core: explain the plan and get Bow's explicit approval BEFORE editing.** Style-only edits: show what changes first.
+- Skincare safety is the backbone. Rules decide scheduling; AI never schedules (static app, safety-critical).
+- Never report a correct routine as dangerous (false alarms are worse than silence).
+- Live testing: free to click/interact in the running site.
+
+## 3. File layout (project root)
+```
+Glowphasebeta5.0_working/   ← ACTIVE DEV COPY (never reorganise)
+  index.html
+  products.js               (PRODUCT_DB — global var, ~368 products)
+  translations.js           (const T EN+TH, let LANG, t(), tFmt())
+  ingredient-scores.js      (INGREDIENT_SCORES lookup, generated)
+  skin-library.js           (33 skin profiles, generated from Research/Skin/*.md)
+  skin-knowledge.js         (Skin Knowledge page, standalone, showPage hook)
+  script.js                 (engine + render + app, ~6k+ lines)
+  style.css
+  Glowphase Hero/Navbar/Footer logo.png
+  logo_masters/  start-server.command
+Glowphase_github_upload/    ← deploy mirror (runtime files only)
+Docs/                       ← all .md docs (ROADMAP_HANDOFF.md = single copy, here only)
+Research/                   ← SKINCARE_RESEARCH.md, Ingredients/, Skin/, Ingredients Database.xlsx
+Product Data/               ← live product Excel (source of truth for products)
+Design Previews/            ← standalone mockups (no dependency on runtime files)
+Scripts and Tools/          ← sync_github_upload.sh, python utilities, tests/
+_archive/                   ← backups + junk
+```
+
+**Script load order in index.html (must stay):** `products.js` → `translations.js` → `ingredient-scores.js` → `script.js` → (skin-library.js, skin-knowledge.js) → inline script. Classic scripts share global scope.
+
+**NEVER move/rename:** the runtime files above, the logos, and these 4 previews that link runtime files by relative path: `builder_redesign_preview.html`, `guide-preview.html`, `modals-showcase.html`, `my_routine_redesign_preview.html`.
+
+**Folder rule:** new files go to the matching folder by type (docs→`Docs/`, scripts→`Scripts and Tools/`, standalone mockups→`Design Previews/`, backups→`_archive/backups/<file>/`). Don't leave loose files at a root. If unsure, ask.
+
+## 4. Workflow rules
+1. **Cache-bust:** after editing any runtime file, bump its `?v=N` in `index.html`. Browsers cache `index.html` itself — test with `index.html?cb=N` or hard-refresh.
+2. **Backup before big edits** (copy to `_archive/backups/<file>/` with timestamp).
+3. **Sync:** after editing runtime files run `bash "Scripts and Tools/sync_github_upload.sh"` (copies the runtime set to `Glowphase_github_upload/`, `node -c` checks). It does NOT push; Bow pushes to GitHub manually.
+4. **Syntax check:** `node --check` every JS file you touch.
+5. **Verify with a real harness:** load the REAL `script.js` in a Node `vm` (never a retyped copy). Test against Bow's real exported routine, not only synthetic profiles. Assert on rendered steps, not name-anywhere-in-HTML.
+6. **Thai text:** never edit `script.js`/`translations.js` via latin1 read/write — it mangles Thai. Use `\uXXXX` escapes or byte-safe replaces, then verify with `node --check` and print the decoded string.
+7. **Products:** the Excel workbook is source of truth FIRST, then mirror into `products.js`. Insert anchor in products.js can vary (`\n }\n];\n` vs `\n}\n];\n`) — check with `tail -c 120 products.js | cat -A` before scripted inserts.
+8. **Last known versions (verify against index.html):** style.css v283 · script.js v260 · translations.js v126 · products.js v47 · skin-library.js v1 · skin-knowledge.js v1.
+
+## 5. Design system — "Aurora Ice Princess Y2K"
+Canonical source: `Docs/GLOWPHASE_DESIGN_SYSTEM.md`. **Run a brand check on every UI change, unprompted** (fonts, colours, glass aesthetic).
+
+- **Look:** glass-skin luxury — frosted glass, soft glow, chrome hairlines. Inspiration: Laneige, Rhode, Medicube, Apple Vision Pro UI. NOT medical/wellness, NOT neon, NOT childish.
+- **Colours = ICE + AQUA + PEARL + CHROME, lavender as supporting accent. ZERO PINK anywhere.** Tokens in `style.css :root`: `--gp-ice #DDF4FF`, `--gp-aqua #AEEFFF`, `--gp-mint #DFFFEF`, `--gp-pearl #FAFCFF`, `--gp-rose #8EC8DB` (ice-blue, not pink), chrome `#EEEDF2/#D9D9DE/#9B96A0`, text `--gp-midnight #243142`. Prefer CSS variables over hex.
+- **Lavender (~#C7B4FF) rules:** it is a STATE, not a resting colour. In repeating sets (cards, rows) resting = ice/aqua; lavender enters on hover and strengthens when selected. Fills alpha 0.09–0.38, always blended with aqua/ice, never a flat high-alpha wash on a big surface.
+- **Opposing glow:** glow is the opposite family to the surface. Ice surface → lavender glow. Lavender surface (hover/selected) → ice/aqua glow.
+- **Single background:** `--aurora-bg` on `body::before` (`position:fixed; inset:0; z-index:-1`). Never paint the aurora on a `.page` element.
+- **Fonts:** Playfair Display (headings) + DM Sans (body/UI). Logo is a PNG, never a script font.
+- **Icon:** ✦ (four-point sparkle) is the brand mark. Phase motifs: 🩵 ❄️ 💧 ✨ 🌙.
+- **Buttons:** full pill (`--r-pill`) is the site-wide default. 13px rounded rectangle ONLY for modal/commit CTAs (`.gp-checkin-btn`, `.wsc-btn-submit`, `.sg-btn-*`, `.gp2b-proceed/-unlock`, `.gpg-done`, `.sb-sheet-confirm`). Primary = soft metallic gradient (lavender→ice→aqua with chrome banding baked into the gradient, no white overlay), text midnight. Tertiary = underlined deep-teal text link (`#2F6B7D`).
+- **Modals:** reuse the standard modal recipe (pearl→faint lavender→real ice-blue `#B2E3FF` gradient, 26px radius, blur(28px), lavender outer glow). Never use bare `.modal` alone (looks matte).
+- **Premium = restraint + crispness:** fine hairline borders, restrained glow, generous spacing. No big sheen blocks, no uniform purple halo blobs.
+- **Deliberate exceptions (don't "ice-ify"):** device mode colours mirror the real Medicube Booster Pro LEDs (Booster orange, MC green, Derma Shot red, Air Shot light blue). Status green/amber/red stays warm (safety).
+- **When asked "make it look like this":** find the existing selector that renders it and reuse its recipe verbatim. Don't eyeball values. "Doesn't belong" usually means scale (padding/size), not finish.
+- **CSS gotcha:** `overflow-x:auto` without explicit `overflow-y` silently clips box-shadows. Add `overflow-y:visible`.
+
+## 6. Engine model (the part that matters most)
+Full detail: `Docs/ROADMAP_HANDOFF.md`, `Research/SKINCARE_RESEARCH.md`, `Docs/claude_memory_export/project_glowphase_smart_engine.md`, `..._phase_model.md`, `..._conflict_checker_redesign.md`.
+
+**Core principle:** routines are built from the user's OWNED products. Rotate and match per night/phase. **No artificial caps** on how many products they pick.
+
+**Phases (journey, ends at Maintenance for everyone):** P1 Barrier Repair → P2 Hydration → P3 Active Introduction (ease-in ramp, internal id `pei`) → P4 Treatment (sub-paths Clarity / Even Tone / Texture & Aging; internal `p3`) → P5 Maintenance (internal `p4`; focus barrier/glow/aging). Plus recovery mode. Internal ids differ from display numbers and saved routines persist `p3/p4/p3Focus/p4Focus` — **check the code before renaming anything.**
+
+**Smart engine (shipped, don't regress):**
+- Night plan returns an object in DAY_PLANS shape so downstream consumers are unchanged (`_gpNightPlan`).
+- Cadence: P1 0 strong actives/wk · P2 0 · ease-in wk1=1, wk2+=2 · Treatment 2 (3 from wk5) · Maintenance 2.
+- Two-tier slot: STRONG (exfoliant/retinoid/peel/spot-BHA) counts against the ramp; GENTLE (niacinamide/azelaic/vit C/peptides/TXA) doesn't. Recovery nights use gentlest owned base.
+- **Rotation step is 2 (coprime with 7).** Shape week is **Monday-aligned**. Normalise dates to **local noon**. `_gpPrevNightWasActive` back-stop: never two strong actives in a row.
+- Scoring: goal-fit normalised to 0–10 per candidate set; hard safety floor `safetyRaw > -6`; pool never empty.
+- Barrier gate uses `_wscBarrierScore` (breakouts excluded), suppress at >=5.
+- Step budget enforced from the user's complexity choice; drop order: mist → sheet mask → gel cream → toner pad → eye → essence.
+- `_getPhaseActives` gates by sub-type: PIE/melasma → calm azelaic only; active acne → no peel. `rd.focusSubtype[focus]` is an **ARRAY**.
+- Conflict checker: shelf ≠ schedule. Manual picker = abstract "what if"; Load-my-routine = "does my schedule ever put these on the same night?" Detection stays; only advice is filtered by `_confSchedulable`.
+- Detection helpers are validated: `hasStrongVitaminC` (8 real LAA formulas), `hasExfoliantAcid` (47), `hasRetinoid` (22), `isBarrierSafeProduct` (293). Re-run baselines if you touch tagging.
+
+**Check-ins:** WSC weekly (score 0–8, lower = better, history in `rd.wscHistory`), DSC daily (opens only via "Log it", never auto-pop). "Your Journey" panel sits atop WSC: stage Treating→Improving→Controlled→Maintain via `_journeyStage(rd)`. **Progression is always a SUGGESTION, never automatic.**
+
+## 7. Product & research rules
+- **Include every real product** regardless of alcohol/fragrance/EO. Never exclude on those grounds — tag honestly (`fragranceFree`, `alcoholFree`, `eoFree`) and add safety notes.
+- **Never leave anything blank.** Every product renders a key-ingredient chip; every ingredient gets an individually researched score. Family/batch research cards must be verified per-ingredient; split out anything that isn't truly benign.
+- `activeIngredients` uses canonical lowercase tags; extend `ACTIVE_LABELS` in script.js for genuine heroes not yet labelled.
+- Verify product images properly (some DB rows were once fictional products).
+- Tags: all 368 carry curated `functionTags`/`safetyTags`; `comedone-safe` 240, `oily-safe` 156. Safety scoring reads curated data only.
+
+## 8. Known bug patterns (already hit once)
+- `btn.closest('.builder-card')` fails in the builder result view (cards are `.qv-card`). Use `btn.closest('.builder-card,.qv-card')` (Bug #95).
+- Date handling: UTC-midnight vs local-day mismatch → always local noon.
+- `_mrrReflowOne` early-returns if `.mrr-stepwrap` exists, so use `_mrrSyncStepTicks(card)` for tick updates.
+- Rapid calendar clicks could drop the steps card (`healSteps()` self-heal exists).
+- `p4Focus` must be stored in `window._glowPhaseData` or `_getPhaseActives` falls back to 'aging' (safety).
+- `const T` in translations.js is lexically scoped — read with `vm.runInContext('T.en.key', ctx)`.
+
+## 9. Open work (priority order)
+1. **Quiz Engine Phase B** — build the new multi-axis quiz (16 sign-based questions + 3 follow-ups) into index/script.js: answer keys + saved-routine migration, new UI with existing components, wire axes into scoring/gates/caps/avoid-lists, mass simulation. Spec = `qvProfile()` in `quiz-v2-preview.html` + `Docs/QUIZ_ENGINE_REBUILD_PLAN.md`. Skin model: base type (dry/normal/combo/oily) + 7 sliders (Oil, Water, Barrier, Sensitivity, Congestion, Pigment, Aging) + states + conditions + concerns + safety gates. Store **answer keys, not translated labels** (fixes the EN↔TH bug).
+2. **#179 Progression engine** — concern lifecycle driven by WSC/DSC, suggest-only.
+3. **#176 Multi-concern rotation in P3/P4** — big `script.js` change, needs planning + approval, respects layering rules.
+4. **3b-2 serum sub-type bias** — evaluate if goal-scoring already covers it.
+5. **Per-step product picker** (swap/pin/why), **#180 end-to-end verification**, regenerate 11 persona test routines, Thai translation of quiz v2, Skin Knowledge page: parse full helps/avoid detail, translate "Showing now" stat.
+6. Open data question: AXIS-Y Dark Spot Correcting Glow Serum tagged `bha` but stored INCI has no acid; needs the real INCI, don't guess.
+
+## 10. Where deeper docs live
+`Docs/GLOWPHASE_DESIGN_SYSTEM.md` (sole design reference) · `Docs/ROADMAP_HANDOFF.md` · `Docs/QUIZ_ENGINE_REBUILD_PLAN.md` · `Docs/ROUTINE_ENGINE_PROFILE_AUDIT.md` · `Docs/claude_memory_export/` · `Research/SKINCARE_RESEARCH.md` · `Research/Skin/*.md` · `Research/Ingredients/*.md`.

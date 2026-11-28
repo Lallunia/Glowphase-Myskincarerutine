@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Glowphase ✦ Your Personalised Skin Journey</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='bg' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23DDF4FF'/><stop offset='1' stop-color='%23AEEFFF'/></linearGradient><linearGradient id='st' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23FFFFFF'/><stop offset='0.5' stop-color='%238EC8DB'/><stop offset='1' stop-color='%237EC4D5'/></linearGradient></defs><rect width='100' height='100' rx='26' fill='url(%23bg)'/><path d='M50 14 L57.5 42.5 L86 50 L57.5 57.5 L50 86 L42.5 57.5 L14 50 L42.5 42.5 Z' fill='url(%23st)'/></svg>">
-  <link rel="stylesheet" href="style.css?v=233">
+  <link rel="stylesheet" href="style.css?v=284">
 </head>
 <body>
 <!-- Crystal loading veil — auto-fades (pure CSS), JS removes node after -->
@@ -27,11 +27,18 @@
   <!-- Nav pills centre -->
   <div class="nav-links">
     <button class="nav-btn active" data-page="home" data-i18n="nav_home" onclick="showPage('home',this)">Home</button>
-    <button class="nav-btn" data-page="library" data-i18n="nav_products" onclick="showPage('library',this)">Products</button>
+    <div class="nav-dropdown" id="nav-learn-dropdown">
+      <button class="nav-btn nav-dropdown-trigger" id="nav-learn-trigger" type="button" aria-haspopup="true" aria-expanded="false" data-i18n="nav_learn" onclick="toggleNavDropdown('learn')">Learn <span class="nav-dropdown-caret" aria-hidden="true">▾</span></button>
+      <div class="nav-dropdown-panel" id="nav-learn-panel" role="menu" aria-hidden="true">
+        <button class="nav-dropdown-item" role="menuitem" data-page="library" data-i18n="nav_products" onclick="showPage('library',this);closeNavDropdown('learn')">Products</button>
+        <button class="nav-dropdown-item" role="menuitem" data-page="ingredients" data-i18n="nav_ingredients" onclick="showPage('ingredients',this);closeNavDropdown('learn')">Ingredient Library</button>
+        <button class="nav-dropdown-item" role="menuitem" data-page="conflict" data-i18n="nav_conflict" onclick="showPage('conflict',this);closeNavDropdown('learn')">Conflict Checker</button>
+        <button class="nav-dropdown-item" role="menuitem" data-page="skinknowledge" data-i18n="nav_skinknowledge" onclick="showPage('skinknowledge',this);closeNavDropdown('learn')">Skin Knowledge</button>
+      </div>
+    </div>
     <button class="nav-btn" data-page="builder" data-i18n="nav_builder" onclick="showPage('builder',this)">Routine Builder</button>
     <button class="nav-btn" data-page="myroutine" data-i18n="nav_myroutine" onclick="showPage('myroutine',this)">My Routine</button>
     <button class="nav-btn" data-page="device" data-i18n="nav_device" onclick="showPage('device',this)">Device Guide</button>
-    <button class="nav-btn" data-page="conflict" data-i18n="nav_conflict" onclick="showPage('conflict',this)">Conflict Checker</button>
   </div>
 
   <!-- Lang right -->
@@ -48,11 +55,14 @@
 
 <div class="mobile-nav-drawer" id="mobileNavDrawer" aria-hidden="true">
   <button class="mob-nav-btn" data-page="home" onclick="showPage('home',null);closeMobileNav()">Home</button>
-  <button class="mob-nav-btn" data-page="library" onclick="showPage('library',null);closeMobileNav()">Products</button>
   <button class="mob-nav-btn" data-page="builder" onclick="showPage('builder',null);closeMobileNav()">Routine Builder</button>
   <button class="mob-nav-btn" data-page="myroutine" onclick="showPage('myroutine',null);closeMobileNav()">My Routine</button>
   <button class="mob-nav-btn" data-page="device" onclick="showPage('device',null);closeMobileNav()">Device Guide</button>
+  <div class="mob-nav-group-label" data-i18n="nav_learn">Learn</div>
+  <button class="mob-nav-btn" data-page="library" onclick="showPage('library',null);closeMobileNav()">Products</button>
+  <button class="mob-nav-btn" data-page="ingredients" onclick="showPage('ingredients',null);closeMobileNav()">Ingredient Library</button>
   <button class="mob-nav-btn" data-page="conflict" onclick="showPage('conflict',null);closeMobileNav()">Conflict Checker</button>
+  <button class="mob-nav-btn" data-page="skinknowledge" onclick="showPage('skinknowledge',null);closeMobileNav()">Skin Knowledge</button>
 </div>
 
 <!-- ══ HOME ══ -->
@@ -88,10 +98,11 @@
   <section class="cp-section">
     <div class="cp-eyebrow">◈ Crystal Phases</div>
     <h2 class="cp-title">Every skin phase, <em>mapped</em>.</h2>
-    <p class="cp-sub">Your skin evolves — Glowphase evolves with it, guiding you through four phases with routines tuned to exactly where you are.</p>
+    <p class="cp-sub">Your skin evolves — Glowphase evolves with it, guiding you through five phases with routines tuned to exactly where you are.</p>
     <div class="cp-grid">
       <div class="cp-card cp-p1"><span class="cp-icon">🩵</span><div class="cp-name">Barrier Repair</div><div class="cp-tagline">Ice Crystal — Calm · Protect · Rebuild</div></div>
       <div class="cp-card cp-p2"><span class="cp-icon">💧</span><div class="cp-name">Hydration</div><div class="cp-tagline">Aqua Crystal — Plump · Layer · Glow</div></div>
+      <div class="cp-card cp-pei"><span class="cp-icon">🌱</span><div class="cp-name">Ease-in</div><div class="cp-tagline">Jade Crystal — Introduce · Ramp · Adapt</div></div>
       <div class="cp-card cp-p3"><span class="cp-icon">✨</span><div class="cp-name">Active</div><div class="cp-tagline">Aurora Crystal — Treat · Resurface</div></div>
       <div class="cp-card cp-p4"><span class="cp-icon">🌙</span><div class="cp-name">Maintenance</div><div class="cp-tagline">Moon Crystal — Sustain · Balance · incl. Glass Skin 💎</div></div>
     </div>
@@ -218,15 +229,123 @@
   </div>
 </div>
 
+<!-- ══ INGREDIENT LIBRARY ══ (§C, 2026-09-19) -->
+<div class="page" id="page-ingredients">
+  <div class="section">
+    <div class="section-head">
+      <div class="gp-eyebrow"><span class="gp-eyebrow-dot"></span>Research-backed encyclopedia</div>
+      <div class="section-title">Ingredient <em>Library</em></div>
+      <div class="section-sub" data-i18n="ing_sub">870 researched ingredients · scored on Acne, Irritation and Barrier risk · sourced from dermatology literature</div>
+    </div>
+    <div class="notice">
+      🔬 <strong data-i18n="ing_notice_title">How to read the scores.</strong> <span data-i18n="ing_notice_body">Each ingredient is scored 0–10 on three separate axes — Acne, Irritation, Barrier — higher = more risk. This is the raw per-ingredient research score, different from a product's overall Formula Score (which averages a whole ingredient list).</span>
+    </div>
+    <div class="lib-hero">
+      <div class="lib-stat-row">
+        <div class="lib-stat"><div class="lib-stat-n" id="ing-hero-total">0</div><div class="lib-stat-l" data-i18n="ing_stat_total">Ingredients</div></div>
+        <div class="lib-stat"><div class="lib-stat-n" id="ing-hero-families">0</div><div class="lib-stat-l" data-i18n="ing_stat_families">Families</div></div>
+        <div class="lib-stat"><div class="lib-stat-n" id="ing-hero-shown">0</div><div class="lib-stat-l" data-i18n="lib_stat_shown">Showing now</div></div>
+      </div>
+      <div class="search-wrap">
+        <input class="search-input" id="ing-search" type="text" placeholder="Search ingredient name, family..." data-i18n-placeholder="ing_search_ph" oninput="renderIngredientLibrary()">
+        <button class="btn btn-ghost btn-sm" onclick="resetIngredientLibrary()" data-i18n="lib_reset">Reset</button>
+        <button type="button" class="ing-scale-btn open" aria-label="What does every number mean?" onclick="ingScaleToggle(this)">
+          <span data-i18n="ing_scale_btn_label">Scoring guide</span>
+          <span class="ing-scale-btn-caret" aria-hidden="true"></span>
+        </button>
+      </div>
+      <!-- Scoring-scale explainer (2026-09-19) -- moved inside .lib-hero
+           itself per Bow: "i was thinking the score scale should be inside
+           of the search panel." Originally lived as a standalone panel
+           below the warm .notice banner; now toggled by the "i" button
+           beside Reset and expands inside this same glass card, below the
+           search row. Bow wanted the FULL per-number research text (not a
+           condensed 3-tier summary) shown as a meter line with the 0-10
+           ticks and each number's real explanation stacked underneath it.
+           Text is copied verbatim from Research/INGREDIENT_RESEARCH.md's
+           "Scoring scales" tables -- do not paraphrase, this is the source
+           of truth skincare-safety copy. Reuses .fsc-info-btn's button
+           chrome from the Formula Score modal; ingScaleToggle() in script.js
+           finds this panel via btn.closest('.lib-hero').querySelector(). -->
+      <div class="ing-scale-panel open">
+        <div class="ing-scale-inner">
+          <div class="ing-scale-axis">
+            <div class="ing-scale-axis-title" data-i18n="ing_scale_acne_title">Acne risk <span class="ing-scale-axis-sub" data-i18n="ing_scale_acne_sub">— comedogenic + breakout / fungal-acne potential</span></div>
+            <div class="ing-scale-bar"></div>
+            <div class="ing-scale-cols">
+              <div class="ing-scale-col"><span class="ing-scale-num safe">0</span><span class="ing-scale-txt" data-i18n="ing_scale_acne_0">actively unclogs pores</span></div>
+              <div class="ing-scale-col"><span class="ing-scale-num safe">1</span><span class="ing-scale-txt" data-i18n="ing_scale_acne_1">non-comedogenic, safe acne-prone</span></div>
+              <div class="ing-scale-col"><span class="ing-scale-num safe">2</span><span class="ing-scale-txt" data-i18n="ing_scale_acne_2">very low</span></div>
+              <div class="ing-scale-col"><span class="ing-scale-num safe">3</span><span class="ing-scale-txt" data-i18n="ing_scale_acne_3">low</span></div>
+              <div class="ing-scale-col"><span class="ing-scale-num warn">4</span><span class="ing-scale-txt" data-i18n="ing_scale_acne_4">low-moderate (very oily may watch)</span></div>
+              <div class="ing-scale-col"><span class="ing-scale-num warn">5</span><span class="ing-scale-txt" data-i18n="ing_scale_acne_5">moderate — monitor if breakout-prone</span></div>
+              <div class="ing-scale-col"><span class="ing-scale-num warn">6</span><span class="ing-scale-txt" data-i18n="ing_scale_acne_6">moderate-high, clogs oily skin</span></div>
+              <div class="ing-scale-col"><span class="ing-scale-num danger">7</span><span class="ing-scale-txt" data-i18n="ing_scale_acne_7">high, frequently comedogenic</span></div>
+              <div class="ing-scale-col"><span class="ing-scale-num danger">8</span><span class="ing-scale-txt" data-i18n="ing_scale_acne_8">clogs most acne-prone skin</span></div>
+              <div class="ing-scale-col"><span class="ing-scale-num danger">9</span><span class="ing-scale-txt" data-i18n="ing_scale_acne_9">very high</span></div>
+              <div class="ing-scale-col"><span class="ing-scale-num danger">10</span><span class="ing-scale-txt" data-i18n="ing_scale_acne_10">severely pore-clogging</span></div>
+            </div>
+          </div>
+          <div class="ing-scale-axis">
+            <div class="ing-scale-axis-title" data-i18n="ing_scale_irr_title">Irritation risk <span class="ing-scale-axis-sub" data-i18n="ing_scale_irr_sub">— stinging, redness, sensitization</span></div>
+            <div class="ing-scale-bar"></div>
+            <div class="ing-scale-cols">
+              <div class="ing-scale-col"><span class="ing-scale-num safe">0</span><span class="ing-scale-txt" data-i18n="ing_scale_irr_0">universally gentle</span></div>
+              <div class="ing-scale-col"><span class="ing-scale-num safe">1</span><span class="ing-scale-txt" data-i18n="ing_scale_irr_1">extremely low, rare reaction</span></div>
+              <div class="ing-scale-col"><span class="ing-scale-num safe">2</span><span class="ing-scale-txt" data-i18n="ing_scale_irr_2">very low</span></div>
+              <div class="ing-scale-col"><span class="ing-scale-num safe">3</span><span class="ing-scale-txt" data-i18n="ing_scale_irr_3">low, mild tingle possible</span></div>
+              <div class="ing-scale-col"><span class="ing-scale-num warn">4</span><span class="ing-scale-txt" data-i18n="ing_scale_irr_4">low-moderate, patch-test wise</span></div>
+              <div class="ing-scale-col"><span class="ing-scale-num warn">5</span><span class="ing-scale-txt" data-i18n="ing_scale_irr_5">moderate, patch-test recommended</span></div>
+              <div class="ing-scale-col"><span class="ing-scale-num warn">6</span><span class="ing-scale-txt" data-i18n="ing_scale_irr_6">moderate-high, sensitive often reacts</span></div>
+              <div class="ing-scale-col"><span class="ing-scale-num danger">7</span><span class="ing-scale-txt" data-i18n="ing_scale_irr_7">high, sensitive skip / slow intro</span></div>
+              <div class="ing-scale-col"><span class="ing-scale-num danger">8</span><span class="ing-scale-txt" data-i18n="ing_scale_irr_8">frequently irritating</span></div>
+              <div class="ing-scale-col"><span class="ing-scale-num danger">9</span><span class="ing-scale-txt" data-i18n="ing_scale_irr_9">very high</span></div>
+              <div class="ing-scale-col"><span class="ing-scale-num danger">10</span><span class="ing-scale-txt" data-i18n="ing_scale_irr_10">severely irritating</span></div>
+            </div>
+          </div>
+          <div class="ing-scale-axis">
+            <div class="ing-scale-axis-title" data-i18n="ing_scale_bar_title">Barrier safety risk <span class="ing-scale-axis-sub" data-i18n="ing_scale_bar_sub">— effect on the skin barrier</span></div>
+            <div class="ing-scale-bar"></div>
+            <div class="ing-scale-cols">
+              <div class="ing-scale-col"><span class="ing-scale-num safe">0</span><span class="ing-scale-txt" data-i18n="ing_scale_bar_0">actively repairs barrier</span></div>
+              <div class="ing-scale-col"><span class="ing-scale-num safe">1</span><span class="ing-scale-txt" data-i18n="ing_scale_bar_1">supports / neutral-positive</span></div>
+              <div class="ing-scale-col"><span class="ing-scale-num safe">2</span><span class="ing-scale-txt" data-i18n="ing_scale_bar_2">neutral, well tolerated</span></div>
+              <div class="ing-scale-col"><span class="ing-scale-num safe">3</span><span class="ing-scale-txt" data-i18n="ing_scale_bar_3">neutral, slight disrupt at heavy use</span></div>
+              <div class="ing-scale-col"><span class="ing-scale-num warn">4</span><span class="ing-scale-txt" data-i18n="ing_scale_bar_4">mild disruption possible</span></div>
+              <div class="ing-scale-col"><span class="ing-scale-num warn">5</span><span class="ing-scale-txt" data-i18n="ing_scale_bar_5">mild-moderate disruption</span></div>
+              <div class="ing-scale-col"><span class="ing-scale-num warn">6</span><span class="ing-scale-txt" data-i18n="ing_scale_bar_6">moderate (overuse damages)</span></div>
+              <div class="ing-scale-col"><span class="ing-scale-num danger">7</span><span class="ing-scale-txt" data-i18n="ing_scale_bar_7">moderate-high</span></div>
+              <div class="ing-scale-col"><span class="ing-scale-num danger">8</span><span class="ing-scale-txt" data-i18n="ing_scale_bar_8">high disruption</span></div>
+              <div class="ing-scale-col"><span class="ing-scale-num danger">9</span><span class="ing-scale-txt" data-i18n="ing_scale_bar_9">very high</span></div>
+              <div class="ing-scale-col"><span class="ing-scale-num danger">10</span><span class="ing-scale-txt" data-i18n="ing_scale_bar_10">severe barrier damage</span></div>
+            </div>
+          </div>
+          <p class="ing-scale-hint" data-i18n="ing_scale_hint">← scroll each row to see all 11 →</p>
+        </div>
+      </div>
+    </div>
+    <div class="filter-row" id="ing-tier-row">
+      <span class="filter-label" data-i18n="ing_tier_label">Tier</span>
+      <button class="chip" data-ing-filter="part" data-value="A" onclick="toggleIngChip(this)" data-i18n="ing_tier_a">A · Primary Actives</button>
+      <button class="chip" data-ing-filter="part" data-value="B" onclick="toggleIngChip(this)" data-i18n="ing_tier_b">B · Supporting Actives</button>
+      <button class="chip" data-ing-filter="part" data-value="C" onclick="toggleIngChip(this)" data-i18n="ing_tier_c">C · Base &amp; Formulation</button>
+    </div>
+    <div class="results-count" id="ing-count" style="display:none"></div>
+    <div id="ingredient-library-content"></div>
+  </div>
+</div>
+
 <!-- ══ ROUTINE BUILDER ══ -->
 <div class="page" id="page-builder">
   <div class="section">
-    <div class="section-head">
-      <div class="gp-eyebrow"><span class="gp-eyebrow-dot"></span>Personalised plan</div>
-      <div class="section-title">Routine <em>Builder</em></div>
-      <div class="section-sub">Answer a few questions · Select your products from real database · Get a personalised phased routine</div>
+    <div class="qv-wrap">
+      <div class="section-head">
+        <div class="gp-eyebrow"><span class="gp-eyebrow-dot"></span>Personalised plan</div>
+        <div class="section-title">Routine <em>Builder</em></div>
+        <div class="section-sub">A sign-based skin quiz: tell us what you notice, and we work out your skin profile.</div>
+      </div>
+      <div id="builder-content"></div>
     </div>
-    <div id="builder-content"></div>
   </div>
 </div>
 
@@ -296,29 +415,50 @@
     </div>
 
     <div class="divider"></div>
-    <div style="font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:14px;color:var(--ink)">📅 Frequency by Phase</div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-bottom:24px">
-      <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--r-sm);padding:16px 18px">
-        <div style="font-size:.6rem;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Phase 1</div>
-        <div style="font-size:.72rem;color:var(--muted);line-height:1.65">Max 2×/week<br>Booster + Air Shot only<br><em style="font-size:.64rem">Sensitive/Mature: 1×/week</em></div>
+    <div style="font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:14px;color:var(--ink)" data-i18n="device_freq_title">📅 Frequency by Phase & Skin Type</div>
+    <!-- Rebuilt 2026-09-19 on the real 5-phase model (was a placeholder
+         "Phase 1/2/3+" grid that didn't match the engine at all). Frequency
+         + modes per card are pulled straight from what DAY_PLANS actually
+         schedules for that phase (p1/p2/pei/p3/p4 in script.js) — not
+         invented. Reuses the same .p1/.p2/.pei/.p3/.p4 phase-hero-box
+         accent colors + emoji used everywhere else on the site (My Routine
+         phase hero, calendar dots), via the .freq-phase-card size modifier
+         in style.css. -->
+    <div class="freq-phase-grid">
+      <div class="phase-hero-box p1 freq-phase-card">
+        <div class="freq-phase-tag" data-i18n="device_freq_p1_tag">Phase 1</div>
+        <div class="freq-phase-name" data-i18n="device_freq_p1_name">Barrier Repair</div>
+        <div class="freq-phase-body" data-i18n="device_freq_p1_body">2×/week · Booster + Air Shot only<br><em>Sensitive/mature skin: 1×/week</em></div>
       </div>
-      <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--r-sm);padding:16px 18px">
-        <div style="font-size:.6rem;font-weight:700;color:var(--gp-rose);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Phase 2</div>
-        <div style="font-size:.72rem;color:var(--muted);line-height:1.65">Max 2×/week<br>Add MC + Derma Shot<br><em style="font-size:.64rem">Mature: gentle MC only</em></div>
+      <div class="phase-hero-box p2 freq-phase-card">
+        <div class="freq-phase-tag" data-i18n="device_freq_p2_tag">Phase 2</div>
+        <div class="freq-phase-name" data-i18n="device_freq_p2_name">Hydration</div>
+        <div class="freq-phase-body" data-i18n="device_freq_p2_body">2×/week · Adds MC + Derma Shot<br><em>Mature skin: gentle MC only</em></div>
       </div>
-      <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--r-sm);padding:16px 18px">
-        <div style="font-size:.6rem;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Phase 3+</div>
-        <div style="font-size:.72rem;color:var(--muted);line-height:1.65">Max 2×/week<br>All modes<br><em style="font-size:.64rem">Air Shot: only if no actives</em></div>
+      <div class="phase-hero-box pei freq-phase-card">
+        <div class="freq-phase-tag" data-i18n="device_freq_pei_tag">Phase 3</div>
+        <div class="freq-phase-name" data-i18n="device_freq_pei_name">Ease-in</div>
+        <div class="freq-phase-body" data-i18n="device_freq_pei_body">Device paused this phase<br><em>Skin is adapting to new actives — resumes in Treatment</em></div>
+      </div>
+      <div class="phase-hero-box p3 freq-phase-card">
+        <div class="freq-phase-tag" data-i18n="device_freq_p3_tag">Phase 4</div>
+        <div class="freq-phase-name" data-i18n="device_freq_p3_name">Treatment</div>
+        <div class="freq-phase-body" data-i18n="device_freq_p3_body">1×/week · MC + Derma Shot (± optional peel)<br><em>Retinal nights are already active — device stays light</em></div>
+      </div>
+      <div class="phase-hero-box p4 freq-phase-card">
+        <div class="freq-phase-tag" data-i18n="device_freq_p4_tag">Phase 5</div>
+        <div class="freq-phase-name" data-i18n="device_freq_p4_name">Maintenance</div>
+        <div class="freq-phase-body" data-i18n="device_freq_p4_body">1–2×/week · Follows your focus path (Aging / Barrier / Glow)<br><em>Check this week's device day for exact modes</em></div>
       </div>
     </div>
     <div class="avoid-box">
-      <div class="avoid-title">⛔ Universal Device Rules</div>
+      <div class="avoid-title" data-i18n="device_universal_rules">⛔ Universal Device Rules</div>
       <div class="avoid-chips">
-        <span class="avoid-chip">Never on broken/inflamed skin</span>
-        <span class="avoid-chip">Device day ≠ Active night</span>
-        <span class="avoid-chip">Air Shot = dry skin only, before products</span>
-        <span class="avoid-chip">Always recovery day after intense session</span>
-        <span class="avoid-chip">Mature/sensitive skin: reduce Air Shot frequency</span>
+        <span class="avoid-chip" data-i18n="rule_no_broken">Never on broken/inflamed skin</span>
+        <span class="avoid-chip" data-i18n="rule_device_active">Device day ≠ Active night</span>
+        <span class="avoid-chip" data-i18n="rule_air_dry">Air Shot = dry skin only, before products</span>
+        <span class="avoid-chip" data-i18n="rule_recovery_after">Always recovery day after intense session</span>
+        <span class="avoid-chip" data-i18n="rule_mature_limit">Mature/sensitive skin: reduce Air Shot frequency</span>
       </div>
     </div>
   </div>
@@ -371,6 +511,42 @@
 </div>
 
 
+
+<!-- ══ SKIN KNOWLEDGE ══ -->
+<div class="page" id="page-skinknowledge">
+  <div class="section">
+    <div class="section-head">
+      <div class="gp-eyebrow"><span class="gp-eyebrow-dot"></span><span data-i18n="sk_eyebrow">Research-backed skin guide</span></div>
+      <div class="section-title" data-i18n="sk_title">Skin <em>Knowledge</em></div>
+      <div class="section-sub" data-i18n="sk_sub">33 skin types, concerns & conditions — what they are, what helps, and what to avoid. Sourced from dermatology literature.</div>
+    </div>
+
+    <div class="sk-hero">
+      <div class="lib-stat-row">
+        <div class="lib-stat"><div class="lib-stat-n">33</div><div class="lib-stat-l" data-i18n="sk_stat_profiles">Profiles</div></div>
+        <div class="lib-stat"><div class="lib-stat-n">4</div><div class="lib-stat-l" data-i18n="sk_stat_categories">Categories</div></div>
+        <div class="lib-stat"><div class="lib-stat-n" id="sk-hero-shown">33</div><div class="lib-stat-l" data-i18n="lib_stat_shown">Showing now</div></div>
+      </div>
+      <div class="search-wrap">
+        <input class="search-input" id="sk-search" type="text" placeholder="Search skin type or concern..." data-i18n-placeholder="sk_search_ph" oninput="renderSkinKnowledge()">
+        <button class="btn btn-ghost btn-sm" onclick="resetSkinKnowledge()" data-i18n="lib_reset">Reset</button>
+      </div>
+    </div>
+
+    <div class="filter-row" id="sk-filter-row">
+      <span class="filter-label" data-i18n="sk_filter_label">Category</span>
+      <button class="chip sk-chip" data-sk-group="all" onclick="toggleSkChip(this)" data-i18n="sk_chip_all">All</button>
+      <button class="chip sk-chip" data-sk-group="Skin type" onclick="toggleSkChip(this)" data-i18n="sk_chip_type">Skin Types</button>
+      <button class="chip sk-chip" data-sk-group="Concern" onclick="toggleSkChip(this)" data-i18n="sk_chip_concern">Concerns</button>
+      <button class="chip sk-chip" data-sk-group="Skin pattern" onclick="toggleSkChip(this)" data-i18n="sk_chip_pattern">Skin Patterns</button>
+      <button class="chip sk-chip" data-sk-group="Condition" onclick="toggleSkChip(this)" data-i18n="sk_chip_condition">Conditions</button>
+    </div>
+
+    <div class="results-count" id="sk-count" style="display:none"></div>
+    <div class="sk-grid" id="sk-grid"></div>
+  </div>
+</div>
+
 <!-- PRODUCT MODAL -->
 <div class="overlay" id="product-modal" onclick="closeModalOutside(event)">
   <div class="modal" id="modal-box"></div>
@@ -384,6 +560,13 @@
   <div class="modal" id="skin-gate-box" style="max-width:480px;padding:0;overflow-y:auto"></div>
 </div>
 
+<!-- SKIN KNOWLEDGE MODAL -->
+<div class="sk-modal-overlay" id="sk-overlay" onclick="closeSkinModal()"></div>
+<div class="sk-modal" id="sk-modal">
+  <div class="sk-modal-inner" id="sk-modal-content"></div>
+</div>
+
+
 <!-- RENAME MODAL -->
 <div class="overlay" id="rename-modal">
   <div class="modal" style="max-width:380px;padding:30px">
@@ -396,37 +579,15 @@
   </div>
 </div>
 
-<script src="products.js?v=35"></script>
-<script src="translations.js?v=111"></script>
-<script src="ingredient-scores.js?v=18"></script>
-<script src="script.js?v=176"></script>
+<script src="skin-library.js?v=1"></script>
+<script src="skin-knowledge.js?v=1"></script>
+<script src="products.js?v=49"></script>
+<script src="translations.js?v=126"></script>
+<script src="ingredient-scores.js?v=24"></script>
+<script src="ingredient-library.js?v=17"></script>
+<script src="script.js?v=261"></script>
 
-<script>
-(function(){
-  var vid = document.getElementById('hero-vid');
-  if(!vid) return;
-  vid.muted = true;
-  vid.loop = true;
-  vid.autoplay = true;
-  // Try to play immediately
-  var tryPlay = function(){
-    vid.play().catch(function(e){
-      // Autoplay blocked — play on first user gesture
-      ['click','touchstart','keydown'].forEach(function(ev){
-        document.addEventListener(ev, function handler(){
-          vid.play();
-          document.removeEventListener(ev, handler);
-        });
-      });
-    });
-  };
-  // Try on load
-  if(document.readyState === 'complete') tryPlay();
-  else window.addEventListener('load', tryPlay);
-  // Also try immediately
-  tryPlay();
-})();
-</script>
+
 
 </body>
 </html>

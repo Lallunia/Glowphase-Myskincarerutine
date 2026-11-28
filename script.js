@@ -213,7 +213,9 @@ const GLOWPHASE_SCHEMA = {
     'recovery-safe',          // safe and beneficial during barrier repair / post-procedure
     'sensitive-skin-safe',    // formulated for reactive, redness-prone, or allergy-prone skin
     'not-device-safe',        // should not be used on same day as RF/LED/microcurrent devices
-    'fungal-acne-safe'        // free from fatty acids, esters, and other fungal-acne feeding ingredients
+    'fungal-acne-safe',       // free from fatty acids, esters, and other fungal-acne feeding ingredients
+    'comedone-safe',          // no rating-2+ comedogenic ingredient in a meaningful position on the INCI list (soft signal, not a guarantee — see E-5, 2026-09-19)
+    'oily-safe'               // comedone-safe AND a light/non-occlusive texture for its product type (soft signal, not a guarantee — see G-1b, 2026-09-19)
   ],
   // ── Required fields ────────────────────────────────────────────────────
   required: ['id', 'brand', 'name', 'category'],
@@ -406,6 +408,29 @@ function hasStrongVitaminC(p) {
   return /vitamin\s*c\b|vita\s*c\b|ascorbic/.test((p.name || '').toLowerCase());
 }
 
+/* Dosed copper peptides = GHK-Cu / Copper Tripeptide-1 at a treatment level.
+   ─────────────────────────────────────────────────────────────────────────────
+   §B-1, 2026-09-20. Of the 886 `avoid` entries in Research/ingredients.json, 716
+   say "no conflict" and 114 name a skin type rather than an ingredient; the
+   copper-peptide cards carry the ONLY ingredient-pair conflict in that file the
+   twelve hand-written rules below don't already cover — "strong acids & high-dose
+   vitamin C in the SAME layer (destabilise the copper) — separate them AM/PM".
+   Detected by INCI POSITION, deliberately: copper peptides are a marketing
+   headline that gets sprinkled at trace level. 21 of the 368 products name one in
+   their INCI, but 20 sit at slot 15–75 (numbuzin No.9 eye cream: slot 75); only
+   The Ordinary Multi-Peptide + Copper Peptides 1% carries it at a dose (slot 3).
+   Flagging all 21 would repeat the hasStrongVitaminC bug this file already fixed
+   once (38 flagged, 5 real): a conflict that isn't real is worse than useless,
+   because it pushes the user to "fix" something that isn't broken. */
+const _CU_PEPTIDE = /^\s*(copper tripeptide-?\s?1|ghk-?cu|copper gluconate|tripeptide-?\s?1 copper)\b/i;
+function hasDosedCopperPeptide(p) {
+  if (!p) return false;
+  const slot = _inciList(p).findIndex(s => _CU_PEPTIDE.test(s));
+  if (slot === -1) return false;
+  if (slot < 8) return true;                              // top of the INCI = treatment dose
+  return /copper\s*peptide|ghk-?cu/i.test(p.name || ''); // name fallback, same shape as hasStrongVitaminC
+}
+
 // Combined: any "strong active" that requires cautious layering
 function isStrongActive(p) {
   return hasRetinoid(p) || hasExfoliantAcid(p) || hasBenzoylPeroxide(p);
@@ -471,6 +496,27 @@ function _gpRotPenalty(p, rot) {
   const recentDays = (entry.days || []).filter(d => today - d < 7);
   return -Math.min(recentDays.length, 5);
 }
+
+// ── D-0: journey week index — drives weekly product variety ──────────────────
+// Week 0 = the routine's first week. Anchored to phaseStartedAt||createdAt so it
+// lines up with the user's own journey (and, later, the calendar). A missing/invalid
+// date returns 0, so older routines behave EXACTLY as before. This is the only new
+// signal D-0 introduces: selectBestForDay() adds it to the per-day pick index so the
+// week's product assignments rotate one slot forward each real week — bounded to the
+// already-suitable candidate tier, so safety/suitability are never affected.
+// Local calendar-day number for a timestamp — normalizes away time-of-day + timezone
+// so journey-week boundaries are stable no matter WHEN of day the routine was created.
+function _gpDayNum(ms){ const off = new Date(ms).getTimezoneOffset()*60000; return Math.floor((ms - off)/86400000); }
+// Journey week index for ANY date (whole-day based). Shared by D-0 (today) and D-1 (any date).
+function _gpWeekIndexForDate(rd, whenMs){
+  const anchor = rd && (rd.phaseStartedAt || rd.createdAt);
+  if(!anchor) return 0;
+  const t = new Date(anchor).getTime();
+  if(!t || isNaN(t)) return 0;
+  const days = _gpDayNum(whenMs) - _gpDayNum(t);
+  return days < 0 ? 0 : Math.floor(days / 7);
+}
+function _gpWeekIndex(rd){ return rd ? _gpWeekIndexForDate(rd, Date.now()) : 0; }
 
 // ─── Debug helpers ────────────────────────────────────────────────────────────
 // DEV ONLY — never shown to normal users. Zero runtime cost when disabled.
@@ -762,6 +808,36 @@ function _texWeight(p) {
 // ─── Function role ────────────────────────────────────────────────────────────
 // Returns the primary functional role of a product as a string.
 // Centralises the role-detection logic previously duplicated inside selectBestForDay().
+/* E-2 C: functionTags is populated on ZERO of the 348 catalogue products, so every
+   fTags.includes(...) bonus in the phase scorer and _functionTagScore was dead code - the
+   night's PURPOSE contributed almost nothing to which product got picked. Derive the tags from
+   ingredients so the phase logic works now; curating real tags in the DB can follow separately
+   and will simply take precedence. Memoised - this runs for every candidate on every slot.
+   Deliberately NOT used by _safetyTagScore: safety scoring stays driven by curated safetyTags,
+   never by inference. */
+const _GP_FT_CACHE=new Map();
+function _gpFunctionTags(p){
+  if(!p) return [];
+  if(Array.isArray(p.functionTags)&&p.functionTags.length) return p.functionTags;
+  const key=p.id!=null?p.id:p;
+  if(_GP_FT_CACHE.has(key)) return _GP_FT_CACHE.get(key);
+  const tx=((p.ingredients||'')+' '+((p.activeIngredients||[]).join(' '))+' '+(p.description||'')).toLowerCase();
+  const T=[];
+  const has=(re)=>re.test(tx);
+  if(has(/ceramide|cholesterol|fatty.?acid|squalane|linoleic|shea|lipid/))               T.push('barrier support');
+  if(has(/centella|cica|madecassoside|madecassic|asiaticoside|panthenol|allantoin|mugwort|artemisia|heartleaf|houttuynia|beta.?glucan|oat|colloidal oatmeal/)) T.push('calming');
+  if(has(/centella|madecassoside|azelaic|licorice|glycyrrhiza|green tea|camellia|mugwort/)) T.push('redness support');
+  if(has(/hyaluronic|sodium hyaluronate|glycerin|polyglutamic|tremella|betaine|trehalose|beta.?glucan/)) T.push('hydration support');
+  if(has(/peptide|matrixyl|palmitoyl|argireline|oligopeptide|adenosine|collagen/))       T.push('elasticity support');
+  if(has(/niacinamide|vitamin.?c|ascorb|galactomyces|arbutin|tranexamic|glutathione/))   T.push('glow support');
+  if(has(/adenosine|egf|growth.?factor|panthenol|ceramide|bakuchiol|pdrn/))              T.push('overnight repair');
+  if(has(/salicylic|\bbha\b|zinc|clay|pore/))                                            T.push('pore care');
+  if(typeof isBarrierSafeProduct==='function'&&isBarrierSafeProduct(p)&&!has(/fragrance|parfum/)) T.push('recovery safe');
+  if(T.indexOf('recovery safe')!==-1&&T.indexOf('calming')!==-1)                          T.push('device recovery safe');
+  if(_GP_FT_CACHE.size>1200)_GP_FT_CACHE.clear();
+  _GP_FT_CACHE.set(key,T);
+  return T;
+}
 function _funcRole(p) {
   if (!p) return 'general';
   // ── Tag-based: functionTags → unambiguous role when present ─────────────
@@ -959,7 +1035,7 @@ function _activeIntensityScore(p, phaseType, a) {
 // Rewards products whose declared functions align with what the user is trying to achieve.
 function _functionTagScore(p, a) {
   if (!p || !a) return 0;
-  const fTags = Array.isArray(p.functionTags) ? p.functionTags : [];
+  const fTags = (typeof _gpFunctionTags==='function') ? _gpFunctionTags(p) : (Array.isArray(p.functionTags)?p.functionTags:[]);
   if (!fTags.length) return 0;
   const goals     = a.goals || [];
   const skinTypes = a.skinTypes || [];
@@ -1145,7 +1221,7 @@ function scoreProductForPhase(p, phaseType, category, a, _dayContext) {
   let s = 0;
   const ing    = ((p.ingredients || '') + ' ' + (p.activeIngredients || []).join(' ')).toLowerCase();
   const already = (_dayContext && _dayContext.alreadySelected) || [];
-  const fTags  = Array.isArray(p.functionTags) ? p.functionTags : [];
+  const fTags  = (typeof _gpFunctionTags==='function') ? _gpFunctionTags(p) : (Array.isArray(p.functionTags)?p.functionTags:[]);
 
   // ── Priority 1: Safety tag score (dominates — large negatives override everything) ─
   s += _safetyTagScore(p, phaseType, a);
@@ -1238,17 +1314,40 @@ function selectBestForDay(candidates, a, dayIndex, phaseType, category, _dayCont
   // weekSeed changes every 7 days; varietySeed shifts role-rotation start weekly per day-slot
   const weekSeed    = Math.floor(Date.now() / (7 * 24 * 60 * 60 * 1000));
   const varietySeed = (weekSeed ^ (dayIndex * 31)) & 0xff;
+  // D-0: journey week index (passed via _dayContext.weekIndex; 0 when absent → prior behavior).
+  // Added to the per-day pick index so each week of the journey rotates the whole week's
+  // assignments one slot forward through the suitable tier below.
+  const weekIndex   = (_dayContext && _dayContext.weekIndex) || 0;
 
-  const scored = candidates.map(p => {
-    const userScore  = scoreProductForUser(p, a);
-    const phaseScore = scoreProductForPhase(p, phaseType, category, a, _dayContext);
-    const rotPen     = _gpRotPenalty(p, rot);
-    return { p, s: userScore + phaseScore + rotPen, userScore, phaseScore, rotPen };
-  }).sort((x, y) => y.s - x.s);
+  // E-2 A: scoreProductForUser is additive across every goal bucket, so its scale grows with how
+  // many goals the user picked - 4..3 for a one-goal user, 39..13 for an eleven-goal user. The tier
+  // window below was a FIXED number, so being thorough in the quiz silently collapsed the rotation
+  // pool to one or two products. Normalise goal-fit to a 0-10 band relative to this candidate set,
+  // which makes the window mean the same thing for everyone. The phase score is deliberately left
+  // RAW: on a 0-10 scale its positives now actually move the ranking, and its safety negatives
+  // (down to -10) stay decisively disqualifying.
+  const _raw = candidates.map(p => ({
+    p,
+    userRaw:    scoreProductForUser(p, a),
+    phaseScore: scoreProductForPhase(p, phaseType, category, a, _dayContext),
+    rotPen:     _gpRotPenalty(p, rot),
+    safetyRaw:  _safetyTagScore(p, phaseType, a) + _activeIntensityScore(p, phaseType, a)
+  }));
+  const _maxUser = _raw.reduce((m, x) => Math.max(m, x.userRaw), 0);
+  const _uNorm   = v => (_maxUser > 0 ? (v / _maxUser) * 10 : 0);
+  const scored = _raw.map(x => Object.assign(x, {
+    userScore: x.userRaw,
+    s: _uNorm(x.userRaw) + x.phaseScore + x.rotPen
+  })).sort((x, y) => y.s - x.s);
 
   const topScore = scored[0].s;
-  const tierGap  = (phaseType === 'recovery' || phaseType === 'barrier' || phaseType === 'active') ? 2 : 4;
-  const tier     = scored.filter(x => x.s >= topScore - tierGap);
+  // Window is now on the normalised scale. Still tighter on high-load nights than on quiet ones.
+  const tierGap  = (phaseType === 'recovery' || phaseType === 'barrier' || phaseType === 'active') ? 2.5 : 4;
+  // E-2 B: an explicit safety floor. Suitability decides the window; safety is never negotiable,
+  // so a product the safety/intensity scorers marked down hard can never enter the pool no matter
+  // how the window falls. Never return an empty pool - the best candidate always survives.
+  let tier = scored.filter(x => x.s >= topScore - tierGap && x.safetyRaw > -6);
+  if (!tier.length) tier = [scored[0]];
 
   // Role order list — varietySeed offsets the start position each week so the same role
   // does not always land on Monday. Products rotate through roles Mon → Sun.
@@ -1262,7 +1361,7 @@ function selectBestForDay(candidates, a, dayIndex, phaseType, category, _dayCont
     return rd !== 0 ? rd : y.s - x.s;
   });
 
-  const pick = byRole[dayIndex % byRole.length].p;
+  const pick = byRole[(dayIndex + weekIndex) % byRole.length].p;
 
   // Debug logging — DEV ONLY, zero cost when disabled
   if (_gpDebugOn()) {
@@ -1283,7 +1382,7 @@ function selectBestForDay(candidates, a, dayIndex, phaseType, category, _dayCont
       const recentDays     = _rotEntry ? (_rotEntry.days || []).filter(d => _dbgToday - d < 7).length : 0;
       let reason;
       if (chosen) {
-        reason = `✅ selected — role=${_funcRole(p)}, tierRank=${tierRank}, dayIndex=${dayIndex}, varietySeed=${varietySeed}`;
+        reason = `✅ selected — role=${_funcRole(p)}, tierRank=${tierRank}, dayIndex=${dayIndex}, weekIndex=${weekIndex}, varietySeed=${varietySeed}`;
       } else if (safetyScore <= -8 || intensityScore <= -8) {
         reason = `🚫 safety-filtered — safetyScore=${safetyScore}, intensityScore=${intensityScore}`;
       } else if (!inTier) {
@@ -1301,7 +1400,7 @@ function selectBestForDay(candidates, a, dayIndex, phaseType, category, _dayCont
           complexityPen, dayConflict, dupFunc, texLayer,
           role: _funcRole(p), texWeight: _texWeight(p),
           phaseType, category,
-          dayIndex, varietySeed, tierGap,
+          dayIndex, weekIndex, varietySeed, tierGap,
           tierRank, totalCandidates: scored.length, inTier,
           recentDays, topScore
         },
@@ -1602,7 +1701,9 @@ const _DPGOAL_MAP = {
   'Leave-on BHA exfoliation':'dpgoal_clarity_bha_exf',
   'Calm + spot control':'dpgoal_calm_spot',
   'PDRN device treatment':'dpgoal_device_only',
-  'Peeling gel exfoliation':'dpgoal_peel_night'
+  'Peeling gel exfoliation':'dpgoal_peel_night',
+  /* E-1: the ramp generates recovery nights, so this string is now user-facing far more often */
+  'Recovery + repair':'dpgoal_recovery_repair'
 };
 function tDayGoal(s){ const k=_DPGOAL_MAP[s]; return k?t(k):s; }
 function tDayName(code){ return t('dayname_'+code) || code; }
@@ -1634,6 +1735,7 @@ function renderCurrentPage(){
   if(id==='builder')initBuilder();
   if(id==='myroutine')renderMyRoutines();
   if(id==='conflict')renderConflictGrid();
+  if(id==='ingredients')renderIngredientLibrary();
   if(id==='home'){renderHomePhaseWidget();applyTranslations();}
 }
 
@@ -1733,6 +1835,246 @@ let activeFilters={category:[],concern:[],formula:[],active:[]};
 let conflictSelected=[];
 function toggleChip(btn){ const f=btn.dataset.filter,v=btn.dataset.value,arr=activeFilters[f],i=arr.indexOf(v); if(i===-1){arr.push(v);btn.classList.add('active');}else{arr.splice(i,1);btn.classList.remove('active');} renderLibrary(); }
 function resetLibrary(){ activeFilters={category:[],concern:[],formula:[],active:[]}; document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active')); document.getElementById('lib-search').value=''; renderLibrary(); }
+
+/* ═══ INGREDIENT LIBRARY (§C / Learn hub track, 2026-09-19) ═══════════════
+   Reuses the Product Library's proven glass accordion (.brand-group /
+   .brand-header / .brand-arrow / .brand-name / .brand-count / .brand-products)
+   and product-row chip classes (.prod-flag / .prod-concern / .prod-emoji-sm /
+   etc) instead of writing new CSS for a second page — same ice Crystal-Chrome
+   look, and avoids re-deriving the several rounds of override layers those
+   classes have picked up over past design passes (safer than a partial copy).
+   Data comes from ingredient-library.js (generated by
+   Research/build_ingredient_library_js.py from Research/ingredients.json —
+   870 profiles, 32 families, A/B/C tier). Families default COLLAPSED (unlike
+   Product Library's brands, which default open) since one family alone
+   ("Botanical Extracts") holds 365 of the 870 entries. */
+var ingFilters={part:[]};
+function toggleIngChip(btn){
+  const f=btn.dataset.ingFilter,v=btn.dataset.value,arr=ingFilters[f],i=arr.indexOf(v);
+  if(i===-1){arr.push(v);btn.classList.add('active');}else{arr.splice(i,1);btn.classList.remove('active');}
+  renderIngredientLibrary();
+}
+function resetIngredientLibrary(){
+  ingFilters={part:[]};
+  document.querySelectorAll('#ing-tier-row .chip').forEach(c=>c.classList.remove('active'));
+  const s=document.getElementById('ing-search'); if(s)s.value='';
+  renderIngredientLibrary();
+}
+function _ingScoreClass(n){ if(n==null)return''; if(n<=3)return'safe'; if(n<=6)return'warn'; return'danger'; }
+function _ingComedoClass(str){
+  const n=parseInt(String(str||''),10);
+  if(isNaN(n))return'';
+  if(n<=1)return'safe'; if(n<=3)return'warn'; return'danger';
+}
+function _ingEmoji(ing){ return ing.part==='A'?'⚡':(ing.part==='B'?'✨':'🧴'); }
+function _ingDisplayName(ing){
+  // Grouped family entries (e.g. every "Matrixyl"-family peptide bundled into
+  // one profile) carry a very long combined INCI string as their name — show
+  // the readable lead-in before the em dash/parenthesis instead of the whole
+  // list, so the row reads as a labelled GROUP, never as one specific ingredient.
+  if(!ing.isGrouped)return ing.inci;
+  const cut=ing.inci.search(/\s[—(]/);
+  return cut>8?ing.inci.slice(0,cut):ing.inci;
+}
+function _ingUpdateHero(shownCount){
+  const totalEl=document.getElementById('ing-hero-total'),famEl=document.getElementById('ing-hero-families'),shownEl=document.getElementById('ing-hero-shown');
+  if(typeof INGREDIENT_LIBRARY==='undefined')return;
+  if(totalEl)totalEl.textContent=INGREDIENT_LIBRARY.length;
+  if(famEl)famEl.textContent=new Set(INGREDIENT_LIBRARY.map(i=>i.family)).size;
+  if(shownEl)shownEl.textContent=shownCount;
+}
+function renderIngredientLibrary(){
+  const content=document.getElementById('ingredient-library-content');
+  if(!content)return;
+  if(typeof INGREDIENT_LIBRARY==='undefined'){content.innerHTML='';return;}
+  const q=(document.getElementById('ing-search')||{}).value||'';
+  const qn=q.trim().toLowerCase();
+  const parts=ingFilters.part;
+  const filtered=INGREDIENT_LIBRARY.filter(ing=>{
+    if(parts.length&&!parts.includes(ing.part))return false;
+    if(!qn)return true;
+    const hay=[ing.inci,ing.family,...(ing.synonyms||[])].join(' ').toLowerCase();
+    return hay.includes(qn);
+  });
+  const countEl=document.getElementById('ing-count');
+  if(countEl){
+    countEl.style.display=(parts.length||qn)?'block':'none';
+    countEl.textContent=`Showing ${filtered.length} of ${INGREDIENT_LIBRARY.length} ingredients`;
+  }
+  _ingUpdateHero(filtered.length);
+  if(!filtered.length){content.innerHTML=`<div class="empty-lib"><div class="empty-lib-icon">🔍</div><div>${t('lib_empty')||'No ingredients match your search.'}</div></div>`;return;}
+  const families={};
+  filtered.forEach(ing=>{ if(!families[ing.family])families[ing.family]=[]; families[ing.family].push(ing); });
+  content.innerHTML=Object.entries(families).sort((a,b)=>a[0].localeCompare(b[0])).map(([family,ings])=>{
+    const rows=ings.map(ing=>{
+      const s=ing.scores||{};
+      const scoreChips=[
+        s.acne!=null?`<span class="prod-flag ${_ingScoreClass(s.acne)}">Acne ${s.acne}</span>`:'',
+        s.irritation!=null?`<span class="prod-flag ${_ingScoreClass(s.irritation)}">Irritation ${s.irritation}</span>`:'',
+        s.barrier!=null?`<span class="prod-flag ${_ingScoreClass(s.barrier)}">Barrier ${s.barrier}</span>`:''
+      ].filter(Boolean).join('');
+      const factChips=[
+        ing.comedogenic?`<span class="prod-flag ${_ingComedoClass(ing.comedogenic)}">Comedogenic ${ing.comedogenic}</span>`:'',
+        ing.fungalAcneSafe==='Yes'?`<span class="prod-flag safe">Fungal-acne safe</span>`:'',
+        ing.isGrouped?`<span class="prod-flag device">Ingredient group</span>`:''
+      ].filter(Boolean).join('');
+      const concernChips=(ing.concerns||[]).slice(0,4).map(c=>`<span class="prod-concern">${c}</span>`).join('');
+      const pairsLine=(ing.pairsWith&&ing.pairsWith.length)?`<div class="device-desc" style="margin:6px 0 0">Pairs with: ${ing.pairsWith.join(', ')}</div>`:'';
+      const avoidLine=(ing.avoid&&ing.avoid.length)?`<div class="device-avoid-text">⛔ Avoid: ${ing.avoid.join(', ')}</div>`:'';
+      return `
+      <div class="product-row" data-ing-id="${ing.id}" role="button" tabindex="0" aria-label="${_ingDisplayName(ing)}" onclick="openIngredientModal('${ing.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openIngredientModal('${ing.id}');}">
+        <div class="prod-emoji-sm">${_ingEmoji(ing)}</div>
+        <div class="prod-info">
+          <div class="prod-name-row"><span class="prod-name-sm">${_ingDisplayName(ing)}</span><span class="prod-cat-tag">${ing.part}</span></div>
+          <div class="prod-flags">${factChips}</div>
+          ${concernChips?`<div class="prod-concerns">${concernChips}</div>`:''}
+          ${pairsLine}${avoidLine}
+        </div>
+        <div class="prod-ratings-sm">${scoreChips}</div>
+      </div>`;
+    }).join('');
+    return `<div class="brand-group"><div class="brand-header" tabindex="0" role="button" aria-expanded="false" onclick="toggleBrand(this)"><span class="brand-name">${family}</span><span class="brand-count">${ings.length} ingredient${ings.length===1?'':'s'}</span><span class="brand-arrow">▼</span></div><div class="brand-products">${rows}</div></div>`;
+  }).join('');
+}
+
+/* ═══ INGREDIENT LIBRARY DETAIL MODAL (2026-09-19) ═══
+   Bow: "i want to be able to click in and see more facts and details about
+   the ingredients" + "i want to have detail panel to be a modal like in the
+   product library." Reuses the exact same #product-modal / #modal-box
+   overlay and .modal-hero / .modal-body / .modal-sec / .modal-sec-title /
+   .modal-text CSS as openProductModal() below — zero new CSS needed for the
+   shell. Content is the 7 researched prose fields + Sources that
+   Research/parse_ingredients.py bakes into each INGREDIENT_LIBRARY row (see
+   that script's PROSE_FIELDS + ingredient-library.js's own header comment).
+   Bilingual lookup mirrors the exact p.descriptionTH pattern openProductModal
+   already uses for products — same isThai-then-fallback shape, just generalized
+   into one _ingPick() helper since there are 7 fields instead of 4. */
+
+// Minimal markdown → HTML for the researched prose fields, which retain raw
+// **bold** / [text](url) markdown straight from the source .md files (that's
+// the parser's own design, not an oversight — see PROSE_FIELDS in
+// Research/parse_ingredients.py). Only handles the two constructs actually
+// used in that source data; this is not a general markdown parser.
+function _mdLite(str){
+  if(!str) return '';
+  return String(str)
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>')
+    .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+}
+
+function openIngredientModal(id){
+  const ing = (typeof INGREDIENT_LIBRARY!=='undefined') ? INGREDIENT_LIBRARY.find(x=>x.id===id) : null;
+  if(!ing){console.warn('Ingredient not found:',id);return;}
+
+  const isThai = (typeof LANG !== 'undefined' && LANG === 'th');
+  // Same bilingual-with-fallback shape as openProductModal's description/
+  // bestFor/howOften/doNotCombine lookups, generalized across the 7 prose
+  // fields: use the *TH sibling only if Thai is active AND that field has
+  // actually been translated yet (Task #21/#22, in progress family-by-family
+  // — see ROADMAP_HANDOFF.md) — otherwise fall back to the English original
+  // rather than showing a blank section.
+  const pick = (base) => (isThai && ing[base+'TH']) ? ing[base+'TH'] : (ing[base]||'');
+
+  const whatItIs = pick('whatItIs');
+  const howItWorks = pick('howItWorks');
+  const typicalPct = pick('typicalPct');
+  const howItsUsed = pick('howItsUsed');
+  const benefits = pick('benefits');
+  const weaknesses = pick('weaknesses');
+  const whoShouldAvoid = pick('whoShouldAvoid');
+  const sourcesText = ing.sourcesText || ''; // no TH sibling by design — citations stay in original form
+
+  const s = ing.scores||{};
+  // Score meter — moved into the hero's empty second column (2026-09-19,
+  // Bow: "i want the safety score to appear in this empty space to the
+  // right of the picture... i want it to be a meter line", explicitly NOT
+  // the Product Library's circular Formula Score rings). Reuses
+  // .fsc-hero-block's exact layout recipe (flex:1, left divider, stretch
+  // to match .modal-emoji's height) via .ing-meter-block so the two hero
+  // side-columns behave identically, but renders horizontal fill bars
+  // instead of rings. Colors are deliberately cool (teal/steel/plum,
+  // matching the mockup Bow approved as "Option B") rather than the warm
+  // sage/honey/coral STATUS family in :root — see the CSS comment above
+  // .ing-meter-block for why this component alone diverges from that rule.
+  const meterRows = [
+    {label:'Acne', val:s.acne},
+    {label:'Irritation', val:s.irritation},
+    {label:'Barrier', val:s.barrier}
+  ].filter(r=>r.val!=null).map(r=>{
+    const cls=_ingScoreClass(r.val);
+    return `<div class="ing-meter-row">
+      <div class="ing-meter-top"><span class="ing-meter-label">${r.label}</span><span class="ing-meter-val ${cls}">${r.val}/10</span></div>
+      <div class="ing-meter-track"><div class="ing-meter-fill ${cls}" style="width:${r.val*10}%"></div></div>
+    </div>`;
+  }).join('');
+  const ingMeterBlock = meterRows ? `<div class="ing-meter-block">
+      <div class="fsc-hdr"><span class="fsc-spark">✦</span><span class="fsc-title">${t('ing_modal_scores')}</span></div>
+      ${meterRows}
+    </div>` : '';
+  const factChips = [
+    ing.comedogenic?`<span class="modal-tag warn-t">Comedogenic ${ing.comedogenic}</span>`:'',
+    ing.fungalAcneSafe==='Yes'?`<span class="modal-tag ff">Fungal-acne safe</span>`:'',
+    ing.isGrouped?`<span class="modal-tag cat">${t('ing_modal_group')}</span>`:''
+  ].filter(Boolean).join('');
+
+  const partLabel = (typeof INGREDIENT_LIBRARY_PART_LABELS!=='undefined' && INGREDIENT_LIBRARY_PART_LABELS[ing.part]) || ing.part;
+  const synonymsLine = (ing.synonyms&&ing.synonyms.length) ? `<div class="modal-text" style="margin-top:8px;font-size:0.72rem;color:var(--m-ink-3)">${t('ing_modal_also')} ${ing.synonyms.join(', ')}</div>` : '';
+
+  const prose = (labelKey, val) => val ? `<div class="modal-sec"><div class="modal-sec-title">${t(labelKey)}</div><div class="modal-text">${_mdLite(val)}</div></div>` : '';
+  const chipSec = (labelKey, chipClass, arr) => (arr&&arr.length) ? `<div class="modal-sec"><div class="modal-sec-title">${t(labelKey)}</div><div class="${chipClass==='concern'?'modal-concern-row':'modal-active-row'}">${arr.map(x=>`<span class="${chipClass==='concern'?'modal-concern-chip':'modal-active-chip'}">${x}</span>`).join('')}</div></div>` : '';
+
+  const modalHTML = `
+    <div class="modal-hero">
+      <button class="modal-close" onclick="closeModal()" aria-label="Close">✕</button>
+      <div class="modal-hero-title">
+        <div class="modal-brand-sm"><span class="modal-brand-star">✦</span>${ing.family||''}</div>
+        <div class="modal-name-row">
+          <div class="modal-name-lg">${_ingDisplayName(ing)}</div>
+          <div class="modal-tag-row">
+            <span class="modal-tag cat">${partLabel}</span>
+            ${factChips}
+          </div>
+        </div>
+        ${synonymsLine}
+      </div>
+      <div class="modal-hero-cols">
+        <div class="modal-emoji">${_ingEmoji(ing)}</div>
+        ${ingMeterBlock}
+      </div>
+    </div>
+    <div class="modal-body">
+      ${prose('ing_modal_what_it_is',whatItIs)}
+      ${prose('ing_modal_how_it_works',howItWorks)}
+      ${prose('ing_modal_typical_pct',typicalPct)}
+      ${prose('ing_modal_how_used',howItsUsed)}
+      ${prose('ing_modal_benefits',benefits)}
+      ${prose('ing_modal_weaknesses',weaknesses)}
+      ${prose('ing_modal_who_avoid',whoShouldAvoid)}
+
+      ${chipSec('ing_modal_concerns','active',ing.concerns)}
+      ${chipSec('ing_modal_pairs','active',ing.pairsWith)}
+      ${chipSec('ing_modal_avoid','concern',ing.avoid)}
+
+      ${sourcesText?`<div class="modal-sec"><div class="modal-sec-title">${t('ing_modal_sources')}</div><div class="modal-text" style="font-size:0.72rem;color:var(--m-ink-3)">${_mdLite(sourcesText)}</div></div>`:''}
+
+      <div style="text-align:center;padding-top:8px"><button class="btn btn-rose" onclick="closeModal()">${t('modal_close')}</button></div>
+    </div>`;
+
+  try {
+    const box = document.getElementById('modal-box');
+    if(!box){console.warn('modal-box element missing');return;}
+    box.innerHTML = modalHTML;
+    const modal = document.getElementById('product-modal');
+    if(modal){
+      modal.classList.add('open');
+      modal.scrollTop = 0;
+      const inner = modal.querySelector('.modal');
+      if(inner) inner.scrollTop = 0;
+    }
+  } catch(err) {
+    console.error('Ingredient modal render error:',err);
+  }
+}
 
 /* ═══ LIBRARY HERO PANEL (§A-1 redesign, 2026-07-19) ═══
    Stat tiles + the Formula/Active "refine" disclosure. Kept as small,
@@ -2190,6 +2532,17 @@ function fscInfoToggle(btn){
   if(!panel) return;
   panel.classList.toggle('open');
 }
+// Ingredient Library scoring-scale explainer toggle (2026-09-19, moved
+// inside .lib-hero per Bow: "i was thinking the score scale should be
+// inside of the search panel") -- button lives in .search-wrap, panel is
+// a sibling of .search-wrap inside the same .lib-hero card.
+function ingScaleToggle(btn){
+  const hero=btn.closest('.lib-hero');
+  const panel=hero&&hero.querySelector('.ing-scale-panel');
+  if(!panel) return;
+  panel.classList.toggle('open');
+  btn.classList.toggle('open');
+}
 // Ingredient breakdown table — placed further down the modal, right after
 // the Full INCI Ingredient List section. Rows follow scoreProductSafety's
 // matched order, which is the original INCI list order (highest
@@ -2592,10 +2945,10 @@ function sgProceed(){
   if(!pid||!btn){return;}
 
   // Detect forward progression for graduation moment
-  const card=btn.closest('.builder-card');
+  const card=btn.closest('.builder-card,.qv-card');
   const phasePanel=card?card.querySelector('.phase-panel'):null;
   const fromPid=phasePanel?phasePanel.dataset.pid:null;
-  const _phaseOrder={p1:1,p2:2,p3:3,p4:4};
+  const _phaseOrder={p1:1,p2:2,pei:3,p3:4,p4:5};
   const isForward=fromPid&&(_phaseOrder[pid]||0)>(_phaseOrder[fromPid]||0);
   const isRecoveryReturn=!!(_sbState.cardId&&_sbState.originalPid===pid);
 
@@ -2709,9 +3062,9 @@ function activateRecoveryMode(){
     data.deviceGel,data.usesDevice,
     false,false,false,false,
     data.isMature,data.isHighSens,'active',false,
-    data.eye,data.sleepingPack,data._answersWithDayProducts,data.mistProd,'Mon'
+    data.eye,data.sleepingPack,data._answersWithDayProducts,data.mistProd,(data.selectedDay||(typeof _gpTodayWd==='function'?_gpTodayWd():'Mon'))
   );
-  setTimeout(enhanceRoutineSteps,0);
+  setTimeout(function(){enhanceRoutineSteps();if(typeof _mrrReflowAll==='function')_mrrReflowAll();if(typeof _qvReflowSteps==='function')_qvReflowSteps();},0);
 
   // Deactivate all night phase tabs — content no longer matches any single tab
   card.querySelectorAll('.phase-nav:not(.morning-phase-nav) .phase-tab').forEach(b=>b.classList.remove('active'));
@@ -2719,15 +3072,16 @@ function activateRecoveryMode(){
   // Inject recovery banner directly UNDER the phase hero (not above the whole panel)
   const banner=document.createElement('div');
   banner.id='sb-recovery-banner';
-  banner.className='sb-recovery-banner';
+  banner.className='sb-recovery-banner rec-pearl';
   banner.innerHTML=`
-    <div class="sb-recovery-icon">🌿</div>
+    <div class="sb-recovery-icon">🤍</div>
     <div class="sb-recovery-content">
       <div class="sb-recovery-title">${t('sb_banner_title')}</div>
       <div class="sb-recovery-body">${t('sb_banner_body')}</div>
     </div>
     <button class="sb-recovery-return" onclick="exitRecoveryMode()">${t('sb_banner_return')}</button>`;
-  const _heroBox=phaseArea.querySelector('.phase-hero-box');
+  const _heroBox=phaseArea.querySelector('.phase-hero-box'); if(_heroBox)_heroBox.classList.add('rec-pearl');
+  try{ if(_heroBox){ var _rid=(cardId||'').replace('gc-',''); var _rr=(typeof getSavedRoutines==='function')?getSavedRoutines().find(function(x){return x.id===_rid;}):null; var _tier=(_rr&&_rr.recovery&&_rr.recovery.tier)||''; var _tag=_heroBox.querySelector('.ph-tag'),_tit=_heroBox.querySelector('.ph-title'),_dsc=_heroBox.querySelector('.ph-desc'),_dur=_heroBox.querySelector('.ph-duration'); if(_tag){_tag.textContent=_mrrL('RECOVERY','ช่วงฟื้นฟู'); var _cc=document.createElement('span');_cc.className='mrr-crystal';_cc.textContent=_mrrL('🤍 Pearl Crystal','🤍 เพิร์ลคริสตัล');_tag.appendChild(document.createTextNode(' · '));_tag.appendChild(_cc);} if(_tit)_tit.textContent=_mrrL('Barrier reset','รีเซ็ตเกราะผิว'); if(_dsc)_dsc.textContent=_mrrL('A calm pause to let your barrier recover — gentle, hydrating steps only. Your plan picks up where it left off once your skin settles.','ช่วงพักเบา ๆ ให้เกราะผิวฟื้นตัว ใช้เฉพาะขั้นตอนอ่อนโยนเติมความชุ่มชื้น แผนของคุณจะดำเนินต่อจากเดิมเมื่อผิวสงบ'); if(_dur)_dur.textContent='🤍 '+(_tier==='medium'?_mrrL('~2 weeks · progress paused','~2 สัปดาห์ · หยุดนับความคืบหน้า'):_tier==='mild'?_mrrL('~a few days · progress paused','~ไม่กี่วัน · หยุดนับความคืบหน้า'):_mrrL('Return when your skin feels calm','กลับเมื่อผิวรู้สึกสงบ')); } }catch(e){}
   if(_heroBox&&_heroBox.parentNode){ _heroBox.parentNode.insertBefore(banner,_heroBox.nextSibling); }
   else { phaseArea.insertBefore(banner,phaseArea.firstChild); }
   // Auto-save recovery state — no user action needed
@@ -2747,24 +3101,142 @@ function exitRecoveryMode(){
   if(tabBtn) switchRoutinePhase(originalPid,tabBtn);
 }
 
+/* ═══ PEARL RECOVERY — tiered step-back (mild / medium / severe) ═══
+   Reuses the existing recovery render + _sbState. Recovery time is NOT counted
+   as phase progress: on resume, phaseStartedAt is pushed forward by the paused span. */
+function _recNowISO(){ return new Date().toISOString(); }
+function activateRecoveryTier(routineId,tier){
+  var rs=getSavedRoutines(); var idx=rs.findIndex(function(r){return r.id===routineId;}); if(idx<0)return;
+  var rd=rs[idx]; var cur=rd.activePhase||rd.startingPhase||'p1'; var now=_recNowISO();
+  if(tier==='mild'){
+    // Ease off: its own short pearl recovery mode (~a few gentle days), then auto-resume.
+    var untilMild=new Date(Date.now()+4*864e5).toISOString();
+    rd.recovery={tier:'mild',startedAt:now,until:untilMild,resumePid:cur,resumeStartedAt:rd.phaseStartedAt||now};
+    rd.inRecoveryMode=true; rd.pssIgnored=true; setSavedRoutines(rs);
+    _sbState.cardId='gc-'+routineId; _sbState.originalPid=cur; activateRecoveryMode();
+    return;
+  }
+  if(tier==='medium'){
+    // 2-week pearl Barrier detour, then auto-resume. Progress pauses.
+    var until=new Date(Date.now()+14*864e5).toISOString();
+    rd.recovery={tier:'medium',startedAt:now,until:until,resumePid:cur,resumeStartedAt:rd.phaseStartedAt||now};
+    rd.inRecoveryMode=true; rd.pssIgnored=true; setSavedRoutines(rs);
+    _sbState.cardId='gc-'+routineId; _sbState.originalPid=cur; activateRecoveryMode();
+    return;
+  }
+  if(tier==='severe'){
+    // Confirmed restart to Phase 1. Progress resets.
+    var crashPid=cur;
+    rd.activePhase='p1'; rd.startingPhase='p1'; rd.phaseStartedAt=now;
+    rd.recovery=null; rd.inRecoveryMode=false;
+    rd.recoveryReturn={ targetPid:(crashPid||'pei'), startedAt:now };
+    rd.wscHistory=[]; rd.pssIgnored=true; setSavedRoutines(rs);
+    var card=document.querySelector('.builder-card[data-card-id="gc-'+routineId+'"]');
+    var pt=card&&card.querySelector('.phase-nav:not(.morning-phase-nav) .phase-tab[data-phase="p1"]');
+    if(pt){ pt.click(); } else if(typeof renderPhaseShiftSuggestion==='function'){ renderPhaseShiftSuggestion(); }
+    setTimeout(function(){ if(typeof _recJourneyOverlay==='function')_recJourneyOverlay(); var _w=document.querySelector('#myroutine-content .wsc'); if(_w&&typeof _mrrWscCard==='function'){var _rd=getSavedRoutines().find(function(x){return x.id===routineId;}); if(_rd){var _t=document.createElement('div');_t.innerHTML=_mrrWscCard(_rd);if(_t.firstElementChild)_w.replaceWith(_t.firstElementChild);}} },60);
+    return;
+  }
+}
+// Severe confirmation gate before a restart.
+function _recConfirmSevere(routineId){
+  var box=document.getElementById('wsc-sheet-box'); if(!box){ activateRecoveryTier(routineId,'severe'); return; }
+  box.innerHTML=`
+    <div class="wsc-handle"></div>
+    <div class="wsc-result">
+      <div class="wsc-result-icon">🤍</div>
+      <div class="wsc-result-title">${t('rec_severe_title')}</div>
+      <div class="wsc-result-msg">${t('rec_severe_msg')}</div>
+      <button class="wsc-btn-anyway" onclick="closeWscSheet();activateRecoveryTier('${routineId}','severe')">${t('rec_severe_yes')}</button>
+      <button class="wsc-btn-stay" onclick="closeWscSheet();activateRecoveryTier('${routineId}','medium')">${t('rec_severe_no')}</button>
+    </div>`;
+}
+// Auto-resume a finished medium detour, freezing progress during the detour.
+function _settleRecovery(r){
+  if(!r||!r.recovery||(r.recovery.tier!=='medium'&&r.recovery.tier!=='mild')||!r.recovery.until)return false;
+  if(_recNowISO()<r.recovery.until)return false;
+  var pausedMs=Date.parse(r.recovery.until)-Date.parse(r.recovery.startedAt);
+  var base=Date.parse(r.recovery.resumeStartedAt||r.phaseStartedAt||r.recovery.startedAt);
+  r.phaseStartedAt=new Date(base+pausedMs).toISOString();
+  r.activePhase=r.recovery.resumePid||'p3'; r.inRecoveryMode=false; r.recovery=null;
+  return true;
+}
+function _recSweepSettle(){ try{ var rs=getSavedRoutines(); var ch=false; rs.forEach(function(r){ if(_settleRecovery(r))ch=true; }); if(ch)setSavedRoutines(rs); }catch(e){} }
+function _recJourneyRank(pid){ return ({p1:1,p2:2,pei:3,p3:4,p4:5})[pid]||0; }
+// Severe restart overlay: pearl 'recovery journey' ribbon on the REAL phases (progress advances),
+// auto-clears once the user climbs back to the phase they crashed from.
+function _recJourneyOverlay(){
+  try{
+    var myPage=document.getElementById('page-myroutine');
+    if(!myPage||!myPage.classList.contains('active'))return;
+    document.querySelectorAll('.builder-card[data-card-id]').forEach(function(card){
+      var cardId=card.dataset.cardId; if(!cardId||cardId==='gc-draft')return;
+      var rid=cardId.replace('gc-','');
+      var rs=getSavedRoutines(); var r=rs.find(function(x){return x.id===rid;});
+      if(!r||!r.recoveryReturn||!r.recoveryReturn.targetPid)return;
+      var cur=r.activePhase||r.startingPhase||'p1';
+      if(_recJourneyRank(cur)>=_recJourneyRank(r.recoveryReturn.targetPid)){ delete r.recoveryReturn; setSavedRoutines(rs); return; }
+      var hero=card.querySelector('.active-phase-area .phase-hero-box')||card.querySelector('.phase-panel .phase-hero-box');
+      if(hero && !hero.classList.contains('rec-pearl')){
+        hero.classList.add('rec-journey');
+        if(!hero.querySelector('.rec-journey-ribbon')){
+          var tgt=t('myr_ph'+r.recoveryReturn.targetPid.replace('p',''))||_mrrL('Ease-in','ค่อยๆ เริ่ม');
+          var rib=document.createElement('div'); rib.className='rec-journey-ribbon';
+          rib.textContent='🤍 '+_mrrL('Recovery journey — rebuilding to ','กำลังฟื้นฟูกลับสู่ ')+tgt;
+          hero.insertBefore(rib, hero.firstChild);
+        }
+      }
+    });
+  }catch(e){}
+}
+// Re-applies the pearl recovery MODE on every render so it survives reload/nav.
+// medium keeps activePhase as the real phase, so a plain re-render would show it instead.
+function _recRestoreActive(){
+  try{
+    var myPage=document.getElementById('page-myroutine');
+    if(!myPage||!myPage.classList.contains('active'))return;
+    document.querySelectorAll('.builder-card[data-card-id]').forEach(function(card){
+      var cardId=card.dataset.cardId; if(!cardId||cardId==='gc-draft')return;
+      var rid=cardId.replace('gc-','');
+      var r=getSavedRoutines().find(function(x){return x.id===rid;});
+      if(!r||!r.inRecoveryMode)return;
+      if(card.querySelector('#sb-recovery-banner, .sb-recovery-banner'))return; // already in recovery UI
+      _sbState.cardId=cardId;
+      _sbState.originalPid=(r.recovery&&r.recovery.resumePid)||r.activePhase||'p3';
+      activateRecoveryMode();
+    });
+  }catch(e){}
+}
+
 /* ═══ SUGGESTED PHASE SHIFT ═══ */
 
 // Analyzes the last 4 WSC check scores and returns a suggestion level:
 //   'stepback'  → 2+ consecutive scores ≥ 6 (significant stress)
 //   'caution'   → 2+ consecutive scores ≥ 4 (mild/moderate stress)
 //   null        → no action needed
+// Barrier-stress score (0-8): irritation (q2, x2) + routine tolerance (q4) + dryness (q1).
+// Breakouts (q3) are EXCLUDED - a treatment signal, not a barrier-damage signal.
+function _wscBarrierScore(h){ if(!h)return 0; var sc={a:0,b:1,c:2}; return 2*(sc[h.q2]||0)+(sc[h.q4]||0)+(sc[h.q1]||0); }
+// Unified recovery-severity suggestion merging weekly trend + daily streak.
+// null | mild | medium. Severe is never auto - it is confirmed by the user at the gate.
+function _recoverySeverity(r){ if(!r)return null; var pss=_detectPhaseShiftNeeded(r); if(pss==='stepback')return 'medium'; if(pss==='caution')return 'mild'; if(typeof _dscIrritatedStreak==='function'&&_dscIrritatedStreak(r))return 'mild'; return null; }
 function _detectPhaseShiftNeeded(r){
-  const hist=r.wscHistory;
-  if(!hist||hist.length<2)return null;
-  // Look at most recent 2 entries
-  const last2=hist.slice(-2).map(function(h){return h.score;});
-  if(last2[0]>=6&&last2[1]>=6) return 'stepback';
-  if(last2[0]>=4&&last2[1]>=4) return 'caution';
+  const hist=r&&r.wscHistory;
+  if(!hist||!hist.length)return null;
+  // Direction-aware: compare barrier-stress across the last up-to-3 weekly checks.
+  const bs=hist.slice(-3).map(_wscBarrierScore);
+  const cur=bs[bs.length-1];
+  const prev=bs.length>=2?bs[bs.length-2]:null;
+  const falling=(prev!=null)&&cur<prev;
+  if(cur>=6&&prev!=null&&prev>=4) return 'stepback'; // sustained high barrier stress
+  if(cur>=7) return 'stepback';                      // sharp spike
+  if(cur>=4&&!falling) return 'caution';             // elevated and not already improving
   return null;
 }
 
 // Injects the phase shift suggestion card into the routine card on My Routine page.
 function renderPhaseShiftSuggestion(){
+  if(typeof _recSweepSettle==='function')_recSweepSettle();
   const myPage=document.getElementById('page-myroutine');
   if(!myPage||!myPage.classList.contains('active'))return;
 
@@ -2795,7 +3267,7 @@ function renderPhaseShiftSuggestion(){
         </div>
         <div class="pss-msg">${t('pss_caution_msg')}</div>
         <div class="pss-actions">
-          <button class="pss-btn-main" onclick="dismissPhaseShift('${routineId}',this)">${t('pss_caution_btn')}</button>
+          <button class="pss-btn-main" onclick="dismissPhaseShift('${routineId}',this);activateRecoveryTier('${routineId}','mild')">${t('pss_caution_btn')}</button>
           <button class="pss-btn-dismiss" onclick="dismissPhaseShift('${routineId}',this)">${t('pss_dismiss')}</button>
         </div>`;
     } else {
@@ -2820,6 +3292,27 @@ function renderPhaseShiftSuggestion(){
   });
 }
 
+function applyBarrierBanking(routineId,btn){
+  try{
+    var rs=getSavedRoutines(); var idx=rs.findIndex(function(r){return r.id===routineId;});
+    if(idx<0){ if(typeof dismissPhaseShift==='function')dismissPhaseShift(routineId,btn); return; }
+    var rd=rs[idx];
+    var pid=rd.activePhase||rd.startingPhase||'p1';
+    var focus= pid==='p4'?(rd.p4Focus||'aging'):(pid==='p3'?(rd.p3Focus||'renew'):'');
+    var plan=(typeof DAY_PLANS!=='undefined')?(DAY_PLANS[focus?pid+'_'+focus:pid]||DAY_PLANS[pid]||DAY_PLANS.p1):null;
+    var WK=['Mon','Tue','Wed','Thu','Fri','Sat','Sun']; var active=[];
+    if(plan){ WK.forEach(function(d){ var dp=plan[d]; if(dp&&!dp.recovery&&(dp.retinal||dp.aha||dp.bha||dp.peel)) active.push(d); }); }
+    var swap=active.slice(0,2); if(!swap.length)swap=['Tue'];
+    var t=new Date(); t.setDate(t.getDate()+14);
+    rd.barrierBankingUntil=t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2);
+    rd.barrierBankingSwap=swap; rd.pssIgnored=true;
+    setSavedRoutines(rs);
+    var card=btn?btn.closest('.pss-card'):null;
+    if(card){ card.innerHTML='<div class="pss-head"><span class="pss-icon">🤍</span><div><div class="pss-title">Recovery nights added</div><div class="pss-tip">We eased your next active nights into gentle recovery this week &amp; next.</div></div></div>'; card.classList.add('pss-applied'); setTimeout(function(){ if(card&&card.parentNode)card.parentNode.removeChild(card); },2400); }
+    if(typeof window.gpCalRebuild==='function')window.gpCalRebuild();
+    var tile=document.querySelector('.gp-cal-mount .gp-cal-cell.today'); if(tile)setTimeout(function(){tile.click();},140);
+  }catch(e){ if(typeof dismissPhaseShift==='function')dismissPhaseShift(routineId,btn); }
+}
 function dismissPhaseShift(routineId,btn){
   // Mark as ignored so it won't reappear until next WSC clears it
   const routines=getSavedRoutines();
@@ -2929,7 +3422,7 @@ function renderJourneyStrip(){
     const weeks=Math.ceil(days/7);
 
     // Phase icons
-    const _phIcons={p1:'🛡',p2:'💧',p3:'✨',p4:'🌿'};
+    const _phIcons={p1:'🛡',p2:'💧',pei:'🌱',p3:'✨',p4:'🌿'};
     let icon,dayText,subText,extraClass='';
     if(inRecovery){
       icon='🌿';
@@ -2983,20 +3476,23 @@ function _getPhaseSubStateLevel(pid,days,focus){
   return days<=th[0]?1:days<=th[1]?2:3;
 }
 // Returns the emotional stage label for the strip main line
+// t() returns the key itself for a missing string, so an undefined sub-state (e.g. the new
+// Ease-in phase) would otherwise render the raw key. _tv() treats "key came back unchanged" as absent.
+function _tv(k){const v=t(k);return (v&&v!==k)?v:null;}
 function _getPhaseSubState(pid,days,focus){
   const lv=_getPhaseSubStateLevel(pid,days,focus);
   if(pid==='p4'&&focus){
-    return t('js_sub_p4_'+focus+'_'+lv)||t('js_sub_'+pid+'_'+lv)||t('js_stable');
+    return _tv('js_sub_p4_'+focus+'_'+lv)||_tv('js_sub_'+pid+'_'+lv)||t('js_stable');
   }
-  return t('js_sub_'+pid+'_'+lv)||t('js_stable');
+  return _tv('js_sub_'+pid+'_'+lv)||t('js_stable');
 }
 // Returns the contextual tip shown as the secondary line
 function _getPhaseSubStateTip(pid,days,focus){
   const lv=_getPhaseSubStateLevel(pid,days,focus);
   if(pid==='p4'&&focus){
-    return t('js_sub_p4_'+focus+'_'+lv+'_tip')||t('js_sub_'+pid+'_'+lv+'_tip')||'';
+    return _tv('js_sub_p4_'+focus+'_'+lv+'_tip')||_tv('js_sub_'+pid+'_'+lv+'_tip')||'';
   }
-  return t('js_sub_'+pid+'_'+lv+'_tip')||'';
+  return _tv('js_sub_'+pid+'_'+lv+'_tip')||'';
 }
 // Injects a small sub-state badge chip into a phase panel card header
 function _injectPhaseSubStateBadge(card,pid){
@@ -3057,6 +3553,19 @@ function _getMissedDays(r){
   const diff=Math.round((todayDate-lastDate)/(1000*60*60*24));
   return Math.max(0,diff-1);
 }
+/* Was the routine logged on a SPECIFIC date? checkinHistory already stores completed nights
+   as 'YYYY-MM-DD', so per-date completion needs no new data model. _hasCheckedInToday stays as
+   the today-only shorthand; anything date-aware should use this instead. */
+function _hasCheckedInOn(r,iso){
+  if(!r||!iso) return false;
+  return !!(r.checkinHistory && r.checkinHistory.indexOf(String(iso).slice(0,10))!==-1);
+}
+/* The date the user is currently looking at on a routine card (calendar selection), else today. */
+function _gpCardDateISO(card){
+  var iso=card&&card.dataset?card.dataset.gpSelIso:null;
+  if(iso) return String(iso).slice(0,10);
+  return (typeof _getTodayDate==='function')?_getTodayDate():'';
+}
 function logCheckin(routineId){
   const routines=getSavedRoutines();
   const idx=routines.findIndex(function(x){return x.id===routineId;});
@@ -3073,6 +3582,22 @@ function logCheckin(routineId){
 function _injectCheckinCard(card,r){
   const old=card.querySelector('.gp-checkin-wrap');if(old)old.remove();
   const routineId=r.id;
+  // F4: logging always writes TODAY, so the card must only offer to log when today is what is on
+  // screen. A future night cannot have been done; a past night is shown read-only so the streak
+  // stays an honest count rather than something editable by browsing.
+  const _viewISO=(typeof _gpCardDateISO==='function')?_gpCardDateISO(card):null;
+  const _todayISO=(typeof _getTodayDate==='function')?_getTodayDate():null;
+  if(_viewISO&&_todayISO&&_viewISO!==_todayISO){
+    if(_viewISO>_todayISO) return;                       // future night - nothing to log
+    const _wasDone=(typeof _hasCheckedInOn==='function')&&_hasCheckedInOn(r,_viewISO);
+    const _pw=document.createElement('div'); _pw.className='gp-checkin-wrap';
+    _pw.innerHTML='<div class="gp-checkin-card past'+(_wasDone?' done':'')+'">'+
+      '<span class="gp-checkin-check">'+(_wasDone?'\u2713':'\u25CB')+'</span>'+
+      '<span class="gp-checkin-done-text">'+t6(_wasDone?'checkin_past_done':'checkin_past_missed')+'</span></div>';
+    const _eve=card.querySelector('.mrr-evening');
+    if(_eve){_eve.insertAdjacentElement('afterend',_pw);}else{card.appendChild(_pw);}
+    return;
+  }
   const doneToday=_hasCheckedInToday(r);
   const streak=_getCheckinStreak(r);
   const missed=_getMissedDays(r);
@@ -3646,7 +4171,9 @@ function wscSubmit(){
   const box=document.getElementById('wsc-sheet-box');
   if(!box)return;
 
-  if(score<=2){
+  const _bs=(typeof _wscBarrierScore==='function')?_wscBarrierScore(_wscState.answers):score;
+
+  if(_bs<=3){
     // All good — confirm progression
     box.innerHTML=`
       <div class="wsc-handle"></div>
@@ -3656,7 +4183,7 @@ function wscSubmit(){
         <div class="wsc-result-msg">${t('wsc_great_msg')}</div>
         <button class="wsc-btn-proceed" onclick="closeWscSheet()">${t('wsc_great_btn')}</button>
       </div>`;
-  } else if(score<=5){
+  } else if(_bs<=5){
     // Mild concerns — suggest barrier banking nights
     box.innerHTML=`
       <div class="wsc-handle"></div>
@@ -3668,29 +4195,29 @@ function wscSubmit(){
         <button class="wsc-btn-stay" onclick="closeWscSheet()">${t('wsc_caution_btn')}</button>
       </div>`;
   } else {
-    // Significant stress. Step-back only makes sense from p3/p4 (recovery mode renders the
-    // gentle p1 plan). For p1/p2 there's no gentler phase, so show a "gentle reset" message
-    // with no phase change instead of an empty/redundant step-back.
+    // High barrier stress — confirm severity, then route to the matching pearl recovery tier.
     const _r=getSavedRoutines().find(function(x){return x.id===routineId;});
     const _curPid=(_r&&(_r.activePhase||_r.startingPhase))||'p1';
-    if(_curPid==='p3'||_curPid==='p4'){
+    if(_curPid==='p1'){
       box.innerHTML=`
         <div class="wsc-handle"></div>
         <div class="wsc-result">
-          <div class="wsc-result-icon">🛡</div>
-          <div class="wsc-result-title">${t('wsc_stepback_title')}</div>
-          <div class="wsc-result-msg">${t('wsc_stepback_msg')}</div>
-          <button class="wsc-btn-stay" onclick="_wscTriggerStepBack('${routineId}')">${t('wsc_stepback_btn_yes')}</button>
-          <button class="wsc-btn-anyway" onclick="closeWscSheet()">${t('wsc_stepback_btn_no')}</button>
+          <div class="wsc-result-icon">🤍</div>
+          <div class="wsc-result-title">${t('wsc_gentle_title')}</div>
+          <div class="wsc-result-msg">${t('wsc_gentle_msg')}</div>
+          <button class="wsc-btn-stay" onclick="closeWscSheet();activateRecoveryTier('${routineId}','mild')">${t('rec_gate_mild_btn')}</button>
+          <button class="wsc-btn-anyway" onclick="closeWscSheet()">${t('wsc_gentle_btn')}</button>
         </div>`;
     } else {
       box.innerHTML=`
         <div class="wsc-handle"></div>
         <div class="wsc-result">
-          <div class="wsc-result-icon">🛡</div>
-          <div class="wsc-result-title">${t('wsc_gentle_title')}</div>
-          <div class="wsc-result-msg">${t('wsc_gentle_msg')}</div>
-          <button class="wsc-btn-stay" onclick="closeWscSheet()">${t('wsc_gentle_btn')}</button>
+          <div class="wsc-result-icon">🤍</div>
+          <div class="wsc-result-title">${t('rec_gate_title')}</div>
+          <div class="wsc-result-msg">${t('rec_gate_msg')}</div>
+          <button class="wsc-btn-stay" onclick="closeWscSheet();activateRecoveryTier('${routineId}','medium')">${t('rec_gate_medium')}</button>
+          <button class="wsc-btn-skip" onclick="_recConfirmSevere('${routineId}')">${t('rec_gate_severe')}</button>
+          <button class="wsc-btn-anyway" onclick="closeWscSheet()">${t('rec_gate_dismiss')}</button>
         </div>`;
     }
   }
@@ -3722,16 +4249,30 @@ function _wscTriggerStepBack(routineId){
 // Silently writes activePhase + inRecoveryMode to the saved routine in localStorage.
 // Called automatically on every phase switch and recovery mode change — no user action needed.
 function _gpAutoSavePhaseState(cardId,pid,inRecovery){
+  if(window._gpCalPreviewing)return; /* calendar browsing is view-only */
   if(!cardId||cardId==='gc-draft')return; // unsaved draft — nothing to persist
   const routineId=cardId.replace('gc-','');
   const routines=getSavedRoutines();
   const idx=routines.findIndex(r=>r.id===routineId);
   if(idx===-1)return; // routine not yet saved to localStorage — skip silently
+  // Early return from a mild/medium recovery: freeze progress by ACTUAL elapsed, then clear the window.
+  var _didRecoveryExit=false;
+  if(!inRecovery && routines[idx].recovery){
+    var _rec=routines[idx].recovery;
+    if(_rec.tier==='mild'||_rec.tier==='medium'){
+      var _el=Date.now()-Date.parse(_rec.startedAt);
+      var _bs=Date.parse(_rec.resumeStartedAt||routines[idx].phaseStartedAt||_rec.startedAt);
+      routines[idx].phaseStartedAt=new Date(_bs+Math.max(0,_el)).toISOString();
+    }
+    routines[idx].recovery=null;
+    _didRecoveryExit=true;
+  }
   const prevPhase=routines[idx].activePhase;
   routines[idx].activePhase=pid;
   routines[idx].inRecoveryMode=!!inRecovery;
   // Only update phaseStartedAt when the phase genuinely changes — not on page-load restores
-  if(pid!==prevPhase) routines[idx].phaseStartedAt=new Date().toISOString();
+  // Skip reset when returning from recovery (phaseStartedAt was already adjusted above)
+  if(pid!==prevPhase && !_didRecoveryExit) routines[idx].phaseStartedAt=new Date().toISOString();
   setSavedRoutines(routines);
 }
 
@@ -3794,21 +4335,542 @@ let builderState={step:0,answers:{},selectedIds:[],routineData:null,prodSearchQu
 let myRoutineState={selectedId:null};
 function getCurrentRoutineId(){try{return localStorage.getItem('gp_current_routine_id')||null;}catch(e){return null;}}
 function setCurrentRoutineId(id){try{localStorage.setItem('gp_current_routine_id',id||'');}catch(e){}}
-const QUIZ_STEPS=[
-  {key:'skinTypes',label:'q_skin_type',multi:true,options:[{icon:'💧',key:'o_dry'},{icon:'✨',key:'o_oily'},{icon:'⚖️',key:'o_combo'},{icon:'🌸',key:'o_sensitive'},{icon:'🎯',key:'o_acneprone'},{icon:'💦',key:'o_dehydrated'},{icon:'⚡',key:'o_reactive'},{icon:'🌹',key:'o_rosacea'},{icon:'🌿',key:'o_mature'},{icon:'🛡',key:'o_barrier'},{icon:'🕳',key:'o_congested'}]},
-  {key:'agingConcerns',label:'q_aging',multi:false,options:[{icon:'✅',key:'o_yes'},{icon:'❌',key:'o_no'}]},
-  {key:'sensitivity',label:'q_sensitivity',multi:false,options:[{icon:'🟢',key:'o_low'},{icon:'🟡',key:'o_medium'},{icon:'🔴',key:'o_high'}]},
-  {key:'acneLevel',label:'q_acne',multi:false,options:[{icon:'😊',key:'o_none'},{icon:'🔸',key:'o_occasional'},{icon:'🔴',key:'o_moderate'},{icon:'⚠️',key:'o_severe'}]},
-  {key:'barrierCondition',label:'q_barrier',multi:false,options:[{icon:'✅',key:'o_healthy'},{icon:'🟡',key:'o_slightly'},{icon:'🔴',key:'o_very_damaged'},{icon:'❓',key:'o_unsure'}]},
-  {key:'currentIrritation',label:'q_current_irritation',multi:false,options:[{icon:'✅',key:'o_irritation_no'},{icon:'🟡',key:'o_irritation_little'},{icon:'🔴',key:'o_irritation_yes'}]},
-  {key:'activeExperience',label:'q_active_experience',multi:false,options:[{icon:'🌱',key:'o_exp_never'},{icon:'🔸',key:'o_exp_tried'},{icon:'⚡',key:'o_exp_regular'}]},
-  {key:'redness',label:'q_redness',multi:false,options:[{icon:'✅',key:'o_none'},{icon:'🟡',key:'o_medium'},{icon:'🔴',key:'o_high'}]},
-  {key:'goals',label:'q_goals',multi:true,options:[{icon:'🛡',key:'g_barrier'},{icon:'💧',key:'g_hydration'},{icon:'🌿',key:'g_calm'},{icon:'✨',key:'g_glow'},{icon:'🎯',key:'g_acne'},{icon:'🌓',key:'g_pih'},{icon:'🕰',key:'g_antiaging'},{icon:'💪',key:'g_elasticity'},{icon:'🔬',key:'g_texture'},{icon:'〰️',key:'g_fine_lines'},{icon:'📍',key:'g_wrinkles'},{icon:'🎨',key:'g_hyperpig'},{icon:'💎',key:'g_glass'},{icon:'🕳',key:'g_comedones'}]},
-  {key:'usesDevice',label:'q_device',multi:false,options:[{icon:'✅',key:'o_yes'},{icon:'❌',key:'o_no'}]},
-  {key:'wearsMakeup',label:'q_makeup',multi:false,options:[{icon:'✅',key:'o_yes'},{icon:'❌',key:'o_no'},{icon:'🔸',key:'o_sometimes'}]},
-  {key:'complexity',label:'q_complexity',multi:false,options:[{icon:'🌱',key:'o_simple'},{icon:'⚖️',key:'o_moderate_r'},{icon:'🔬',key:'o_advanced'}]},
-  {key:'avoidIngredients',label:'q_avoid',multi:true,options:[{icon:'🚫',key:'o_fragrance'},{icon:'🍺',key:'o_alcohol'},{icon:'🌿',key:'o_eo'},{icon:'💧',key:'o_silicones'}]},
+/* ═══════════════════════════════════════════════════════════════
+   QUIZ V2 — sign-based quiz. Answers stored as KEYS (never
+   translated labels), fixing the EN↔TH bug from audit §19.
+   Research: SKINCARE_RESEARCH.md §16–§20 + Research/Skin/*.md
+   ═══════════════════════════════════════════════════════════════ */
+const QV = [
+ { id:'wash', multi:false, title:'About 30 minutes after washing, with nothing on, how does your face feel?',
+   opts:[
+    {k:'tight_all',  i:'🏜️', l:'Tight or rough all over'},
+    {k:'tight_parts',i:'⚖️', l:'Tight on the cheeks, fine on the T-zone', s:'Forehead, nose and chin feel normal'},
+    {k:'comfy',      i:'😌', l:'Comfortable', s:'Not tight, not shiny'},
+    {k:'shiny',      i:'✨', l:'Already getting shiny'}],
+   how:`<p><b>The bare-face test</b> (2 minutes of effort, 30 minutes of waiting):</p>
+        <ul><li>Wash with a mild cleanser and pat dry.</li><li>Put <b>nothing</b> on your face.</li><li>Wait 30 minutes, then notice how it feels when you smile or raise your eyebrows.</li></ul>
+        <p>Tight when you make expressions → drier skin. Shiny → oilier skin. Shiny in the middle but tight on the cheeks → combination.</p>`,
+   why:`<p>This sets your <b>oil level</b>, which decides your textures (gel vs cream) and how gentle your cleanser should be.</p>`},
+
+ { id:'shine', multi:false, title:'By midday, without blotting, where does your skin feel oily?',
+   opts:[
+    {k:'nowhere', i:'🌙', l:'Nowhere — it stays dry or normal'},
+    {k:'dewy',    i:'💎', l:'Looks moist or dewy, but not greasy', s:'From moisturiser or a healthy glow — not an oily feeling'},
+    {k:'tzone',   i:'🔆', l:'Oily on forehead, nose and chin (T-zone)'},
+    {k:'all',     i:'☀️', l:'Oily all over my face'}],
+   how:`<p><b>The blotting-paper test:</b> press one blotting sheet on your forehead and nose, and a second on your cheeks. Hold them up to the light.</p>
+        <p>Lots of oil on both → oily. Oil only on the T-zone sheet → combination. Little or none → dry or normal.</p>
+        <p><b>Dewy vs oily:</b> if your skin looks moist but it's from your moisturiser or a healthy glow (not a slick, greasy feeling that transfers to a tissue), that's not oil — pick the dewy option.</p>`,
+   why:`<p>Together with the last question, this tells us whether you're <b>dry, normal, combination or oily</b>, so we can treat the T-zone and cheeks differently if needed.</p>`},
+
+ { id:'hydration', multi:true, none:'none', title:'Do you notice any of these?',
+   opts:[
+    {k:'tight_shiny', i:'🌗', l:'Tight and shiny at the same time'},
+    {k:'lines_fade',  i:'〰️', l:'Fine crisscross lines that fade after moisturiser'},
+    {k:'dull',        i:'🌫️', l:'Looks dull or flat, even when oily'},
+    {k:'patchy',      i:'🧴', l:'Makeup or sunscreen goes patchy or flaky'},
+    {k:'none',        i:'✅', l:'None of these'}],
+   how:`<p>These are signs of <b>dehydration</b>: skin that's short on <i>water</i>. It's different from dry skin, which is short on <i>oil</i>.</p>
+        <p>Any skin type can be dehydrated, <b>even oily skin</b>. Oily but tight is so common in Korea it has a name: <b>수부지</b> (soobooji), "moisture-deficient oily skin".</p>`,
+   why:`<p>Dehydration is fixable. It changes how many <b>hydrating layers</b> you get, and it warns us not to strip your skin with harsh oil-control products.</p>`},
+
+ { id:'react', multi:true, none:'nothing', title:'When you try a new or unfamiliar product, what tends to happen?',
+   opts:[
+    {k:'nothing',  i:'🙂', l:'Nothing — my skin handles most things'},
+    {k:'careful',  i:'🧪', l:'I\'ve had reactions before, but I know what to avoid now', s:'My skin is fine with my current routine'},
+    {k:'sting',    i:'⚡', l:'It stings or burns', s:'Sometimes even with plain moisturiser'},
+    {k:'flush',    i:'🌹', l:'My face flushes red or feels hot'},
+    {k:'rash',     i:'🔴', l:'Itchy, rash or bumps where I applied it'},
+    {k:'breakout', i:'🎯', l:'New products often break me out'}],
+   how:`<p>We ask about <b>what happens with new products</b>, not "are you sensitive?", because people label themselves differently. Think about the last time you switched brands or tried something new.</p>
+        <p>If you've already figured out what works and you avoid triggers, pick "I know what to avoid" — we'll still note your sensitivity.</p>
+        <p>Not sure? Put a new product on a small patch of your inner arm or jawline for a few days and see.</p>`,
+   why:`<p>Sensitive skin comes in <b>4 kinds</b>, and each needs a different avoid list:</p>
+        <ul><li>Stinging → avoid strong acids.</li><li>Flushing → avoid heat and alcohol.</li><li>Rash → avoid fragrance.</li><li>Breakouts → avoid pore-clogging ingredients.</li></ul>
+        <p>It also sets how slowly we introduce actives.</p>`},
+
+ { id:'barrier', multi:true, none:'none', title:'Lately, have you noticed any of these?',
+   opts:[
+    {k:'new_sting', i:'⚠️', l:'Products sting that never used to'},
+    {k:'flaky',     i:'🍂', l:'Flaky or rough patches'},
+    {k:'raw',       i:'🔥', l:'Red, tight or "raw" feeling'},
+    {k:'overdone',  i:'🧪', l:'I\'ve used lots of acids, scrubs or retinoids recently'},
+    {k:'none',      i:'✅', l:'None of these'}],
+   how:`<p>Your <b>skin barrier</b> is the outer layer that keeps water in and irritants out. When it's damaged, skin stings, flakes and goes red more easily, and it often gets <i>oilier and more congested</i> too.</p>`,
+   why:`<p>If your barrier is stressed, we start with <b>repair first</b>: 2–3 gentle products and actives paused. Pushing actives on a damaged barrier makes everything worse.</p>`},
+
+ { id:'bumps', multi:true, none:'none', title:'Which bumps do you get?',
+   opts:[
+    {k:'closed',     i:'🫧', l:'Small skin-coloured bumps', s:'You can feel them more than see them (closed comedones)'},
+    {k:'blackheads', i:'⚫', l:'Blackheads', s:'Nose, chin or forehead'},
+    {k:'red',        i:'🔴', l:'Red or pus-filled pimples'},
+    {k:'deep',       i:'🟣', l:'Deep, painful lumps under the skin'},
+    {k:'itchy',      i:'🔸', l:'Tiny itchy bumps, all the same size', s:'Often forehead, hairline or chest'},
+    {k:'none',       i:'✅', l:'None — clear most of the time'}],
+   how:`<ul><li><b>Closed comedones</b> are clogged pores under a thin skin layer. They make skin feel bumpy, like sandpaper.</li>
+        <li><b>Blackheads</b> are dark from oxidised oil and pigment, not dirt.</li>
+        <li><b>Itchy, identical little bumps</b> can be <i>fungal acne</i>. It isn't real acne and needs different care.</li>
+        <li><b>Deep painful lumps</b> can scar and usually need a dermatologist.</li></ul>`,
+   why:`<p>Each bump type needs a different treatment. Closed comedones need patient exfoliation (12+ weeks), red pimples need anti-inflammatory care, and fungal acne flips the rules completely.</p>`},
+
+ { id:'amount', multi:false, when:a=>_qvHas(a.bumps,['closed','blackheads','red','deep','itchy']),
+   title:'How often do you get them?',
+   opts:[
+    {k:'few',  i:'🔹', l:'A few, now and then'},
+    {k:'some', i:'🔷', l:'Several, most weeks'},
+    {k:'many', i:'💠', l:'Lots, most of the time'}],
+   how:`<p>Count a normal week, not your worst week.</p>`,
+   why:`<p>This sets how strong your treatment is and whether you start gently. Severe breakouts start with calming the skin first.</p>`},
+
+ { id:'pattern', multi:true, none:'none', when:a=>_qvHas(a.bumps,['red','deep']),
+   title:'Do your breakouts follow a pattern?',
+   opts:[
+    {k:'jaw_cycle', i:'🌙', l:'Mostly jaw and chin, worse before my period'},
+    {k:'stress',    i:'😮‍💨', l:'Worse with stress or poor sleep'},
+    {k:'none',      i:'➖', l:'No clear pattern'}],
+   how:`<p>Hormonal breakouts often flare in the week before a period. The jawline is a common spot, but not the only one.</p>`,
+   why:`<p>Hormonal acne responds to the same topicals, but it may also need a doctor\'s help. If you also have irregular periods or extra hair growth, it\'s worth asking about PCOS.</p>`},
+
+ { id:'marks', multi:true, none:'none', title:'After a pimple or scratch heals, what stays behind?',
+   opts:[
+    {k:'brown',   i:'🟤', l:'Brown or dark marks'},
+    {k:'red',     i:'🩷', l:'Pink or red marks'},
+    {k:'patches', i:'🗺️', l:'Larger brown-grey patches', s:'On cheeks, forehead or upper lip, not from pimples'},
+    {k:'sun',     i:'☀️', l:'Small flat brown spots from the sun'},
+    {k:'none',    i:'✅', l:'Nothing stays'}],
+   how:`<p><b>The press test:</b> press a clear glass or your finger on the mark.</p>
+        <ul><li>It <b>fades under pressure</b> → a red mark (blood vessels).</li><li>It <b>stays</b> → a brown mark (pigment).</li></ul>
+        <p>Symmetrical patches on both cheeks may be <b>melasma</b>.</p>`,
+   why:`<p>Brown and red marks need <b>opposite</b> care. Brown marks → brightening. Red marks → calming, because brighteners don\'t help and harsh acids keep them red longer.</p>`},
+
+ { id:'sun', multi:false, title:'In strong sun without sunscreen, your skin usually…',
+   opts:[
+    {k:'burn',      i:'🍓', l:'Burns and rarely tans'},
+    {k:'burn_tan',  i:'🍑', l:'Burns first, then tans'},
+    {k:'tan',       i:'🥐', l:'Tans easily, rarely burns'},
+    {k:'deep',      i:'🌰', l:'Hardly ever burns — deeper skin tone'}],
+   how:`<p>This is a simple version of the <b>Fitzpatrick scale</b> dermatologists use for skin tone and sun response.</p>
+        <p>Not sure? Think about childhood, beach holidays or times you forgot sunscreen.</p>`,
+   why:`<p>Skin that tans easily is more likely to get <b>dark marks from irritation</b>. For you, we keep treatments gentler and recommend a tinted SPF.</p>`},
+
+ { id:'goals', multi:true, max:3, title:'What do you want most? Pick up to 3, in order',
+   opts:[
+    {k:'breakouts', i:'🎯', l:'Clear breakouts'},
+    {k:'oil_pores', i:'🕳️', l:'Less oil, smaller-looking pores'},
+    {k:'tone',      i:'🎨', l:'Even tone, fade marks'},
+    {k:'redness',   i:'🌿', l:'Calm redness'},
+    {k:'texture',   i:'🔬', l:'Smoother texture'},
+    {k:'glow',      i:'💧', l:'Hydration and glow'},
+    {k:'lines',     i:'🕰️', l:'Lines and firmness'},
+    {k:'barrier',   i:'🛡️', l:'Stronger, calmer skin'}],
+   how:`<p>Tap them in order of importance. Your first tap is your top goal.</p>`,
+   why:`<p>We follow your priorities, but in a safe order: barrier first, then breakouts, then marks, then texture and aging. That way you still reach your goal, without irritation setting you back.</p>`},
+
+ { id:'aging', multi:false, when:a=>_qvHas(a.goals,['lines']), title:'Which fits best?',
+   opts:[
+    {k:'fine',  i:'〰️', l:'Early fine lines'},
+    {k:'deep',  i:'📍', l:'Deeper wrinkles'},
+    {k:'firm',  i:'💪', l:'Loss of firmness or bounce'}],
+   how:`<p>Fine lines that fade after moisturiser are often <b>dehydration lines</b>. They improve fast with hydration.</p>`,
+   why:`<p>Early lines respond well to retinoids and SPF. Deeper wrinkles and firmness respond more slowly, so we set honest expectations.</p>`},
+
+ { id:'conditions', multi:true, none:'none', title:'Do any of these apply to you?',
+   sub:'Diagnosed or suspected',
+   opts:[
+    {k:'rosacea',  i:'🌹', l:'Rosacea', s:'Easy flushing, lasting redness on nose and cheeks'},
+    {k:'eczema',   i:'🩹', l:'Eczema', s:'Itchy, dry, inflamed patches'},
+    {k:'sebderm',  i:'🧂', l:'Seborrheic dermatitis', s:'Greasy flakes by the nose, brows or hairline'},
+    {k:'perioral', i:'👄', l:'Perioral dermatitis', s:'Red bumpy rash around the mouth'},
+    {k:'fungal',   i:'🍄', l:'Fungal acne'},
+    {k:'melasma',  i:'🗺️', l:'Melasma'},
+    {k:'none',     i:'✅', l:'None of these'}],
+   how:`<p>Only pick what a doctor has told you, or what closely matches the description. You can change this any time.</p>`,
+   why:`<p>Each of these changes the rules. Rosacea bans some common acids, fungal acne bans many oils, and perioral dermatitis needs a pause from almost everything.</p>`},
+
+ { id:'life', multi:false, title:'Are you pregnant, breastfeeding or trying to conceive?',
+   opts:[
+    {k:'pregnant', i:'🤰', l:'Pregnant'},
+    {k:'breastfeeding', i:'🍼', l:'Breastfeeding'},
+    {k:'trying', i:'🌱', l:'Trying to conceive'},
+    {k:'no', i:'➖', l:'No'},
+    {k:'skip', i:'🔒', l:'Prefer not to say'}],
+   how:`<p>This stays on your device and only changes which ingredients we suggest.</p>`,
+   why:`<p>Some ingredients are usually avoided in pregnancy: <b>retinoids, hydroquinone and high-strength salicylic acid</b>. We\'ll swap them for gentler options, and you should always check with your doctor.</p>`},
+
+ { id:'experience', multi:false, title:'Have you used actives before?', sub:'Acids, retinol, vitamin C and similar',
+   opts:[
+    {k:'never',   i:'🌱', l:'Never'},
+    {k:'tried',   i:'🔸', l:'Tried a few', s:'Used some acids, retinol or vitamin C, but not consistently'},
+    {k:'regular', i:'⚡', l:'I use them regularly'}],
+   how:`<p>"Actives" means ingredients that change the skin: AHA, BHA, PHA, retinol or retinal, vitamin C, azelaic acid, benzoyl peroxide.</p>`,
+   why:`<p>New to actives → we start with one active, 2–3 nights a week, and build slowly. That avoids the irritation that makes most people quit.</p>`},
+
+ { id:'time', multi:false, title:'How much time do you want to spend?',
+   opts:[
+    {k:'simple',   i:'🌱', l:'Keep it simple', s:'3–4 steps'},
+    {k:'balanced', i:'⚖️', l:'Balanced', s:'5–6 steps'},
+    {k:'full',     i:'🔬', l:'I enjoy a full routine', s:'7+ steps'}],
+   how:`<p>Pick what you\'ll actually keep doing. Consistency beats a long routine.</p>`,
+   why:`<p>This sets the number of steps. Note: if your barrier needs repair, we\'ll keep it short for a while, whatever you pick.</p>`},
+
+ { id:'daily', multi:true, none:'none', title:'On most days, do you…',
+   opts:[
+    {k:'spf',    i:'🧴', l:'Wear sunscreen'},
+    {k:'makeup', i:'💄', l:'Wear makeup'},
+    {k:'device', i:'📱', l:'Use a skincare device', s:'e.g. microcurrent or LED'},
+    {k:'none',   i:'➖', l:'None of these'}],
+   how:`<p>Count a normal week.</p>`,
+   why:`<p>Sunscreen and makeup need a proper first cleanse at night (an oil or balm cleanser), so we add one. On other days a single gentle wash is enough. A device gets its own schedule.</p>`},
+
+ { id:'avoid', multi:true, none:'none', title:'Anything you want to avoid?',
+   opts:[
+    {k:'fragrance', i:'🚫', l:'Fragrance'},
+    {k:'alcohol',   i:'🍸', l:'Drying alcohol'},
+    {k:'eo',        i:'🌿', l:'Essential oils'},
+    {k:'silicones', i:'💧', l:'Silicones'},
+    {k:'none',      i:'✅', l:'No preference'}],
+   how:`<p>Choose anything you prefer to skip. You don\'t need a reason.</p>`,
+   why:`<p>We\'ll flag these in <b>your own products</b>, not just in our suggestions.</p>`},
+
+ { id:'climate', multi:false, optional:true, title:'What\'s your weather like right now?',
+   opts:[
+    {k:'humid', i:'🌴', l:'Hot and humid'},
+    {k:'cold',  i:'❄️', l:'Cold or dry, indoor heating'},
+    {k:'mild',  i:'🌤️', l:'Mild'}],
+   how:`<p>Skin changes with the seasons. Cold, dry air pulls water out of skin, and heat and humidity make it oilier.</p>`,
+   why:`<p>This lets us suggest richer textures in winter and lighter ones in summer. We\'ll check in again when the season changes.</p>`}
 ];
+
+/* ─── Quiz V2 state ─── */
+let qvState = { i:0, a:{}, order:{} };
+function _qvHas(v, keys){ v = v||[]; if(!Array.isArray(v)) v=[v]; return keys.some(k=>v.includes(k)); }
+function _qvVisibleSteps(){ return QV.filter(q=>!q.when || q.when(qvState.a)); }
+function _qvEsc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+/* ─── Quiz V2 render ─── */
+function qvRender(){
+  const steps = _qvVisibleSteps(), c = document.getElementById('builder-content');
+  if(!c) return;
+  if(qvState.i >= steps.length){
+    // Quiz done — show results (step 1)
+    builderState.step = 1;
+    c.innerHTML = _qvResultHTML();
+    window.scrollTo({top:0,behavior:'smooth'});
+    return;
+  }
+  const q = steps[qvState.i], ans = qvState.a[q.id], arr = Array.isArray(ans)?ans:(ans?[ans]:[]);
+  const answered = q.multi ? arr.length>0 : !!ans;
+  const subBits = [];
+  if(q.sub) subBits.push(q.sub);
+  if(q.multi) subBits.push(q.max ? `Pick up to ${q.max}` : 'Select all that apply');
+  if(q.optional) subBits.push('Optional');
+  // segmented progress
+  let segs = '';
+  for(let si=0; si<steps.length; si++){
+    const cls = si < qvState.i ? 'done' : si === qvState.i ? 'active' : '';
+    segs += `<div class="qv-seg ${cls}"></div>`;
+  }
+  c.innerHTML = `
+  <div class="qv-card">
+    <div class="qv-step-hd">
+      <div class="qv-badge">${qvState.i+1}</div>
+      <div><div class="qv-title">${_qvEsc(q.title)}</div>
+      <div class="qv-sub">${subBits.map(_qvEsc).join(' · ')}</div></div>
+    </div>
+    <div class="quiz-q" style="margin-bottom:12px">
+      <div class="quiz-options">
+        ${q.opts.map(o=>{
+          const on = arr.includes(o.k);
+          const rank = (q.max && on) ? ` <b>#${arr.indexOf(o.k)+1}</b>` : '';
+          return `<button type="button" class="qopt${q.multi?' multi-select':''}${on?' active':''}" onclick="qvPick('${q.id}','${o.k}')">
+            <span class="qopt-icon">${o.i}</span>
+            <span class="qv-optlabel"><span>${_qvEsc(o.l)}${rank}</span>${o.s?`<span class="qv-optsub">${_qvEsc(o.s)}</span>`:''}</span></button>`;
+        }).join('')}
+      </div>
+    </div>
+    <div class="qv-helpers">
+      <button type="button" class="ing-scale-btn" onclick="qvToggle(this,'how')">How do I know? <span class="ing-scale-btn-caret" aria-hidden="true"></span></button>
+      <button type="button" class="ing-scale-btn" onclick="qvToggle(this,'why')">Why we ask <span class="ing-scale-btn-caret" aria-hidden="true"></span></button>
+    </div>
+    <div class="ing-scale-panel" data-panel="how"><div class="ing-scale-inner">
+      <div class="ing-scale-axis-title">How do I know?</div><div class="qv-helper-text">${q.how}</div></div></div>
+    <div class="ing-scale-panel" data-panel="why"><div class="ing-scale-inner">
+      <div class="ing-scale-axis-title">Why we ask</div><div class="qv-helper-text">${q.why}</div></div></div>
+    <div class="qv-nav">
+      ${qvState.i>0?`<button type="button" class="btn btn-ghost" onclick="qvBack()">Back</button>`:''}
+      <button type="button" class="btn btn-rose" onclick="qvNext()" ${(!answered && !q.optional)?'disabled':''}>${(!answered && q.optional)?'Skip':'Next'}</button>
+      <span class="qv-count">Question ${qvState.i+1} of ${steps.length}</span>
+    </div>
+    <div class="qv-progress">${segs}</div>
+  </div>`;
+}
+
+function qvToggle(btn, which){
+  const card = btn.closest('.qv-card');
+  card.querySelectorAll('.ing-scale-panel').forEach(p=>{
+    const open = p.dataset.panel===which && !p.classList.contains('open');
+    p.classList.toggle('open', open);
+  });
+  card.querySelectorAll('.qv-helpers .ing-scale-btn').forEach(b=>b.classList.remove('open'));
+  if(card.querySelector(`.ing-scale-panel[data-panel="${which}"]`).classList.contains('open')) btn.classList.add('open');
+}
+function qvPick(id, k){
+  const q = QV.find(x=>x.id===id);
+  if(!q.multi){ qvState.a[id]=k; }
+  else{
+    let arr = qvState.a[id] || [];
+    if(q.none && k===q.none){ arr = arr.includes(k)?[]:[k]; }
+    else{
+      arr = arr.filter(x=>x!==q.none);
+      if(arr.includes(k)) arr = arr.filter(x=>x!==k);
+      else if(!q.max || arr.length<q.max) arr.push(k);
+    }
+    qvState.a[id]=arr;
+  }
+  // keep open helper panel state across re-render
+  const openWhich = (document.querySelector('.ing-scale-panel.open')||{}).dataset;
+  qvRender();
+  if(openWhich && openWhich.panel){ const b=[...document.querySelectorAll('.qv-helpers .ing-scale-btn')][openWhich.panel==='how'?0:1]; if(b) qvToggle(b, openWhich.panel); }
+}
+function qvNext(){ qvState.i++; _qvCleanHidden(); qvRender(); }
+function qvBack(){ qvState.i=Math.max(0,qvState.i-1); qvRender(); }
+function qvRestart(){ qvState={i:0,a:{},order:{}}; builderState.step=0; qvRender(); window.scrollTo({top:0,behavior:'smooth'}); }
+function _qvCleanHidden(){ QV.forEach(q=>{ if(q.when && !q.when(qvState.a)) delete qvState.a[q.id]; }); }
+
+/* ═══════════════════ PROFILE ENGINE ═══════════════════ */
+const _qvClamp=(v,lo=0,hi=100)=>Math.max(lo,Math.min(hi,Math.round(v)));
+function qvProfile(a){
+  const L=(k)=>a[k]||[]; const S=(k)=>a[k]||'';
+  // Oil
+  let oil = {tight_all:15, tight_parts:40, comfy:45, shiny:78}[S('wash')] ?? 45;
+  oil += {nowhere:-15, tzone:10, all:22}[S('shine')] ?? 0;
+  oil = _qvClamp(oil);
+  // Water (higher = better hydrated)
+  const hyd = L('hydration').filter(x=>x!=='none');
+  let water = 82 - hyd.length*16 - (hyd.includes('tight_shiny')?8:0) - (S('wash')==='tight_all'?10:0) - (S('climate')==='cold'?5:0);
+  water = _qvClamp(water);
+  // Barrier (higher = healthier)
+  const bar = L('barrier').filter(x=>x!=='none');
+  let barrier = 92 - bar.length*18 - (bar.includes('new_sting')?10:0) - (bar.includes('raw')?10:0);
+  if(_qvHas(a.conditions,['eczema','perioral'])) barrier -= 15;
+  barrier = _qvClamp(barrier);
+  // Sensitivity (higher = more reactive) + sub-types
+  const rx = L('react').filter(x=>x!=='nothing');
+  const sub = [];
+  if(rx.includes('sting')) sub.push('stinging');
+  if(rx.includes('flush') || _qvHas(a.conditions,['rosacea'])) sub.push('rosacea-type');
+  if(rx.includes('rash')) sub.push('allergic');
+  if(rx.includes('breakout')) sub.push('acne-type');
+  if(rx.includes('careful')) sub.push('cautious');
+  let sens = 10 + rx.length*20 + (rx.includes('careful')?10:0) + (_qvHas(a.conditions,['rosacea','eczema','perioral'])?15:0) + (bar.includes('new_sting')?10:0);
+  sens = _qvClamp(sens);
+  // Congestion
+  const bumps = L('bumps').filter(x=>x!=='none');
+  const mult = {few:.7, some:1, many:1.3}[S('amount')] ?? 1;
+  let cong = ((bumps.includes('closed')?38:0)+(bumps.includes('blackheads')?28:0)+(bumps.includes('red')?18:0)+(bumps.includes('itchy')?8:0)) * mult;
+  cong = _qvClamp(cong);
+  // Pigment tendency
+  const mk = L('marks').filter(x=>x!=='none');
+  let pig = (mk.includes('brown')?32:0)+(mk.includes('patches')?35:0)+(mk.includes('sun')?20:0)+(mk.includes('red')?8:0)
+          + ({burn:0, burn_tan:8, tan:20, deep:26}[S('sun')] ?? 0) + (_qvHas(a.conditions,['melasma'])?20:0);
+  pig = _qvClamp(pig);
+  // Aging
+  let aging = _qvHas(a.goals,['lines']) ? ({fine:45, deep:70, firm:65}[S('aging')] ?? 50) : (hyd.includes('lines_fade')?20:10);
+  aging = _qvClamp(aging);
+
+  // Base type
+  let base = 'Normal';
+  if(oil<=30) base='Dry'; else if(S('shine')==='all' || oil>=70) base='Oily';
+  else if(S('shine')==='tzone' || S('wash')==='tight_parts') base='Combination';
+
+  // Named patterns
+  const patterns=[];
+  if(oil>=50 && water<=55) patterns.push({k:'soobooji', n:'수부지 — oily but dehydrated',
+    d:'Your skin makes plenty of oil but is short on water underneath. That\'s why it can feel tight and look shiny at the same time. The fix is gentle hydration and barrier care, not stripping the oil away.'});
+  if(barrier<=55) patterns.push({k:'barrier', n:'Stressed barrier',
+    d:'Your skin\'s protective layer is showing signs of stress: stinging, flaking or redness. We repair it first, then add actives slowly.'});
+  if(base==='Dry' && water<=55) patterns.push({k:'drydehyd', n:'Dry and dehydrated',
+    d:'Short on both oil and water. You\'ll get richer creams to replace oil, plus hydrating layers underneath.'});
+  if(bumps.includes('closed') || bumps.includes('blackheads')) patterns.push({k:'congested', n:'Congested pores',
+    d:'Clogged pores (closed comedones or blackheads). These respond to patient, gentle exfoliation over 12+ weeks. Scrubbing or squeezing doesn\'t help.'});
+  if(sub.length) patterns.push({k:'sensitive', n:'Sensitive — '+sub.join(', '),
+    d:'Your reactions tell us which ingredients to keep away from, and to introduce anything new slowly with a patch test first.'});
+  if(bumps.includes('itchy') || _qvHas(a.conditions,['fungal'])) patterns.push({k:'fungal', n:'Possible fungal acne',
+    d:'Itchy, identical little bumps can be fungal acne. It isn\'t true acne, and it\'s fed by many oils. We\'ll only use fungal-safe products for now.'});
+
+  // Flags (safety / referral)
+  const flags=[];
+  if(bumps.includes('deep')) flags.push('Deep, painful lumps can scar. A dermatologist can offer treatments that skincare can\'t, so it\'s worth booking a visit.');
+  if(_qvHas(a.conditions,['perioral'])) flags.push('Perioral dermatitis usually needs a pause from most products and a doctor\'s treatment. We\'ll keep your routine minimal until it settles.');
+  if(_qvHas(a.conditions,['rosacea'])) flags.push('Rosacea is best confirmed by a dermatologist. We\'ll follow rosacea-safe rules: no glycolic or lactic acid, no alcohol, menthol or fragrance.');
+  if(mk.includes('patches') || _qvHas(a.conditions,['melasma'])) flags.push('For melasma, daily tinted SPF is the most important treatment. Aggressive peels and heat can make it worse.');
+  if(['pregnant','breastfeeding','trying'].includes(S('life'))) flags.push('Pregnancy-safe mode: no retinoids, hydroquinone or high-strength salicylic acid. Please check any routine with your doctor.');
+  if(_qvHas(a.pattern,['jaw_cycle'])) flags.push('Breakouts that follow your cycle can be hormonal. If you also have irregular periods or extra hair growth, ask a doctor about PCOS.');
+
+  // Starting phase
+  let phase, phaseWhy;
+  if(barrier<=45 || _qvHas(a.conditions,['perioral']) || (bumps.includes('deep') && S('amount')==='many')){ phase='Phase 1 · Barrier Repair'; phaseWhy='Your skin needs calm and repair before any actives.'; }
+  else if(water<=45 || barrier<=60){ phase='Phase 2 · Hydration'; phaseWhy='Build water and resilience first, so actives won\'t irritate.'; }
+  else if(S('experience')!=='regular' && _qvHas(a.goals,['breakouts','oil_pores','tone','texture','lines'])){ phase='Phase 3 · Ease-in'; phaseWhy='One active at a time, 2–3 nights a week, building up slowly.'; }
+  else if(_qvHas(a.goals,['breakouts','oil_pores','tone','texture','lines','redness'])){ phase='Phase 4 · Treatment'; phaseWhy='Your skin is ready for targeted treatment of your goals.'; }
+  else { phase='Phase 5 · Maintenance'; phaseWhy='Keep your skin healthy and protected.'; }
+
+  // What it changes
+  const texture = base==='Dry' ? 'Creams and a richer night moisturiser' : base==='Oily' ? 'Gels and light lotions (still a moisturiser)' : base==='Combination' ? 'Light lotion all over, a little extra cream on the cheeks' : 'Lotions';
+  let cap;
+  if(_qvHas(a.conditions,['perioral'])) cap='0 — pause all exfoliation';
+  else if(_qvHas(a.conditions,['rosacea']) || sub.includes('rosacea-type')) cap='0–1 per week (0 during flares)';
+  else if(sens>=50 || barrier<=55) cap='1 per week at most';
+  else if(base==='Oily') cap='up to 3–4 per week';
+  else cap='2–3 per week';
+  const changes = [
+    `Texture: ${texture}.`,
+    `Cleansing: ${_qvHas(a.daily,['spf','makeup'])?'an oil or balm cleanse first at night, then a gentle low-pH cleanser':'one gentle low-pH cleanser'}.`,
+    `Exfoliation and retinoid nights: ${cap}.`,
+    water<=55 ? 'Extra hydrating layers (glycerin, hyaluronic acid, panthenol, beta-glucan).' : null,
+    pig>=45 ? 'Sunscreen: SPF 30–50, tinted with iron oxides; gentler actives to prevent new marks.' : 'Sunscreen every morning, SPF 30+.',
+    (bumps.includes('itchy')||_qvHas(a.conditions,['fungal','sebderm'])) ? 'Fungal-safe filter on (avoids many oils, esters and polysorbates).' : null,
+    ['pregnant','breastfeeding','trying'].includes(S('life')) ? 'Pregnancy-safe ingredient swap.' : null,
+    S('experience')==='never' ? 'Actives introduced one at a time, 2–3 nights a week.' : null
+  ].filter(Boolean);
+
+  // Avoid list
+  const avoid = new Set((a.avoid||[]).filter(x=>x!=='none').map(x=>({fragrance:'Fragrance',alcohol:'Drying alcohol',eo:'Essential oils',silicones:'Silicones'}[x])));
+  if(sub.includes('stinging')) ['Strong acids (high-% glycolic)','Acid toners'].forEach(x=>avoid.add(x));
+  if(sub.includes('rosacea-type')) ['Glycolic & lactic acid','Drying alcohol','Menthol & camphor','Fragrance','Scrubs'].forEach(x=>avoid.add(x));
+  if(sub.includes('allergic')) ['Fragrance','Essential oils'].forEach(x=>avoid.add(x));
+  if(sub.includes('acne-type') || cong>=30) ['Pore-clogging oils & butters'].forEach(x=>avoid.add(x));
+  if(oil>=50 && water<=55) ['Harsh foaming cleansers','Clay masks more than 1×/week','Alcohol-heavy toners'].forEach(x=>avoid.add(x));
+
+  return { base, axes:{oil,water,barrier,sens,cong,pig,aging}, sub, patterns, flags, phase, phaseWhy, changes, avoid:[...avoid] };
+}
+
+/* ─── Quiz V2 result HTML ─── */
+function _qvWord(v, inv){ const x = inv?100-v:v; return x>=67?'High':x>=34?'Medium':'Low'; }
+function _qvResultHTML(){
+  const p = qvProfile(qvState.a), A = p.axes;
+  // Use the engine's actual phase so quiz display matches the routine the user will get
+  const _adaptedForPhase = adaptV2Answers(qvState.a);
+  const _enginePid = _computeStartingPhase(_adaptedForPhase);
+  const _engNum = _enginePid.replace('p','');
+  const _engDispNum = (typeof _phDisp==='function') ? _phDisp(_enginePid) : _engNum;
+  const _engPhaseName = t('myr_ph'+_engNum) || '';
+  const _engPhaseLabel = 'Phase '+_engDispNum+' · '+_engPhaseName;
+  const _engPhaseWhy = {p1:'Your skin needs calm and repair before any actives.',p2:'Build water and resilience first, so actives won\'t irritate.',p3:'Your skin is ready for targeted treatment of your goals.'}[_enginePid] || p.phaseWhy;
+  const axis = (name, v, lo, hi, w)=>`
+    <div><div class="qv-axis-top"><span class="qv-axis-name">${name}</span><span class="qv-axis-word">${w}</span></div>
+    <div class="qv-axis-bar"><div class="qv-axis-fill" style="width:${Math.max(4,v)}%"></div></div>
+    <div class="qv-axis-ends"><span>${lo}</span><span>${hi}</span></div></div>`;
+  const pat = p.patterns.length ? p.patterns[0].n : 'Balanced skin';
+  return `
+  <div class="qv-card">
+    <div class="qv-step-hd">
+      <div class="qv-badge"><span class="qv-badge-star">✦</span></div>
+      <div><div class="qv-title">Your skin profile</div>
+      <div class="qv-sub">Based on what you noticed. You can retake the quiz any time, and we'll check in when the season changes.</div></div>
+    </div>
+    <div class="qv-tiles">
+      <div class="qv-tile"><div class="qv-tile-k">Base type</div><div class="qv-tile-v">${p.base}</div></div>
+      <div class="qv-tile"><div class="qv-tile-k">Your pattern</div><div class="qv-tile-v">${_qvEsc(pat)}</div></div>
+      <div class="qv-tile"><div class="qv-tile-k">Start with</div><div class="qv-tile-v">${_engPhaseLabel}</div></div>
+    </div>
+    <div class="qv-phase-why">${_qvEsc(_engPhaseWhy)}</div>
+
+    <div class="qv-section-title">Your skin, measured</div>
+    <div class="qv-axes">
+      ${axis('Oil', A.oil, 'Low oil', 'High oil', _qvWord(A.oil))}
+      ${axis('Water', A.water, 'Dehydrated', 'Well hydrated', _qvWord(A.water))}
+      ${axis('Barrier', A.barrier, 'Stressed', 'Healthy', A.barrier>=67?'Healthy':A.barrier>=46?'A bit stressed':'Needs repair')}
+      ${axis('Sensitivity', A.sens, 'Resilient', 'Reactive', _qvWord(A.sens))}
+      ${axis('Congestion', A.cong, 'Clear pores', 'Congested', _qvWord(A.cong))}
+      ${axis('Pigment tendency', A.pig, 'Rarely marks', 'Marks easily', _qvWord(A.pig))}
+      ${axis('Aging focus', A.aging, 'Not a focus', 'Main focus', _qvWord(A.aging))}
+    </div>
+
+    ${p.patterns.length ? `<div class="qv-section-title">What we noticed</div>
+      ${p.patterns.map(x=>`<div class="qv-pattern-card"><div class="qv-pattern-name">${_qvEsc(x.n)}</div><p class="qv-pattern-desc">${_qvEsc(x.d)}</p></div>`).join('')}` : ''}
+
+    ${p.flags.length ? `<div class="qv-section-title">Good to know</div>${p.flags.map(f=>`<div class="qv-notice">${_qvEsc(f)}</div>`).join('')}` : ''}
+
+    <div class="qv-section-title">What this changes in your routine</div>
+    <ul class="qv-list">${p.changes.map(x=>`<li>${_qvEsc(x)}</li>`).join('')}</ul>
+
+    ${p.avoid.length ? `<div class="qv-section-title">We'll keep these away</div><div class="qv-tags">${p.avoid.map(x=>`<span class="modal-tag cat">${_qvEsc(x)}</span>`).join('')}</div>` : ''}
+
+    <div class="qv-nav">
+      <button type="button" class="btn btn-ghost" onclick="qvState.i=_qvVisibleSteps().length-1;qvRender()">Back</button>
+      <button type="button" class="btn btn-rose" onclick="builderState.step=2;renderBuilderStep()">Choose products</button>
+      <button type="button" class="btn btn-ghost" onclick="qvRestart()">Retake quiz</button>
+    </div>
+  </div>`;
+}
+
+/* ═══════════════════ ADAPTER: V2 → old answer format ═══════════════════ */
+/* The 200+ lines in renderRoutineResultBody, _computeStartingPhase and
+   _inferP3Focus reference old answer keys like a.skinTypes, a.sensitivity,
+   a.barrierCondition, a.goals — all stored as t()-translated labels.
+   This adapter maps the new qvProfile output → old format so those
+   references continue working with zero changes. */
+function adaptV2Answers(qvAnswers){
+  const p = qvProfile(qvAnswers);
+  const a = {};
+  // skinTypes — the old quiz stored multi-select translated labels
+  const typeMap = {Dry:'o_dry', Oily:'o_oily', Combination:'o_combo', Normal:'o_combo'};
+  a.skinTypes = [t(typeMap[p.base]||'o_combo')];
+  if(p.axes.sens>=50) a.skinTypes.push(t('o_sensitive'));
+  if(p.sub.includes('acne-type') || p.axes.cong>=40) a.skinTypes.push(t('o_acneprone'));
+  if(p.axes.water<=55) a.skinTypes.push(t('o_dehydrated'));
+  if(p.sub.includes('rosacea-type')) a.skinTypes.push(t('o_rosacea'));
+  if(p.axes.barrier<=55) a.skinTypes.push(t('o_barrier'));
+  if(p.axes.cong>=30) a.skinTypes.push(t('o_congested'));
+  if(p.axes.aging>=45) a.skinTypes.push(t('o_mature'));
+  if(p.sub.includes('stinging') || p.sub.includes('allergic')) a.skinTypes.push(t('o_reactive'));
+
+  // agingConcerns
+  a.agingConcerns = p.axes.aging>=30 ? t('o_yes') : t('o_no');
+
+  // sensitivity
+  a.sensitivity = p.axes.sens>=60 ? t('o_high') : p.axes.sens>=30 ? t('o_medium') : t('o_low');
+
+  // acneLevel
+  const cong = p.axes.cong;
+  a.acneLevel = cong>=70 ? t('o_severe') : cong>=40 ? t('o_moderate') : cong>=15 ? t('o_occasional') : t('o_none');
+
+  // barrierCondition
+  const barr = p.axes.barrier;
+  a.barrierCondition = barr>=75 ? t('o_healthy') : barr>=50 ? t('o_slightly') : t('o_very_damaged');
+
+  // currentIrritation
+  a.currentIrritation = p.axes.sens>=60 ? t('o_irritation_yes') : p.axes.sens>=30 ? t('o_irritation_little') : t('o_irritation_no');
+
+  // activeExperience
+  const exp = qvAnswers.experience || 'never';
+  a.activeExperience = t({never:'o_exp_never', tried:'o_exp_tried', regular:'o_exp_regular'}[exp]||'o_exp_never');
+
+  // redness
+  a.redness = p.sub.includes('rosacea-type') ? t('o_high') : p.axes.sens>=40 ? t('o_medium') : t('o_none');
+
+  // goals — map new goal keys to old translated goal keys
+  const goalMap = {breakouts:'g_acne', oil_pores:'g_comedones', tone:'g_pih', redness:'g_calm',
+                   texture:'g_texture', glow:'g_glow', lines:'g_antiaging', barrier:'g_barrier'};
+  a.goals = (qvAnswers.goals||[]).map(k=>t(goalMap[k]||'g_glow'));
+
+  // usesDevice, wearsMakeup, complexity, avoidIngredients
+  a.usesDevice = _qvHas(qvAnswers.daily,['device']) ? t('o_yes') : t('o_no');
+  a.wearsMakeup = _qvHas(qvAnswers.daily,['makeup']) ? t('o_yes') : t('o_no');
+  const timeMap = {simple:'o_simple', balanced:'o_moderate_r', full:'o_advanced'};
+  a.complexity = t(timeMap[qvAnswers.time||'balanced']||'o_moderate_r');
+  a.avoidIngredients = (qvAnswers.avoid||[]).filter(x=>x!=='none').map(x=>t({fragrance:'o_fragrance',alcohol:'o_alcohol',eo:'o_eo',silicones:'o_silicones'}[x]||x));
+
+  // Store the v2 profile so renderRoutineResult can access the 7-axis data
+  a._qvProfile = p;
+  a._qvAnswers = qvAnswers;
+  a._isV2 = true;
+
+  return a;
+}
+
+/* ─── Builder integration ─── */
 function initBuilder(){
   /* One-shot guard: when editRoutine() seeds state and then calls showPage('builder'),
      showPage triggers this initBuilder which would otherwise wipe the seeded state.
@@ -3819,61 +4881,37 @@ function initBuilder(){
     return;
   }
   builderState={step:0,answers:{},selectedIds:[],routineData:null,prodSearchQuery:''};
+  qvState={i:0,a:{},order:{}};
   renderBuilderStep();
 }
 function renderBuilderStep(){
   const c=document.getElementById('builder-content');if(!c)return;
   const s=builderState.step;
-  if(s<QUIZ_STEPS.length){
-    const q=QUIZ_STEPS[s];
-    const ans=builderState.answers[q.key];
-    const ansArr=Array.isArray(ans)?ans:(ans?[ans]:[]);
-    const pct=Math.round(((s+1)/QUIZ_STEPS.length)*100);
-    c.innerHTML=`
-      <div class="builder-card">
-        <div class="builder-step-hd">
-          <div class="step-badge">${s+1}</div>
-          <div><div class="step-title">${t(q.label)}</div><div class="step-sub">${tFmt('bldr_step_label',{n:s+1,total:QUIZ_STEPS.length})}${q.multi?t('bldr_select_all'):''}</div></div>
-        </div>
-        <div class="quiz-q">
-          <div class="quiz-options">${q.options.map(o=>`<button type="button" class="qopt${q.multi?' multi-select':''} ${ansArr.includes(t(o.key))?'active':''}" onclick="selectQuizOption('${q.key}','${o.key}',${q.multi},this)"><span class="qopt-icon">${o.icon}</span>${t(o.key)}</button>`).join('')}</div>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
-          ${s>0?`<button type="button" class="btn btn-ghost" onclick="builderBack()">${t('bldr_back')}</button>`:''}
-          <button type="button" class="btn btn-rose" onclick="builderNext()">${t('bldr_next')}</button>
-        </div>
-        <div class="builder-progress"><div class="builder-progress-fill" style="width:${pct}%"></div></div>
-      </div>`;
-  } else if(s===QUIZ_STEPS.length){
+  if(s===0){
+    // Quiz questions
+    qvRender();
+  } else if(s===1){
+    // Quiz results
+    c.innerHTML = _qvResultHTML();
+  } else if(s===2){
     renderProductSelect(c);
   } else {
+    // Adapter: convert v2 answers to old format for the 200+ references in renderRoutineResult
+    if(qvState.a && Object.keys(qvState.a).length>0 && !builderState.answers._isV2){
+      builderState.answers = adaptV2Answers(qvState.a);
+    }
     renderRoutineResult(c);
   }
 }
-function selectQuizOption(key,optKey,multi,btn){
-  const val=t(optKey);
-  if(multi){
-    let arr=builderState.answers[key]||[];
-    const i=arr.indexOf(val);
-    if(i===-1)arr.push(val);else arr.splice(i,1);
-    builderState.answers[key]=arr;
-    btn.classList.toggle('active',arr.includes(val));
-  } else {
-    builderState.answers[key]=val;
-    btn.closest('.quiz-options').querySelectorAll('.qopt').forEach(b=>b.classList.remove('active'));
-    btn.classList.add('active');
-  }
-}
-function builderNext(){if(builderState.step<QUIZ_STEPS.length){builderState.step++;renderBuilderStep();}}
-function builderBack(){if(builderState.step>0){builderState.step--;renderBuilderStep();}}
+
 
 function renderProductSelect(c){
   // Render full structure ONCE. Search input is created and never re-rendered.
   c.innerHTML=`
     <div class="builder-card">
-      <div class="builder-step-hd"><div class="step-badge">📦</div><div><div class="step-title">${t('prod_select_title')}</div><div class="step-sub">${t('prod_select_sub')}</div></div></div>
-      <div class="prod-search-container">
-        <input type="text" class="prod-search-input" id="prod-search-box" placeholder="${t('prod_search_placeholder')}" value="${builderState.prodSearchQuery||''}" autocomplete="off">
+      <div class="builder-step-hd"><div class="step-badge">✦</div><div><div class="step-title">${t('prod_select_title')}</div><div class="step-sub">${t('prod_select_sub')}</div></div></div>
+      <div class="prod-search-container"><button class="prod-dense-btn" type="button" onclick="toggleShelfDense(this)" title="Compact view">⊟</button>
+        <div class="prod-search-wrap"><span class="prod-search-icon">🔍</span><input type="text" class="prod-search-input" id="prod-search-box" placeholder="${t('prod_search_placeholder')}" value="${builderState.prodSearchQuery||''}" autocomplete="off"></div>
         <button class="prod-search-btn" type="button" id="prod-reset-btn">${t('prod_reset_search')}</button>
       </div>
       <div id="prod-results-area"></div>
@@ -3904,6 +4942,23 @@ function renderProductSelect(c){
   renderProductList();
 }
 
+function toggleShelfDense(btn){
+  var area=document.getElementById('prod-results-area');
+  if(!area)return;
+  var scroll=area.querySelector('.prod-picker-scroll');
+  if(!scroll)return;
+  scroll.classList.toggle('prod-dense');
+  var isDense=scroll.classList.contains('prod-dense');
+  btn.textContent=isDense?'⊞':'⊟';
+  btn.title=isDense?'Card view':'Compact view';
+  try{localStorage.setItem('gp_shelf_dense',isDense?'1':'0');}catch(e){}
+}
+function togglePickerBrand(hdr){
+  var isOpen=hdr.classList.toggle('open');
+  hdr.setAttribute('aria-expanded',isOpen);
+  var list=hdr.nextElementSibling;
+  if(list)list.style.display=isOpen?'':'none';
+}
 function renderProductList(){
   const resultsArea=document.getElementById('prod-results-area');
   if(!resultsArea)return;
@@ -3931,7 +4986,7 @@ function renderProductList(){
       ${brandList.map(brand=>{
         const prods=grouped[brand];
         return `<div class="prod-brand-group">
-          <div class="prod-brand-header">${brand} <span class="brand-count">${prods.length}</span></div>
+          <div class="prod-brand-header open" onclick="togglePickerBrand(this)" tabindex="0" role="button" aria-expanded="true"><span class="prod-brand-name">${brand}</span><span class="brand-count">${prods.length}</span><span class="prod-brand-arrow">▼</span></div>
           <div class="prod-brand-list">
             ${prods.map(p=>`
               <div class="prod-pick-card ${builderState.selectedIds.includes(p.id)?'selected':''}" id="bpk-${p.id}" onclick="toggleBuilderProduct(${p.id},this)">
@@ -3950,6 +5005,7 @@ function renderProductList(){
     </div>
     <div class="prod-selection-meta">${_selectionMetaHtml()}</div>
   `;
+  try{if(localStorage.getItem('gp_shelf_dense')==='1'){var _sc=resultsArea.querySelector('.prod-picker-scroll');if(_sc)_sc.classList.add('prod-dense');var _db=document.querySelector('.prod-dense-btn');if(_db){_db.textContent='\u229e';_db.title='Card view';}}}catch(e){}
 }
 
 // Over-selection detector — flags categories where the user stacked more than they need.
@@ -3965,7 +5021,12 @@ function _overSelectedCategories(){
 }
 function _selectionMetaHtml(){
   const n=builderState.selectedIds.length;
-  let html=`<div class="prod-selection-badge">${t('prod_selected_count')}: ${n}</div>`;
+  const selProds=PRODUCT_DB.filter(p=>builderState.selectedIds.includes(p.id));
+  let previewHtml='';
+  if(n>0){
+    previewHtml='<div class="prod-sel-preview">'+selProds.map(p=>`<span class="prod-sel-chip" title="${p.brand} ${p.name}"><span class="prod-sel-chip-emoji">${prodEmoji(p)}</span><span class="prod-sel-chip-name">${p.name}</span></span>`).join('')+'</div>';
+  }
+  let html=`<div class="prod-selection-badge">${t('prod_selected_count')}: ${n}</div>${previewHtml}`;
   // Over-selection nudge REMOVED (2026-07-02, Bow): routines build from ALL owned products; the engine
   // will rotate + match per night/phase (deferred engine work). No cap or "too many" message. See memory.
   // Multiple leave-on exfoliating acids (e.g. an AHA and a BHA) → explain they're split across paths, never stacked.
@@ -3993,7 +5054,19 @@ function toggleBuilderProduct(id,el){
   const meta=document.querySelector('.prod-selection-meta');
   if(meta)meta.innerHTML=_selectionMetaHtml();
 }
-function generateRoutine(){builderState.step=QUIZ_STEPS.length+1;renderBuilderStep();}
+function generateRoutine(){builderState.step=3;renderBuilderStep();}
+function builderBack(){
+  if(builderState.step===2){
+    // Going back to quiz results — clear _isV2 so answers re-adapt from current quiz state
+    if(builderState.answers) delete builderState.answers._isV2;
+    builderState.step=1;
+  } else if(builderState.step===3){
+    builderState.step=2;
+  } else if(builderState.step===1){
+    builderState.step=0;
+  }
+  renderBuilderStep();
+}
 
 /* ═══ PHASE 3 SUB-PATH INFERENCE ═══ */
 // Maps quiz goals / skin types to a Phase 3 focus sub-path: 'clarity' | 'tone' | 'renew'.
@@ -4103,17 +5176,18 @@ function renderRoutineResult(c){
   if((_phaseNums[rd.startingPhase]||1)>rd.phases) rd.startingPhase='p'+(rd.phases);
   builderState.routineData=rd;
 
-  // Render the full result body + recommendations + personalised emergency + builder action buttons
+  // Render the full result body + recommendations + builder action buttons
   c.innerHTML=`
+    <div class="qv-wrap">
     ${renderRoutineResultBody(rd, true)}
     ${renderRecommendationsHTML(rd)}
-    ${renderPersonalizedEmergencyHTML(rd)}
-    <div class="builder-card" style="margin-top:14px">
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <div class="qv-card" style="margin-top:14px">
+      <div class="qv-nav">
         <button class="btn btn-rose" onclick="saveCurrentRoutine()">${t('btn_save_routine')}</button>
         <button class="btn btn-ghost" onclick="initBuilder()">${t('btn_start_over')}</button>
         <button class="btn btn-outline" onclick="showPage('conflict',null)">${t('btn_check_ingredients')}</button>
       </div>
+    </div>
     </div>`;
   attachDayInteractions();
 }
@@ -4124,6 +5198,8 @@ function renderRoutineResult(c){
 function _getPhaseActives(data,pid){
   if(pid==='p1')return{bha:false,retinal:false,aha:false,peel:false};
   if(pid==='p2')return{bha:data.bha,retinal:false,aha:false,peel:false};
+  // D-3: Ease-in (active introduction) — ONE gentle exfoliant only, no retinal/peel/spot-BHA. Buffered ramp.
+  if(pid==='pei')return{bha:false,retinal:false,aha:data.ahaBHA||data.ahaAZ||data.aha,peel:false};
   if(pid==='p3'){
     const focus=data.p3Focus||(data._answersWithDayProducts&&data._answersWithDayProducts._p3Focus)||'renew';
     // #3 sub-type gating — read the ACTIVE focus's 2b sub-types (empty array → identical to prior behavior).
@@ -4140,7 +5216,10 @@ function _getPhaseActives(data,pid){
     // renew (default) → full Phase 3 actives below (paced retinal). Any exfoliant.
   }
   if(pid==='p4'){
-    const focus=data.p4Focus||'aging';
+    // _glowPhaseData never carries p4Focus, so this silently resolved to 'aging' for EVERY user -
+    // a Barrier-focus maintenance routine was being handed retinal, peel and acids it must not get.
+    // p3 already read the answers fallback; p4 was missing it.
+    const focus=data.p4Focus||(data._answersWithDayProducts&&data._answersWithDayProducts._p4Focus)||'aging';
     if(focus==='barrier')return{bha:false,retinal:false,aha:false,peel:false};
     // Glow — AHA for radiance/texture. Aging — AHA texture + paced retinal.
     if(focus==='glow')return{bha:data.bha,retinal:false,aha:data.ahaAHA||data.ahaAZ||data.aha,peel:false};
@@ -4279,17 +5358,36 @@ const sleepingPack=_bestFit(selected.filter(p=>normalizedCategory(p)==='sleeping
   const _dpTonerCands=_safeToners.length?_safeToners:allToners.filter(p=>!_isExfPad(p));
   const _dpEssenceCands=selected.filter(p=>normalizedCategory(p)==='essence'||p.subcategory==='essence');
   const _dpSerumCands=selected.filter(p=>['serum','ampoule'].includes(normalizedCategory(p)));
+  // E-2 D: the moisturizer used to be pinned to a single product for the whole routine. That is
+  // right for someone who owns one, but a user with several comparable creams got no variety in
+  // the largest step of the night. Rotate across them - still exactly ONE per night, never
+  // stacked. Anything that doubles as a strong active is excluded so it cannot render twice
+  // (once as the moisturizer, once as the night's active).
+  const _dpMoistCands=selected.filter(p=>(normalizedCategory(p)==='moisturizer'||p.subcategory==='moisturizer')
+    && !isStrongActive(p) && p!==retinalProd && p!==aha && p!==peel && p!==bha);
+  // D-0: journey week index — rotates each week's product assignments so week 2 ≠ week 1
+  // (bounded to each slot's already-suitable candidate tier inside selectBestForDay).
+  const _wk=_gpWeekIndex(rd);
   const _dayProducts={};
-  ['p1','p2','p3','p4'].forEach(pid=>{
-    const _dpPlan=DAY_PLANS[pid]||DAY_PLANS.p1;
+  // E-1 fix A: 'pei' was missing here, so Ease-in got NO per-day rotation and every
+  // Ease-in night fell back to the single fixed toner/essence/serum (a direct cause of
+  // "same products every night"). E-1 fix B: resolve the FOCUS plan (p3_clarity etc.) so
+  // the night types the rotation scores against match the plan that actually renders.
+  const _dpFocusKey=(pid)=>pid==='p4'?('p4_'+(rd.p4Focus||'aging'))
+                          :(pid==='p3'?('p3_'+(rd.p3Focus||_inferP3Focus(a))):pid);
+  ['p1','p2','pei','p3','p4'].forEach(pid=>{
+    const _dpPlan=DAY_PLANS[_dpFocusKey(pid)]||DAY_PLANS[pid]||DAY_PLANS.p1;
     _dayProducts[pid]={};
     _dpDayKeys.forEach((d,di)=>{
       const _dpDay=_dpPlan[d];
       const _phType=_dpDay.recovery?'recovery':(_dpDay.retinal||_dpDay.aha)?'active':(_dpDay.device&&usesDevice)?'device':(pid==='p1'?'barrier':'normal');
-      const _dayToner   = selectBestForDay(_dpTonerCands,   a, di, _phType, 'toner');
-      const _dayEssence = selectBestForDay(_dpEssenceCands, a, di, _phType, 'essence', { alreadySelected: [_dayToner].filter(Boolean) });
-      const _daySerum   = selectBestForDay(_dpSerumCands,   a, di, _phType, 'serum',   { alreadySelected: [_dayToner, _dayEssence].filter(Boolean) });
-      _dayProducts[pid][d] = { toner: _dayToner, essence: _dayEssence, serum: _daySerum };
+      const _dayToner   = selectBestForDay(_dpTonerCands,   a, di, _phType, 'toner',   { weekIndex:_wk });
+      const _dayEssence = selectBestForDay(_dpEssenceCands, a, di, _phType, 'essence', { alreadySelected: [_dayToner].filter(Boolean), weekIndex:_wk });
+      const _daySerum   = selectBestForDay(_dpSerumCands,   a, di, _phType, 'serum',   { alreadySelected: [_dayToner, _dayEssence].filter(Boolean), weekIndex:_wk });
+      const _dayMoist   = (_dpMoistCands.length>1)
+        ? selectBestForDay(_dpMoistCands, a, di, _phType, 'moisturizer', { alreadySelected: [_dayToner, _dayEssence, _daySerum].filter(Boolean), weekIndex:_wk })
+        : undefined;   // one (or none) owned -> leave the routine's fixed pick alone
+      _dayProducts[pid][d] = { toner: _dayToner, essence: _dayEssence, serum: _daySerum, moist: _dayMoist };
     });
   });
   // Attach computed rotation map to answers so renderPhase() can read per-day picks
@@ -4302,12 +5400,18 @@ const sleepingPack=_bestFit(selected.filter(p=>normalizedCategory(p)==='sleeping
   // passed into renderPhase so Phase 2+ suppression follows the weekly check instead of the day-one quiz.
   const _inRecoveryMode=!!rd.inRecoveryMode;
   const _recentWscScore=(()=>{const h=rd.wscHistory;if(!h||!h.length)return null;const last=h[h.length-1];const THREE_DAYS=3*24*60*60*1000;if(!last||!last.date||(Date.now()-new Date(last.date).getTime())>THREE_DAYS)return null;return last.score;})();
+  // Barrier-only reading of the same check-in (breakouts excluded), used by the live suppression
+  // gate. Kept separate from _recentWscScore so anything still wanting the raw composite is unaffected.
+  const _recentWscBarrier=(()=>{const h=rd.wscHistory;if(!h||!h.length)return null;const last=h[h.length-1];const THREE_DAYS=3*24*60*60*1000;if(!last||!last.date||(Date.now()-new Date(last.date).getTime())>THREE_DAYS)return null;return (typeof _wscBarrierScore==='function')?_wscBarrierScore(last):null;})();
   // Daily Skin Check: resolve tonight's adjustment ONLY if an answer was logged for today.
   // Recomputed each evening; a new day with no answer → null → routine renders normally.
   const _dscTonight=(()=>{const dt=rd.dscToday;if(!dt||dt.date!==_getTodayDate())return null;return _dscResolve(dt.reactivity,dt.q2);})();
-  const _answersWithDayProducts=Object.assign({},a,{_dayProducts,_p4Focus:_p4FocusInit,_p3Focus:_p3FocusInit,_inRecoveryMode,_recentWscScore,_dscTonight,_addedFocus:(rd.addedFocus||[]),_focusSubtype:(rd.focusSubtype||{})});
+  const _answersWithDayProducts=Object.assign({},a,{_dayProducts,_dpPools:{toner:_dpTonerCands,essence:_dpEssenceCands,serum:_dpSerumCands},_dpWeek:_wk,_dpAnchor:(rd.phaseStartedAt||rd.createdAt||null),_p4Focus:_p4FocusInit,_p3Focus:_p3FocusInit,_inRecoveryMode,_recentWscScore,_recentWscBarrier,_dscTonight,_addedFocus:(rd.addedFocus||[]),_focusSubtype:(rd.focusSubtype||{})});
   const numPhases=rd.phases||(needsAntiAging?4:(hasActives?3:2));
-  const phaseIds=['p1','p2','p3','p4'].slice(0,numPhases);
+  const _baseIds=['p1','p2','p3','p4'].slice(0,numPhases);
+  // D-3: insert the new "Ease-in" (active introduction) phase between Hydration (p2) and Treatment (p3),
+  // but only when the journey actually reaches treatment (numPhases>=3). Barrier/Hydration-only journeys skip it.
+  const phaseIds=(numPhases>=3)?['p1','p2','pei'].concat(_baseIds.slice(2)):_baseIds;
   // Entry assessment — determine starting phase
   const _startPid=rd.startingPhase&&phaseIds.includes(rd.startingPhase)?rd.startingPhase:'p1';
   // ── Activate the existing rotation memory (no scoring change) ──────────────────
@@ -4356,7 +5460,7 @@ const sleepingPack=_bestFit(selected.filter(p=>normalizedCategory(p)==='sleeping
     const _hdr=`<div class="builder-step-hd"><div class="step-badge">✓</div><div><div class="step-title">${rd.name||t('result_name_default')}</div><div class="step-sub">${tFmt('result_based_on',{n:selected.length})}</div></div></div>${isMature?`<div class="info-box blue" style="margin-bottom:14px">🌿 <strong>${t('result_mature_label')}</strong> ${t('result_mature_body')}</div>`:''}`;
     const _analyses=`<div class="analysis-wrap">${analyses.map(an=>`<div class="analysis-item"><div class="a-head ${an.type}">${an.icon} ${an.title}</div><div class="a-body">${an.body}</div></div>`).join('')}${conflicts.length?`<div class="analysis-item"><div class="a-head danger">⚠️ ${t('analysis_conflicts')}</div><div class="a-body">${conflicts.map(x=>`<div style="margin-bottom:5px">🚫 <strong>${x.combo}</strong> — ${t(x.reasonKey)}</div>`).join('')}</div></div>`:`<div class="analysis-item"><div class="a-head ok">✅ ${t('analysis_ok')}</div><div class="a-body">${t('result_no_conflict_body')}</div></div>`}</div>`;
     const _morning=renderMorningPhases(selected,toner,essence,serum,moist,spf,c1,c2,isHighSens,eye,a,mistProd);
-    const _phaseDots={p1:'#4FB8D6',p2:'#2FB0D8',p3:'#9B86E0',p4:'#8AA4B4'};
+    const _phaseDots={p1:'#4FB8D6',p2:'#2FB0D8',pei:'#33C6A0',p3:'#9B86E0',p4:'#8AA4B4'};
     const _phaseNav=`<div class="mrr-sellabel">${t('myr_phase_label')}</div><div class="phase-nav mrr-phasenav" id="routine-phase-nav">${phaseIds.map((pid)=>`<button class="phase-tab mrr-pbtn pa-${pid} ${pid===_startPid?'active':''}" data-phase="${pid}" onclick="mrrPhaseTab('${pid}',this)"><span class="mrr-pdot" style="background:${_phaseDots[pid]}"></span>${t('myr_ph'+pid.replace('p',''))}</button>`).join('')}</div>`;
     const _area=`<div class="active-phase-area">${renderPhase(_startPid,selected,c1,c2,toner,essence,nightSerum,moist,deviceGel,usesDevice,_sa.bha,_sa.retinal,_sa.aha,_sa.peel,isMature,isHighSens,'active',_startPid==='p1'&&isBarrierHealthy,eye,sleepingPack,_answersWithDayProducts,mistProd,'Mon')}</div>`;
     const _eve=`<div class="mrr-evening">${_phaseNav}<div class="mrr-steps-wrap"><div class="mrr-stepslock"></div>${_area}</div></div>`;
@@ -4366,15 +5470,27 @@ const sleepingPack=_bestFit(selected.filter(p=>normalizedCategory(p)==='sleeping
     return { cardId, card:_card, analyses:_analyses };
   }
   return `
-    <div class="builder-card" data-card-id="${cardId}">
-      <div class="builder-step-hd"><div class="step-badge">✓</div><div><div class="step-title">${rd.name||t('result_name_default')}</div><div class="step-sub">${tFmt('result_based_on',{n:selected.length})}</div></div></div>
-      ${isMature?`<div class="info-box blue" style="margin-bottom:14px">🌿 <strong>${t('result_mature_label')}</strong> ${t('result_mature_body')}</div>`:''}
-      <div class="analysis-wrap">${analyses.map(an=>`<div class="analysis-item"><div class="a-head ${an.type}">${an.icon} ${an.title}</div><div class="a-body">${an.body}</div></div>`).join('')}${conflicts.length?`<div class="analysis-item"><div class="a-head danger">⚠️ ${t('analysis_conflicts')}</div><div class="a-body">${conflicts.map(x=>`<div style="margin-bottom:5px">🚫 <strong>${x.combo}</strong> — ${t(x.reasonKey)}</div>`).join('')}</div></div>`:`<div class="analysis-item"><div class="a-head ok">✅ ${t('analysis_ok')}</div><div class="a-body">${t('result_no_conflict_body')}</div></div>`}</div>
+    <div class="qv-card" data-card-id="${cardId}">
+      <div class="qv-step-hd">
+        <div class="qv-badge"><span class="qv-badge-star">✦</span></div>
+        <div><div class="qv-title">${rd.name||t('result_name_default')}</div><div class="qv-sub">${tFmt('result_based_on',{n:selected.length})}</div></div>
+      </div>
+      <div class="qv-tiles">
+        <div class="qv-tile"><div class="qv-tile-k">Products</div><div class="qv-tile-v">${selected.length}</div></div>
+        <div class="qv-tile"><div class="qv-tile-k">Phases</div><div class="qv-tile-v">${numPhases}</div></div>
+        <div class="qv-tile"><div class="qv-tile-k">Starting</div><div class="qv-tile-v">${tFmt('result_phase_label',{n:_phDisp(_startPid)})}</div></div>
+      </div>
+      ${isMature?`<div class="qv-notice" style="margin-bottom:14px">🌿 <strong>${t('result_mature_label')}</strong> ${t('result_mature_body')}</div>`:''}
+      <div class="qv-section-title">Routine Analysis</div>
+      ${analyses.map(an=>`<div class="qv-pattern-card"><div class="qv-pattern-name">${an.icon} ${an.title}</div><div class="qv-pattern-desc">${an.body}</div></div>`).join('')}
+      ${conflicts.length?`<div class="qv-pattern-card" style="border-color:rgba(184,64,64,0.25)"><div class="qv-pattern-name" style="color:var(--red)">⚠️ ${t('analysis_conflicts')}</div><div class="qv-pattern-desc">${conflicts.map(x=>`<div style="margin-bottom:5px">🚫 <strong>${x.combo}</strong> — ${t(x.reasonKey)}${x.fix?_confFixLine(x.fix):''}</div>`).join('')}</div></div>`:`<div class="qv-pattern-card" style="border-color:rgba(76,175,80,0.3)"><div class="qv-pattern-name" style="color:var(--green)">✅ ${t('analysis_ok')}</div><div class="qv-pattern-desc">${t('result_no_conflict_body')}</div></div>`}
       ${_eaBanner}
-      <div class="info-box rose" style="margin-bottom:6px;font-weight:600">${t('morning_routine')} — ${t('result_daily_every_day')}</div>
+      <div class="qv-section-title">${t('morning_routine')}</div>
+      <div class="qv-phase-why">${t('result_daily_every_day')}</div>
       ${renderMorningPhases(selected,toner,essence,serum,moist,spf,c1,c2,isHighSens,eye,a,mistProd)}
-      <div class="info-box" style="margin-top:18px;margin-bottom:6px;font-weight:600">${t('night_routine')}</div>
-      <div class="phase-nav" id="routine-phase-nav">${phaseIds.map((pid)=>`<button class="phase-tab ${pid===_startPid?'active':''}" data-phase="${pid}" onclick="switchRoutinePhase('${pid}',this)">${tFmt('result_phase_label',{n:pid.replace('p','')})}</button>`).join('')}</div>
+      <div class="qv-section-title" style="margin-top:22px">${t('night_routine')}</div>
+      <div class="phase-nav" id="routine-phase-nav">${phaseIds.map((pid)=>`<button class="phase-tab ${pid===_startPid?'active':''}" data-phase="${pid}" onclick="switchRoutinePhase('${pid}',this)">${tFmt('result_phase_label',{n:_phDisp(pid)})}</button>`).join('')}</div>
+      <div style="font-size:0.75rem;color:var(--text-secondary,#8899A6);margin:4px 0 6px;opacity:0.8">${t('phase_tab_hint')}</div>
       <div class="active-phase-area">${renderPhase(_startPid,selected,c1,c2,toner,essence,nightSerum,moist,deviceGel,usesDevice,_sa.bha,_sa.retinal,_sa.aha,_sa.peel,isMature,isHighSens,'active',_startPid==='p1'&&isBarrierHealthy,eye,sleepingPack,_answersWithDayProducts,mistProd,'Mon')}</div>
     </div>`;
 }
@@ -4407,7 +5523,7 @@ function renderMorningPhases(selected,toner,essence,serum,moist,spf,c1,c2,isHigh
     ${bs('re','💧','',t('water_rinse'),t('no_cleanser_note'))}
     ${barrierToner?bs('n',prodEmoji(barrierToner),barrierToner.brand,barrierToner.name,normalizedCategory(barrierToner)==='toner pad'?t('morning_toner_pad_note'):t('morning_toner_note')):''}
     ${moist?bs('n',prodEmoji(moist),moist.brand,moist.name,t('morning_moist_note')):''}
-    ${!spf?`<div class="info-box amber">${t('missing_spf_note')}</div>`:bs('n',prodEmoji(spf),spf.brand,spf.name,t('morning_spf_note'))}`;
+    ${!spf?`<div class="info-box spf-cta"><span class="spf-cta-icon">☀️</span><span class="spf-cta-text">${t('missing_spf_note')}</span></div>`:bs('n',prodEmoji(spf),spf.brand,spf.name,t('morning_spf_note'))}`;
 
   // Morning-safe filtering — retinoids and strong acid serums belong at night only
   const morningToner=toner&&!hasExfoliantAcid(toner)?toner:null;
@@ -4426,7 +5542,7 @@ function renderMorningPhases(selected,toner,essence,serum,moist,spf,c1,c2,isHigh
     ${morningEye&&!_mpIsSimple?ns('n',prodEmoji(morningEye),morningEye.brand,morningEye.name,t('step_eye_morning_note')):''}
     ${moist?ns('n',prodEmoji(moist),moist.brand,moist.name,t('morning_moist_note')):''}
     ${_mpMistBarrier?ns('n',prodEmoji(mistProd),mistProd.brand,mistProd.name,'Barrier mist after moisturizer to seal before SPF.'):''}
-    ${!spf?`<div class="info-box amber">${t('missing_spf_note')}</div>`:ns('n',prodEmoji(spf),spf.brand,spf.name,t('morning_spf_note'))}
+    ${!spf?`<div class="info-box spf-cta"><span class="spf-cta-icon">☀️</span><span class="spf-cta-text">${t('missing_spf_note')}</span></div>`:ns('n',prodEmoji(spf),spf.brand,spf.name,t('morning_spf_note'))}
     ${_mpMistSetting?ns('n',prodEmoji(mistProd),mistProd.brand,mistProd.name,'Setting mist as final step to lock in morning routine.'):''}`;
 
   /* Makeup Prep Phase */
@@ -4438,7 +5554,7 @@ function renderMorningPhases(selected,toner,essence,serum,moist,spf,c1,c2,isHigh
     ${makeupSerum?mns('n',prodEmoji(makeupSerum),makeupSerum.brand,makeupSerum.name,t('morning_makeup_serum_note')):''}
     ${morningEye&&!_mpIsSimple?mns('n',prodEmoji(morningEye),morningEye.brand,morningEye.name,t('step_eye_morning_note')):''}
     ${moist?mns('n',prodEmoji(moist),moist.brand,moist.name,t('morning_makeup_moist_note')):''}
-    ${!spf?`<div class="info-box amber">${t('missing_spf_note')}</div>`:mns('n',prodEmoji(spf),spf.brand,spf.name,t('morning_spf_note'))}
+    ${!spf?`<div class="info-box spf-cta"><span class="spf-cta-icon">☀️</span><span class="spf-cta-text">${t('missing_spf_note')}</span></div>`:mns('n',prodEmoji(spf),spf.brand,spf.name,t('morning_spf_note'))}
     ${_mpMistSetting?mns('n',prodEmoji(mistProd),mistProd.brand,mistProd.name,'Setting mist as final step to lock in makeup and SPF.'):''}
     <div class="info-box rose" style="margin-top:8px;font-size:0.82rem">${t('morning_makeup_spf_tip')}</div>`;
 
@@ -4448,6 +5564,7 @@ function renderMorningPhases(selected,toner,essence,serum,moist,spf,c1,c2,isHigh
       <button class="phase-tab" onclick="switchMorningPhase('normal',this)">${t('morning_phase_normal_tab')}</button>
       <button class="phase-tab" onclick="switchMorningPhase('makeup',this)">${t('morning_phase_makeup_tab')}</button>
     </div>
+    <div style="font-size:0.78rem;color:var(--text-secondary,#8899A6);text-align:center;margin:6px 0 2px;opacity:0.85">${t('morning_subtab_hint')}</div>
     <div class="morning-phase-panel" data-mphase="barrier" style="${panelSt}">${barrierHtml}</div>
     <div class="morning-phase-panel" data-mphase="normal" style="${panelSt};display:none">${normalHtml}</div>
     <div class="morning-phase-panel" data-mphase="makeup" style="${panelSt};display:none">${makeupHtml}</div>
@@ -4469,7 +5586,7 @@ function switchMorningPhase(mid,btn){
 // Returns the last WSC score (0-8) if completed within 3 days, else null
 function _getRecentWscScore(btn){
   try{
-    const card=btn?btn.closest('.builder-card'):null;
+    const card=btn?btn.closest('.builder-card,.qv-card'):null;
     if(!card)return null;
     const cardId=card.dataset.cardId;
     if(!cardId||cardId==='gc-draft')return null;
@@ -4490,10 +5607,10 @@ function switchRoutinePhase(pid,btn){
 
     if(recentScore!==null&&recentScore<=2){
       // Recent WSC was great — skip gate, show graduation directly
-      const card=btn?btn.closest('.builder-card'):null;
+      const card=btn?btn.closest('.builder-card,.qv-card'):null;
       const phasePanel=card?card.querySelector('.phase-panel'):null;
       const fromPid=phasePanel?phasePanel.dataset.pid:null;
-      const _phaseOrder={p1:1,p2:2,p3:3,p4:4};
+      const _phaseOrder={p1:1,p2:2,pei:3,p3:4,p4:5};
       const isForward=fromPid&&(_phaseOrder[pid]||0)>(_phaseOrder[fromPid]||0);
       const isRecoveryReturn=!!(_sbState.cardId&&_sbState.originalPid===pid);
       if(isForward||isRecoveryReturn){
@@ -4539,7 +5656,7 @@ function _showWscCautionGate(pid,btn){
 }
 
 function _doSwitchRoutinePhase(pid,btn){
-  const card=btn?btn.closest('.builder-card'):null;
+  const card=btn?btn.closest('.builder-card,.qv-card'):null;
   if(!card)return;
   const cardId=card.dataset.cardId;
   // Only deactivate night-phase tabs — must NOT touch morning phase tabs (barrier/normal/makeup)
@@ -4559,12 +5676,14 @@ function _doSwitchRoutinePhase(pid,btn){
     data.deviceGel,data.usesDevice,
     pa.bha,pa.retinal,pa.aha,pa.peel,
     data.isMature,data.isHighSens,'active',isOptional,
-    data.eye,data.sleepingPack,data._answersWithDayProducts,data.mistProd,data.selectedDay||'Mon'
+    data.eye,data.sleepingPack,data._answersWithDayProducts,data.mistProd,data.selectedDay||_gpTodayWd()
   );
   // Re-apply amount guides and wait chips to newly rendered steps, then reflow into sidebar+detail
-  setTimeout(function(){enhanceRoutineSteps();if(typeof _mrrReflowAll==='function')_mrrReflowAll();},0);
+  setTimeout(function(){enhanceRoutineSteps();if(typeof _mrrReflowAll==='function')_mrrReflowAll();if(typeof _qvReflowSteps==='function')_qvReflowSteps();},0);
   // Auto-save active phase — no user action needed
   _gpAutoSavePhaseState(cardId,pid,false);
+  // Clean up recovery state if this switch completes a recovery exit
+  if(_sbState.cardId===cardId&&_sbState.originalPid===pid){_sbState.cardId=null;_sbState.originalPid=null;}
   // My Routine redesign: an actual switch (incl. a gate pass) unlocks the phase + refreshes chrome.
   try{
     if(!window._mrrUnlock)window._mrrUnlock={};
@@ -4576,7 +5695,7 @@ function _doSwitchRoutinePhase(pid,btn){
 
 /* ═══ PHASE 4 FOCUS ═══ */
 function switchP4Focus(focus,btn){
-  const card=btn?btn.closest('.builder-card'):null;
+  const card=btn?btn.closest('.builder-card,.qv-card'):null;
   if(!card)return;
   const cardId=card.dataset.cardId;
   const data=window._glowPhaseData&&window._glowPhaseData[cardId];
@@ -4611,14 +5730,14 @@ function switchP4Focus(focus,btn){
     data.deviceGel,data.usesDevice,
     pa.bha,pa.retinal,pa.aha,pa.peel,
     data.isMature,data.isHighSens,'active',false,
-    data.eye,data.sleepingPack,data._answersWithDayProducts,data.mistProd,data.selectedDay||'Mon'
+    data.eye,data.sleepingPack,data._answersWithDayProducts,data.mistProd,data.selectedDay||_gpTodayWd()
   );
   // Sub-path switch re-renders the area with RAW steps — must reflow into the compact
   // sidebar+detail card (and re-anchor the lock overlay) like phase/day switches do,
   // otherwise the locked overlay covers the whole tall raw step list.
   setTimeout(function(){
     enhanceRoutineSteps();
-    if(typeof _mrrReflowAll==='function')_mrrReflowAll();
+    if(typeof _mrrReflowAll==='function')_mrrReflowAll();if(typeof _qvReflowSteps==='function')_qvReflowSteps();
     if(typeof _mrrPositionLock==='function' && card.querySelector('.mrr-steps-wrap.locked')){
       requestAnimationFrame(function(){ _mrrPositionLock(card); });
     }
@@ -4805,16 +5924,244 @@ function _gpgSubtypes(rd){var a=rd._answersWithDayProducts||rd.answers||rd||{};v
 function _gpgPick(concern,subs){var m=GPG_MAP[concern]||{};var byAct={},order=[];
   subs.forEach(function(s){var hero=(m[s]||[])[0];if(!hero)return;if(!byAct[hero]){byAct[hero]={act:hero,covers:[]};order.push(hero);}byAct[hero].covers.push(s);});
   return order.slice(0,3).map(function(a){return byAct[a];});}
+
+/* \u2550\u2550\u2550 \u00a7E-3 \u00b7 GAP-FLAG + RECOMMEND (2026-09-16) \u2550\u2550\u2550
+   Answers "which of my concerns has nothing owned to serve it?".
+   Coverage is GRADED, not boolean, and every detector below mirrors the predicate the NIGHT
+   ENGINE actually uses to schedule that class of product - eye creams excluded from retinoids
+   (see `retinalProd`), cleansers excluded from the leave-on acid pool (see `_exfPool`), vitamin C
+   via the INCI-position `hasStrongVitaminC` - so this note can never contradict the routine it
+   sits beside. Reports only: it never changes a pick, a schedule, or saved data.
+   Two rules that matter:
+     - ANY acceptable active in a sub-type's prefer-list counts as covered. Hero-only over-flagged
+       (owning the #2 active still produced a "consider adding" for #1).
+     - A suggestion is never made for an active GPG_AVOID holds back for that sub-type
+       (PIE / melasma never get told to buy an AHA, a peel or a retinal). */
+var _GP_ACT_TAG={azelaic:'azelaic acid',bha:'bha',aha:'aha',pha:'pha',niacinamide:'niacinamide',retinal:'retinal',vitc:'vitamin c',tranexamic:'tranexamic acid',arbutin:'arbutin',peptides:'peptides',calming:'centella',spf:'spf'};
+var _GP_ACT_RE={niacinamide:/niacinamide/,tranexamic:/tranexamic/,arbutin:/arbutin/,peptides:/peptide|matrixyl|palmitoyl|argireline/,calming:/centella|cica|madecass|asiatic|panthenol|allantoin/};
+var _GP_SOFT_ACTS=['niacinamide','tranexamic','arbutin','peptides','calming'];
+var _GP_COV_CACHE={};
+function _gpCovL(en,th){return (typeof _gpgL==='function')?_gpgL(en,th):en;}
+function _gpCovCat(p){return ((typeof normalizedCategory==='function')?normalizedCategory(p):((p&&p.category)||''))||'';}
+function _gpCovIng(p){return (((p&&p.ingredients)||'')+' '+(((p&&p.activeIngredients)||[]).join(' '))).toLowerCase();}
+function _gpCovTagged(p,act){
+  var ai=((p&&p.activeIngredients)||[]).map(function(x){return String(x).toLowerCase();});
+  var t=_GP_ACT_TAG[act];
+  if(t&&ai.indexOf(t)!==-1)return true;
+  if(act==='calming')return ai.indexOf('centella')!==-1||ai.indexOf('panthenol')!==-1||ai.indexOf('madecassoside')!==-1;
+  return false;
+}
+/* Does this product REALLY carry the active? Uses the detector that is reliable for its class -
+   tag-only for acids (per the vitamin-C audit: hasExfoliantAcid tag-only is CORRECT), INCI-position
+   for vitamin C, curated tag vs loose regex for the soft actives. */
+function _gpCovHas(p,act){
+  if(!p)return false;
+  switch(act){
+    case 'azelaic': return (typeof hasAzelaicAcid==='function'&&hasAzelaicAcid(p))||(typeof _acidType==='function'&&_acidType(p)==='azelaic');
+    case 'bha':     return (typeof hasBHA==='function'&&hasBHA(p))||(typeof _acidType==='function'&&_acidType(p)==='bha');
+    case 'aha':     return (typeof _acidType==='function'&&_acidType(p)==='aha');
+    case 'pha':     return (typeof hasPHA==='function'&&hasPHA(p));
+    case 'retinal': return (typeof hasRetinoid==='function'&&hasRetinoid(p));
+    case 'vitc':    return (typeof hasStrongVitaminC==='function'&&hasStrongVitaminC(p));
+    case 'spf':     return (typeof isSunscreenProduct==='function'&&isSunscreenProduct(p))||_gpCovCat(p)==='sunscreen';
+    default:        return _gpCovTagged(p,act)||(_GP_ACT_RE[act]?_GP_ACT_RE[act].test(_gpCovIng(p)):false);
+  }
+}
+function _gpCovEye(p){var c=_gpCovCat(p);return c==='eye'||c==='eye cream'||((p&&p.subcategory)||'')==='eye cream';}
+function _gpCovRinse(p){var c=_gpCovCat(p);return /cleanser/.test(c)||/cleansing/.test(((p&&p.subcategory)||'').toLowerCase())||c==='peeling gel'||c==='wash-off mask';}
+function _gpCovSpot(p){return ((p&&p.subcategory)||'')==='spot treatment';}
+function _gpCovReasonTxt(r){
+  if(r==='eye')     return _gpCovL('eye product only','\u0e40\u0e09\u0e1e\u0e32\u0e30\u0e23\u0e2d\u0e1a\u0e14\u0e27\u0e07\u0e15\u0e32');
+  if(r==='rinseoff')return _gpCovL('rinse-off only','\u0e41\u0e1a\u0e1a\u0e25\u0e49\u0e32\u0e07\u0e2d\u0e2d\u0e01');
+  if(r==='spot')    return _gpCovL('spot use only','\u0e43\u0e0a\u0e49\u0e40\u0e09\u0e1e\u0e32\u0e30\u0e08\u0e38\u0e14');
+  if(r==='trace')   return _gpCovL('trace amount','\u0e1b\u0e23\u0e34\u0e21\u0e32\u0e13\u0e19\u0e49\u0e2d\u0e22');
+  return '';
+}
+/* -> {state:'full'|'partial'|'none', via:product|null, reason:'eye'|'rinseoff'|'spot'|'trace'|null} */
+function _gpActiveCoverage(sel,act){
+  sel=sel||[];
+  var key=act+'|'+sel.map(function(p){return p&&p.id;}).join(',');
+  if(_GP_COV_CACHE[key])return _GP_COV_CACHE[key];
+  var best={state:'none',via:null,reason:null};
+  for(var i=0;i<sel.length;i++){
+    var p=sel[i];
+    if(!_gpCovHas(p,act))continue;
+    var reason=null;
+    if(_gpCovEye(p))reason='eye';
+    else if(_gpCovRinse(p))reason='rinseoff';
+    else if(_gpCovSpot(p))reason='spot';
+    else if(_GP_SOFT_ACTS.indexOf(act)!==-1&&!_gpCovTagged(p,act))reason='trace';
+    if(!reason){best={state:'full',via:p,reason:null};break;}
+    if(best.state==='none')best={state:'partial',via:p,reason:reason};
+  }
+  _GP_COV_CACHE[key]=best;
+  return best;
+}
+/* How many ethos-clean products in the LIBRARY carry this active. Tag-only on purpose: this is the
+   count the Product Library filter will actually show, so the number never over-promises. */
+function _gpLibCount(act){
+  if(typeof PRODUCT_DB==='undefined')return 0;
+  var tag=_GP_ACT_TAG[act];
+  return PRODUCT_DB.filter(function(p){
+    if(p.fragranceFree===false||p.alcoholFree===false||p.eoFree===false)return false;
+    if(act==='spf')return (typeof isSunscreenProduct==='function'&&isSunscreenProduct(p))||_gpCovCat(p)==='sunscreen';
+    var ai=(p.activeIngredients||[]).map(function(x){return String(x).toLowerCase();});
+    return !!(tag&&ai.indexOf(tag)!==-1);
+  }).length;
+}
+/* Walks every unlocked concern's sub-types and grades each one. */
+function _gpConcernGaps(rd,sel){
+  rd=rd||{};sel=sel||[];
+  var subs=(typeof _gpgSubtypes==='function')?_gpgSubtypes(rd):{};
+  var out={rows:[],gaps:[],partials:[],spf:null};
+  (GPG_CONCERN_ORDER||[]).forEach(function(c){
+    var st=subs[c]||[];
+    if(!st.length)return;
+    st.forEach(function(k){
+      var pref=((GPG_MAP[c]||{})[k])||[];
+      if(!pref.length)return;
+      var avoid=((GPG_AVOID[c]||{})[k])||[];
+      var hit=null,hitAct=null,i;
+      for(i=0;i<pref.length;i++){
+        var cov=_gpActiveCoverage(sel,pref[i]);
+        if(cov.state==='full'){hit=cov;hitAct=pref[i];break;}
+        if(cov.state==='partial'&&!hit){hit=cov;hitAct=pref[i];}
+      }
+      var state=hit?hit.state:'none';
+      var suggest=null;
+      if(state!=='full'){
+        for(i=0;i<pref.length;i++){
+          var a=pref[i];
+          if(avoid.indexOf(a)!==-1)continue;
+          if(_gpActiveCoverage(sel,a).state==='full')continue;
+          if(_gpLibCount(a)<1)continue;
+          suggest=a;break;
+        }
+      }
+      var row={concern:c,sub:k,pref:pref,state:state,act:hitAct,via:hit?hit.via:null,
+               reason:hit?hit.reason:null,suggest:suggest,count:suggest?_gpLibCount(suggest):0};
+      out.rows.push(row);
+      if(state==='none')out.gaps.push(row);
+      else if(state==='partial')out.partials.push(row);
+    });
+  });
+  var s=_gpActiveCoverage(sel,'spf');
+  out.spf={state:s.state,via:s.via,count:_gpLibCount('spf')};
+  return out;
+}
+function _gpSelOf(rd){
+  if(typeof PRODUCT_DB==='undefined')return [];
+  var ids=(rd&&rd.selectedIds)||[];
+  return PRODUCT_DB.filter(function(p){return ids.indexOf(p.id)!==-1;});
+}
+function _gpGapBtn(act,count){
+  return '<button type="button" class="gpg-note-link" onclick="gpOpenLibraryFor(\''+act+'\')">'
+    +_gpCovL(count+' fragrance-free options','\u0e15\u0e31\u0e27\u0e40\u0e25\u0e37\u0e2d\u0e01 '+count+' \u0e23\u0e32\u0e22\u0e01\u0e32\u0e23')
+    +' \u2192</button>';
+}
+function _gpGapLine(g){
+  var sub=(typeof _gpgSubLabel==='function')?_gpgSubLabel(g.sub).replace(/\s*\(.*\)/,''):g.sub;
+  var act=GPG_ACT[g.suggest]||g.suggest;
+  return _gpCovL('Nothing on your shelf targets '+sub.toLowerCase()+' - your plan points to '+act+'.',
+                 '\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e21\u0e35\u0e2a\u0e34\u0e19\u0e04\u0e49\u0e32\u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a'+sub+' - \u0e41\u0e1c\u0e19\u0e41\u0e19\u0e30\u0e19\u0e33 '+act)
+    +' '+_gpGapBtn(g.suggest,g.count);
+}
+function _gpSpfLine(count){
+  return _gpCovL('No SPF in your routine - it protects every result, especially your marks.',
+                 '\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e21\u0e35\u0e04\u0e23\u0e35\u0e21\u0e01\u0e31\u0e19\u0e41\u0e14\u0e14\u0e43\u0e19\u0e23\u0e39\u0e17\u0e35\u0e19 - \u0e0a\u0e48\u0e27\u0e22\u0e1b\u0e01\u0e1b\u0e49\u0e2d\u0e07\u0e17\u0e38\u0e01\u0e1c\u0e25\u0e25\u0e31\u0e1e\u0e18\u0e4c \u0e42\u0e14\u0e22\u0e40\u0e09\u0e1e\u0e32\u0e30\u0e23\u0e2d\u0e22')
+    +' '+_gpGapBtn('spf',count);
+}
+/* Gap rows for ONE concern inside the Treatment Guide card. */
+function _gpGuideGapHtml(concern,subs,sel){
+  var rows='';
+  (subs||[]).forEach(function(k){
+    if(rows.split('gpg-note-row').length>2)return; // max 2 rows per concern
+    var pref=((GPG_MAP[concern]||{})[k])||[];
+    if(!pref.length)return;
+    var covered=pref.some(function(a){return _gpActiveCoverage(sel,a).state==='full';});
+    if(covered)return;
+    var anyPartial=pref.some(function(a){return _gpActiveCoverage(sel,a).state==='partial';});
+    if(anyPartial)return; // partial is shown on the pill itself, not as a gap row
+    var avoid=((GPG_AVOID[concern]||{})[k])||[];
+    var suggest=null;
+    for(var i=0;i<pref.length;i++){
+      if(avoid.indexOf(pref[i])!==-1)continue;
+      if(_gpLibCount(pref[i])<1)continue;
+      suggest=pref[i];break;
+    }
+    if(!suggest)return;
+    rows+='<div class="gpg-note-row">\u2726 '+_gpGapLine({sub:k,suggest:suggest,count:_gpLibCount(suggest)})+'</div>';
+  });
+  return rows;
+}
+/* Deep-link into Product Library, pre-filtered to the missing active + fragrance-free.
+   Reuses the library's own activeFilters/renderLibrary path - the same one toggleChip uses. */
+function gpOpenLibraryFor(act){
+  try{
+    if(typeof closeTreatmentGuide==='function')closeTreatmentGuide();
+    var tag=_GP_ACT_TAG[act]||'';
+    /* All three ethos filters, not just fragrance-free: _gpLibCount counts products that pass
+       all three, so applying only one made the library show MORE than the number we promised. */
+    activeFilters={category:(act==='spf'?['sunscreen']:[]),concern:[],
+                   formula:['fragrance-free','alcohol-free','eo-free'],
+                   active:(act==='spf'?[]:(tag?[tag]:[]))};
+    var si=document.getElementById('lib-search');if(si)si.value='';
+    Array.prototype.forEach.call(document.querySelectorAll('.chip'),function(ch){
+      var f=ch.dataset?ch.dataset.filter:null,v=ch.dataset?ch.dataset.value:null;
+      var on=!!(f&&v&&activeFilters[f]&&activeFilters[f].indexOf(v)!==-1);
+      ch.classList.toggle('active',on);
+    });
+    if(typeof showPage==='function')showPage('library');
+    var tg=document.getElementById('lib-refine-toggle'),pn=document.getElementById('lib-refine-panel');
+    if(tg&&pn&&!tg.classList.contains('open')){tg.classList.add('open');pn.classList.add('open');tg.setAttribute('aria-expanded','true');}
+    if(typeof renderLibrary==='function')renderLibrary();
+  }catch(e){}
+}
+
 function _gpgBuild(rd){
   var subs=_gpgSubtypes(rd);
   var seq=GPG_CONCERN_ORDER.filter(function(c){return (subs[c]||[]).length;});
   if(!seq.length)seq=['clarity']; // safety
   var _grad=rd.concernsGraduated||[];
   var _cur=rd.p3Focus||(seq.filter(function(c){return _grad.indexOf(c)===-1;})[0])||seq[0];
+  var _gpSel=(typeof _gpSelOf==='function')?_gpSelOf(rd):[];
   var steps=seq.map(function(concern,i){
     var s=subs[concern];
     var chips=s.map(function(k,j){return (j?'<span class="gpg-arrow">→</span>':'')+'<span class="gpg-chip'+(j===0?' first':'')+'">'+_gpgSubLabel(k)+'</span>';}).join('');
-    var acts=_gpgPick(concern,s).map(function(x){return '<span class="gpg-actpill">'+GPG_ACT[x.act]+' <small>('+x.covers.map(function(k){return _gpgSubLabel(k).replace(/\s*\(.*\)/,'');}).join(', ')+')</small></span>';}).join('');
+    /* E-3: the pill now says whether she OWNS this active. Covered = mint tick, partial =
+       owned-but-not-as-a-leave-on (eye / rinse-off / spot / trace), gap = amber. */
+    var acts=_gpgPick(concern,s).map(function(x){
+      var cov=(typeof _gpActiveCoverage==='function')?_gpActiveCoverage(_gpSel,x.act):{state:'none',reason:null};
+      /* A hero she doesn't own is only a GAP if the sub-types it covers have no acceptable
+         alternative on her shelf. Owning the #2 active means the concern is served - showing
+         that pill in amber would read as "you're missing 4 things" when she is missing none. */
+      var alt=null,altReason=null;
+      if(cov.state!=='full'){
+        var served=x.covers.every(function(k){
+          var pref=((GPG_MAP[concern]||{})[k])||[],found=null,foundReason=null;
+          // a FULL alternative first; a partial one still counts (Bow's rule: partial is
+          // covered-with-a-caveat, not a gap) so the pill agrees with the gap rows below.
+          pref.forEach(function(a){if(!found&&a!==x.act&&_gpActiveCoverage(_gpSel,a).state==='full')found=a;});
+          if(!found)pref.forEach(function(a){
+            if(found||a===x.act)return;
+            var c2=_gpActiveCoverage(_gpSel,a);
+            if(c2.state==='partial'){found=a;foundReason=c2.reason;}
+          });
+          if(found&&!alt){alt=found;altReason=foundReason;}
+          return !!found;
+        });
+        if(!served){alt=null;altReason=null;}
+      }
+      var cls=cov.state==='full'?' owned':((cov.state==='partial'||alt)?' owned partial':' gap');
+      var mark=cov.state==='full'?'\u2713 ':(alt?'\u21bb ':(cov.state==='partial'?'\u25cb ':'\u2726 '));
+      var covers=x.covers.map(function(k){return _gpgSubLabel(k).replace(/\s*\(.*\)/,'');}).join(', ');
+      var tail=cov.state==='full'?''
+        :(alt?(' <small>\u00b7 '+_gpCovL('via '+(GPG_ACT[alt]||alt),'\u0e43\u0e0a\u0e49 '+(GPG_ACT[alt]||alt))+(altReason?(' ('+_gpCovReasonTxt(altReason)+')'):'')+'</small>')
+        :(cov.state==='partial'?(' <small>\u00b7 '+_gpCovReasonTxt(cov.reason)+'</small>')
+        :(' <small>\u00b7 '+_gpCovL('not on your shelf','\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e21\u0e35\u0e43\u0e19\u0e04\u0e25\u0e31\u0e07')+'</small>')));
+      return '<span class="gpg-actpill'+cls+'">'+mark+GPG_ACT[x.act]+' <small>('+covers+')</small>'+tail+'</span>';
+    }).join('');
+    var _gapRows=(typeof _gpGuideGapHtml==='function')?_gpGuideGapHtml(concern,s,_gpSel):'';
     var M=_gpgConcernMeta(concern);
     var isGrad=_grad.indexOf(concern)!==-1;
     var isNow=(concern===_cur)&&!isGrad;
@@ -4823,20 +6170,57 @@ function _gpgBuild(rd){
     return '<div class="gpg-step '+st+'"><div class="gpg-node">'+(isGrad?'✓':(i+1))+'</div><div class="gpg-card">'
       +'<div class="gpg-head"><div class="gpg-name">'+M.name+' <span>'+M.desc+'</span></div><span class="gpg-pill '+st+'">'+pill+'</span></div>'
       +'<div class="gpg-chips">'+chips+'</div>'
-      +'<div class="gpg-act">'+acts+'</div>'
+      +'<div class="gpg-act">'+acts+'</div>'+_gapRows
       +'<div class="gpg-why">'+M.why+'</div>'
       +(isNow?'<button type="button" class="gpg-setup" onclick="gpgSetup(\''+concern+'\')">'+_gpgL('Set up my '+_gpgSubLabel(s[0]).toLowerCase().replace(/\s*\(.*\)/,''),'ตั้งค่า')+' →</button>':'')
       +'</div></div>';
   }).join('');
   return '<div class="gpg-modal" role="dialog" aria-modal="true"><div class="gpg-star">✦</div>'
-    +'<div class="gpg-title">'+_gpgL('Your Treatment Plan','แผนการดูแลผิวของคุณ')+'</div>'
-    +'<div class="gpg-sub">'+_gpgL('The smartest order for your skin — one focus at a time, so nothing fights.','ลำดับที่ดีที่สุดสำหรับผิวคุณ — ทีละอย่าง เพื่อไม่ให้ตีกัน')+'</div>'
-    +'<div class="gpg-steps">'+steps+'</div>'
+    +'<div class="gpg-title">'+_gpgL('Your Skin Plan','แผนผิวของคุณ')+'</div>'
+    +'<div class="gpg-sub">'+_gpgL('Your adaptive path — matched to your skin, one phase at a time. Dates shift with your check-ins.','เส้นทางที่ปรับตามผิวคุณ — ทีละเฟส วันที่จะปรับตามการเช็คอิน')+'</div>'
+    +_gpJourneyHtml(rd, '<div class="gpg-steps">'+steps+'</div>')
     +'<div class="gpg-spf">☀️ '+_gpgL('SPF every morning — it protects every result, especially your marks.','ครีมกันแดดทุกเช้า — ปกป้องทุกผลลัพธ์ โดยเฉพาะรอย')+'</div>'
     +'<button type="button" class="gpg-done" onclick="closeTreatmentGuide()">'+_gpgL('Got it','เข้าใจแล้ว')+' ✦</button>'
     +'</div>';
 }
 function closeTreatmentGuide(){var o=document.getElementById('gpg-ov');if(o)o.remove();}
+function _gpJourneyHtml(rd, treatmentInner){
+  try{
+    if(typeof projectPhaseTimeline!=='function')return '';
+    var tl=projectPhaseTimeline(rd); if(!tl||!tl.phases||!tl.phases.length)return '';
+    var DOT={p1:'#4FB8D6',p2:'#2FB0D8',pei:'#33C6A0',p3:'#9B86E0',p4:'#8AA4B4'};
+    var FULL={p1:_gpgL('Barrier Repair','ซ่อมเกราะผิว'),p2:_gpgL('Hydration','เติมน้ำ'),pei:_gpgL('Ease-in','ค่อยๆ เริ่ม'),p3:_gpgL('Treatment','รักษา'),p4:_gpgL('Maintenance','ดูแลต่อเนื่อง')};
+    var EXPL={
+      p1:_gpgL('Calm and rebuild a compromised barrier before any actives.','ปลอบและซ่อมเกราะผิวก่อนใช้ actives'),
+      p2:_gpgL('Deeply hydrate and strengthen so skin can handle more.','เติมน้ำและเสริมความแข็งแรงให้ผิวพร้อม'),
+      pei:_gpgL('Introduce one active slowly so skin adapts without irritation.','ค่อยๆ เพิ่มทีละ active เพื่อให้ผิวปรับตัว'),
+      p3:_gpgL('Target your concerns — one focus at a time.','จัดการปัญหาผิวทีละอย่าง'),
+      p4:_gpgL('Sustain your results and protect your glow.','รักษาผลลัพธ์และปกป้องผิวสวย')
+    };
+    var MOA=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    function fd(ms){if(ms==null)return '';var d=new Date(ms);return d.getDate()+' '+MOA[d.getMonth()];}
+    var startPid=rd.startingPhase||'p1';
+    var rows=tl.phases.map(function(p){
+      var col=DOT[p.phase]||'#AEEFFF',name=FULL[p.phase]||p.phase,num=(typeof _phDisp==='function')?_phDisp(p.phase):'';
+      var skip=(p.status==='skipped'),isCur=(p.status==='current'),isStart=(p.phase===startPid);
+      var stCls=skip?'skip':(p.status==='done'?'done':(isCur?'now':'next'));
+      var lbl=skip?_gpgL('Not needed','ไม่จำเป็น'):(p.status==='done'?_gpgL('Done','เสร็จ'):(isCur?_gpgL('Now','ตอนนี้'):_gpgL('Upcoming','ถัดไป')));
+      var range=skip?'':((p.startMs?fd(p.startMs):'')+(p.endMs?(' – '+fd(p.endMs)):(p.startMs?' → '+_gpgL('ongoing','ต่อเนื่อง'):'')));
+      var est=(p.estimated&&p.status!=='done'&&!skip)?'~ ':'';
+      var meta=range?'<span class="gpg-jmeta">'+est+range+'</span>':'';
+      var note='';
+      if(skip) note='<div class="gpg-jnote">'+_gpgL('Your skin doesn’t need this right now.','ผิวคุณยังไม่จำเป็นต้องทำตอนนี้')+'</div>';
+      else if(isStart && p.phase!=='p1') note='<div class="gpg-jnote start">★ '+_gpgL('You start here — matched to your skin.','คุณเริ่มที่นี่ — เหมาะกับผิวคุณ')+'</div>';
+      var nest=(p.phase==='p3'&&treatmentInner&&!skip)?('<details class="gpg-jdetails"'+(isCur?' open':'')+'><summary>'+_gpgL('Your concern focus','โฟกัสปัญหาของคุณ')+'</summary>'+treatmentInner+'</details>'):'';
+      return '<div class="gpg-jrow '+stCls+(isStart?' is-start':'')+'">'+
+        '<span class="gpg-jdot" style="background:'+col+'"></span>'+
+        '<div class="gpg-jmain"><b>'+_gpgL('Phase','เฟส')+' '+num+' · '+name+'</b>'+
+        '<div class="gpg-jexpl">'+(EXPL[p.phase]||'')+'</div>'+meta+note+nest+'</div>'+
+        '<span class="gpg-jst '+stCls+'">'+lbl+'</span></div>';
+    }).join('');
+    return '<div class="gpg-journey"><div class="gpg-jlist">'+rows+'</div></div>';
+  }catch(e){return '';}
+}
 function openTreatmentGuide(ref){
   var rd=null,rid='';
   if(ref&&ref.closest){var card=ref.closest('.builder-card[data-card-id]');if(card)rid=card.dataset.cardId.replace('gc-','');}
@@ -4934,13 +6318,13 @@ function switchP3Focus(focus,btn){
     data.deviceGel,data.usesDevice,
     pa.bha,pa.retinal,pa.aha,pa.peel,
     data.isMature,data.isHighSens,'active',false,
-    data.eye,data.sleepingPack,data._answersWithDayProducts,data.mistProd,data.selectedDay||'Mon'
+    data.eye,data.sleepingPack,data._answersWithDayProducts,data.mistProd,data.selectedDay||_gpTodayWd()
   );
   // Sub-path switch re-renders the area with RAW steps — must reflow into the compact
   // sidebar+detail card (and re-anchor the lock overlay) like phase/day switches do.
   setTimeout(function(){
     enhanceRoutineSteps();
-    if(typeof _mrrReflowAll==='function')_mrrReflowAll();
+    if(typeof _mrrReflowAll==='function')_mrrReflowAll();if(typeof _qvReflowSteps==='function')_qvReflowSteps();
     if(typeof _mrrPositionLock==='function' && card.querySelector('.mrr-steps-wrap.locked')){
       requestAnimationFrame(function(){ _mrrPositionLock(card); });
     }
@@ -4949,6 +6333,9 @@ function switchP3Focus(focus,btn){
 
 /* ═══ PHASE RENDER ═══ */
 const DAY_PLANS={
+  // D-3: Ease-in (active introduction) ramp week — gentle, ONE active worked in on two spaced nights,
+  // recovery nights between, no retinal/peel. Buffered (sandwich) via the ease-in actives set.
+  pei:{Mon:{type:'normal',goal:'Hydration + prep',device:false,recovery:false,bha:false,retinal:false,aha:false,peel:false},Tue:{type:'active',goal:'Ease in — first active night',device:false,recovery:false,bha:false,retinal:false,aha:true,peel:false},Wed:{type:'recovery',goal:'Recovery + repair',device:false,recovery:true,bha:false,retinal:false,aha:false,peel:false},Thu:{type:'normal',goal:'Calm + hydrate',device:false,recovery:false,bha:false,retinal:false,aha:false,peel:false},Fri:{type:'active',goal:'Second gentle active night',device:false,recovery:false,bha:false,retinal:false,aha:true,peel:false},Sat:{type:'recovery',goal:'Recovery + repair',device:false,recovery:true,bha:false,retinal:false,aha:false,peel:false},Sun:{type:'recovery',goal:'Full recovery night',device:false,recovery:true,bha:false,retinal:false,aha:false,peel:false}},
   p1:{Mon:{type:'normal',goal:'Deep hydration + barrier sealing',device:false,recovery:false,bha:false,retinal:false,aha:false,peel:false},Tue:{type:'device',goal:'Device-boosted hydration',device:true,deviceModes:['booster','air'],recovery:false,bha:false,retinal:false,aha:false,peel:false},Wed:{type:'recovery',goal:'Rest + deep repair overnight',device:false,recovery:true,bha:false,retinal:false,aha:false,peel:false},Thu:{type:'normal',goal:'Hydration + soothing',device:false,recovery:false,bha:false,retinal:false,aha:false,peel:false},Fri:{type:'device',goal:'Booster mode hydration infusion',device:true,deviceModes:['booster'],recovery:false,bha:false,retinal:false,aha:false,peel:false},Sat:{type:'recovery',goal:'Skin reset + moisture lock',device:false,recovery:true,bha:false,retinal:false,aha:false,peel:false},Sun:{type:'recovery',goal:'Full recovery + week prep',device:false,recovery:true,bha:false,retinal:false,aha:false,peel:false}},
   p2:{Mon:{type:'normal',goal:'Hydration + spot acne control',device:false,recovery:false,bha:true,retinal:false,aha:false,peel:false},Tue:{type:'device',goal:'PDRN device treatment for PIH',device:true,deviceModes:['mc','derma'],recovery:false,bha:false,retinal:false,aha:false,peel:false},Wed:{type:'recovery',goal:'Recovery from device treatment',device:false,recovery:true,bha:false,retinal:false,aha:false,peel:false},Thu:{type:'normal',goal:'Glow boost + hydration',device:false,recovery:false,bha:true,retinal:false,aha:false,peel:false},Fri:{type:'device',goal:'Booster + PDRN treatment',device:true,deviceModes:['booster','mc'],recovery:false,bha:false,retinal:false,aha:false,peel:false},Sat:{type:'recovery',goal:'Deep moisture + skin reset',device:false,recovery:true,bha:false,retinal:false,aha:false,peel:false},Sun:{type:'normal',goal:'Gentle prep for next week',device:false,recovery:false,bha:false,retinal:false,aha:false,peel:false}},
   p3:{Mon:{type:'normal',goal:'Hydration + spot acne',device:false,recovery:false,bha:true,retinal:false,aha:false,peel:false},Tue:{type:'active',goal:'Retinal introduction — eye area only',device:false,recovery:false,bha:false,retinal:true,aha:false,peel:false},Wed:{type:'recovery',goal:'Recovery after retinal',device:false,recovery:true,bha:false,retinal:false,aha:false,peel:false},Thu:{type:'device',goal:'PDRN device + optional peel',device:true,deviceModes:['mc','derma'],recovery:false,bha:false,retinal:false,aha:false,peel:true},Fri:{type:'active',goal:'Second retinal night',device:false,recovery:false,bha:false,retinal:true,aha:false,peel:false},Sat:{type:'normal',goal:'Spot acne + glow',device:false,recovery:false,bha:true,retinal:false,aha:false,peel:false},Sun:{type:'recovery',goal:'Full recovery night',device:false,recovery:true,bha:false,retinal:false,aha:false,peel:false}},
@@ -4963,7 +6350,415 @@ const DAY_PLANS={
   p3_clarity:{Mon:{type:'normal',goal:'Hydration + spot BHA',device:false,recovery:false,bha:true,retinal:false,aha:false,peel:false},Tue:{type:'active',goal:'Leave-on BHA exfoliation',device:false,recovery:false,bha:false,retinal:false,aha:true,peel:false},Wed:{type:'recovery',goal:'Recovery + repair',device:false,recovery:true,bha:false,retinal:false,aha:false,peel:false},Thu:{type:'device',goal:'PDRN device treatment',device:true,deviceModes:['mc','derma'],recovery:false,bha:false,retinal:false,aha:false,peel:false},Fri:{type:'normal',goal:'Calm + spot control',device:false,recovery:false,bha:true,retinal:false,aha:false,peel:false},Sat:{type:'active',goal:'Peeling gel exfoliation',device:false,recovery:false,bha:false,retinal:false,aha:false,peel:true},Sun:{type:'recovery',goal:'Full recovery night',device:false,recovery:true,bha:false,retinal:false,aha:false,peel:false}},
   p3_tone:{Mon:{type:'normal',goal:'Vitamin C + hydration',device:false,recovery:false,bha:false,retinal:false,aha:false,peel:false},Tue:{type:'active',goal:'Tone night — azelaic',device:false,recovery:false,bha:false,retinal:false,aha:false,peel:false},Wed:{type:'recovery',goal:'Recovery + repair',device:false,recovery:true,bha:false,retinal:false,aha:false,peel:false},Thu:{type:'device',goal:'PDRN device for PIH',device:true,deviceModes:['mc','derma'],recovery:false,bha:false,retinal:false,aha:false,peel:false},Fri:{type:'active',goal:'Gentle AHA + glow',device:false,recovery:false,bha:false,retinal:false,aha:true,peel:false},Sat:{type:'normal',goal:'Niacinamide + moisture',device:false,recovery:false,bha:false,retinal:false,aha:false,peel:false},Sun:{type:'recovery',goal:'Full recovery night',device:false,recovery:true,bha:false,retinal:false,aha:false,peel:false}}
 };
-const DAY_NAMES={Mon:'Monday',Tue:'Tuesday',Wed:'Wednesday',Thu:'Thursday',Fri:'Friday',Sat:'Saturday',Sun:'Sunday'};
+const DAY_NAMES={Mon:'Monday',Tue:'Tuesday',Wed:'Wednesday',Thu:'Thursday',Fri:'Friday',Sat:'Saturday',Sun:'Sunday'}; function _gpTodayWd(){var _k=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];return _k[(new Date().getDay()+6)%7];}
+function _gpRecoveryWindow(rd,d){
+  if(!rd)return null;
+  var dt=(d instanceof Date)?d:new Date(d);
+  var iso=dt.getFullYear()+'-'+('0'+(dt.getMonth()+1)).slice(-2)+'-'+('0'+dt.getDate()).slice(-2);
+  var _tn=new Date(); var tISO=_tn.getFullYear()+'-'+('0'+(_tn.getMonth()+1)).slice(-2)+'-'+('0'+_tn.getDate()).slice(-2);
+  if(iso<tISO)return null; /* recovery is forward-looking — never repaint past days */
+  var rec=rd.recovery;
+  if(rec&&(rec.tier==='mild'||rec.tier==='medium')&&rec.startedAt&&rec.until){ if(iso>=rec.startedAt.slice(0,10)&&iso<rec.until.slice(0,10))return rec.tier; }
+  return null;
+}
+function _gpPhaseForDate(rd,d){try{if(typeof projectPhaseTimeline!=='function')return null;var tl=projectPhaseTimeline(rd);if(!tl||!tl.phases||!tl.phases.length)return null;var t=(d instanceof Date?d.getTime():new Date(d).getTime());var ph=tl.phases;for(var i=0;i<ph.length;i++){if(ph[i].status==='skipped')continue;var s=ph[i].startMs,e=ph[i].endMs;if(s==null&&e==null)continue;if((s==null||t>=s)&&(e==null||t<e))return ph[i].phase;}var first=null;for(var j=0;j<ph.length;j++){if(ph[j].status!=='skipped'&&(ph[j].startMs!=null||ph[j].endMs!=null)){first=ph[j];break;}}if(!first)return (rd&&(rd.activePhase||rd.startingPhase))||'p1';return t<(first.startMs||Infinity)?first.phase:ph[ph.length-1].phase;}catch(e){return null;}}
+/* Barrier-banking override: a check-in nudge (accepted) swaps 1–2 active weeknights for
+   recovery/barrier-banking nights until rd.barrierBankingUntil. Read by planForDate (calendar)
+   and the weekday routine render so both show the same recovery night. */
+function _gpBankDp(weekday){
+  return null; /* retired — mild recovery now uses the pearl recovery window, not barrier-banking swaps */
+  try{
+    if(typeof getSavedRoutines!=='function')return null;
+    var rs=getSavedRoutines(); if(!rs||!rs.length)return null;
+    var id=(typeof localStorage!=='undefined')?localStorage.getItem('gp_current_routine_id'):null;
+    var rd=(id&&rs.find(function(r){return r.id===id;}))||rs[0];
+    if(!rd||!rd.barrierBankingUntil)return null;
+    var t=new Date(); var ti=t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2);
+    if(ti>rd.barrierBankingUntil)return null;
+    if((rd.barrierBankingSwap||[]).indexOf(weekday)<0)return null;
+    return {type:'recovery',goal:'Barrier banking + recovery',device:false,recovery:true,bha:false,retinal:false,aha:false,peel:false};
+  }catch(e){return null;}
+}
+
+// ── D-1: date → routine position (headless spine for the Calendar pillar) ──────
+// Maps a real calendar DATE onto the coordinates the engine already uses:
+//   journey week index (same anchor as D-0's _gpWeekIndex) + weekday (Mon–Sun key
+//   into DAY_PLANS) + the routine's phase/focus + that night's plan + a coarse
+//   nightType. NOTHING renders from this yet — it's the contract the calendar view
+//   (D-3) will read, and D-2 will later swap the flat "current phase" for a
+//   projected-by-date phase. Pure add: no existing call site touches it, so there
+//   is zero behavioral or visual change today.
+//
+// Returns null on bad input. `phase` here is the routine's CURRENT active phase for
+// every date (no timeline projection yet — that's D-2); `weekIndex` is per-date so
+// it already advances correctly across the calendar.
+// _gpWeekIndexForDate + _gpDayNum are defined up near the rotation helpers (shared with D-0).
+const _GP_WK=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+// D-3: display phase number decoupled from internal id — Ease-in (pei) is Phase 3, so the old
+// Treatment (p3) shows as 4 and Maintenance (p4) as 5, matching the 5-phase model. No renumber
+// of internal ids/saved data — this only affects the "PHASE N" label the user sees.
+function _phDisp(pid){return ({p1:1,p2:2,pei:3,p3:4,p4:5})[pid]||(pid||'').replace('p','');}
+
+/* ============================================================================
+   E-1 . Night-purpose treatment slot + week-index ramp            (2026-08-12)
+   ----------------------------------------------------------------------------
+   The old model: DAY_PLANS hard-codes which WEEKDAY carries an active, and that
+   7-day template loops forever, so journey week 5 was byte-identical to week 1.
+   Worse, most of the night flags it produced only reached the header LABEL, so
+   an "active" night and a "recovery" night could render the same product list.
+
+   The new model plans by JOURNEY WEEK:
+     _gpRamp       how many STRONG active nights this phase runs in that week
+     _gpWeekShape  which weekdays those land on - maximum spacing, rotated each
+                   week, with a recovery night forced after every active night
+     _gpNightPlan  a DAY_PLANS-shaped night object for one night, carrying at
+                   most ONE armed strong active, plus a `gentle` flag
+
+   Returning the SAME SHAPE as a DAY_PLANS entry is deliberate: every downstream
+   consumer (badges, avoid-chips, load strip, device overlays, calendar tiles,
+   the conflict-checker CLASH gate) keeps reading `dp` exactly as before.
+
+   Safety invariants are enforced HERE, not left to downstream guards:
+     - at most ONE strong active on a night, ever
+     - a recovery night always follows an active night
+     - phases that schedule zero strong actives (p1 Barrier, p2 Hydration) are
+       not reshaped at all - their hand-designed hydration/device weeks stand
+     - pearl recovery mode owns the whole week; the ramp never runs over it
+   Cadence confirmed with Bow 2026-08-12 (ROADMAP_HANDOFF section E-1).
+   ========================================================================== */
+
+/* Strong = leave-on exfoliant / retinoid / physical peel / spot BHA. Counts against the ramp.
+   Gentle = non-acid treatment (niacinamide, azelaic, vitamin C, peptides, tranexamic).
+   Gentle NEVER counts against the ramp - it is what carries the non-active nights, so a
+   collection with no exfoliants still gets a real, varied treatment layer. */
+const GP_RAMP={
+  p1 :function( ){ return {strong:0,               gentle:false}; }, // barrier repair - add nothing
+  p2 :function( ){ return {strong:0,               gentle:true }; }, // hydration - gentle support only
+  pei:function(w){ return {strong:(w<=0?1:2),      gentle:true }; }, // ease-in - 1 night, then 2
+  p3 :function(w){ return {strong:(w<5?2:3),       gentle:true }; }, // treatment - 2 rising to 3 over ~10wk
+  p4 :function( ){ return {strong:2,               gentle:true }; }  // maintenance - steady 2 a week
+};
+function _gpRamp(pid,weekIndex){
+  const f=GP_RAMP[pid]||GP_RAMP.p1;
+  return f(Math.max(0,parseInt(weekIndex,10)||0));
+}
+
+/* Maximally-spaced active weekdays for N actives (Mon=0 .. Sun=6), before rotation.
+   1 -> Tue . 2 -> Tue+Fri . 3 -> Mon+Wed+Fri. Rotating the whole set by the journey week
+   keeps the spacing (the gaps are preserved under rotation) while stopping any one weekday
+   from being "acid night" forever - and it is what makes week 3 differ from week 1. */
+const _GP_SLOTS={0:[],1:[1],2:[1,4],3:[0,2,4]};
+const _GP_WKD=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+/* Rotation STEP is 2, not 1, and that matters for safety. With a step of 1, a week whose last
+   night is active is always followed by a week whose FIRST night is active (6+1=0), putting two
+   strong actives on back-to-back dates across the week seam. With a step of 2, a seam collision
+   would need slots 5 AND 6 in the same week - impossible, because actives are never closer than
+   2 days apart. Step 2 is also coprime with 7, so the set still visits every offset. */
+function _gpActiveSlots(pid,weekIndex){
+  const r=_gpRamp(pid,weekIndex);
+  if(!r.strong) return null;
+  const w=Math.max(0,parseInt(weekIndex,10)||0);
+  return (_GP_SLOTS[Math.min(3,r.strong)]||[]).map(i=>(i+2*w)%7).sort((x,y)=>x-y);
+}
+function _gpWeekShape(pid,weekIndex){
+  const act=_gpActiveSlots(pid,weekIndex);
+  if(!act) return null;                      // zero-active phases keep their hand-built template
+  const w=Math.max(0,parseInt(weekIndex,10)||0);
+  const rec=act.filter(function(i){ return i<6; }).map(function(i){ return i+1; });
+  /* An active on the last night of a week earns its recovery on the FIRST night of the next
+     week, not on this week's Monday - carry it across the seam instead of wrapping it. */
+  const prev=w>0?_gpActiveSlots(pid,w-1):null;
+  if(prev&&prev.indexOf(6)!==-1&&act.indexOf(0)===-1) rec.push(0);
+  const shape={_active:act};
+  _GP_WKD.forEach(function(d,i){
+    shape[d]=act.indexOf(i)!==-1?'active':(rec.indexOf(i)!==-1?'recovery':'normal');
+  });
+  return shape;
+}
+
+/* The week SHAPE is keyed Mon..Sun, so the week it indexes must also start on a Monday.
+   _gpWeekIndexForDate is anchored to phaseStartedAt, which is whatever weekday the user began
+   on - for a Saturday start, one shape straddles two calendar rows, and the "recovery follows
+   every active" guarantee breaks at the join. This indexes whole Mon-Sun rows since the Monday
+   of the week the journey started, so a shape never spans a row boundary. Product rotation keeps
+   using the journey-anchored index (_gpWeekIndexForDate) - that one is not weekday-shaped. */
+function _gpShapeWeekForDate(rd,ms){
+  const anchor=rd&&(rd.phaseStartedAt||rd.createdAt);
+  if(!anchor||typeof _gpDayNum!=='function') return null;
+  const t=new Date(anchor).getTime();
+  if(!t||isNaN(t)||!ms||isNaN(ms)) return null;
+  const mondayOfAnchor=_gpDayNum(t)-((new Date(t).getDay()+6)%7);
+  const days=_gpDayNum(ms)-mondayOfAnchor;
+  return days<0?0:Math.floor(days/7);
+}
+
+/* Gentlest strong active first, so an ease-in week opens on the mildest thing owned. */
+const _GP_STRONG_ORDER=['bha','aha','peel','retinal'];
+
+/* Absolute back-stop for "never two strong actives on consecutive nights". The week shapes
+   already guarantee this inside a week and across week seams, but two DIFFERENT shapes meet
+   wherever the projected timeline changes phase mid-week, and that join is not something the
+   shape maths can see. So we simply look at last night. One day back only (_noRecurse), wrapped
+   in try/catch - a planning nicety must never be able to break a render. */
+/* Every date the planner touches is normalised to LOCAL noon first. A bare 'YYYY-MM-DD' parses
+   as UTC midnight while getDay()/_gpDayNum read the LOCAL day, so mixing the two forms made the
+   same calendar day resolve differently depending on how it was passed - and the memo below
+   cached one under the other's key. Local noon is also DST-safe. */
+function _gpLocalNoon(x){
+  const d=(x instanceof Date)?x:new Date(String(x).slice(0,10)+'T12:00:00');
+  if(!d||isNaN(d.getTime())) return null;
+  return new Date(d.getFullYear(),d.getMonth(),d.getDate(),12,0,0);
+}
+function _gpLocalISO(x){
+  const d=_gpLocalNoon(x); if(!d) return '';
+  return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+}
+const _GP_PREV_CACHE={};
+function _gpPrevNightWasActive(rd,dateISO){
+  try{
+    const _ck=((rd&&rd.id)||'_')+'|'+((rd&&rd.phaseStartedAt)||'')+'|'+_gpLocalISO(dateISO);
+    if(_ck in _GP_PREV_CACHE) return _GP_PREV_CACHE[_ck];
+    const _v=_gpPrevNightWasActiveRaw(rd,dateISO);
+    if(Object.keys(_GP_PREV_CACHE).length>400){ for(const k in _GP_PREV_CACHE) delete _GP_PREV_CACHE[k]; }
+    _GP_PREV_CACHE[_ck]=_v; return _v;
+  }catch(e){ return false; }
+}
+function _gpPrevNightWasActiveRaw(rd,dateISO){
+  try{
+    const d0=_gpLocalNoon(dateISO); if(!d0) return false;
+    const y=_gpLocalNoon(new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()-1,12,0,0));
+    if(!y) return false;
+    if(typeof _gpRecoveryWindow==='function'&&_gpRecoveryWindow(rd,y)) return false;
+    const ypid=(typeof _gpPhaseForDate==='function'&&_gpPhaseForDate(rd,y))||(rd&&rd.activePhase)||'p1';
+    const yf=ypid==='p4'?(rd&&rd.p4Focus||'aging'):(ypid==='p3'?(rd&&rd.p3Focus||'renew'):'');
+    const yplan=(typeof DAY_PLANS!=='undefined')?(DAY_PLANS[yf?ypid+'_'+yf:ypid]||DAY_PLANS[ypid]||DAY_PLANS.p1):null;
+    if(!yplan) return false;
+    const ywd=_GP_WKD[(y.getDay()+6)%7];
+    const ywk=(typeof _gpWeekIndexForDate==='function')?_gpWeekIndexForDate(rd,y.getTime()):0;
+    const ydp=_gpNightPlan(rd,ypid,ywd,ywk,yplan,null,y,true);
+    return !!(ydp&&(ydp.retinal||ydp.aha||ydp.bha||ydp.peel));
+  }catch(e){ return false; }
+}
+
+/* One night, planned. `avail` is the resolved {bha,retinal,aha,peel} from _getPhaseActives -
+   products or falsy. Returns a DAY_PLANS-shaped object, or null to fall through to the template. */
+function _gpNightPlan(rd,pid,weekday,weekIndex,tmplPlan,avail,dateISO,_noRecurse){
+  if(!tmplPlan) return null;
+  const base=tmplPlan[weekday];
+  if(!base) return null;
+  /* Pearl recovery mode owns the nights INSIDE its window - never ramp over those. Dates beyond
+     the window are a different matter: recovery is temporary, so the forward calendar must still
+     show the real ramped plan the user is coming back to, not a frozen flat template. With no
+     date context (the steps render) we stay conservative and stand down. */
+  if(rd&&rd.inRecoveryMode){
+    const _inWin=!dateISO||(typeof _gpRecoveryWindow==='function'&&!!_gpRecoveryWindow(rd,dateISO));
+    if(_inWin) return Object.assign({},base,{type:'recovery',recovery:true,device:false,deviceModes:[],
+      bha:false,retinal:false,aha:false,peel:false,gentle:false,goal:'Recovery + repair'});
+  }
+  /* Resolve the Mon-aligned shape week whenever we have a real date; fall back to the passed
+     journey week index when we do not (older call paths). */
+  const _swMs=dateISO?(function(){const _d=_gpLocalNoon(dateISO);return _d?_d.getTime():null;})():null;
+  const _sw=(_swMs!=null&&typeof _gpShapeWeekForDate==='function'&&_gpShapeWeekForDate(rd,_swMs)!=null)
+    ? _gpShapeWeekForDate(rd,_swMs) : weekIndex;
+  const r=_gpRamp(pid,_sw);
+  const shape=_gpWeekShape(pid,_sw);
+  /* Did last night use a strong active? Resolved before anything else, because the answer has
+     to hold even for the zero-active phases below - a projected phase change can land a Barrier
+     or Hydration night straight after a Treatment active night. */
+  const _prevActive=(!_noRecurse&&!!dateISO)?_gpPrevNightWasActive(rd,dateISO):false;
+  const _recDp=function(){ return Object.assign({},base,{type:'recovery',recovery:true,device:false,deviceModes:[],
+    bha:false,retinal:false,aha:false,peel:false,gentle:false,goal:'Recovery + repair'}); };
+  if(!shape){
+    if(_prevActive&&!base.recovery) return _recDp();
+    return Object.assign({},base,{gentle:!!r.gentle&&!base.recovery});
+  }
+  const wi=_GP_WKD.indexOf(weekday);
+  if(wi<0) return null;
+  const kind=shape[weekday];
+  const tmplWasActive=!!(base.retinal||base.aha||base.bha||base.peel);
+  const dp=Object.assign({},base,{recovery:false,bha:false,retinal:false,aha:false,peel:false,gentle:false});
+
+  /* Every strong-active night earns the night after it. Where two shapes meet (a projected
+     phase change mid-week) the follow-on recovery can land on the wrong side of the join, so
+     enforce it here as well - the same back-stop as the no-two-in-a-row rule, other direction. */
+  const _oweRecovery=(kind!=='active')&&_prevActive;
+  if(kind==='recovery'||_oweRecovery){
+    dp.type='recovery'; dp.recovery=true; dp.device=false; dp.deviceModes=[];
+    dp.goal='Recovery + repair';
+    return dp;
+  }
+
+  if(kind==='active'){
+    /* Last night was already a strong-active night (a phase boundary put two shapes together).
+       Skin gets the recovery night it is owed instead - never two in a row. */
+    if(_prevActive){
+      dp.type='recovery'; dp.recovery=true; dp.device=false; dp.deviceModes=[];
+      dp.goal='Recovery + repair';
+      return dp;
+    }
+    dp.type='active'; dp.device=false; dp.deviceModes=[];
+    const pool=_GP_STRONG_ORDER.filter(function(k){ return avail&&avail[k]; });
+    if(!pool.length){
+      /* Scheduled for an active but the user owns nothing strong for this phase. Arm the
+         exfoliant flag anyway so the existing "consider adding a BHA/AHA" note fires, and
+         run the night gently - an honest gap, never a dead night. */
+      dp.aha=true; dp.gentle=!!r.gentle;
+      return dp;
+    }
+    const ord=shape._active.indexOf(wi);
+    const w=Math.max(0,parseInt(_sw,10)||0);
+    const key=pool[(((ord<0?0:ord)+w)%pool.length)];
+    dp[key]=true;                              // exactly one strong active - the no-stacking guarantee
+    dp.goal = key==='retinal' ? 'Retinal maintenance'
+            : key==='peel'    ? 'Peeling gel exfoliation'
+            : key==='bha'     ? 'Hydration + spot acne'
+            : 'Leave-on BHA exfoliation';      // aha: renderPhase relabels with the real acid type
+    return dp;
+  }
+
+  /* normal night - keep a template device night, otherwise a calm hydration night */
+  dp.type=base.device?'device':'normal';
+  dp.gentle=!!r.gentle;
+  if(tmplWasActive) dp.goal=base.device?'PDRN device treatment':'Hydration + soothing';
+  return dp;
+}
+
+/* A gentle treatment product that can carry a non-active night. Deliberately excludes
+   anything that exfoliates or retinises - those are strong actives and belong to the ramp. */
+function _gpIsGentleTreatment(p){
+  if(!p) return false;
+  if(hasRetinoid(p)||hasExfoliantAcid(p)||hasBenzoylPeroxide(p)) return false;
+  if(typeof hasAzelaicAcid==='function'&&hasAzelaicAcid(p)) return true;
+  const role=(typeof _funcRole==='function')?_funcRole(p):'general';
+  if(role==='niacinamide'||role==='vitamin_c'||role==='peptide') return true;
+  const tx=((p.ingredients||'')+' '+((p.activeIngredients||[]).join(' '))).toLowerCase();
+  return /tranexamic|alpha.?arbutin|\barbutin\b|azelaic/.test(tx);
+}
+function _gpGentlePick(selected,a,dayIndex,weekIndex,exclude){
+  if(!selected||!selected.length) return null;
+  const ex=exclude||[];
+  const pool=selected.filter(function(p){
+    return _gpIsGentleTreatment(p)
+      && ['serum','ampoule','essence'].indexOf(normalizedCategory(p))!==-1
+      && ex.indexOf(p)===-1
+      && (typeof isNightSuitableSerum!=='function'||isNightSuitableSerum(p));
+  });
+  if(!pool.length) return null;
+  if(pool.length===1) return pool[0];
+  const sc=pool.map(function(p){ return {p:p,s:scoreProductForUser(p,a)}; }).sort(function(x,y){ return y.s-x.s; });
+  const top=sc[0].s, tier=sc.filter(function(x){ return x.s>=top-2; });
+  return tier[(((dayIndex|0)+(weekIndex|0))%tier.length)].p;
+}
+
+/* Recovery nights swap the BASE layers to the gentlest owned products, so a recovery night
+   genuinely looks different rather than just "the same night minus actives" (Bow 2026-08-12). */
+function _gpGentleBase(cands,cur,dayIndex,weekIndex){
+  if(!cands||!cands.length) return cur;
+  const soft=cands.filter(function(p){
+    if(!isBarrierSafeProduct(p)) return false;
+    const role=(typeof _funcRole==='function')?_funcRole(p):'general';
+    return (typeof hasCalmingIngredient==='function'&&hasCalmingIngredient(p))
+        || role==='calming' || role==='barrier_lipid' || role==='deep_hydration';
+  });
+  if(!soft.length) return cur;                       // owns nothing gentler - keep the current pick
+  if(soft.indexOf(cur)!==-1) return cur;             // already the gentle choice
+  return soft[(((dayIndex|0)+(weekIndex|0))%soft.length)];
+}
+
+function planForDate(rd, targetDate){
+  if(!rd) return null;
+  // Normalise to local noon so a 'YYYY-MM-DD' string (UTC midnight) and a local Date resolve to
+  // the SAME calendar day - otherwise weekday, week index and night type can disagree by one day.
+  const d = (typeof _gpLocalNoon==='function' ? _gpLocalNoon(targetDate) : ((targetDate instanceof Date)?targetDate:new Date(targetDate)));
+  if(!d || isNaN(d.getTime())) return null;
+  const weekday   = _GP_WK[(d.getDay()+6)%7];               // JS Sun=0 → Mon-first
+  const weekIndex = _gpWeekIndexForDate(rd, d.getTime());
+  if(typeof _gpRecoveryWindow==='function' && _gpRecoveryWindow(rd, d)){
+    return { date:d, weekday, weekIndex, phase:'rec', focus:'', dayPlan:{type:'recovery',goal:'Barrier reset',recovery:true,device:false}, nightType:'recovery' };
+  }
+  const pid       = _gpPhaseForDate(rd, d) || rd.activePhase || rd.startingPhase || 'p1';
+  const focus     = pid==='p4' ? (rd.p4Focus||'aging') : (pid==='p3' ? (rd.p3Focus||'renew') : '');
+  const plan      = (typeof DAY_PLANS!=='undefined')
+    ? (DAY_PLANS[focus?pid+'_'+focus:pid] || DAY_PLANS[pid] || DAY_PLANS.p1)
+    : null;
+  // E-1: the calendar tile must show the night the RAMP plans for that date, not the looping
+  // template. No resolved products here (headless) - the night KIND is all a tile needs.
+  const dp = (typeof _gpNightPlan==='function' ? _gpNightPlan(rd,pid,weekday,weekIndex,plan,null,d) : null)
+           || _gpBankDp(weekday) || (plan ? plan[weekday] : null);
+  const nightType = dp
+    ? (dp.recovery ? 'recovery'
+      : (dp.retinal||dp.aha||dp.bha||dp.peel) ? 'active'
+      : (dp.device ? 'device' : 'normal'))
+    : null;
+  return { date:d, weekday, weekIndex, phase:pid, focus, dayPlan:dp, nightType };
+}
+
+// ── D-2: projected phase timeline (headless "look-ahead" brain for the Calendar) ──
+// Projects WHEN the user will move through phases, as ESTIMATES that re-plan on
+// check-ins — the science behind the calendar's soft "~" transition dates. NOTHING
+// renders from this yet (headless); it NEVER changes the user's real phase (that stays
+// the existing suggest-not-auto graduation engine). It only produces a display timeline.
+//
+// Typical per-phase durations (weeks) grounded in SKINCARE_RESEARCH.md §9. These map to
+// the CURRENT 4-phase engine (p1 Barrier, p2 Hydration, p3 Treatment, p4 Maintenance);
+// when the 5-phase renumber lands with the calendar rebuild (D-3/D-4) the P3 Active-
+// Introduction ramp slots in here as its own ~4-week stage — the code is list-driven,
+// so it extends without change.
+const PHASE_DURATION_WK = { p1:3, p2:3, pei:3, p3:10, p4:0 }; // p4 = maintenance = open-ended destination
+// One known pin (phaseStartedAt) + the journey start (createdAt); future stacks forward.
+function projectPhaseTimeline(rd){
+  if(!rd) return null;
+  const startMs = rd.createdAt ? _gpDayNum(new Date(rd.createdAt).getTime())*86400000 : null;
+  const curStartRaw = rd.phaseStartedAt || rd.createdAt;
+  const curStartMs = curStartRaw ? _gpDayNum(new Date(curStartRaw).getTime())*86400000 : startMs;
+  if(curStartMs==null) return null;
+  const numPhases = rd.phases || 4;
+  const _baseJ = ['p1','p2','p3','p4'].slice(0, Math.max(1, Math.min(4, numPhases)));
+  const journey = (numPhases>=3) ? ['p1','p2','pei'].concat(_baseJ.slice(2)) : _baseJ;
+  const cur = rd.activePhase || rd.startingPhase || journey[0];
+  let curIdx = journey.indexOf(cur); if(curIdx<0) curIdx=0;
+  const startPid = rd.startingPhase || journey[0]; let startIdx = journey.indexOf(startPid); if(startIdx<0) startIdx=0;
+  // ── check-in nudge: recent stress pushes the current phase's end LATER; a strong
+  //    recent check-in can pull it a little earlier. Honest, gentle, suggest-not-auto. ──
+  let nudgeWk = 0;
+  const h = rd.wscHistory;
+  const last = (h && h.length) ? h[h.length-1] : null;
+  const lastMs = last && last.date ? new Date(last.date).getTime() : 0;
+  const recent = lastMs && (Date.now()-lastMs) < 14*86400000; // within ~2 weeks
+  if(rd.inRecoveryMode) nudgeWk = 2;
+  else if(recent && typeof last.score==='number'){
+    if(last.score >= 6) nudgeWk = 2;        // struggling → slide later
+    else if(last.score <= 2) nudgeWk = -1;  // going great → maybe a touch sooner
+  }
+  const DAY=86400000, WK=7*DAY;
+  const phases = [];
+  // past phases (done) — back-stack estimates behind the known current start
+  let backMs = curStartMs;
+  for(let i=curIdx-1;i>=0;i--){
+    const w = PHASE_DURATION_WK[journey[i]]||3;
+    const end = backMs, start = backMs - w*WK; backMs = start;
+    var _sk=(i<startIdx); phases.unshift({ phase:journey[i], status:_sk?'skipped':'done', startMs:_sk?null:start, endMs:_sk?null:end, weeks:w, estimated:true });
+  }
+  // current phase — start is KNOWN (phaseStartedAt); end is estimated (+nudge)
+  const curW = PHASE_DURATION_WK[cur]||3;
+  const curEnd = (cur===journey[journey.length-1]) ? null : (curStartMs + Math.max(1,(curW+nudgeWk))*WK);
+  phases.push({ phase:cur, status:'current', startMs:curStartMs, endMs:curEnd, weeks:curW, estimated:false, endEstimated:curEnd!=null, nudgeWk });
+  // future phases — stack forward from the current phase's projected end
+  let fwd = curEnd;
+  for(let i=curIdx+1;i<journey.length;i++){
+    const w = PHASE_DURATION_WK[journey[i]]||3;
+    const isLast = i===journey.length-1;
+    const start = fwd;
+    const end = (isLast || w===0) ? null : (start!=null ? start + w*WK : null);
+    phases.push({ phase:journey[i], status:'upcoming', startMs:start, endMs:end, weeks:w, estimated:true });
+    fwd = end;
+  }
+  const iso = ms => ms==null ? null : new Date(ms).toISOString().slice(0,10);
+  return {
+    anchorDate: iso(startMs), currentPhase: cur, nudgeWk,
+    phases: phases.map(p => ({ ...p, startDate: iso(p.startMs), endDate: iso(p.endMs) }))
+  };
+}
 
 function renderPhase(pid,selected,c1,c2,toner,essence,serum,moist,deviceGel,usesDevice,bha,retinal,aha,peel,isMature,isHighSens,activeClass,isOptional,eye,sleepingPack,answers,mistProd,selectedDay){
   // For p4, use the focus-specific day plan based on answers or _p4CurrentFocus
@@ -4976,7 +6771,12 @@ function renderPhase(pid,selected,c1,c2,toner,essence,serum,moist,deviceGel,uses
   const _rpDamagedBarrierRaw=_rpA.barrierCondition===t('o_slightly')||_rpA.barrierCondition===t('o_very_damaged')||(_rpA.skinTypes||[]).includes(t('o_barrier'));
   const _rpNeedsExtraOcclusion=_rpIsDry||_rpDamagedBarrierRaw;  // occlusion always tracks the raw barrier/dryness state
   // Live barrier signal from the Weekly Skin Check — the up-to-date read, vs the stale day-one assessment.
-  const _liveBarrierStress=!!_rpA._inRecoveryMode||(_rpA._recentWscScore!=null&&_rpA._recentWscScore>=3);
+  // Threshold 5 on the 0-8 barrier scale: an all-middle weekly check (4) no longer means
+  // "suppress everything", while a genuinely stressed week still does. Falls back to the old
+  // raw-composite reading only for routines saved before the barrier score existed.
+  const _liveBarrierStress=!!_rpA._inRecoveryMode
+    || (_rpA._recentWscBarrier!=null ? (_rpA._recentWscBarrier>=5)
+                                     : (_rpA._recentWscScore!=null&&_rpA._recentWscScore>=5));
   // ── Daily Skin Check (tonight-only) flags — recomputed each evening; never change phase/WSC. ──
   // _dscSuppress folds into the barrier-suppression flag below so tonight's actives are eased off
   // exactly like a barrier-recovery night (reusing the existing suppression path).
@@ -5004,26 +6804,73 @@ function renderPhase(pid,selected,c1,c2,toner,essence,serum,moist,deviceGel,uses
   const _rpIsSimple=_rpA.complexity===t('o_simple');
 const _rpIsModerate=_rpA.complexity===t('o_moderate_r');
   const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
-  const phases={p1:{title:t('phase1_title'),desc:t('phase1_desc'),dur:t('phase1_dur'),cls:'p1'},p2:{title:t('phase2_title'),desc:t('phase2_desc'),dur:t('phase2_dur'),cls:'p2'},p3:{title:t('phase3_title'),desc:t('phase3_desc'),dur:t('phase3_dur'),cls:'p3'},p4:{title:t('phase4_title'),desc:t('phase4_desc'),dur:t('phase4_dur'),cls:'p4'}};
+  // E-1: the journey week this render is for. Normally the week baked in at build time, but
+  // when the calendar is previewing another date we resolve the week index FOR THAT DATE, so
+  // a future week previews its own plan instead of silently repeating this week's.
+  const _rpWeekIdx=(function(){
+    const baked=_rpA._dpWeek||0;
+    if(!_rpA._selDate||!_rpA._dpAnchor||typeof _gpWeekIndexForDate!=='function')return baked;
+    const ms=new Date(_rpA._selDate+'T12:00:00').getTime();
+    if(!ms||isNaN(ms))return baked;
+    return _gpWeekIndexForDate({phaseStartedAt:_rpA._dpAnchor},ms);
+  })();
+  // What the ramp is allowed to arm tonight. These are the phase-resolved actives the caller
+  // already filtered through _getPhaseActives, so sub-path safety (PIE/melasma calm-only,
+  // retinal-free Clarity, etc.) is inherited rather than re-derived.
+  const _rpAvail={bha:bha,retinal:retinal,aha:aha,peel:peel};
+  const _rpRd={inRecoveryMode:!!_rpA._inRecoveryMode,phaseStartedAt:_rpA._dpAnchor||null};
+  // The date this panel represents: the calendar's selected date, else today. Used only to
+  // resolve which Mon-Sun week the shape belongs to.
+  const _rpDateISO=(function(){ if(_rpA._selDate)return _rpA._selDate;
+    const n=new Date(); return n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2); })();
+  const phases={p1:{title:t('phase1_title'),desc:t('phase1_desc'),dur:t('phase1_dur'),cls:'p1'},p2:{title:t('phase2_title'),desc:t('phase2_desc'),dur:t('phase2_dur'),cls:'p2'},pei:{title:t('phaseei_title'),desc:t('phaseei_desc'),dur:t('phaseei_dur'),cls:'pei'},p3:{title:t('phase3_title'),desc:t('phase3_desc'),dur:t('phase3_dur'),cls:'p3'},p4:{title:t('phase4_title'),desc:t('phase4_desc'),dur:t('phase4_dur'),cls:'p4'}};
   const ph=phases[pid];
   const dayBtns=days.map(d=>{
-    const dp=plan[d];let cls='day-btn';
+    const dp=_gpNightPlan(_rpRd,pid,d,_rpWeekIdx,plan,_rpAvail,_rpDateISO)||_gpBankDp(d)||plan[d];let cls='day-btn';
     if(dp.recovery)cls+=' recovery';
     else if(dp.retinal||dp.aha)cls+=' active-night';
     else if(dp.device&&usesDevice)cls+=' device-day';
-    return `<button class="${cls} ${d===(selectedDay||'Mon')?'active':''}" data-phase="${pid}" data-day="${d}" onclick="selectDay('${pid}','${d}',this)">${d}${dp.recovery?' 🌿':((dp.retinal||dp.aha)?' 🌙':(dp.device&&usesDevice&&!_rpDamagedBarrier?' 💡':''))}</button>`;
+    return `<button class="${cls} ${d===(selectedDay||_gpTodayWd())?'active':''}" data-phase="${pid}" data-day="${d}" onclick="selectDay('${pid}','${d}',this)">${d}${dp.recovery?' 🌿':((dp.retinal||dp.aha)?' 🌙':(dp.device&&usesDevice&&!_rpDamagedBarrier?' 💡':''))}</button>`;
   }).join('');
-  const dayPanels=[selectedDay||'Mon'].map(d=>{
-    const dp=plan[d];
-    // Per-day rotation: read pre-computed toner/essence/serum for this day, fall back to fixed values
-    const _phDayProds=(_rpA._dayProducts&&_rpA._dayProducts[pid]&&_rpA._dayProducts[pid][d])||{};
-    const _effToner=_phDayProds.toner!==undefined?_phDayProds.toner:toner;
-    const _effEssence=_phDayProds.essence!==undefined?_phDayProds.essence:essence;
-    const _effSerum=_phDayProds.serum!==undefined?_phDayProds.serum:serum;
+  const dayPanels=[selectedDay||_gpTodayWd()].map(d=>{
+    const dp=_gpNightPlan(_rpRd,pid,d,_rpWeekIdx,plan,_rpAvail,_rpDateISO)||_gpBankDp(d)||plan[d];
+    const _dayIdx=days.indexOf(d);
+    // Per-day rotation: read pre-computed toner/essence/serum for this day, fall back to fixed values.
+    // E-1 fix D: if the calendar is previewing a DIFFERENT journey week than the one baked in at
+    // build time, re-pick this night's base layers for that week (same pools, same safety tiers).
+    const _phDayProds=(function(){
+      const baked=(_rpA._dayProducts&&_rpA._dayProducts[pid]&&_rpA._dayProducts[pid][d])||{};
+      const pools=_rpA._dpPools;
+      if(!pools||_rpWeekIdx===(_rpA._dpWeek||0)||typeof selectBestForDay!=='function')return baked;
+      const _pt=dp.recovery?'recovery':(dp.retinal||dp.aha)?'active':(dp.device&&usesDevice)?'device':(pid==='p1'?'barrier':'normal');
+      const _t=selectBestForDay(pools.toner,_rpA,_dayIdx,_pt,'toner',{weekIndex:_rpWeekIdx});
+      const _e=selectBestForDay(pools.essence,_rpA,_dayIdx,_pt,'essence',{alreadySelected:[_t].filter(Boolean),weekIndex:_rpWeekIdx});
+      const _s=selectBestForDay(pools.serum,_rpA,_dayIdx,_pt,'serum',{alreadySelected:[_t,_e].filter(Boolean),weekIndex:_rpWeekIdx});
+      return {toner:_t,essence:_e,serum:_s};
+    })();
+    let _effToner=_phDayProds.toner!==undefined?_phDayProds.toner:toner;
+    let _effEssence=_phDayProds.essence!==undefined?_phDayProds.essence:essence;
+    let _effSerum=_phDayProds.serum!==undefined?_phDayProds.serum:serum;
+    // E-1: on a recovery night swap the BASE layers to the gentlest owned products, so a recovery
+    // night genuinely reads as one rather than "the same night minus actives" (Bow 2026-08-12).
+    // Falls back to the current pick when the user owns nothing gentler.
+    // E-2 D: the moisturizer for THIS night (falls back to the routine's fixed pick).
+    const dayMoist=(_phDayProds.moist!==undefined&&_phDayProds.moist)?_phDayProds.moist:moist;
+    if(dp.recovery&&_rpA._dpPools&&typeof _gpGentleBase==='function'){
+      _effToner  =_gpGentleBase(_rpA._dpPools.toner,  _effToner,  _dayIdx,_rpWeekIdx);
+      _effEssence=_gpGentleBase(_rpA._dpPools.essence,_effEssence,_dayIdx,_rpWeekIdx);
+      _effSerum  =_gpGentleBase(_rpA._dpPools.serum,  _effSerum,  _dayIdx,_rpWeekIdx);
+    }
     const isRec=dp.recovery,isDev=dp.device&&usesDevice,isRet=dp.retinal&&retinal,isBHA=dp.bha&&bha,isPeel=dp.peel&&peel,isAHA=dp.aha&&aha;
     const _isRetinalSerum=retinal&&['serum','ampoule'].includes(normalizedCategory(retinal));
     const isBarrierPhase=pid==='p1';
     const isBarrierRecovery=isRec&&isBarrierPhase;
+    // E-1 safety: retinal was the ONE strong active whose render guards never consulted
+    // _rpDamagedBarrier - the leave-on exfoliant (_exfShow) and the physical peel (_peelShown)
+    // both did. So a barrier-stressed or recovery night in Treatment/Maintenance still applied
+    // a retinoid. Gate it exactly like the others, and explain the omission via the existing
+    // "treatment paused" banner rather than dropping it silently.
+    const _retOk=isRet&&!isBarrierRecovery&&!_dscSuppress&&!_rpDamagedBarrier;
     const c1IsBalm=c1&&(c1.subcategory==='cleansing balm'||c1.subcategory==='cleansing oil');
     const oilCleanser=c1IsBalm?c1:null;
     const waterCleanser=c2||(!c1IsBalm&&c1?c1:null);
@@ -5045,13 +6892,13 @@ const _rpIsModerate=_rpA.complexity===t('o_moderate_r');
       :(isBarrierPhase||isRet||isAHA||isBHA||isPeel)
         ?(_effToner&&isBarrierSafeProduct(_effToner)?_effToner:(_fallbackTonerSafe||null))
         :(_effToner&&!hasExfoliantAcid(_effToner)?_effToner:(_fallbackTonerAcidFree||null));  // Normal nights: acid-free toners only
-    const dayTonerPad=(_dayTonerPadCand&&_dayTonerPadCand!==dayToner&&!_rpIsSimple&&!isBarrierRecovery)?_dayTonerPadCand:null;
+    let dayTonerPad=(_dayTonerPadCand&&_dayTonerPadCand!==dayToner&&!_rpIsSimple&&!isBarrierRecovery)?_dayTonerPadCand:null;
     // Gap 2: optional Sheet Mask (Step 9) — advanced routines only, gentle/normal/device nights, never daily on active nights
     const _daySheetMask=_rpBestToner((selected||[]).filter(p=>normalizedCategory(p)==='sheet mask'));
-    const _showSheetMask=!!(_daySheetMask&&!_rpIsSimple&&!_rpIsModerate&&!isBarrierRecovery&&!isRet&&!isAHA&&!isBHA&&!isPeel);
+    let _showSheetMask=!!(_daySheetMask&&!_rpIsSimple&&!_rpIsModerate&&!isBarrierRecovery&&!isRet&&!isAHA&&!isBHA&&!isPeel);
     // Gap 3: optional Gel Cream (Step 10) — lightweight support layer, never the main moisturizer
-    const _dayGelCream=_rpBestToner((selected||[]).filter(p=>normalizedCategory(p)==='gel cream'&&p!==moist));
-    const _showGelCream=!!(_dayGelCream&&!isBarrierRecovery&&(!_rpIsSimple||_dscHydration));
+    const _dayGelCream=_rpBestToner((selected||[]).filter(p=>normalizedCategory(p)==='gel cream'&&p!==dayMoist));
+    let _showGelCream=!!(_dayGelCream&&!isBarrierRecovery&&(!_rpIsSimple||_dscHydration));
     const dayEssence=isRec
       ?(_effEssence&&isBarrierSafeProduct(_effEssence)?_effEssence:null)  // Recovery: barrier-safe essences only
       :(isBarrierPhase||isRet||isAHA||isBHA||isPeel)
@@ -5060,7 +6907,7 @@ const _rpIsModerate=_rpA.complexity===t('o_moderate_r');
     // On barrier-phase nights: suppress ampoule-weight serums when paired with
     // a heavy occlusive moisturizer — prevents the "2 moisturizers" sensation.
     // Lightweight hydrating/calming serums are always allowed alongside a rich cream.
-    const serumBlockedByHeavyMoist=isBarrierPhase&&isHeavyMoisturizer(moist)&&isAmpouleWeightSerum(_effSerum);
+    const serumBlockedByHeavyMoist=isBarrierPhase&&isHeavyMoisturizer(dayMoist)&&isAmpouleWeightSerum(_effSerum);
     const daySerum=isRec
       ?(_effSerum&&isBarrierSafeProduct(_effSerum)&&hasCalmingIngredient(_effSerum)&&isNightSuitableSerum(_effSerum)&&!serumBlockedByHeavyMoist?_effSerum:null)  // Recovery: calming barrier-safe serums only (centella/ceramide/panthenol etc.)
       :(isBarrierPhase||isRet||isAHA||isBHA||isPeel)
@@ -5068,8 +6915,28 @@ const _rpIsModerate=_rpA.complexity===t('o_moderate_r');
         :(_effSerum&&!isStrongActive(_effSerum)&&isNightSuitableSerum(_effSerum)?_effSerum:null);
     // Eye cream evening: barrier-safe on recovery/barrier days; no retinoid eye creams on retinal nights; no acid eye creams on AHA/BHA nights
     const _normalDayEye=eye&&!hasRetinoid(eye)?(isRec||isBarrierPhase)?(isBarrierSafeProduct(eye)?eye:null):(isAHA||isBHA)?(!hasExfoliantAcid(eye)?eye:null):isRet?null:eye:null;
-    const _retinoidDayEye=eye&&hasRetinoid(eye)&&isRet&&!isBarrierRecovery&&!_dscSuppress?eye:null;
+    const _retinoidDayEye=eye&&hasRetinoid(eye)&&_retOk?eye:null;
     const dayEye=_normalDayEye;
+    // E-1: GENTLE treatment slot. On nights the ramp did NOT arm with a strong active, a
+    // non-acid concern-worker (niacinamide / azelaic / vitamin C / peptides / tranexamic)
+    // carries the treatment layer. It never counts against the weekly active ramp, so a
+    // gentle-only collection still gets a real, varied treatment step. Suppressed on
+    // recovery nights, and narrowed to barrier-safe picks whenever the barrier is protected.
+    // Is a STRONG active genuinely going to render tonight? (Spot BHA is deliberately still
+    // allowed on a stressed barrier - it is targeted, not full-face.) If the barrier gate has
+    // taken the night's active away, the night must degrade to a gentle treatment rather than
+    // collapse into "same as every other night", which is what the flat template used to do.
+    const _gpStrongTonight=(isBHA&&bha&&!isBarrierRecovery&&!_dscSuppress)
+      ||((isAHA||isPeel||isRet)&&!isBarrierRecovery&&!_rpDamagedBarrier&&!_dscSuppress);
+    const _gpGentleProd=(function(){
+      if(isRec||isBarrierRecovery||_rpIsSimple)return null;
+      if(!dp.gentle&&_gpStrongTonight)return null;
+      if(typeof _gpGentlePick!=='function')return null;
+      const p=_gpGentlePick(selected,_rpA,_dayIdx,_rpWeekIdx,[_effSerum,_effEssence].filter(Boolean));
+      if(!p)return null;
+      if((_rpDamagedBarrier||_dscSuppress)&&!isBarrierSafeProduct(p))return null;
+      return p;
+    })();
     // ── Rule 4: Moderate step-count cap — max 7 steps per night routine ─────────
     // Pre-compute optional step visibility for moderate users before building HTML.
     // Mandatory steps are counted first; optional slots (up to 7 total) are filled
@@ -5081,24 +6948,34 @@ const _rpIsModerate=_rpA.complexity===t('o_moderate_r');
     const _mistOkNight=!!(mistProd&&!isRec&&!isBarrierRecovery&&((!isPeel&&!isAHA&&!isBHA&&!isRet&&!_rpIsSimple)||_dscHydration));
     const _mistSub=_mistOkNight?mistSubtype(mistProd):null;
     let _showMistStep=_mistOkNight;
-    if(_rpIsModerate&&(_showEssence||_showEye||_showMistStep)){
-      let _base=0;
-      if(oilCleanser)_base++;                                                                       // oil/balm cleanser
-      _base++;                                                                                       // water cleanser (always rendered)
-      if(isPeel&&peel&&!isRet&&!isBarrierRecovery&&!_rpDamagedBarrier)_base++;                            // peeling gel
-      if(dayToner)_base++;                                                                          // toner (device overlays are not steps — excluded from count)
-      if(daySerum)_base++;                                                     // serum
-      if(isAHA&&aha&&!isBarrierRecovery&&!_rpDamagedBarrier)_base++;                                                   // AHA
-      if(isBHA&&bha&&!isBarrierRecovery&&!_dscSuppress)_base++;                                                   // BHA
-      if(moist&&!(sleepingPack&&!_rpNeedsExtraOcclusion))_base++;                                 // moisturizer
-      if(isRet&&retinal&&!isBarrierRecovery&&!_dscSuppress)_base++;                                              // retinal
-      if(_retinoidDayEye)_base++;                                                                  // retinoid eye (post-retinal)
-      const _slots=7-_base;
-      // Fill slots: essence first (prep layer), then eye (targeted treatment), mist last (lowest priority)
-      _showEssence=_showEssence&&_slots>=1;
-      _showEye=_showEye&&(_slots>=2||(!_showEssence&&_slots>=1));
-      const _usedOptional=(_showEssence?1:0)+(_showEye?1:0);
-      _showMistStep=_showMistStep&&(_slots-_usedOptional)>=1;
+    // Unified step budget. The old cap counted only SOME steps - toner pad, sheet mask, gel cream
+    // and the sleeping pack bypassed it entirely - so a "Moderate (5-7)" routine routinely rendered
+    // 8-9 steps and the user's own complexity choice was quietly ignored. Count every step that will
+    // actually render, then drop optional layers from the bottom of the priority order until the
+    // night fits. Cleansers, toner, the night's active, serum and moisturizer are never dropped.
+    const _stepCap=_rpIsSimple?5:(_rpIsModerate?7:Infinity);
+    if(_stepCap!==Infinity){
+      let _mand=0;
+      if(oilCleanser)_mand++;
+      _mand++;                                                                      // water cleanser (or its reminder line)
+      if(isPeel&&peel&&!isRet&&!isBarrierRecovery&&!_rpDamagedBarrier)_mand++;       // peeling gel
+      if(dayToner)_mand++;
+      if(isAHA&&aha&&!isBarrierRecovery&&!_rpDamagedBarrier)_mand++;                 // leave-on exfoliant
+      if(daySerum)_mand++;
+      if(_gpGentleProd)_mand++;                                                      // gentle treatment
+      if(_retOk&&retinal)_mand++;
+      if(_retinoidDayEye)_mand++;
+      if(isBHA&&bha&&!isBarrierRecovery&&!_dscSuppress)_mand++;                      // spot BHA
+      if(dayMoist&&!(sleepingPack&&!_rpNeedsExtraOcclusion))_mand++;
+      if(sleepingPack&&!isBarrierRecovery&&!_dscKeepLight&&(!_rpIsSimple||_rpNeedsExtraOcclusion)&&(!_rpIsModerate||_rpNeedsExtraOcclusion))_mand++;
+      let _left=_stepCap-_mand;
+      const _take=(want)=>{ if(want&&_left>0){_left--;return true;} return false; };
+      _showEssence =_take(_showEssence);      // prep/hydration layer - most valuable optional
+      _showEye     =_take(_showEye);
+      dayTonerPad  =_take(!!dayTonerPad)?dayTonerPad:null;
+      _showGelCream=_take(_showGelCream);
+      _showSheetMask=_take(_showSheetMask);
+      _showMistStep=_take(_showMistStep);     // lowest priority - first to go
     } else if(!_rpIsModerate&&(_showEssence||_showEye||_showMistStep)){
       let _base=0;
       if(oilCleanser)_base++;
@@ -5108,9 +6985,10 @@ const _rpIsModerate=_rpA.complexity===t('o_moderate_r');
       if(daySerum)_base++;
       if(isAHA&&aha&&!isBarrierRecovery&&!_rpDamagedBarrier)_base++;
       if(isBHA&&bha&&!isBarrierRecovery&&!_dscSuppress)_base++;
-      if(moist&&!(sleepingPack&&!_rpNeedsExtraOcclusion))_base++;
-      if(isRet&&retinal&&!isBarrierRecovery&&!_dscSuppress)_base++;
+      if(dayMoist&&!(sleepingPack&&!_rpNeedsExtraOcclusion))_base++;
+      if(_retOk&&retinal)_base++;
       if(_retinoidDayEye)_base++;
+      if(_gpGentleProd)_base++;                                                                    // E-1 gentle treatment
       const _slots=7-_base;
       const _usedOptional=(_showEssence?1:0)+(_showEye?1:0);
       _showMistStep=_showMistStep&&(_slots-_usedOptional)>=1;
@@ -5135,13 +7013,13 @@ const _rpIsModerate=_rpA.complexity===t('o_moderate_r');
     const _showMC=_mcOk&&!!_mcTarget;
     // Derma Shot (red): after serum or moisturizer, blocked on recovery/peel/retinal/aha nights
     const _dermaOk=_devModes.includes('derma')&&!isBarrierRecovery&&!isRec&&!isPeel&&!isRet&&!isAHA;
-    const _dermaTarget=_dermaOk?(daySerum||moist):null;
+    const _dermaTarget=_dermaOk?(daySerum||dayMoist):null;
     const _showDerma=_dermaOk&&!!_dermaTarget;
     // Honest badges — only badge a peel/device step that will actually render below.
     const _peelShown=isPeel&&peel&&!isRet&&!isBarrierRecovery&&!_rpDamagedBarrier;
     const _deviceShown=_showBooster||_showAirShot||_showMC||_showDerma;
     // A peel/device step was dropped specifically because the barrier is recovering → explain it.
-    const _barrierPausedTreatment=(_rpDamagedBarrier||isBarrierRecovery)&&((isPeel&&!_peelShown)||(isDev&&!_deviceShown));
+    const _barrierPausedTreatment=(_rpDamagedBarrier||isBarrierRecovery)&&((isPeel&&!_peelShown)||(isDev&&!_deviceShown)||(isRet&&retinal&&!_retOk)||(isAHA&&aha));
     // Adaptive exfoliant night: this day is scheduled for a leave-on exfoliant, but the user owns none →
     // run it as a gentle hydration night and tell them what to add. (Generalizes to every aha-night / sub-path.)
     // Adaptive treatment nights — name the night by the active that actually renders; if the user owns none,
@@ -5162,6 +7040,19 @@ const _rpIsModerate=_rpA.complexity===t('o_moderate_r');
     const _exfCat=isAHA?normalizedCategory(aha):null;
     const _exfAtToner=_exfShow&&(_exfCat==='toner'||_exfCat==='toner pad');
     const _exfAtSerum=_exfShow&&!_exfAtToner;
+    // The barrier-paused banner used to be a fixed "Peeling gel and device treatments are paused"
+    // line, which fired on nights where what actually got removed was the exfoliant or the retinoid.
+    // Name the real products so the message matches the routine in front of the user.
+    const _barrierPausedMsg=(()=>{
+      const names=[];
+      if(isPeel&&peel&&!_peelShown) names.push(peel.name);
+      if(isRet&&retinal&&!_retOk) names.push(retinal.name);
+      if(isAHA&&aha&&!_exfShow) names.push(aha.name);
+      if(isDev&&!_deviceShown) names.push(_mrrL('device treatments','\u0e17\u0e23\u0e35\u0e15\u0e40\u0e21\u0e19\u0e15\u0e4c\u0e14\u0e49\u0e27\u0e22\u0e40\u0e04\u0e23\u0e37\u0e48\u0e2d\u0e07'));
+      if(!names.length) return t('barrier_paused_treatment');
+      const list=names.length===1?names[0]:(names.slice(0,-1).join(', ')+' '+_mrrL('and','\u0e41\u0e25\u0e30')+' '+names[names.length-1]);
+      return _mrrL('Paused tonight:','\u0e04\u0e37\u0e19\u0e19\u0e35\u0e49\u0e1e\u0e31\u0e01\u0e43\u0e0a\u0e49:')+' '+list+' '+_mrrL('- your barrier is still settling. They come back once your skin feels calm.','\u0e40\u0e1e\u0e23\u0e32\u0e30\u0e40\u0e01\u0e23\u0e32\u0e30\u0e1c\u0e34\u0e27\u0e22\u0e31\u0e07\u0e1f\u0e37\u0e49\u0e19\u0e15\u0e31\u0e27 \u0e08\u0e30\u0e01\u0e25\u0e31\u0e1a\u0e21\u0e32\u0e40\u0e21\u0e37\u0e48\u0e2d\u0e1c\u0e34\u0e27\u0e2a\u0e07\u0e1a\u0e14\u0e35');
+    })();
     const _notSuppressed=!isBarrierRecovery&&!_rpDamagedBarrier;
     const _hasMatchingCleanser=(selected||[]).some(p=>/cleanser/.test(normalizedCategory(p)||'')&&_acidType(p)===_exfTypeLabel.toLowerCase());
     const _exfViaCleanser  = !!dp.aha && !isAHA && _notSuppressed && _hasMatchingCleanser;
@@ -5208,7 +7099,7 @@ const _rpIsModerate=_rpA.complexity===t('o_moderate_r');
             <div class="label-xs">${isRec?t('recovery_night_label'):(isRet||isAHA||isBHA||isPeel)?t('treatment_night_label'):t('night_routine')}</div>
             ${!isRec?renderLoadStrip(_effRet,_effAHA,_effBHA,_effPeel,_effDev,isHighSens,_rpDamagedBarrier):''}
             ${_dscBanner}
-            ${_barrierPausedTreatment?`<div class="info-box amber" style="margin:8px 0;display:flex;align-items:flex-start;gap:8px"><div style="font-size:.8rem;line-height:1.5">${t('barrier_paused_treatment')}</div></div>`:''}
+            ${_barrierPausedTreatment?`<div class="info-box amber" style="margin:8px 0;display:flex;align-items:flex-start;gap:8px"><div style="font-size:.8rem;line-height:1.5">${_barrierPausedMsg}</div></div>`:''}
             ${_exfFullyMissing?`<div class="info-box amber" style="margin:8px 0;display:flex;align-items:flex-start;gap:8px"><div style="font-size:.8rem;line-height:1.5">${tFmt('night_missing_exfoliant_body',{type:_exfTypeLabel})}</div></div>`:''}
             ${_exfViaCleanser?`<div class="info-box amber" style="margin:8px 0;display:flex;align-items:flex-start;gap:8px"><div style="font-size:.8rem;line-height:1.5">${tFmt('night_acid_via_cleanser_body',{type:_exfTypeLabel})}</div></div>`:''}
             ${_retMissing?`<div class="info-box amber" style="margin:8px 0;display:flex;align-items:flex-start;gap:8px"><div style="font-size:.8rem;line-height:1.5">${t('night_missing_retinal_body')}</div></div>`:''}
@@ -5227,7 +7118,8 @@ const _rpIsModerate=_rpA.complexity===t('o_moderate_r');
             ${_showBooster&&_boosterTarget!==dayToner&&!!_boosterTarget?_devOvl('Booster Mode','#FF8C00',_boosterNote):''}
             ${daySerum?`<div class="routine-step">${sn()}<div class="rs-emoji">${prodEmoji(daySerum)}</div><div class="rs-body"><div class="rs-brand">${daySerum.brand}</div><div class="rs-name">${daySerum.name}</div></div></div>`:''}
             ${_exfAtSerum?`<div class="routine-step r-active">${sn('ac')}<div class="rs-emoji">${prodEmoji(aha)}</div><div class="rs-body"><div class="rs-brand">${aha.brand}</div><div class="rs-name">${aha.name}</div><div class="rs-note">${t('step_exf_serum_note')}</div></div></div>`:''}
-            ${isRet&&retinal&&!isBarrierRecovery&&!_dscSuppress&&_isRetinalSerum?`<div class="routine-step r-retinal">${sn('rt')}<div class="rs-emoji">${prodEmoji(retinal)}</div><div class="rs-body"><div class="rs-brand">${retinal.brand}</div><div class="rs-name">${retinal.name}</div><div class="rs-note">${t('step_retinal_note')}</div></div></div>`:''}
+            ${_gpGentleProd?`<div class="routine-step">${sn()}<div class="rs-emoji">${prodEmoji(_gpGentleProd)}</div><div class="rs-body"><div class="rs-brand">${_gpGentleProd.brand}</div><div class="rs-name">${_gpGentleProd.name}</div><div class="rs-note">${t('step_gentle_treat_note')}</div></div></div>`:''}
+            ${_retOk&&retinal&&_isRetinalSerum?`<div class="routine-step r-retinal">${sn('rt')}<div class="rs-emoji">${prodEmoji(retinal)}</div><div class="rs-body"><div class="rs-brand">${retinal.brand}</div><div class="rs-name">${retinal.name}</div><div class="rs-note">${t('step_retinal_note')}</div></div></div>`:''}
             ${_showMC?_devOvl('MC Mode','#27AE60',_mcNote):''}
             ${_showDerma&&_dermaTarget===daySerum?_devOvl('Derma Shot','#E74C3C',_dermaNote):''}
             ${_showSheetMask?`<div class="routine-step">${sn()}<div class="rs-emoji">${prodEmoji(_daySheetMask)}</div><div class="rs-body"><div class="rs-brand">${_daySheetMask.brand}</div><div class="rs-name">${_daySheetMask.name}</div><div class="rs-note">${t('step_sheet_note')}</div></div></div>`:''}
@@ -5237,9 +7129,9 @@ const _rpIsModerate=_rpA.complexity===t('o_moderate_r');
             ${_showEye?`<div class="routine-step">${sn()}<div class="rs-emoji">${prodEmoji(dayEye)}</div><div class="rs-body"><div class="rs-brand">${dayEye.brand}</div><div class="rs-name">${dayEye.name}</div><div class="rs-note">${t('step_eye_note')}</div></div></div>`:''}
             ${'' /* chemical exfoliant moved to format-aware position (toner/serum zone) above — no late leave-on slot */}
             ${isBHA&&bha&&!isBarrierRecovery&&!_dscSuppress?`<div class="routine-step r-active">${sn('ac')}<div class="rs-emoji">${prodEmoji(bha)}</div><div class="rs-body"><div class="rs-brand">${bha.brand}</div><div class="rs-name">${bha.name}</div><div class="rs-note">${t('step_bha_note')}</div></div></div>`:''}
-            ${(moist&&!(sleepingPack&&!_rpNeedsExtraOcclusion))?`<div class="routine-step ${isRec?'r-recovery':''}">${sn(isRec?'re':'n')}<div class="rs-emoji">${prodEmoji(moist)}</div><div class="rs-body"><div class="rs-brand">${moist.brand}</div><div class="rs-name">${moist.name}</div>${isRet&&retinal&&!isBarrierRecovery&&!_dscSuppress&&!_isRetinalSerum?`<div class="rs-note">${t('step_moisturizer_before_retinal_note')}</div>`:''}</div></div>`:''}
-            ${_showDerma&&_dermaTarget===moist?_devOvl('Derma Shot','#E74C3C',_dermaNote):''}
-            ${isRet&&retinal&&!isBarrierRecovery&&!_dscSuppress&&!_isRetinalSerum&&retinal!==_retinoidDayEye?`<div class="routine-step r-retinal">${sn('rt')}<div class="rs-emoji">${prodEmoji(retinal)}</div><div class="rs-body"><div class="rs-brand">${retinal.brand}</div><div class="rs-name">${retinal.name}</div><div class="rs-note">${t('step_retinal_note')}</div></div></div>`:''}
+            ${(dayMoist&&!(sleepingPack&&!_rpNeedsExtraOcclusion))?`<div class="routine-step ${isRec?'r-recovery':''}">${sn(isRec?'re':'n')}<div class="rs-emoji">${prodEmoji(dayMoist)}</div><div class="rs-body"><div class="rs-brand">${dayMoist.brand}</div><div class="rs-name">${dayMoist.name}</div>${_retOk&&retinal&&!_isRetinalSerum?`<div class="rs-note">${t('step_moisturizer_before_retinal_note')}</div>`:''}</div></div>`:''}
+            ${_showDerma&&_dermaTarget===dayMoist?_devOvl('Derma Shot','#E74C3C',_dermaNote):''}
+            ${_retOk&&retinal&&!_isRetinalSerum&&retinal!==_retinoidDayEye?`<div class="routine-step r-retinal">${sn('rt')}<div class="rs-emoji">${prodEmoji(retinal)}</div><div class="rs-body"><div class="rs-brand">${retinal.brand}</div><div class="rs-name">${retinal.name}</div><div class="rs-note">${t('step_retinal_note')}</div></div></div>`:''}
             ${_retinoidDayEye?`<div class="routine-step r-retinal">${sn('rt')}<div class="rs-emoji">${prodEmoji(_retinoidDayEye)}</div><div class="rs-body"><div class="rs-brand">${_retinoidDayEye.brand}</div><div class="rs-name">${_retinoidDayEye.name}</div><div class="rs-note">${t('step_eye_note')}</div></div></div>`:''}
             ${sleepingPack&&!isBarrierRecovery&&!_dscKeepLight&&(!_rpIsSimple||_rpNeedsExtraOcclusion)&&(!_rpIsModerate||_rpNeedsExtraOcclusion)?`<div class="routine-step">${sn()}<div class="rs-emoji">🌙</div><div class="rs-body"><div class="rs-brand">${sleepingPack.brand}</div><div class="rs-name">${sleepingPack.name}</div></div></div>`:''}
             <div class="avoid-box"><div class="avoid-title">${t('avoid_tonight')}</div><div class="avoid-chips">${avoidList.map(a=>`<span class="avoid-chip">${a}</span>`).join('')}</div></div>
@@ -5250,17 +7142,16 @@ const _rpIsModerate=_rpA.complexity===t('o_moderate_r');
         </div>
       </div>`;
   }).join('');
-  const _sbStrip=(pid==='p3'||pid==='p4')?`<div class="sb-strip" onclick="openStepBackSheet(this)"><div class="sb-ic">🌿</div><div class="sb-txt"><div class="sb-t">${_mrrL('Skin reacting?','ผิวกำลังตอบสนอง?')}</div><div class="sb-s">${_mrrL('Step back to a gentler phase — progress saved','ถอยกลับไปเฟสที่อ่อนโยนกว่า — ความก้าวหน้าถูกบันทึก')}</div></div><button class="sb-go" onclick="event.stopPropagation();openStepBackSheet(this)">${_mrrL('Step back','ถอยกลับ')} →</button></div>`:'';
+  const _sbStrip=(pid==='p2'||pid==='p3'||pid==='p4')?`<div class="sb-strip" onclick="openStepBackSheet(this)"><div class="sb-ic">🌿</div><div class="sb-txt"><div class="sb-t">${_mrrL('Skin reacting?','ผิวกำลังตอบสนอง?')}</div><div class="sb-s">${_mrrL('Step back to a gentler phase — progress saved','ถอยกลับไปเฟสที่อ่อนโยนกว่า — ความก้าวหน้าถูกบันทึก')}</div></div><button class="sb-go" onclick="event.stopPropagation();openStepBackSheet(this)">${_mrrL('Step back','ถอยกลับ')} →</button></div>`:'';
 
   // Phase 4 focus tabs
   const _focusTabs=pid==='p4'?`<div class="p4focus-wrap">
     <div class="p4focus-label">${_mrrL('FOCUS','โฟกัส')}</div>
-    <div class="p4focus-tabs">
-      <button class="p4focus-tab ${_p4Focus==='barrier'?'active':''}" onclick="switchP4Focus('barrier',this)">${t('p4focus_barrier_label')}</button>
-      <button class="p4focus-tab ${_p4Focus==='glow'?'active':''}" onclick="switchP4Focus('glow',this)">${t('p4focus_glow_label')}</button>
-      <button class="p4focus-tab ${_p4Focus==='aging'?'active':''}" onclick="switchP4Focus('aging',this)">${t('p4focus_aging_label')}</button>
+    <div class="p4focus-tabs gp2a-tabs">
+      <button class="p4focus-tab gp2a-tab ${_p4Focus==='barrier'?'active':''}" onclick="switchP4Focus('barrier',this)"><span class="gp2a-name">${t('p4focus_barrier_label')}</span><span class="gp2a-desc">${t('p4focus_barrier_desc')}</span></button>
+      <button class="p4focus-tab gp2a-tab ${_p4Focus==='glow'?'active':''}" onclick="switchP4Focus('glow',this)"><span class="gp2a-name">${t('p4focus_glow_label')}</span><span class="gp2a-desc">${t('p4focus_glow_desc')}</span></button>
+      <button class="p4focus-tab gp2a-tab ${_p4Focus==='aging'?'active':''}" onclick="switchP4Focus('aging',this)"><span class="gp2a-name">${t('p4focus_aging_label')}</span><span class="gp2a-desc">${t('p4focus_aging_desc')}</span></button>
     </div>
-    <div class="p4focus-desc"><b>${t('p4focus_'+_p4Focus+'_title')}.</b> ${t('p4focus_'+_p4Focus+'_desc')}</div>
     <div class="p4focus-note">${t('p4focus_switch_note')}</div>
   </div>`:'';
 
@@ -5282,26 +7173,25 @@ const _rpIsModerate=_rpA.complexity===t('o_moderate_r');
   };
   const _p3FocusTabs=pid==='p3'?`<div class="p4focus-wrap">
     <div class="p4focus-label">${_mrrL('FOCUS','โฟกัส')}</div>
-    <div class="p4focus-tabs gp2a-tabs">
-      ${_2aTab('clarity',_mrrL('Clarity','เคลียร์ผิว'),_mrrL('Breakouts, congestion, texture & pores','สิว รูขุมขน ผิวไม่เรียบ'))}
-      ${_2aTab('tone',_mrrL('Even Tone','ผิวสม่ำเสมอ'),_mrrL('Dark marks, uneven tone, dullness','จุดด่างดำ สีผิวไม่สม่ำเสมอ'))}
-      ${_2aTab('renew',_mrrL('Texture & Aging','ผิวเรียบเนียน & ริ้วรอย'),_mrrL('Fine lines, firmness, smoothness','ริ้วรอย ความกระชับ'))}
-    </div>
+    <button type="button" class="p4focus-changebtn" onclick="openTreatmentGuide(this)">✎ ${_mrrL('Change concern','เปลี่ยนปัญหาผิว')}</button>
     ${(_p3Focus==='renew'&&_p3Fragile)?`<div class="p4focus-warn">⚠ ${t('p3focus_retinal_warn_body')}</div>`:''}
-    <div class="gp2a-actions">
-      <div class="gp2a-unlock-hint">＋ ${_mrrL('More than one concern?','มีมากกว่าหนึ่งปัญหา?')} <button class="gp2a-unlock-btn" onclick="gp2aUnlockHint(this)">${_mrrL('Add a concern to unlock','เพิ่มปัญหาเพื่อปลดล็อก')}</button></div>
-      <button type="button" class="gpg-plan-btn" onclick="openTreatmentGuide(this)">✦ ${_mrrL('View my plan','ดูแผนของฉัน')}</button>
-    </div>
   </div>`:'';
 
   // #3b-1 — Treatment-plan transparency note (p3 only, once per phase). Explains what 3a held back
   // for the active sub-type + suggests a missing ideal active. Skipped during recovery / live barrier
   // stress (that suppression is barrier-driven, not sub-type-driven — the recovery banner covers it).
   const _gpgNote=(()=>{
-    if(pid!=='p3'||_rpA._inRecoveryMode||_liveBarrierStress)return '';
+    // E-3: a gap is a SHELF-level fact, so this note now runs in every phase - it was p3-only,
+    // which is why a user sitting in Ease-in or Maintenance never saw it at all. Still suppressed
+    // during recovery / live barrier stress: telling her to buy an acid while the engine has just
+    // paused her actives would contradict the routine right in front of her.
+    if(_rpA._inRecoveryMode||_liveBarrierStress)return '';
     const focus=_p3Focus;
     const st=((_rpA._focusSubtype||{})[focus])||[];
-    if(!st.length)return '';
+    // `st` is the p3 sub-type list and _p3Focus is '' outside p3, so st is empty in every other
+    // phase. It gates the HOLD-BACK rows only - returning early on it was why dropping the p3 gate
+    // above still produced nothing on Ease-in / Maintenance. The gap rows derive their own
+    // sub-types through _gpgSubtypes, so they must not be gated on it.
     const sel=selected||[];
     const _ingOf=(p)=>(((p.ingredients||'')+' '+((p.activeIngredients||[]).join(' '))).toLowerCase());
     const ownsRetinoid=sel.some(p=>hasRetinoid(p));
@@ -5321,20 +7211,28 @@ const _rpIsModerate=_rpA.complexity===t('o_moderate_r');
     const _has=(k)=>st.indexOf(k)!==-1;
     // hold-back: owned actives that 3a suppressed for this sub-type
     let held=[];
-    if(focus==='tone'&&(_has('pie')||_has('melasma'))){
+    if(pid==='p3'&&focus==='tone'&&(_has('pie')||_has('melasma'))){
       if(ownsRetinoid&&!retinal)held.push(_mrrL('retinal','เรตินัล'));
       if(ownsAHA&&!(aha&&_acidType(aha)==='aha'))held.push('AHA');
       if(ownsPeel&&!peel)held.push(_mrrL('peel','พีลลิ่ง'));
-    } else if(focus==='clarity'&&_has('active')){
+    } else if(pid==='p3'&&focus==='clarity'&&_has('active')){
       if(ownsPeel&&!peel)held.push(_mrrL('peel','พีลลิ่ง'));
     }
-    // consider-adding: highest-priority sub-type whose lead active isn't owned
-    let suggest='';
-    (GPG_ORDER[focus]||[]).filter(k=>_has(k)).forEach(k=>{
-      if(suggest)return; const lead=((GPG_MAP[focus]||{})[k]||[])[0];
-      if(lead&&owns[lead]===false)suggest=GPG_ACT[lead]||lead;
+    /* E-3 gap rows. Replaces the old hero-only "consider adding", which fired whenever the #1
+       ranked active for a sub-type wasn't owned - even when #2 WAS owned and the concern was
+       genuinely served (owning a BHA pad still produced "consider adding azelaic"). Now: any
+       acceptable active in the prefer-list counts as covered, GPG_AVOID is respected, and a
+       suggestion is only made when the library actually stocks an ethos-clean option. */
+    var _e3Rd={focusSubtype:(_rpA._focusSubtype||{}),addedFocus:(_rpA._addedFocus||[]),answers:_rpA};
+    var _e3=(typeof _gpConcernGaps==='function')?_gpConcernGaps(_e3Rd,sel):{gaps:[],spf:null};
+    var _e3Rows='';
+    (_e3.gaps||[]).slice(0,2).forEach(function(g){
+      if(!g.suggest)return;
+      _e3Rows+='<div class="gpg-note-row">\u2726 '+_gpGapLine(g)+'</div>';
     });
-    if(!held.length&&!suggest)return '';
+    if(_e3.spf&&_e3.spf.state==='none'&&_e3.spf.count>0)
+      _e3Rows+='<div class="gpg-note-row">\u2600\ufe0f '+_gpSpfLine(_e3.spf.count)+'</div>';
+    if(!held.length&&!_e3Rows)return '';
     let rows='';
     if(held.length){
       const what=held.join(', ');
@@ -5343,20 +7241,60 @@ const _rpIsModerate=_rpA.complexity===t('o_moderate_r');
         : _mrrL('Holding your '+what+' tonight — we calm first; strong acids '+(_has('melasma')?'can trigger rebound':'can prolong redness')+'.','พัก '+what+' คืนนี้ — เน้นปลอบผิวก่อน');
       rows+='<div class="gpg-note-row">🌿 '+body+'</div>';
     }
-    if(suggest)rows+='<div class="gpg-note-row">✦ '+_mrrL('Your plan points to '+suggest+' — consider adding one.','แผนแนะนำ '+suggest+' — ลองเพิ่มเข้าคลัง')+'</div>';
+    rows+=_e3Rows;
     return '<div class="gpg-phase-note">'+rows+'</div>';
   })();
 
-  return `<div class="phase-panel ${activeClass}" id="rp-${pid}" data-pid="${pid}">${_focusTabs}${_p3FocusTabs}<div class="phase-hero-box ${ph.cls}"><div class="ph-tag">${tFmt('result_phase_label',{n:pid.replace('p','')})}</div><div class="ph-title">${ph.title}</div><div class="ph-desc">${ph.desc}</div><div class="ph-duration">${ph.dur}</div></div>${_gpgNote}${_sbStrip}${isOptional?`<div class="info-box amber" style="margin:10px 0 8px;display:flex;align-items:flex-start;gap:8px"><span style="font-size:1.1em;flex-shrink:0">💚</span><div><strong>${t('phase1_optional_badge')}</strong> — ${t('phase1_optional_note')}</div></div>`:''}<div class="day-nav-wrap"><div class="day-nav" id="dn-${pid}">${dayBtns}</div></div><div class="day-content-area">${dayPanels}</div></div>`;
+  /* G2: products the user OWNS that this phase can never schedule. Dropping them silently reads
+     as the engine ignoring her products. The engine is usually RIGHT (a scrub during inflamed
+     acne, a retinoid during barrier repair) - but it has to say so. Reports only; changes nothing. */
+  const _gpUnusedHtml=(()=>{
+    const sel=selected||[]; if(!sel.length) return '';
+    const why=(kind)=>{
+      if(pid==='p1') return _mrrL('Barrier Repair keeps strong actives off entirely.','\u0e0a\u0e48\u0e27\u0e07\u0e1f\u0e37\u0e49\u0e19\u0e1f\u0e39\u0e40\u0e01\u0e23\u0e32\u0e30\u0e1c\u0e34\u0e27\u0e07\u0e14\u0e2a\u0e32\u0e23\u0e2d\u0e2d\u0e01\u0e24\u0e17\u0e18\u0e34\u0e4c\u0e41\u0e23\u0e07\u0e17\u0e31\u0e49\u0e07\u0e2b\u0e21\u0e14');
+      if(pid==='p2') return _mrrL('Hydration builds tolerance first - actives start next phase.','\u0e0a\u0e48\u0e27\u0e07\u0e40\u0e15\u0e34\u0e21\u0e19\u0e49\u0e33\u0e2a\u0e23\u0e49\u0e32\u0e07\u0e04\u0e27\u0e32\u0e21\u0e17\u0e19\u0e17\u0e32\u0e19\u0e01\u0e48\u0e2d\u0e19 \u0e41\u0e25\u0e49\u0e27\u0e04\u0e48\u0e2d\u0e22\u0e40\u0e23\u0e34\u0e48\u0e21\u0e2a\u0e32\u0e23\u0e2d\u0e2d\u0e01\u0e24\u0e17\u0e18\u0e34\u0e4c');
+      if(pid==='pei') return _mrrL('Ease-in introduces ONE gentle active at a time.','\u0e0a\u0e48\u0e27\u0e07\u0e40\u0e23\u0e34\u0e48\u0e21\u0e1b\u0e23\u0e31\u0e1a \u0e43\u0e0a\u0e49\u0e2a\u0e32\u0e23\u0e2d\u0e2d\u0e01\u0e24\u0e17\u0e18\u0e34\u0e4c\u0e17\u0e35\u0e25\u0e30\u0e15\u0e31\u0e27\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e2d\u0e48\u0e2d\u0e19\u0e42\u0e22\u0e19');
+      if(pid==='p3'){
+        const st=((_rpA._focusSubtype||{})[_p3Focus])||[];
+        if(kind==='peel'&&st.indexOf('active')!==-1) return _mrrL('Scrubs stay off while breakouts are inflamed.','\u0e07\u0e14\u0e01\u0e32\u0e23\u0e02\u0e31\u0e14\u0e1c\u0e34\u0e27\u0e02\u0e13\u0e30\u0e17\u0e35\u0e48\u0e2a\u0e34\u0e27\u0e22\u0e31\u0e07\u0e2d\u0e31\u0e01\u0e40\u0e2a\u0e1a');
+        if(_p3Focus==='clarity'&&kind==='retinal') return _mrrL('Your Clarity path is BHA-led and retinal-free.','\u0e40\u0e2a\u0e49\u0e19\u0e17\u0e32\u0e07 Clarity \u0e40\u0e19\u0e49\u0e19 BHA \u0e41\u0e25\u0e30\u0e44\u0e21\u0e48\u0e43\u0e0a\u0e49\u0e40\u0e23\u0e15\u0e34\u0e19\u0e31\u0e25');
+        if(_p3Focus==='tone'&&(st.indexOf('pie')!==-1||st.indexOf('melasma')!==-1)) return _mrrL('Calming first - strong acids can set this type back.','\u0e40\u0e19\u0e49\u0e19\u0e1b\u0e25\u0e2d\u0e1a\u0e1c\u0e34\u0e27\u0e01\u0e48\u0e2d\u0e19 \u0e01\u0e23\u0e14\u0e41\u0e23\u0e07\u0e2d\u0e32\u0e08\u0e17\u0e33\u0e43\u0e2b\u0e49\u0e41\u0e22\u0e48\u0e25\u0e07');
+        return _mrrL('Not part of your current treatment focus.','\u0e44\u0e21\u0e48\u0e2d\u0e22\u0e39\u0e48\u0e43\u0e19\u0e42\u0e1f\u0e01\u0e31\u0e2a\u0e01\u0e32\u0e23\u0e23\u0e31\u0e01\u0e29\u0e32\u0e1b\u0e31\u0e08\u0e08\u0e38\u0e1a\u0e31\u0e19');
+      }
+      if(pid==='p4'){
+        if((_p4Focus||'')==='barrier') return _mrrL('Your Maintenance focus is Barrier, which keeps strong actives off.','\u0e42\u0e1f\u0e01\u0e31\u0e2a Maintenance \u0e04\u0e37\u0e2d\u0e40\u0e01\u0e23\u0e32\u0e30\u0e1c\u0e34\u0e27 \u0e08\u0e36\u0e07\u0e07\u0e14\u0e2a\u0e32\u0e23\u0e2d\u0e2d\u0e01\u0e24\u0e17\u0e18\u0e34\u0e4c\u0e41\u0e23\u0e07');
+        return _mrrL('Not part of your current maintenance focus.','\u0e44\u0e21\u0e48\u0e2d\u0e22\u0e39\u0e48\u0e43\u0e19\u0e42\u0e1f\u0e01\u0e31\u0e2a\u0e01\u0e32\u0e23\u0e14\u0e39\u0e41\u0e25\u0e15\u0e48\u0e2d\u0e40\u0e19\u0e37\u0e48\u0e2d\u0e07\u0e1b\u0e31\u0e08\u0e08\u0e38\u0e1a\u0e31\u0e19');
+      }
+      return _mrrL('Not scheduled in this phase.','\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e16\u0e39\u0e01\u0e08\u0e31\u0e14\u0e25\u0e07\u0e43\u0e19\u0e40\u0e1f\u0e2a\u0e19\u0e35\u0e49');
+    };
+    const rows=[];
+    const add=(p,kind)=>{ if(p) rows.push('<div class="gpg-note-row">\u{1F4A4} <strong>'+p.name+'</strong> \u2014 '+why(kind)+'</div>'); };
+    const ownedPeel=sel.filter(p=>normalizedCategory(p)==='peeling gel')[0];
+    if(ownedPeel&&!peel) add(ownedPeel,'peel');
+    const ownedRet=sel.filter(p=>hasRetinoid(p))[0];
+    if(ownedRet&&!retinal) add(ownedRet,'retinal');
+    const ownedSpot=sel.filter(p=>p.subcategory==='spot treatment')[0];
+    if(ownedSpot&&!bha) add(ownedSpot,'bha');
+    const ownedExf=sel.filter(p=>hasExfoliantAcid(p)&&p.subcategory!=='spot treatment'
+      &&!/cleanser/.test(normalizedCategory(p)||'')&&normalizedCategory(p)!=='peeling gel')[0];
+    if(ownedExf&&!aha) add(ownedExf,'aha');
+    if(!rows.length) return '';
+    return '<div class="gpg-phase-note"><div class="gpg-note-row" style="font-weight:600">'+_mrrL('Owned, but not used in this phase','\u0e04\u0e38\u0e13\u0e21\u0e35\u0e2d\u0e22\u0e39\u0e48 \u0e41\u0e15\u0e48\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e44\u0e14\u0e49\u0e43\u0e0a\u0e49\u0e43\u0e19\u0e40\u0e1f\u0e2a\u0e19\u0e35\u0e49')+'</div>'+rows.join('')+'</div>';
+  })();
+
+  return `<div class="phase-panel ${activeClass}" id="rp-${pid}" data-pid="${pid}">${_focusTabs}${_p3FocusTabs}<div class="gpg-plan-wrap gpg-plan-allphase"><button type="button" class="gpg-plan-btn" onclick="openTreatmentGuide(this)">✦ ${_mrrL('View my plan','ดูแผนของฉัน')}</button></div><div class="phase-hero-box ${ph.cls}"><div class="ph-tag">${tFmt('result_phase_label',{n:_phDisp(pid)})}</div><div class="ph-title">${ph.title}</div><div class="ph-desc">${ph.desc}</div><div class="ph-duration">${ph.dur}</div><div class="gp-cal-mount"></div></div>${_gpgNote}${_gpUnusedHtml}${_sbStrip}${isOptional?`<div class="info-box amber" style="margin:10px 0 8px;display:flex;align-items:flex-start;gap:8px"><span style="font-size:1.1em;flex-shrink:0">💚</span><div><strong>${t('phase1_optional_badge')}</strong> — ${t('phase1_optional_note')}</div></div>`:''}<div class="day-nav-wrap"><div class="day-nav" id="dn-${pid}">${dayBtns}</div></div><div class="day-content-area">${dayPanels}</div></div>`;
 }
 
 /* Render a single day-panel HTML string by delegating to renderPhase with
    selectedDay set, then extracting the .day-content-area inner content.
    Used by selectDay() to replace only the day panel without re-rendering the
    full phase header and day navigation. */
-function _renderDayPanelHtml(d,pid,c1,c2,toner,essence,serum,moist,deviceGel,usesDevice,bha,retinal,aha,peel,isMature,isHighSens,eye,sleepingPack,answers,mistProd){
+function _renderDayPanelHtml(d,pid,c1,c2,toner,essence,serum,moist,deviceGel,usesDevice,bha,retinal,aha,peel,isMature,isHighSens,eye,sleepingPack,answers,mistProd,selected){
   const tmp=document.createElement('div');
-  tmp.innerHTML=renderPhase(pid,null,c1,c2,toner,essence,serum,moist,deviceGel,usesDevice,bha,retinal,aha,peel,isMature,isHighSens,'active',false,eye,sleepingPack,answers,mistProd,d);
+  // E-1 fix C: `selected` used to be hard-coded null here. Every pool-derived slot inside
+  // renderPhase (toner fallbacks, toner pad, sheet mask, gel cream, acid-cleanser check)
+  // silently emptied whenever a day was switched, which the calendar does on every tap.
+  tmp.innerHTML=renderPhase(pid,selected||null,c1,c2,toner,essence,serum,moist,deviceGel,usesDevice,bha,retinal,aha,peel,isMature,isHighSens,'active',false,eye,sleepingPack,answers,mistProd,d);
   const area=tmp.querySelector('.day-content-area');
   return area?area.innerHTML:'';
 }
@@ -5375,7 +7313,7 @@ function attachDayInteractions(){
     if(typeof restorePhaseState==='function') restorePhaseState();
     if(typeof renderJourneyStrip==='function') renderJourneyStrip();
     if(typeof updatePhaseCardWSCStatus==='function') updatePhaseCardWSCStatus();
-    if(typeof renderPhaseShiftSuggestion==='function') renderPhaseShiftSuggestion();
+    if(typeof renderPhaseShiftSuggestion==='function') renderPhaseShiftSuggestion(); if(typeof _recRestoreActive==='function') _recRestoreActive(); if(typeof _recJourneyOverlay==='function') _recJourneyOverlay();
     if(typeof checkAndShowWscBanner==='function') checkAndShowWscBanner();
     if(typeof renderCheckinCards==='function') renderCheckinCards();
     // Daily check-in no longer auto-pops on entering My Routine (Bow 2026-07-03) —
@@ -5389,7 +7327,7 @@ function attachDayInteractions(){
         if(r)_injectPhaseSubStateBadge(card,r.activePhase||'p1');
       });
     }
-    if(typeof _mrrReflowAll==='function')_mrrReflowAll();
+    if(typeof _mrrReflowAll==='function')_mrrReflowAll();if(typeof _qvReflowSteps==='function')_qvReflowSteps();
   },0);
 }
 function dayClickHandler(e){
@@ -5398,7 +7336,7 @@ function dayClickHandler(e){
   selectDay(btn.dataset.phase,btn.dataset.day,btn);
 }
 function selectDay(pid,day,btn){
-  const card=btn?btn.closest('.builder-card'):null;
+  const card=btn?btn.closest('.builder-card,.qv-card'):null;
   if(!card)return;
   const cardId=card.dataset.cardId;
   // Update day nav buttons within the currently rendered phase panel
@@ -5411,19 +7349,24 @@ function selectDay(pid,day,btn){
   if(!data)return;
   const pa=_getPhaseActives(data,pid);
   // Replace only the day-content-area — phase header and day nav stay intact.
+  // E-1 fix D: carry the calendar's selected DATE into the render so the journey week index
+  // is computed for THAT date, not always for today. Without this, previewing a future week
+  // re-rendered with this week's rotation, so the calendar quietly showed the wrong products.
+  const _selIso=(card&&card.dataset.gpSelIso)||null;
+  const _ansForDay=_selIso?Object.assign({},data._answersWithDayProducts,{_selDate:_selIso}):data._answersWithDayProducts;
   const dayContent=card.querySelector('.day-content-area');
   if(!dayContent)return;
   dayContent.innerHTML=_renderDayPanelHtml(
     day,pid,data.c1,data.c2,data.toner,data.essence,data.nightSerum,data.moist,
     data.deviceGel,data.usesDevice,pa.bha,pa.retinal,pa.aha,pa.peel,
-    data.isMature,data.isHighSens,data.eye,data.sleepingPack,data._answersWithDayProducts,data.mistProd
+    data.isMature,data.isHighSens,data.eye,data.sleepingPack,_ansForDay,data.mistProd,data.selected
   );
   // Persist selected day so phase switches can restore the user's position
   data.selectedDay=day;
   // Re-apply amount guides and wait chips to newly rendered steps, then reflow into sidebar+detail
   setTimeout(function(){
     enhanceRoutineSteps();
-    if(typeof _mrrReflowAll==='function')_mrrReflowAll();
+    if(typeof _mrrReflowAll==='function')_mrrReflowAll();if(typeof _qvReflowSteps==='function')_qvReflowSteps();
     // If this phase is locked, the steps card was just rebuilt (height may change) —
     // realign the lock overlay so it keeps covering only the card.
     if(typeof _mrrPositionLock==='function' && card.querySelector('.mrr-steps-wrap.locked')){
@@ -5472,6 +7415,7 @@ function detectConflicts(selected){
   // Other actives
   const bpPs=selected.filter(p=>hasBenzoylPeroxide(p));
   const strongVCPs=selected.filter(p=>hasStrongVitaminC(p));
+  const cuPeptidePs=selected.filter(p=>hasDosedCopperPeptide(p));
   // Count retinoids and exfoliants to detect stacking
   const retinoidCountPs=selected.filter(p=>hasRetinoid(p));
   const exfoliantCountPs=selected.filter(p=>hasExfoliantAcid(p));
@@ -5501,14 +7445,21 @@ function detectConflicts(selected){
      (see _confSchedulable). Returns [] if none qualify, which makes _confFixLine
      fall back to generic wording rather than naming an unmovable product. */
   const fixNames=(arr)=>prodNames((arr||[]).filter(_confSchedulable));
-  const push=(combo,reasonKey,type,prods,fix)=>conflicts.push({combo,reasonKey,type,products:prodNames(prods),fix:fix||null});
+  /* `flags` (§B-2, 2026-09-20) names the two SCHEDULE active-classes a rule maps onto,
+     for the five pairs _confRoutineSchedule() already tracks per night. Only those five
+     get it: vitamin C, benzoyl peroxide and copper peptides are not night flags, so no
+     honest claim can be made about how the schedule separates them. `productIds` rides
+     along so the reassurance line can check the products are actually in the routine
+     before saying anything about it. `combo` and `reasonKey` stay untouched — the My
+     Routine Safety tab reads only those two. */
+  const push=(combo,reasonKey,type,prods,fix,flags)=>conflicts.push({combo,reasonKey,type,products:prodNames(prods),productIds:(prods||[]).map(p=>p.id),fix:fix||null,flags:flags||null});
 
   // Original rules
-  if(retinalPs.length&&glycolicPs.length)push('Retinal + Glycolic Acid','conf_reason_retinal_aha','danger',dedupe(retinalPs,glycolicPs),{shape:'alternate',a:fixNames(retinalPs),b:fixNames(glycolicPs)});
-  if(retinalPs.length&&bhaPs.length)push('Retinal + Salicylic Acid (BHA)','conf_reason_retinal_bha','danger',dedupe(retinalPs,bhaPs),{shape:'alternate',a:fixNames(retinalPs),b:fixNames(bhaPs)});
-  if(retinalPs.length&&peelPs.length)push('Retinal + Physical Peeling Gel','conf_reason_retinal_peel','danger',dedupe(retinalPs,peelPs),{shape:'alternate',a:fixNames(retinalPs),b:fixNames(peelPs)});
-  if(glycolicPs.length&&peelPs.length)push('AHA + Peeling Gel','conf_reason_aha_peel','danger',dedupe(glycolicPs,peelPs),{shape:'alternate',a:fixNames(glycolicPs),b:fixNames(peelPs)});
-  if(glycolicPs.length&&bhaPs.length)push('AHA + BHA','conf_reason_aha_bha','warn',dedupe(glycolicPs,bhaPs),{shape:'alternate',a:fixNames(glycolicPs),b:fixNames(bhaPs)});
+  if(retinalPs.length&&glycolicPs.length)push('Retinal + Glycolic Acid','conf_reason_retinal_aha','danger',dedupe(retinalPs,glycolicPs),{shape:'alternate',a:fixNames(retinalPs),b:fixNames(glycolicPs)},['retinal','aha']);
+  if(retinalPs.length&&bhaPs.length)push('Retinal + Salicylic Acid (BHA)','conf_reason_retinal_bha','danger',dedupe(retinalPs,bhaPs),{shape:'alternate',a:fixNames(retinalPs),b:fixNames(bhaPs)},['retinal','bha']);
+  if(retinalPs.length&&peelPs.length)push('Retinal + Physical Peeling Gel','conf_reason_retinal_peel','danger',dedupe(retinalPs,peelPs),{shape:'alternate',a:fixNames(retinalPs),b:fixNames(peelPs)},['retinal','peel']);
+  if(glycolicPs.length&&peelPs.length)push('AHA + Peeling Gel','conf_reason_aha_peel','danger',dedupe(glycolicPs,peelPs),{shape:'alternate',a:fixNames(glycolicPs),b:fixNames(peelPs)},['aha','peel']);
+  if(glycolicPs.length&&bhaPs.length)push('AHA + BHA','conf_reason_aha_bha','warn',dedupe(glycolicPs,bhaPs),{shape:'alternate',a:fixNames(glycolicPs),b:fixNames(bhaPs)},['aha','bha']);
   // Extended rules
   if(retinolPs.length&&anyAcidPs.length&&!retinalPs.length)push('Retinol + Exfoliating Acid','conf_reason_retinol_acid','danger',dedupe(retinolPs,anyAcidPs),{shape:'alternate',a:fixNames(retinolPs),b:fixNames(anyAcidPs)});
   if(bpPs.length&&anyRetinoidPs.length)push('Benzoyl Peroxide + Retinoid','conf_reason_bp_retinoid','danger',dedupe(bpPs,anyRetinoidPs),{shape:'alternate',a:fixNames(bpPs),b:fixNames(anyRetinoidPs)});
@@ -5523,6 +7474,23 @@ function detectConflicts(selected){
   // A conditional caution (warn), not a hard block like retinal+AHA — matches the
   // actual evidence strength rather than inventing a stricter rule than it supports.
   if(strongVCPs.length&&anyRetinoidPs.length)push('Strong Vitamin C + Retinoid','conf_reason_vitc_retinoid','warn',dedupe(strongVCPs,anyRetinoidPs),{shape:'ampm',am:fixNames(strongVCPs),pm:fixNames(anyRetinoidPs)});
+  // NEW (§B-1, 2026-09-20) — copper peptides. The mechanism is pH/stability, not
+  // cumulative irritation, so the fix is AM/PM separation rather than alternating
+  // nights, and the severity is `warn`: stacking these wastes the copper peptide,
+  // it does not hurt the skin. Split into two rules so each fix line can put the
+  // partner where it actually belongs (vitamin C in the AM, acids in the PM).
+  // Branch, don't emit both: with a vitamin C AND an acid in the routine, the two
+  // AM/PM cards would tell the user to put the same copper peptide in the morning
+  // (away from the acid) and at night (away from the vitamin C) — advice that
+  // can't be followed is the same class of failure as a conflict that isn't real.
+  // Vitamin C owns the AM and acids own the PM, so copper has no clean slot: the
+  // honest fix there is to alternate it onto its own evening.
+  if(cuPeptidePs.length&&strongVCPs.length&&anyAcidPs.length){
+    push('Copper Peptides + Vitamin C & Exfoliating Acid','conf_reason_copper_both','warn',dedupe(cuPeptidePs,strongVCPs,anyAcidPs),{shape:'alternate',a:fixNames(cuPeptidePs),b:fixNames(anyAcidPs)});
+  }else{
+    if(cuPeptidePs.length&&strongVCPs.length)push('Copper Peptides + Vitamin C (L-Ascorbic Acid)','conf_reason_copper_vitc','warn',dedupe(cuPeptidePs,strongVCPs),{shape:'ampm',am:fixNames(strongVCPs),pm:fixNames(cuPeptidePs)});
+    if(cuPeptidePs.length&&anyAcidPs.length)push('Copper Peptides + Exfoliating Acid','conf_reason_copper_acid','warn',dedupe(cuPeptidePs,anyAcidPs),{shape:'ampm',am:fixNames(cuPeptidePs),pm:fixNames(anyAcidPs)});
+  }
 
   return conflicts;
 }
@@ -5533,7 +7501,7 @@ function analyzeRoutine(selected,answers){
   const isBarrierDamaged=answers.barrierCondition&&answers.barrierCondition!==t('o_healthy');
   // Missing essentials
   if(!selected.some(p=>isSunscreenProduct(p)))analyses.push({type:'danger',icon:'⚠️',title:t('analysis_missing_spf'),body:t('analyses_missing_spf_body')});
-  if(!selected.some(p=>p.category==='moisturizer'))analyses.push({type:'warn',icon:'⚠️',title:t('analysis_missing_moist'),body:t('analyses_missing_moist_body')});
+  if(!selected.some(p=>normalizedCategory(p)==='moisturizer'||normalizedCategory(p)==='gel cream'||p.subcategory==='moisturizer'))analyses.push({type:'warn',icon:'⚠️',title:t('analysis_missing_moist'),body:t('analyses_missing_moist_body')});
   // Active count — uses expanded isStrongActive helper
   const actives=selected.filter(p=>isStrongActive(p));
   if(actives.length>2&&isBarrierDamaged)analyses.push({type:'danger',icon:'🚨',title:t('analysis_too_many'),body:tFmt('analyses_too_many_body',{n:actives.length})});
@@ -5758,6 +7726,37 @@ function _confRoutineIds(){
    this now answers. Reporting a correct routine as dangerous was worse than
    useless — it would push someone to "fix" something that isn't broken and
    undermine trust in the engine that got it right. */
+/* The actives the ramp is ALLOWED to arm for this saved routine (§B-2 fix, 2026-09-20).
+   ⚠️ THE BUG THIS FIXES: _confRoutineSchedule used to call _gpNightPlan with avail=null.
+   Inside _gpNightPlan an empty strong-active pool takes the "user owns nothing strong for
+   this phase" branch, which arms `dp.aha = true` as an honest-gap placeholder — so EVERY
+   scheduled active night came back labelled AHA, whatever was really on it. Measured before
+   the fix: 5 phase/focus combinations with all 368 products owned reported only `aha` nights,
+   never retinal / bha / peel. The "all 7 nights checked, clear" verdict was still correct
+   (one active per night means no clash whatever the labels say), but the nights line under it
+   named the wrong active class back to the user.
+
+   Resolved the same way the My Routine render path resolves it — _getPhaseActives over the
+   product resolution _glowPhaseData already holds — rather than re-deriving ~200 lines of
+   product picking here. renderRoutineResultBody is a pure renderer when _recordUsage is
+   falsy ("a saved routine still displays identically each time it is opened"), so calling it
+   to populate that cache is the same path My Routine takes when it reopens a routine.
+   Returns null when it genuinely cannot resolve, and the caller then says nothing about
+   which active is on which night rather than guessing. */
+function _confRoutineAvail(r,pid){
+  try{
+    if(!r||typeof _getPhaseActives!=='function')return null;
+    const cardId='gc-'+(r.id||'draft');
+    let data=(typeof window!=='undefined'&&window._glowPhaseData)?window._glowPhaseData[cardId]:null;
+    if(!data&&typeof renderRoutineResultBody==='function'){
+      renderRoutineResultBody(r,false);
+      data=((typeof window!=='undefined'&&window._glowPhaseData)||{})[cardId]||null;
+    }
+    if(!data)return null;
+    const a=_getPhaseActives(data,pid);
+    return a?{bha:!!a.bha,retinal:!!a.retinal,aha:!!a.aha,peel:!!a.peel}:null;
+  }catch(e){return null;}
+}
 function _confRoutineSchedule(){
   const r=(typeof getSavedRoutines==='function')?getSavedRoutines()[0]:null;
   if(!r||typeof DAY_PLANS==='undefined')return null;
@@ -5769,13 +7768,67 @@ function _confRoutineSchedule(){
   // Same pairings detectConflicts treats as must-not-share-a-night.
   const CLASH=[['retinal','aha'],['retinal','bha'],['retinal','peel'],['aha','peel'],['aha','bha']];
   const nights=[],clashes=[];
+  // E-1: validate the EFFECTIVE week (ramped), not the raw template - otherwise the gate
+  // would be checking a schedule the engine no longer renders.
+  const _wkIdx=(typeof _gpWeekIndex==='function')?_gpWeekIndex(r):0;
+  const _avail=_confRoutineAvail(r,pid);
   DAYS.forEach(d=>{
-    const dp=plan[d]||{};
+    const dp=((typeof _gpNightPlan==='function')&&_gpNightPlan(r,pid,d,_wkIdx,plan,_avail))||plan[d]||{};
     const on=FLAGS.filter(f=>dp[f]);
     if(on.length)nights.push({day:d,actives:on});
     CLASH.forEach(([x,y])=>{if(dp[x]&&dp[y])clashes.push({day:d,a:x,b:y});});
   });
-  return {pid,plan,nights,clashes,total:DAYS.length};
+  return {pid,plan,nights,clashes,total:DAYS.length,availResolved:!!_avail};
+}
+/* ── "Does my routine actually do this?" (§B-2, 2026-09-20) ───────────────
+   §B-2 was scoped as a write-action: a button that applies a HOW-TO-FIX straight
+   into the saved routine's schedule. It cannot be built as written and should not
+   be faked. There is no stored schedule to write to — a saved routine holds
+   selectedIds + answers + phase state, and every night is COMPUTED by _gpNightPlan
+   from phase + Monday-aligned shape week + week index + owned products + barrier
+   state (E-1 deliberately overrides DAY_PLANS' weekday pattern). And the engine
+   cannot produce the conflict such a fix would repair: walking the effective week
+   for 10 phase/focus combinations x 20 weeks x 7 days with every product owned —
+   1,400 planned nights — gives 364 nights carrying an active class, 0 carrying
+   more than one, 0 carrying a clashing pair. The one persisted per-weekday override
+   that ever existed (_gpBankDp) is retired above for the same reason.
+
+   What WAS missing is the other half of the sentence. The manual picker is a
+   "what if I used these together?" sandbox: hand-pick your retinal and your AHA
+   and it says "conflict" — true in the abstract, but your routine already puts
+   them on different nights, and nothing on that screen said so. This adds that,
+   and writes nothing.
+
+   Deliberately silent rather than reassuring when it cannot be sure: no saved
+   routine, a product in the pair that isn't in the routine, a class the schedule
+   doesn't track as a night flag, a class the routine never schedules at all, or
+   — the case that must never be papered over — the two genuinely sharing a night. */
+function _confRoutineSeparation(item){
+  try{
+    const flags=item&&item.flags;
+    if(!flags||flags.length!==2)return null;
+    const r=(typeof getSavedRoutines==='function')?getSavedRoutines()[0]:null;
+    if(!r||!Array.isArray(r.selectedIds))return null;
+    const ids=(item.productIds||[]).filter(Boolean);
+    // Every product in the pair must be one the routine actually uses — otherwise
+    // this would reassure someone about products they haven't added.
+    if(!ids.length||!ids.every(id=>r.selectedIds.includes(id)))return null;
+    const s=(typeof _confRoutineSchedule==='function')?_confRoutineSchedule():null;
+    if(!s||!Array.isArray(s.nights))return null;
+    const nightsWith=f=>s.nights.filter(n=>(n.actives||[]).includes(f)).map(n=>n.day);
+    const A=nightsWith(flags[0]),B=nightsWith(flags[1]);
+    if(!A.length||!B.length)return null;        // one of them is never scheduled
+    if(A.some(d=>B.includes(d)))return null;    // they DO share a night — stay quiet, the conflict stands
+    return {a:flags[0],b:flags[1],aNights:A,bNights:B};
+  }catch(e){return null;}
+}
+function _confSeparationLine(item){
+  const sep=_confRoutineSeparation(item);
+  if(!sep)return '';
+  const LBL={retinal:t('conf_sch_retinal'),aha:t('conf_sch_aha'),bha:t('conf_sch_bha'),peel:t('conf_sch_peel')};
+  const chip=(f,days)=>`<span class="conf-sch-night"><b>${days.join(', ')}</b> ${LBL[f]||f}</span>`;
+  return `<div class="conf-fix"><span class="conf-fix-label">${t('conf_sep_label')}</span> ${t('conf_sep_body')}`
+       + `<div class="conf-sch-nights">${chip(sep.a,sep.aNights)}${chip(sep.b,sep.bNights)}</div></div>`;
 }
 function loadRoutineIntoConflict(){
   const ids=_confRoutineIds();
@@ -5792,9 +7845,13 @@ function loadRoutineIntoConflict(){
   if(!s){runConflictCheck();return;}
 
   const ACTIVE_LABEL={retinal:t('conf_sch_retinal'),aha:t('conf_sch_aha'),bha:t('conf_sch_bha'),peel:t('conf_sch_peel')};
-  const nightsLine=s.nights.length
-    ? `<div class="conf-sch-nights">${s.nights.map(n=>`<span class="conf-sch-night"><b>${n.day}</b> ${n.actives.map(a=>ACTIVE_LABEL[a]||a).join(' + ')}</span>`).join('')}</div>`
-    : `<div class="conf-body-products">${t('conf_sch_no_actives')}</div>`;
+  // Only name which active is on which night when the actives were actually resolved —
+  // see _confRoutineAvail. Unresolved, the count is still true but the labels would not be.
+  const nightsLine=!s.availResolved
+    ? ''
+    : (s.nights.length
+      ? `<div class="conf-sch-nights">${s.nights.map(n=>`<span class="conf-sch-night"><b>${n.day}</b> ${n.actives.map(a=>ACTIVE_LABEL[a]||a).join(' + ')}</span>`).join('')}</div>`
+      : `<div class="conf-body-products">${t('conf_sch_no_actives')}</div>`);
 
   if(!s.clashes.length){
     r.innerHTML=`<div class="conflict-result ok">
@@ -5899,7 +7956,7 @@ function runConflictCheck(){
   // checks (fragrance/EO/too-many-actives) — audit fix, 2026-07-20.
   const sevIcon=(type)=>type==='warn'?'⚠️':'🚨';
   const all=[
-    ...conflicts.map(c=>({type:c.type||'danger',title:`${sevIcon(c.type||'danger')} ${c.combo}`,body:t(c.reasonKey),products:c.products,fix:c.fix})),
+    ...conflicts.map(c=>({type:c.type||'danger',title:`${sevIcon(c.type||'danger')} ${c.combo}`,body:t(c.reasonKey),products:c.products,fix:c.fix,flags:c.flags,productIds:c.productIds})),
     ...extras.map(e=>({...e,title:`${sevIcon(e.type)} ${e.title}`}))
   ];
   // Severity class now goes on .conflict-result as well as the inner .conflict-head —
@@ -5974,7 +8031,7 @@ function runConflictCheck(){
     blocks.sort((a,b)=>(rank[a.type]??9)-(rank[b.type]??9));
     const detail=i=>{
       const prodLine=(i.products&&i.products.length)?`<div class="conf-body-products"><b>${t('conf_found_in')}</b> ${i.products.join(', ')}</div>`:'';
-      return i.body+prodLine+_confFixLine(i.fix);
+      return i.body+prodLine+_confFixLine(i.fix)+_confSeparationLine(i);
     };
     /* Which block starts open. Opening a GROUP expands all its members at once —
        measured 1009px, which throws away the collapse. A solo card is one issue,
@@ -6166,8 +8223,8 @@ function _peRecoveryDaysKey(a){
 }
 function renderPersonalizedEmergencyHTML(rd){
   if(!rd||!(rd.selectedIds||[]).length){
-    return `<div class="builder-card pe-card" style="margin-top:18px">
-      <div class="pe-section-title">${t('pe_section_title')}</div>
+    return `<div class="qv-card pe-card" style="margin-top:18px">
+      <div class="qv-section-title">${t('pe_section_title')}</div>
       <div class="info-box blue" style="margin-top:8px"><strong>${t('pe_empty_title')}</strong><br>${t('pe_empty_body')}</div>
     </div>`;
   }
@@ -6273,29 +8330,31 @@ function renderPersonalizedEmergencyHTML(rd){
 
   /* Compose */
   return `
-    <div class="builder-card pe-card" style="margin-top:18px">
-      <div class="pe-section-title" style="font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--ink);margin-bottom:6px">${t('pe_section_title')}</div>
-      <div class="pe-section-sub" style="font-size:.78rem;color:var(--muted);margin-bottom:14px;line-height:1.6">${t('pe_section_sub')}</div>
+    <div class="qv-card pe-card" style="margin-top:18px">
+      <div class="qv-step-hd" style="margin-bottom:10px">
+        <div class="qv-badge"><span class="qv-badge-star">🛡</span></div>
+        <div><div class="qv-title" style="font-size:1.1rem">${t('pe_section_title')}</div><div class="qv-sub">${t('pe_section_sub')}</div></div>
+      </div>
 
-      <div class="pe-step-title" style="font-size:.85rem;font-weight:600;color:var(--red);margin:10px 0 8px">${t('pe_step1_title')}</div>
+      <div class="qv-section-title" style="color:var(--red);font-size:.92rem">${t('pe_step1_title')}</div>
       ${stopHTML}
 
-      <div class="pe-step-title" style="font-size:.85rem;font-weight:600;color:var(--sage-dk);margin:18px 0 8px">${t('pe_step2_title').replace(/\{days\}/g,days)}</div>
+      <div class="qv-section-title" style="color:var(--sage-dk);font-size:.92rem">${t('pe_step2_title').replace(/\{days\}/g,days)}</div>
       ${step2HTML}
 
-      <div class="pe-step-title" style="font-size:.85rem;font-weight:600;color:var(--sage-dk);margin:18px 0 8px">${t('pe_step3_title')}</div>
+      <div class="qv-section-title" style="color:var(--sage-dk);font-size:.92rem">${t('pe_step3_title')}</div>
       ${step3HTML}
 
-      <div class="pe-step-title" style="font-size:.85rem;font-weight:600;color:var(--red);margin:18px 0 8px">${t('pe_step4_title')}</div>
+      <div class="qv-section-title" style="color:var(--red);font-size:.92rem">${t('pe_step4_title')}</div>
       ${step4HTML}
 
-      <div class="pe-step-title" style="font-size:.85rem;font-weight:600;color:var(--ink);margin:18px 0 8px">${t('pe_step5_title')}</div>
+      <div class="qv-section-title" style="color:var(--ink);font-size:.92rem">${t('pe_step5_title')}</div>
       ${step5HTML}
 
-      <div class="pe-step-title" style="font-size:.85rem;font-weight:600;color:var(--red);margin:18px 0 8px">${t('pe_step6_title')}</div>
+      <div class="qv-section-title" style="color:var(--red);font-size:.92rem">${t('pe_step6_title')}</div>
       ${step6HTML}
 
-      <div class="pe-step-title" style="font-size:.85rem;font-weight:600;color:var(--ink);margin:18px 0 8px">${t('pe_step7_title')}</div>
+      <div class="qv-section-title" style="color:var(--ink);font-size:.92rem">${t('pe_step7_title')}</div>
       ${step7HTML}
     </div>`;
 }
@@ -6324,10 +8383,9 @@ function saveCurrentRoutine(){
   setSavedRoutines(routines);
   setCurrentRoutineId(payload.id);
   myRoutineState.selectedId=payload.id;
-  alert(t('alert_routine_saved'));
-  // If the user is currently viewing My Routine, refresh it
-  const myPage=document.getElementById('page-myroutine');
-  if(myPage&&myPage.classList.contains('active'))renderMyRoutines();
+  // Navigate to My Routine page after saving
+  showPage('myroutine');
+  renderMyRoutines();
 }
 
 /* The main My Routine renderer.
@@ -6339,12 +8397,13 @@ function saveCurrentRoutine(){
 */
 /* ═══════ MY ROUTINE REDESIGN — tabbed shell helpers ═══════ */
 function _mrrHeroInner(pid){
-  var n=pid.replace('p','');
-  var crystals={p1:'Ice Crystal',p2:'Aqua Crystal',p3:'Aurora Crystal',p4:'Moon Crystal'};
-  return '<div class="ph-tag">'+tFmt('result_phase_label',{n:n})+' · <span class="ph-sub-chip">'+(crystals[pid]||'')+'</span></div>'+
-         '<div class="ph-title">'+t('phase'+n+'_title')+'</div>'+
-         '<div class="ph-desc">'+t('phase'+n+'_desc')+'</div>'+
-         '<div class="ph-duration">'+t('phase'+n+'_dur')+'</div>';
+  var k=pid.replace('p','');
+  var dn=(typeof _phDisp==='function')?_phDisp(pid):k;
+  var crystals={p1:'Ice Crystal',p2:'Aqua Crystal',pei:'Jade Crystal',p3:'Aurora Crystal',p4:'Moon Crystal'};
+  return '<div class="ph-tag">'+tFmt('result_phase_label',{n:dn})+' · <span class="ph-sub-chip">'+(crystals[pid]||'')+'</span></div>'+
+         '<div class="ph-title">'+t('phase'+k+'_title')+'</div>'+
+         '<div class="ph-desc">'+t('phase'+k+'_desc')+'</div>'+
+         '<div class="ph-duration">'+t('phase'+k+'_dur')+'</div>';
 }
 function mrrTab(btn,id,i){
   btn.parentNode.querySelectorAll('.mrr-tab').forEach(function(b){b.classList.remove('active');});
@@ -6366,8 +8425,8 @@ function _mrrRenderArea(card,pid){
   var pa=_getPhaseActives(data,pid);
   var isOptional=pid==='p1'&&data.isBarrierHealthy;
   var area=card.querySelector('.active-phase-area');if(!area)return;
-  area.innerHTML=renderPhase(pid,data.selected,data.c1,data.c2,data.toner,data.essence,data.nightSerum,data.moist,data.deviceGel,data.usesDevice,pa.bha,pa.retinal,pa.aha,pa.peel,data.isMature,data.isHighSens,'active',isOptional,data.eye,data.sleepingPack,data._answersWithDayProducts,data.mistProd,data.selectedDay||'Mon');
-  setTimeout(function(){enhanceRoutineSteps();if(typeof _mrrReflowAll==='function')_mrrReflowAll();},0);
+  area.innerHTML=renderPhase(pid,data.selected,data.c1,data.c2,data.toner,data.essence,data.nightSerum,data.moist,data.deviceGel,data.usesDevice,pa.bha,pa.retinal,pa.aha,pa.peel,data.isMature,data.isHighSens,'active',isOptional,data.eye,data.sleepingPack,data._answersWithDayProducts,data.mistProd,data.selectedDay||_gpTodayWd());
+  setTimeout(function(){enhanceRoutineSteps();if(typeof _mrrReflowAll==='function')_mrrReflowAll();if(typeof _qvReflowSteps==='function')_qvReflowSteps();},0);
 }
 function _mrrLockHtml(pid,cardId){
   var n=pid.replace('p','');
@@ -6394,7 +8453,7 @@ function _mrrPositionLock(card){
 }
 function _mrrUpdateChrome(card,pid,locked){
   if(!card)return;
-  card.classList.remove('pa-p1','pa-p2','pa-p3','pa-p4');card.classList.add('mrr-card-accent','pa-'+pid);
+  card.classList.remove('pa-p1','pa-p2','pa-pei','pa-p3','pa-p4');card.classList.add('mrr-card-accent','pa-'+pid);
   var sw=card.querySelector('.mrr-steps-wrap'),lk=card.querySelector('.mrr-stepslock');
   if(sw)sw.classList.toggle('locked',!!locked);
   if(lk){
@@ -6419,7 +8478,7 @@ function mrrPhaseTab(pid,btn){
   var cardId=card.dataset.cardId;
   var data=window._glowPhaseData&&window._glowPhaseData[cardId];
   var startPid=(data&&data._startPid)||'p1';
-  var order={p1:1,p2:2,p3:3,p4:4};
+  var order={p1:1,p2:2,pei:3,p3:4,p4:5};
   var unlocked=!(order[pid]>order[startPid])||(window._mrrUnlock&&window._mrrUnlock[cardId+'|'+pid]);
   card.querySelectorAll('.phase-nav:not(.morning-phase-nav) .phase-tab').forEach(function(b){b.classList.remove('active');});
   btn.classList.add('active');
@@ -6506,6 +8565,10 @@ function _mrrJourneyHtml(rd){
   var pid=(rd.activePhase||rd.startingPhase||'p1');
   var pnum=pid.replace('p','');
   var pname=t('myr_ph'+pnum)||'';
+  var _recAct=!!rd.inRecoveryMode;
+  var _recJ=(!_recAct&&rd.recoveryReturn&&rd.recoveryReturn.targetPid)?rd.recoveryReturn.targetPid:null;
+  var _phDispStr=pname+' · '+t('myr_phase_label')+' '+((typeof _phDisp==='function')?_phDisp(pid):pnum);
+  var _phaseDisp=_recAct?_mrrL('🤍 Recovery','🤍 ฟื้นฟู'):(_recJ?('🤍 '+_phDispStr):_phDispStr);
   var working;
   if(pid==='p1') working=_mrrL('Barrier repair','ซ่อมเกราะผิว');
   else if(pid==='p2') working=_mrrL('Hydration','เติมความชุ่มชื้น');
@@ -6520,6 +8583,8 @@ function _mrrJourneyHtml(rd){
            :(f4==='glow')?_mrrL('Glow & clarity','ผิวกระจ่างใส')
            :_mrrL('Firmness & aging','ความกระชับ & ริ้วรอย');
   }
+  if(_recAct)working=_mrrL('Barrier reset · progress paused','รีเซ็ตเกราะผิว · หยุดนับความคืบหน้า');
+  else if(_recJ){ var _tn=t('myr_ph'+_recJ.replace('p',''))||_mrrL('Ease-in','ค่อยๆ เริ่ม'); working=_mrrL('Recovery journey → ','ฟื้นฟูกลับสู่ ')+_tn; }
   var stages=[_mrrL('Treating','กำลังรักษา'),_mrrL('Improving','กำลังดีขึ้น'),_mrrL('Controlled','ควบคุมได้'),_mrrL('Maintain','คงสภาพ')];
   var active=_journeyStage(rd);
   var segs='',labs='';
@@ -6531,7 +8596,7 @@ function _mrrJourneyHtml(rd){
     +'<div class="gp-journey-head"><span class="gp-journey-star">✦</span>'
       +'<span class="gp-journey-title">'+_mrrL('Your journey','เส้นทางผิวของคุณ')+'</span></div>'
     +'<div class="gp-journey-tiles">'
-      +'<div class="gp-jtile"><div class="gp-jtile-k">'+_mrrL('Phase','เฟส')+'</div><div class="gp-jtile-v">'+pname+' · P'+pnum+'</div></div>'
+      +'<div class="gp-jtile"><div class="gp-jtile-k">'+_mrrL('Phase','เฟส')+'</div><div class="gp-jtile-v">'+_phaseDisp+'</div></div>'
       +'<div class="gp-jtile"><div class="gp-jtile-k">'+_mrrL('Working on','กำลังดูแล')+'</div><div class="gp-jtile-v">'+working+'</div></div>'
     +'</div>'
     +'<div class="gp-journey-goinglbl">'+_mrrL("How it's going","เป็นอย่างไรบ้าง")+'</div>'
@@ -6539,6 +8604,7 @@ function _mrrJourneyHtml(rd){
     +'<div class="gp-journey-note">✧ '+_mrrL("We'll track your progress from your weekly check-ins.","เราจะติดตามความคืบหน้าจากการเช็คอินของคุณ")+'</div>'
   +'</div>';
 }
+function _wscToggle(el){var w=el.closest('.wsc');if(w)w.classList.toggle('wsc-collapsed');}
 function _mrrWscCard(rd){
   var hist=(rd&&rd.wscHistory)||[];
   var rid=(rd&&rd.id)||'';
@@ -6550,7 +8616,7 @@ function _mrrWscCard(rd){
   var _wBtn=_wDue
     ? '<button class="wsc-btn" onclick="openWscSheet(\''+rid+'\')">'+t('myr_wsc_cta')+' →</button>'
     : '<span class="wsc-btn wsc-btn-wait" aria-disabled="true">'+(_wLeft<=1?_mrrL('Next check tomorrow','เช็คครั้งต่อไปพรุ่งนี้'):_mrrL('Next check in '+_wLeft+' days','เช็คครั้งต่อไปใน '+_wLeft+' วัน'))+'</span>';
-  var head='<div class="wsc-head"><div class="wsc-title">◇ '+t('myr_wsc_title')+'</div>'+_wBtn+'</div>';
+  var head='<div class="wsc-head" onclick="_wscToggle(this)"><span class="wsc-chevron"></span><div class="wsc-title">◇ '+t('myr_wsc_title')+'</div>'+_wBtn+'</div>';
   // Missed-days handling. A real gap (≥3 missed daily check-ins) routes to the catch-up re-sync —
   // it resets the weekly clock AND re-baselines progress to how the skin is NOW. A short 1–2 day
   // gap keeps the gentle passive note.
@@ -6567,7 +8633,7 @@ function _mrrWscCard(rd){
   if(hist.length){ last=hist[hist.length-1]; prev=hist.length>1?hist[hist.length-2]:null; }
   else {
     var _bl=(typeof _wscBaselineFromAnswers==='function')?_wscBaselineFromAnswers(rd):null;
-    if(!_bl){ return '<div class="wsc" style="position:relative;overflow:hidden">'+'<div class="gp-journey-depth"></div>'+'<div class="gp-journey-shimmer"></div>'+_mrrJourneyHtml(rd)+head+missedHtml+'<div class="wsc-insight">'+t('myr_wsc_empty')+'</div></div>'; }
+    if(!_bl){ return '<div class="wsc wsc-collapsed" style="position:relative;overflow:hidden">'+'<div class="gp-journey-depth"></div>'+'<div class="gp-journey-shimmer"></div>'+head+'<div class="wsc-body">'+_mrrJourneyHtml(rd)+missedHtml+'<div class="wsc-insight">'+t('myr_wsc_empty')+'</div></div></div>'; }
     last=_bl; baselineMode=true;
   }
   var hyd=_mrrWscMetric(last.q1,['Hydrated','Slightly dry','Dry']);
@@ -6584,7 +8650,7 @@ function _mrrWscCard(rd){
   function wordCell(metric,label,key){return '<div class="wsc-stat"><div class="wsc-n sm" style="color:'+colorOf(metric.cls)+'">'+metric.txt+'</div><div class="wsc-l">'+label+'</div>'+trend(metric,key)+'</div>';}
   var cons='<div class="wsc-stat"><div class="wsc-n">'+streak+'<span>/7</span></div><div class="wsc-l">'+t('myr_wsc_consistency')+'</div><div class="wsc-d '+(streak>=5?'up':streak>=3?'warn':'neu')+'">'+(streak>=5?'↑ strong':streak>=1?'→ keep going':'start a streak')+'</div></div>';
   var insight=baselineMode?('<b>'+_mrrL('From your skin assessment','จากการประเมินผิวของคุณ')+'</b> '+_mrrL('Check in weekly to track how your skin changes.','เช็คอินทุกสัปดาห์เพื่อติดตามการเปลี่ยนแปลงของผิว')):_mrrWscInsight(last.score);
-  return '<div class="wsc" style="position:relative;overflow:hidden">'+'<div class="gp-journey-depth"></div>'+'<div class="gp-journey-shimmer"></div>'+_mrrJourneyHtml(rd)+head+missedHtml+'<div class="wsc-stats">'+numCell(hyd,t('myr_wsc_hydration'),'q1',_HYD,'%')+numCell(brk,t('myr_wsc_breakouts'),'q3',_BRK,'/10')+cons+wordCell(sen,t('myr_wsc_sensitivity'),'q2')+'</div>'+(insight?'<div class="wsc-insight">'+insight+'</div>':'')+'</div>';
+  return '<div class="wsc wsc-collapsed" style="position:relative;overflow:hidden">'+'<div class="gp-journey-depth"></div>'+'<div class="gp-journey-shimmer"></div>'+head+'<div class="wsc-body">'+_mrrJourneyHtml(rd)+missedHtml+'<div class="wsc-stats">'+wordCell(hyd,t('myr_wsc_hydration'),'q1')+wordCell(brk,t('myr_wsc_breakouts'),'q3')+cons+wordCell(sen,t('myr_wsc_sensitivity'),'q2')+'</div>'+(insight?'<div class="wsc-insight">'+insight+'</div>':'')+'</div></div>';
 }
 function _mrrShell(parts,recsHtml,emergHtml,switcherHtml,actionsHtml,rd){
   var id=parts.cardId;
@@ -6691,8 +8757,18 @@ function _mrrReflowOne(container,label){
   var pp=container.closest('.phase-panel');var pid=pp&&pp.getAttribute('data-pid');
   if(pid)wrap.classList.add('pa-'+pid);
   // A-2: whole-routine "done today" → show the preview's green ✓ on each step (real check-in state)
+  // F3: the tick must describe the night being VIEWED. This used to call _hasCheckedInToday(),
+  // so browsing to a future date rendered every step pre-ticked - claiming a night that has not
+  // happened yet was already done. Read the selected date's own completion instead.
   var _cardEl=container.closest('.builder-card'),_cid=_cardEl&&_cardEl.getAttribute('data-card-id'),doneToday=false;
-  if(_cid){var _rid=_cid.replace(/^gc-/,'');var _rr=(typeof getSavedRoutines==='function')&&getSavedRoutines().find(function(x){return x.id===_rid;});if(_rr&&typeof _hasCheckedInToday==='function')doneToday=_hasCheckedInToday(_rr);}
+  if(_cid){
+    var _rid=_cid.replace(/^gc-/,'');
+    var _rr=(typeof getSavedRoutines==='function')&&getSavedRoutines().find(function(x){return x.id===_rid;});
+    var _iso=(typeof _gpCardDateISO==='function')?_gpCardDateISO(_cardEl):null;
+    if(_rr) doneToday=(typeof _hasCheckedInOn==='function'&&_iso)
+      ? _hasCheckedInOn(_rr,_iso)
+      : ((typeof _hasCheckedInToday==='function')?_hasCheckedInToday(_rr):false);
+  }
   var side=document.createElement('div');side.className='mrr-side';
   var lbl=document.createElement('div');lbl.className='mrr-sidelabel';
   lbl.textContent=label+' — '+steps.length+' '+(t('myr_steps_word')||'steps');
@@ -6752,9 +8828,10 @@ function _mrrFixHero(card){
   if(!card)return;
   var hero=card.querySelector('.active-phase-area .phase-hero-box')||card.querySelector('.phase-panel .phase-hero-box');
   if(!hero)return;
+  if(hero.classList.contains('rec-pearl'))return; // recovery mode manages its own tag
   var tag=hero.querySelector('.ph-tag');
   if(!tag||tag.querySelector('.mrr-crystal'))return;
-  var m=hero.className.match(/\bp([1-4])\b/);
+  var m=hero.className.match(/\bp(ei|[1-4])\b/);
   if(!m)return;
   var chip=document.createElement('span');chip.className='mrr-crystal';chip.textContent=t('myr_crystal'+m[1]);
   tag.appendChild(document.createTextNode(' · '));   // A-4: "Phase 1 · ICE CRYSTAL" separator like the preview
@@ -6796,7 +8873,7 @@ function _mrrSubState(card){
   if(!r)return;
   var pid=r.activePhase||'p1';
   // Only show on the user's ACTUAL current phase — not when previewing another phase tab.
-  var heroM=hero.className.match(/\bp([1-4])\b/);
+  var heroM=hero.className.match(/\bp(ei|[1-4])\b/);
   if(heroM && ('p'+heroM[1])!==pid){
     var st1=hero.querySelector('.mrr-substate-tip'); if(st1)st1.remove();
     var st2=hero.querySelector('.ph-tag .mrr-substate'); if(st2)st2.remove();
@@ -6868,9 +8945,43 @@ function _mrrUpdateHeader(routine,switcherHTML){
   if(sub){ sub.removeAttribute('data-i18n'); var d=routine&&(routine.updatedAt||routine.createdAt); sub.innerHTML=t('myr_synced')+(d?' · '+t('myr_last_updated')+' '+new Date(d).toLocaleDateString():''); }
   var right=head.querySelector('.mrr-head-right'); if(right) right.innerHTML=switcherHTML||'';
 }
+/* Re-point the evening step ticks at whichever date is currently on screen.
+   _mrrReflowOne bails out as soon as a .mrr-stepwrap exists, so re-running the reflow after a
+   date change is a no-op and the ticks stayed on the previously viewed night. Updating them in
+   place is also cheaper than tearing the card down and avoids a visible rebuild flicker. */
+function _mrrSyncStepTicks(card){
+  if(!card)return;
+  var cid=card.getAttribute('data-card-id'); if(!cid||cid==='gc-draft')return;
+  var rid=cid.replace(/^gc-/,'');
+  var r=(typeof getSavedRoutines==='function')&&getSavedRoutines().find(function(x){return x.id===rid;});
+  if(!r)return;
+  var iso=(typeof _gpCardDateISO==='function')?_gpCardDateISO(card):null;
+  var done=!!(iso&&typeof _hasCheckedInOn==='function'&&_hasCheckedInOn(r,iso));
+  card.querySelectorAll('.mrr-evening .mrr-stepitem').forEach(function(it,i){
+    if(done)it.classList.add('done'); else it.classList.remove('done');
+    var num=it.querySelector('.mrr-stepnum');
+    if(num)num.textContent=done?'\u2713':String(i+1);
+  });
+}
+function _mrrSyncStepTicksAll(){
+  document.querySelectorAll('#page-myroutine .builder-card[data-card-id]').forEach(_mrrSyncStepTicks);
+}
+// ── Builder result (qv-wrap) step reflow ──
+// Applies _mrrReflowOne to step containers inside the quiz-result .qv-wrap,
+// giving the builder result the same sidebar+detail step panel as My Routine.
+function _qvReflowSteps(){
+  var qv=document.querySelector('.qv-wrap');if(!qv)return;
+  // Evening (night) routine — find the active day-panel's body, or any day-card-body
+  var body=qv.querySelector('.day-panel.active .day-card-body')||qv.querySelector('.day-card-body');
+  if(body)_mrrReflowOne(body,_mrrL('Evening Routine','รูทีนกลางคืน'));
+  // Morning routine — reflow each mode panel (Barrier / Normal / Makeup Prep)
+  qv.querySelectorAll('.morning-phase-panel').forEach(function(p){
+    _mrrReflowOne(p,_mrrL('Morning Routine','รูทีนเช้า'));
+  });
+}
 function _mrrReflowAll(){
   if(!document.getElementById('page-myroutine'))return;
-  document.querySelectorAll('#page-myroutine .builder-card[data-card-id]').forEach(function(card){_mrrReflowSteps(card);_mrrFixHero(card);_mrrSubState(card);_mrrCleanDays(card);});
+  document.querySelectorAll('#page-myroutine .builder-card[data-card-id]').forEach(function(card){_mrrReflowSteps(card);_mrrSyncStepTicks(card);_mrrFixHero(card);_mrrSubState(card);_mrrCleanDays(card);});
   // Re-anchor every locked overlay AFTER _mrrFixHero/_mrrCleanDays have mutated the hero/day
   // rows above the card — otherwise the overlay was measured against a pre-mutation card
   // position and ends up ~20px taller, overhanging below the card as a frosted band.
@@ -6952,7 +9063,7 @@ function renderMyRoutines(){
         <button class="mrr-actbtn danger" onclick="deleteRoutine('${current.id}')">🗑 ${_aL.del}</button>
       </div>
       <div class="mrr-actgrp">
-        <button class="mrr-actbtn" onclick="exportRoutines()">⤓ ${_aL.exp}</button>
+        <button class="mrr-actbtn" onclick="exportRoutines()" title="${_thF?'ส่งออกเป็น JSON':'Export as JSON'}">⤓ ${_aL.exp}</button>
         <button class="mrr-actbtn" onclick="triggerImport()">⤒ ${_aL.imp}</button>
       </div>
     </div>`;
@@ -6983,7 +9094,13 @@ function editRoutine(id){
   builderState.answers=Object.assign({},r.answers||{});
   builderState.selectedIds=(r.selectedIds||[]).slice();
   builderState.routineData=Object.assign({},r);
-  builderState.step=QUIZ_STEPS.length; // product selection step (the step AFTER the last quiz question)
+  builderState.step=2; // product selection step
+  // Also set qvState so quiz is "complete" (skip past all questions)
+  if(r.answers && r.answers._qvAnswers){
+    qvState={i:999,a:JSON.parse(JSON.stringify(r.answers._qvAnswers)),order:{}};
+  } else {
+    qvState={i:999,a:{},order:{}};
+  }
   builderState._preserveOnce=true;     // guard initBuilder() against wiping our seeded state
   showPage('builder',null);
 }
@@ -6996,6 +9113,13 @@ function rebuildRoutine(id){
   builderState.selectedIds=[];
   builderState.routineData=null;
   builderState.step=0;
+  // Restore v2 quiz answers so the quiz starts with old data pre-filled
+  if(r.answers && r.answers._qvAnswers){
+    qvState={i:0,a:JSON.parse(JSON.stringify(r.answers._qvAnswers)),order:{}};
+  } else {
+    qvState={i:0,a:{},order:{}};
+  }
+  builderState._preserveOnce=true;
   showPage('builder',null);
   renderBuilderStep();
 }
@@ -7252,14 +9376,14 @@ function renderRecommendationsHTML(rd){
   const recs=generateRecommendations(rd);
   if(!recs.length){
     return `
-      <div class="builder-card rec-card-empty" style="margin-top:14px">
-        <div class="rec-section-title">${t('rec_section_title')}</div>
+      <div class="qv-card rec-card-empty" style="margin-top:14px">
+        <div class="qv-section-title">${t('rec_section_title')}</div>
         <div class="info-box green" style="margin-top:8px">${t('rec_none')}</div>
       </div>`;
   }
   return `
-    <div class="builder-card" style="margin-top:14px">
-      <div class="rec-section-title">${t('rec_section_title')}</div>
+    <div class="qv-card" style="margin-top:14px">
+      <div class="qv-section-title">${t('rec_section_title')}</div>
       <div class="rec-section-sub">${t('rec_section_sub')}</div>
       <div class="rec-grid">
         ${recs.map(r=>renderRecommendationCard(r)).join('')}
@@ -7394,7 +9518,7 @@ function _getPhaseDisplayData(r){
   const weeks=Math.ceil(days/7);
   const activePid=r.activePhase||'p1';
   const inRecovery=!!r.inRecoveryMode;
-  const _phIcons={p1:'🛡',p2:'💧',p3:'✨',p4:'🌿'};
+  const _phIcons={p1:'🛡',p2:'💧',pei:'🌱',p3:'✨',p4:'🌿'};
   if(inRecovery){
     return{icon:'🌿',label:t('js_ctx_recovery')+' · '+t('js_week')+' '+weeks,sub:t('js_recovery_sub'),days,weeks,isRecovery:true};
   }
@@ -7420,8 +9544,8 @@ function renderHomePhaseWidget(){
   const icon=d.isRecovery?'🌿':(stable?'💎':d.icon);
   const barrierKey=d.isRecovery?'hd_barrier_recovering':'hd_barrier_stable';
   const barrierIcon=d.isRecovery?'🛡':'🩵';
-  const phaseNames={p1:t('js_ctx_p1'),p2:t('js_ctx_p2'),p3:t('js_ctx_p3'),p4:t('js_ctx_p4')};
-  const crystalNames={p1:'🔷 Ice Crystal',p2:'💧 Aqua Crystal',p3:'✨ Aurora Crystal',p4:'🌙 Moon Crystal'};
+  const phaseNames={p1:t('js_ctx_p1'),p2:t('js_ctx_p2'),pei:t('js_ctx_pei'),p3:t('js_ctx_p3'),p4:t('js_ctx_p4')};
+  const crystalNames={p1:'🔷 Ice Crystal',p2:'💧 Aqua Crystal',pei:'🌱 Jade Crystal',p3:'✨ Aurora Crystal',p4:'🌙 Moon Crystal'};
   let phaseName,crystal;
   if(d.isRecovery){ phaseName=t('js_ctx_recovery')||'Recovery'; crystal='🌿 Recovery'; }
   else if(stable){ phaseName=t('js_ctx_p4')||'Maintenance'; crystal='💎 Glass Skin'; }
@@ -7458,41 +9582,12 @@ function showPage(id,triggerBtn){
   if(id==='myroutine')renderMyRoutines();
   if(id==='conflict')renderConflictGrid();
   if(id==='home')renderHomePhaseWidget();
+  if(id==='ingredients')renderIngredientLibrary();
   // After the page's own render, so freshly-built lists get upgraded too.
   if(typeof _kbUpgradeClickables==='function')_kbUpgradeClickables(page||document);
 }
 
 /* ═══ INIT ═══ */
-
-// ── VIDEO HERO — works with local file path ──
-(function(){
-  const vid = document.getElementById('hero-vid');
-  if(!vid) return;
-  function showVid() {
-    if(vid.classList.contains('loaded')) return;
-    vid.classList.add('loaded');
-  }
-  // Listen for any video data
-  vid.addEventListener('loadeddata', showVid, {once:true});
-  vid.addEventListener('canplay', showVid, {once:true});
-  vid.addEventListener('playing', showVid, {once:true});
-  // Fallback: show after 1.5s regardless (network/permission delay)
-  setTimeout(showVid, 1500);
-  // Ensure muted (required for autoplay in all browsers)
-  vid.muted = true;
-  const p = vid.play();
-  if(p && p.catch) p.catch(() => {
-    // Autoplay blocked - still show video element (may play on click)
-    showVid();
-  });
-  // Also trigger play on first user interaction if needed
-  document.addEventListener('click', function tryPlay() {
-    if(!vid.classList.contains('loaded')) {
-      vid.play().catch(() => {});
-    }
-    document.removeEventListener('click', tryPlay);
-  }, {once: true});
-})();
 
 
 /* Task 6 - Night Routine UX Polish */
@@ -7500,11 +9595,15 @@ var T6={
   en:{checkin_title:'Finished your routine?',checkin_sub:'Tap to log your progress',checkin_btn:'Log it',checkin_done:'Routine done today!',
     checkin_missed_1:'You missed yesterday — no worries, just keep going 💪',
     checkin_missed_n:'You missed {n} days — let\'s get back on track 💪',
+    checkin_past_done:'You logged this night',
+    checkin_past_missed:'Not logged for this night',
     checkin_streak:'{n}-day streak 🔥',
     sos_title:'Skin Reacting?',sos_sub:'Follow these emergency steps',sos_close:'Got it',sos_tip1:'Stop the suspected product immediately',sos_tip2:'Rinse face with cool plain water',sos_tip3:'Apply a thin layer of Vaseline or barrier cream',sos_tip4:'Avoid acids and retinol for 5-7 days',sos_tip5:'See a doctor if swelling or hives develop'},
   th:{checkin_title:'ทำรูทีนเสร็จแล้ว?',checkin_sub:'แตะเพื่อสะสมความคืบหน้า',checkin_btn:'สะสม',checkin_done:'ทำรูทีนวันนี้แล้ว!',
     checkin_missed_1:'พลาดเมื่อวาน — ไม่เป็นไร ไปต่อเลย 💪',
     checkin_missed_n:'พลาดไป {n} วัน — กลับมาทำต่อได้เลย 💪',
+    checkin_past_done:'\u0e04\u0e38\u0e13\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e04\u0e37\u0e19\u0e19\u0e35\u0e49\u0e44\u0e27\u0e49\u0e41\u0e25\u0e49\u0e27',
+    checkin_past_missed:'\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e44\u0e14\u0e49\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a\u0e04\u0e37\u0e19\u0e19\u0e35\u0e49',
     checkin_streak:'{n} วันต่อเนื่อง 🔥',
     sos_title:'ผิวแพ้?',sos_sub:'ทำตามขั้นตอนฉุกเฉน',sos_close:'เข้าใจแล้ว',sos_tip1:'หยุดใช้ผลิตภัณฑ์ที่สงสัยทันที',sos_tip2:'ล้างหน้าด้วน้ำสะอาด อุณหภูมิห้อง',sos_tip3:'ทา Vaseline หรือ barrier cream บางๆ',sos_tip4:'หลีกเลี่ยงกรดและเรตินอล 5-7 วัน',sos_tip5:'หากมีอาการบวมแดง ปรึกษาแพทย์'}
 };
@@ -7621,13 +9720,74 @@ function _syncMobDrawerActive(pageId){
     b.classList.toggle('mob-active',b.dataset.page===pageId);
   });
 }
-/* Patch showPage to also sync drawer active state */
+
+/* ═══ Desktop "Learn" nav dropdown (§C nav reorg, 2026-09-19) ═══════════════
+   Groups Products / Ingredient Library / Conflict Checker under one nav-btn.
+   Device Guide deliberately stays its own top-level button (Bow's call).
+   Mirrors the existing mobile-drawer open/close/outside-click pattern above. */
+function toggleNavDropdown(name){
+  var wrap=document.getElementById('nav-'+name+'-dropdown');
+  if(!wrap)return;
+  if(wrap.classList.contains('open')){closeNavDropdown(name);}else{openNavDropdown(name);}
+}
+function openNavDropdown(name){
+  var wrap=document.getElementById('nav-'+name+'-dropdown');
+  var trigger=document.getElementById('nav-'+name+'-trigger');
+  var panel=document.getElementById('nav-'+name+'-panel');
+  if(!wrap||!trigger||!panel)return;
+  // position:fixed panel — compute its spot from the trigger's real position
+  // (see the CSS comment on .nav-dropdown-panel for why this can't be plain
+  // CSS anchoring: .nav-links silently clips absolutely-positioned children).
+  var r=trigger.getBoundingClientRect();
+  var panelW=panel.offsetWidth||220;
+  panel.style.top=(r.bottom+12)+'px';
+  panel.style.left=Math.max(8,Math.min(window.innerWidth-panelW-8,r.left+r.width/2-panelW/2))+'px';
+  wrap.classList.add('open');
+  trigger.setAttribute('aria-expanded','true');
+  panel.classList.add('open');
+  panel.setAttribute('aria-hidden','false');
+  document.addEventListener('click',_navDropdownOutsideClick,true);
+  document.addEventListener('keydown',_navDropdownEscClose,true);
+}
+function closeNavDropdown(name){
+  var wrap=document.getElementById('nav-'+name+'-dropdown');
+  var trigger=document.getElementById('nav-'+name+'-trigger');
+  var panel=document.getElementById('nav-'+name+'-panel');
+  if(!wrap||!trigger||!panel)return;
+  wrap.classList.remove('open');
+  trigger.setAttribute('aria-expanded','false');
+  panel.classList.remove('open');
+  panel.setAttribute('aria-hidden','true');
+  document.removeEventListener('click',_navDropdownOutsideClick,true);
+  document.removeEventListener('keydown',_navDropdownEscClose,true);
+}
+function _navDropdownOutsideClick(e){
+  var wrap=document.getElementById('nav-learn-dropdown');
+  if(wrap&&wrap.classList.contains('open')&&!wrap.contains(e.target)){
+    closeNavDropdown('learn');
+  }
+}
+function _navDropdownEscClose(e){
+  if(e.key==='Escape')closeNavDropdown('learn');
+}
+/* Keep the dropdown's own items + trigger highlighted in sync with main nav */
+function _syncLearnDropdownActive(pageId){
+  var learnPages=['library','ingredients','conflict'];
+  document.querySelectorAll('.nav-dropdown-item').forEach(function(b){
+    b.classList.toggle('active',b.dataset.page===pageId);
+  });
+  var trigger=document.getElementById('nav-learn-trigger');
+  if(trigger)trigger.classList.toggle('active',learnPages.indexOf(pageId)!==-1);
+}
+
+/* Patch showPage to also sync drawer + Learn-dropdown active state */
 (function(){
   var _orig=window.showPage;
   if(typeof _orig==='function'){
     window.showPage=function(id,triggerBtn){
       _orig(id,triggerBtn);
       _syncMobDrawerActive(id);
+      _syncLearnDropdownActive(id);
     };
   }
 })();
@@ -7637,3 +9797,228 @@ window.addEventListener('load',function(){
   var l=document.getElementById('gp-loader');
   if(l) setTimeout(function(){ if(l&&l.parentNode) l.parentNode.removeChild(l); }, 1800);
 });
+
+/* ═══════════ GP CALENDAR — Pass 1 (2026-08-08) ═══════════
+   Card-in-hero month calendar for the EVENING My Routine view. Tapping a date
+   drives the existing (now CSS-hidden) phase-tab + day-btn controls, so it
+   reuses mrrPhaseTab/selectDay without re-plumbing them. Dot colour per date
+   comes from projectPhaseTimeline (Pass 2 wires pei + accuracy). */
+(function(){
+  var WK=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  var MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var PDOT={p1:'#4FB8D6',p2:'#2FB0D8',pei:'#33C6A0',p3:'#9B86E0',p4:'#8AA4B4',rec:'#C3B9C3'};
+  var PLABEL={p1:'Barrier',p2:'Hydration',pei:'Ease-in',p3:'Treatment',p4:'Maintain',rec:'Recovery'};
+  var NLABEL={recovery:'Recovery',active:'Active',device:'Device',normal:'Hydrate'};
+  var PFULL={p1:'Barrier Repair',p2:'Hydration',pei:'Ease-in',p3:'Treatment',p4:'Maintenance',rec:'Recovery'};
+  var MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function fmtD(ms){ if(ms==null)return ''; var d=new Date(ms); return d.getDate()+' '+MO[d.getMonth()]; }
+  function gpViewPlan(mount){
+    var rd=getRd(mount); if(!rd||typeof projectPhaseTimeline!=='function')return;
+    var tl=projectPhaseTimeline(rd); if(!tl||!tl.phases)return;
+    var rows=tl.phases.map(function(p){
+      var col=PDOT[p.phase]||'#AEEFFF', name=PFULL[p.phase]||p.phase, num=(typeof _phDisp==='function')?_phDisp(p.phase):'';
+      var st=p.status==='done'?'Done':(p.status==='current'?'Now':'Upcoming');
+      var range=(p.startMs?fmtD(p.startMs):'')+(p.endMs?(' – '+fmtD(p.endMs)):(p.startMs?' → ongoing':''));
+      var est=(p.estimated&&p.status!=='done')?'~ ':'';
+      return '<div class="gpvp-row'+(p.status==='current'?' cur':'')+(p.status==='done'?' done':'')+'">'+
+        '<span class="gpvp-dot" style="background:'+col+'"></span>'+
+        '<div class="gpvp-main"><div class="gpvp-name">Phase '+num+' · '+name+'</div>'+
+        '<div class="gpvp-meta">'+est+(range||'—')+'</div></div>'+
+        '<span class="gpvp-status s-'+p.status+'">'+st+'</span></div>';
+    }).join('');
+    var html='<div class="gpvp-backdrop"><div class="gpvp-modal"><button class="gpvp-close" aria-label="Close">×</button>'+
+      '<div class="gpvp-title">Your Skin Journey</div>'+
+      '<div class="gpvp-sub">From barrier repair to your end goal. Dates are estimates and shift with your weekly check-ins.</div>'+
+      '<div class="gpvp-list">'+rows+'</div></div></div>';
+    var wrap=document.createElement('div'); wrap.className='gpvp-wrap'; wrap.innerHTML=html; document.body.appendChild(wrap);
+    function close(){ if(wrap.parentNode)wrap.parentNode.removeChild(wrap); }
+    wrap.querySelector('.gpvp-close').onclick=close;
+    var bd=wrap.querySelector('.gpvp-backdrop'); bd.onclick=function(e){ if(e.target===bd)close(); };
+  }
+  function two(n){return (n<10?'0':'')+n;}
+  function todayISO(){var d=new Date();return d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate());}
+  function isoOf(y,m,d){return y+'-'+two(m+1)+'-'+two(d);}
+  function msOf(iso){return new Date(iso+'T12:00:00').getTime();}
+  function wkKey(iso){return WK[(new Date(iso+'T12:00:00').getDay()+6)%7];}
+  window._gpCalState=window._gpCalState||{y:null,m:null,sel:null};
+  function getRd(mount){var card=mount.closest('.builder-card,.qv-card');if(!card)return null;var id=card.dataset.cardId;if(!id||id==='gc-draft')return null;var rid=id.replace('gc-','');try{return getSavedRoutines().find(function(r){return r.id===rid;})||null;}catch(e){return null;}}
+  function phaseForDate(rd,iso){
+    try{
+      if(typeof projectPhaseTimeline!=='function')return (rd&&(rd.activePhase||rd.startingPhase))||'p1';
+      var tl=projectPhaseTimeline(rd);
+      if(!tl||!tl.phases||!tl.phases.length)return (rd&&(rd.activePhase||rd.startingPhase))||'p1';
+      var t=msOf(iso), ph=tl.phases;
+      for(var i=0;i<ph.length;i++){
+        if(ph[i].status==='skipped')continue;
+        var sMs=(ph[i].startMs!=null)?ph[i].startMs:(ph[i].startDate?msOf(ph[i].startDate):null);
+        var eMs=(ph[i].endMs!=null)?ph[i].endMs:(ph[i].endDate?msOf(ph[i].endDate):null);
+        if(sMs==null&&eMs==null)continue;
+        if((sMs==null||t>=sMs)&&(eMs==null||t<=eMs))return ph[i].phase;
+      }
+      var first=null, last=ph[ph.length-1];
+      for(var j=0;j<ph.length;j++){if(ph[j].status!=='skipped'){first=ph[j];break;}}
+      if(!first)return (rd&&(rd.activePhase||rd.startingPhase))||'p1';
+      var fMs=(first.startMs!=null)?first.startMs:(first.startDate?msOf(first.startDate):null);
+      if(fMs!=null&&t<fMs)return null;
+      return last.phase;
+    }catch(e){return (rd&&(rd.activePhase||rd.startingPhase))||'p1';}
+  }
+  function build(mount){
+    var rd=getRd(mount); if(!rd){mount.dataset.built='1';return;}
+    var st=window._gpCalState, now=new Date();
+    if(st.y===null){st.y=now.getFullYear();st.m=now.getMonth();}
+    if(!st.sel)st.sel=todayISO();
+    var y=st.y,m=st.m, startWd=(new Date(y,m,1).getDay()+6)%7, dim=new Date(y,m+1,0).getDate(), tIso=todayISO();
+    var h='<div class="gp-cal"><div class="gp-cal-head">'+
+      '<button class="gp-cal-nav" data-d="-1" aria-label="Previous month">‹</button>'+
+      '<div class="gp-cal-title">'+MON[m]+' '+y+'</div>'+
+      '<button class="gp-cal-nav" data-d="1" aria-label="Next month">›</button></div>'+
+      '<div class="gp-cal-dow">'+WK.map(function(d){return '<span data-full="'+d+'">'+d.slice(0,2)+'</span>';}).join('')+'</div>'+
+      '<div class="gp-cal-grid">';
+    for(var i=0;i<startWd;i++)h+='<span class="gp-cal-cell empty"></span>';
+    for(var day=1;day<=dim;day++){
+      var iso=isoOf(y,m,day), _pf=(typeof planForDate==='function')?planForDate(rd,iso):null, pid=_pf?_pf.phase:phaseForDate(rd,iso), dot=PDOT[pid]||'#AEEFFF', cls='gp-cal-cell';
+      if(iso===tIso)cls+=' today'; if(iso===st.sel)cls+=' sel'; if(iso<tIso)cls+=' past';
+      // F2: a night the user actually completed gets a tick. checkinHistory already holds those
+      // dates, so this is a read - no new state. Tick sits bottom-right; the phase dot keeps its
+      // own corner so phase and completion stay separately readable across the month.
+      var _done=(typeof _hasCheckedInOn==='function')&&_hasCheckedInOn(rd,iso);
+      if(_done)cls+=' done';
+      var _pl=PLABEL[pid]||'', _nl=_pf?(NLABEL[_pf.nightType]||''):'';
+      h+='<button class="'+cls+'" data-iso="'+iso+'"><span class="gp-cal-dot" style="background:'+dot+'"></span><span class="gp-cal-dnum">'+day+'</span><span class="gp-cal-dphase">'+_pl+'</span><span class="gp-cal-dnight">'+_nl+'</span>'+
+        (_done?'<span class="gp-cal-done" aria-label="Routine logged">\u2713</span>':'')+'</button>';
+    }
+    h+='</div></div>';
+    mount.innerHTML=h; mount.dataset.built='1';
+    mount.querySelectorAll('.gp-cal-nav').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();var nm=window._gpCalState.m+(+b.dataset.d);window._gpCalState.y+=Math.floor(nm/12);window._gpCalState.m=((nm%12)+12)%12;rebuildAll();});});
+    mount.querySelectorAll('.gp-cal-cell[data-iso]').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();pick(b.dataset.iso,mount);});});
+  }
+  function markPreview(card){
+    var t=todayISO(), sel=window._gpCalState.sel;
+    card.querySelectorAll('.phase-hero-box').forEach(function(hb){
+      var old=hb.querySelector('.gp-cal-preview'); if(old)old.remove();
+      if(sel&&sel>t){var tag=hb.querySelector('.ph-tag'); if(tag){var s=document.createElement('span');s.className='gp-cal-preview';s.textContent='Preview';tag.appendChild(s);}}
+    });
+  }
+  function pick(iso,mount){
+    var rd=getRd(mount); if(!rd)return; var card=mount.closest('.builder-card,.qv-card'); if(!card)return;
+    window._gpCalPreviewing=true; setTimeout(function(){window._gpCalPreviewing=false;},700);
+    window._gpCalState.sel=iso;
+    // Record the viewed date up front - every early return below still needs it, because the
+    // step ticks and the check-in card are both resolved from this date, not from today.
+    card.dataset.gpSelIso=iso;
+    function _gpRefreshDateUI(){
+      setTimeout(function(){
+        try{ if(typeof _mrrReflowAll==='function')_mrrReflowAll();if(typeof _qvReflowSteps==='function')_qvReflowSteps(); }catch(e){}
+        try{ if(typeof _mrrSyncStepTicksAll==='function')_mrrSyncStepTicksAll(); }catch(e){}
+        try{ if(typeof renderCheckinCards==='function')renderCheckinCards(); }catch(e){}
+      },80);
+    }
+    // In recovery mode the hero stays pearl — tapping a date must NOT switch it to the underlying phase.
+    // In recovery mode pearl owns today, the past and the recovery window - tapping those must not
+    // switch the hero to the underlying phase. Dates BEYOND the window are a look-ahead at the real
+    // plan and DO preview; tapping back to today puts the pearl hero back.
+    if(rd.inRecoveryMode){
+      var _inWin=(typeof _gpRecoveryWindow==='function')&&!!_gpRecoveryWindow(rd,iso);
+      // Only TODAY and the live recovery window belong to pearl mode. Past dates are history -
+      // clicking one must show that night's own routine. _gpRecoveryWindow already floors itself at
+      // today, so a past date is never _inWin; the old 'iso <= today' test wrongly swallowed every
+      // past date and left the steps card on whichever day was previously selected.
+      if(_inWin||iso===todayISO()){
+        if(!card.querySelector('.phase-hero-box.rec-pearl') && typeof activateRecoveryMode==='function'){
+          _sbState.cardId=card.dataset.cardId; _sbState.originalPid=(rd.recovery&&rd.recovery.resumePid)||rd.activePhase||'p3';
+          activateRecoveryMode();
+        }
+        // Pearl keeps the hero, but the night still has to be the RIGHT weekday. Without this the
+        // day button kept whatever the previously viewed date selected, so tapping back onto today
+        // rendered another day's recovery night.
+        try{
+          var _wdT=WK[(new Date(iso+'T12:00:00').getDay()+6)%7];
+          var _db=card.querySelector('.day-btn[data-day="'+_wdT+'"]');
+          if(_db&&!_db.classList.contains('active'))_db.click();
+        }catch(e){}
+        try{markPreview(card);}catch(e){} rebuildAll(); _gpRefreshDateUI();
+        return;
+      }
+    }
+    var pid=phaseForDate(rd,iso), wd=wkKey(iso);
+    var active=card.querySelector('.phase-nav:not(.morning-phase-nav) .phase-tab.active');
+    var needSwitch=(!active||active.getAttribute('data-phase')!==pid);
+    // F1: switching phase re-renders the panel asynchronously, so the day button for the target
+    // date may not exist yet. The old fixed 30ms wait sometimes missed it, leaving the steps card
+    // on the previous day (or empty). Retry until the button is really there, then give up cleanly.
+    function selDay(tries){
+      var db=card.querySelector('.day-btn[data-phase="'+pid+'"][data-day="'+wd+'"]');
+      if(db){
+        db.click();
+        markPreview(card); rebuildAll(); _gpRefreshDateUI();
+        return;
+      }
+      if((tries||0)<15){ setTimeout(function(){ selDay((tries||0)+1); },40); return; }
+      markPreview(card); rebuildAll();
+    }
+    if(needSwitch){var pt=card.querySelector('.phase-tab[data-phase="'+pid+'"]');if(pt){pt.click();selDay(0);}else{selDay(0);}}
+    else selDay(0);
+  }
+  function rebuildAll(){document.querySelectorAll('.gp-cal-mount').forEach(function(mt){mt.removeAttribute('data-built');build(mt);});}
+  function autoToday(n){
+    try{
+      var wd=WK[(new Date().getDay()+6)%7];
+      var cur=document.querySelector('#myroutine-content .mrr-evening .day-btn.active');
+      if(cur&&cur.getAttribute('data-day')===wd) return; // today already selected
+      var tile=document.querySelector('.gp-cal-mount .gp-cal-cell.today');
+      if(tile) tile.click();
+    }catch(e){}
+    if(n>0) setTimeout(function(){autoToday(n-1);},450);
+  }
+  function sweep(){
+    document.querySelectorAll('.gp-cal-mount:not([data-built])').forEach(build);
+  }
+  function settlePick(){
+    if(window._gpCalPicked) return;
+    var mt=document.querySelector('.gp-cal-mount'); if(!mt||!getRd(mt)) return;
+    var wd=WK[(new Date().getDay()+6)%7];
+    var cur=document.querySelector('#myroutine-content .mrr-evening .day-btn.active');
+    if(cur&&cur.getAttribute('data-day')===wd){ window._gpCalPicked=true; return; }
+    var tile=document.querySelector('.gp-cal-mount .gp-cal-cell.today');
+    if(tile) tile.click();
+    setTimeout(function(){
+      var c2=document.querySelector('#myroutine-content .mrr-evening .day-btn.active');
+      if(c2&&c2.getAttribute('data-day')===wd) window._gpCalPicked=true;
+    },300);
+  }
+  function relocateHeadline(){
+    try{
+      var head=document.querySelector('#myroutine-content .mrr-evening .day-card-head');
+      var card=document.querySelector('#myroutine-content .mrr-evening .mrr-stepwrap');
+      if(head&&card&&head.parentElement!==card){ card.insertBefore(head, card.firstChild); }
+      var cap=document.querySelector('#myroutine-content .mrr-evening .day-card-head .mrr-nightcap');
+      if(cap){ var _b=cap.querySelector('b')||cap; if(_b){ var _p=_b.textContent.split(' · '); if(_p.length>1 && _p[0].trim().length<=3) _b.textContent=_p.slice(1).join(' · '); } }
+    }catch(e){}
+  }
+  function start(){
+    if(!document.body){setTimeout(start,150);return;}
+    var settleT;
+    /* Self-heal: the engine writes raw .routine-step markup, then a deferred reflow turns it into
+     the sidebar+detail card. Clicking dates faster than that settles let a stale render chain
+     replace the panel AFTER its reflow had run, leaving raw steps and no .mrr-stepwrap - the
+     steps card simply vanished. Rebuild whenever we see that state. */
+  function healSteps(){
+    try{
+      document.querySelectorAll('#page-myroutine .builder-card[data-card-id]').forEach(function(card){
+        var body=card.querySelector('.mrr-evening .day-card-body');
+        if(!body)return;
+        if(body.querySelector('.mrr-stepwrap'))return;
+        if(body.querySelectorAll('.routine-step').length<2)return;
+        if(typeof enhanceRoutineSteps==='function')enhanceRoutineSteps();
+        if(typeof _mrrReflowAll==='function')_mrrReflowAll();if(typeof _qvReflowSteps==='function')_qvReflowSteps();
+      });
+    }catch(e){}
+  }
+  function tick(){ sweep(); healSteps(); relocateHeadline(); clearTimeout(settleT); settleT=setTimeout(settlePick,900); }
+    try{ new MutationObserver(tick).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+    sweep(); tick();
+  }
+  start();
+  window.gpCalRebuild=rebuildAll;
+})();
