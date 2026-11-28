@@ -90,9 +90,10 @@
   /* Typography */
   --ink:           #2C2228;
   --ink2:          #4B4348;
-  --ink3:          #7A6E73;
+  --ink3:          #4B4348;
   --muted:         #4B4348;
-  --muted2:        #C4BBC0;
+  --muted2:        #4B4348;
+  --text-secondary: #4B4348;
 
   /* Borders */
   --border:        rgba(217,217,222,0.6);
@@ -120,7 +121,7 @@
      colour conventions and this app's danger state has real consequences. An iced
      version was mocked and rejected. Do not convert. */
   --st-ok-tint:    #F2F6F3;   --st-ok-ink:    #477356;   /* 4.99:1 */
-  --st-warn-tint:  #F8F5EE;   --st-warn-ink:  #8A6A20;   /* 4.63:1 */
+  --st-warn-tint:  #F8F5EE;   --st-warn-ink:  #7A5C1B;   /* 4.63:1 */
   --st-bad-tint:   #F9F2F2;   --st-bad-ink:   #9E464D;   /* 5.53:1 */
 
   /* Legacy aliases — repointed at the canonical family above. Names kept so the
@@ -1684,7 +1685,7 @@ img { display: block; max-width: 100%; }
 .ing-scale-num.warn{ color:#5B7090; }
 .ing-scale-num.danger{ color:#8A5A6E; }
 .ing-scale-txt{ display:block; font-size:0.58rem; line-height:1.4; color:#3F5A70; }
-.ing-scale-hint{ font-size:0.6rem; color:#6E7C8C; text-align:center; margin:4px 0 0; }
+.ing-scale-hint{ font-size:0.6rem; color:#4A6888; text-align:center; margin:4px 0 0; }
 @media (max-width: 640px) {
   .ing-scale-inner{ padding:14px 12px; }
   .ing-scale-col{ flex-basis:70px; }
@@ -8115,7 +8116,7 @@ body::before{ content:""; position:fixed; inset:0; z-index:-1; pointer-events:no
   filter:drop-shadow(0 2px 8px rgba(126,99,222,0.6));
 }
 .qv-title{ font-family:'Playfair Display',serif; font-size:1.25rem; font-weight:600; line-height:1.25; color:#243142; }
-.qv-sub{ font-size:.8rem; color:#6E8896; margin-top:3px; line-height:1.5; }
+.qv-sub{ font-size:.8rem; color:#4A6888; margin-top:3px; line-height:1.5; }
 
 /* ── Options layout ── */
 .qv-optlabel{ display:flex; flex-direction:column; align-items:flex-start; text-align:left; }
