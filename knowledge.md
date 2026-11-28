@@ -46,7 +46,7 @@ Scripts and Tools/          ← sync_github_upload.sh, python utilities, tests/
 _archive/                   ← backups + junk
 ```
 
-**Script load order in index.html (must stay):** `products.js` → `translations.js` → `ingredient-scores.js` → `script.js` → (skin-library.js, skin-knowledge.js) → inline script. Classic scripts share global scope.
+**Script load order in index.html (must stay):** `skin-library.js` → `skin-knowledge.js` → `products.js` → `translations.js` → `ingredient-scores.js` → `ingredient-library.js` → `script.js` → inline script. Classic scripts share global scope, so every data file must define its global before `script.js` runs.
 
 **NEVER move/rename:** the runtime files above, the logos, and these 4 previews that link runtime files by relative path: `builder_redesign_preview.html`, `guide-preview.html`, `modals-showcase.html`, `my_routine_redesign_preview.html`.
 
@@ -61,7 +61,7 @@ _archive/                   ← backups + junk
 6. **Thai text:** never edit `script.js`/`translations.js` via latin1 read/write — it mangles Thai. Use `\uXXXX` escapes or byte-safe replaces, then verify with `node --check` and print the decoded string.
 7. **Products:** the Excel workbook is source of truth FIRST, then mirror into `products.js`. Insert anchor in products.js can vary (`\n }\n];\n` vs `\n}\n];\n`) — check with `tail -c 120 products.js | cat -A` before scripted inserts.
 8. **Last known versions (verify against index.html):** style.css v284 · script.js v261 · translations.js v126 · products.js v49 · ingredient-scores.js v24 · ingredient-library.js v17 · skin-library.js v1 · skin-knowledge.js v1.
-9. **Required runtime files — never omit:** `ingredient-library.js`, `skin-library.js` and `skin-knowledge.js` are loaded directly by `index.html` and are required, not optional extras. `ingredient-library.js` renders the Ingredient Library (870 profiles), `skin-library.js` holds the 33 skin profiles and `skin-knowledge.js` runs the Skin Knowledge page. Drop any one of them and that page 404s or renders empty. The GitHub repo had none of the three until the v284/v261 push — the older 8-file upload list predates them.
+9. **Required runtime files — never omit:** `ingredient-library.js`, `skin-library.js` and `skin-knowledge.js` are loaded directly by `index.html` and are required, not optional extras. `ingredient-library.js` renders the Ingredient Library (870 profiles), `skin-library.js` holds the 33 skin profiles and `skin-knowledge.js` runs the Skin Knowledge page. Drop any one of them and that page 404s or renders empty. Upload the full set every time: `index.html`, `style.css`, the seven `.js` files, the 3 logos and `knowledge.md` — 13 files, nothing omitted. There is no shorter list; the old 8-file list that left these three out is obsolete.
 
 ## 5. Design system — "Aurora Ice Princess Y2K"
 Canonical source: `Docs/GLOWPHASE_DESIGN_SYSTEM.md`. **Run a brand check on every UI change, unprompted** (fonts, colours, glass aesthetic).
