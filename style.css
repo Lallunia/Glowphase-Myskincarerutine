@@ -4816,7 +4816,7 @@ img { display: block; max-width: 100%; }
 .cv-pill.warn   { background: var(--st-warn-tint); color: var(--st-warn-ink); }
 .conf-verdict-sub { margin-top: 9px; font-size: 0.76rem; color: var(--ink2); }
 .conf-verdict-sub b { color: var(--gp-midnight); }
-.conf-verdict-hint { margin-top: 6px; font-size: 0.68rem; color: var(--ds-teal); opacity: 0.85; }
+.conf-verdict-hint { margin-top: 6px; font-size: 0.68rem; color: var(--ds-teal); }
 /* Severity headers use the status family's INK weight, not the mid-tone. These are the
    most consequential labels in the app — "Retinal + Glycolic Acid" is what stops a
    chemical burn — and the mid-tones (--ds-sage/honey/coral) only reach ~4.2:1 on these
@@ -5348,7 +5348,7 @@ img { display: block; max-width: 100%; }
   text-transform: uppercase;
   letter-spacing: 0.12em;
   line-height: 1.3;
-  opacity: 0.55;
+  opacity: 0.85;
 }
 .prod-pick-name {
   font-size: 0.96rem;
