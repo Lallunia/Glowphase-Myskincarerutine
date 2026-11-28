@@ -410,7 +410,7 @@ var PRODUCT_DB=[
   ]},
  {
   "id": 13,
-  "imageUrl": "https://media.augustinusbader.com/catalog/product/cache/1a4a2600ea10a3f89257e67d78389a05/a/b/ab2022-the-cream-50ml-v2_1.png",
+  "imageUrl": "images/products/13.jpg",
   "brand": "Augustinus Bader",
   "name": "The Cream",
   "category": "moisturizer",
@@ -433,7 +433,7 @@ var PRODUCT_DB=[
   "doNotCombine": "No significant conflicts. Compatible with actives.",
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ ใช้ร่วมกับสารออกฤทธิ์ได้",
   "medicubeMode": "MC",
-  "thumbnailUrl": "https://media.augustinusbader.com/catalog/product/cache/1a4a2600ea10a3f89257e67d78389a05/a/b/ab2022-the-cream-50ml-v2_1.png",
+  "thumbnailUrl": "images/products/13.jpg",
   "retinoidIntensity": "beginner retinoid",
   "safetyTags": [
    "avoid-damaged-barrier"
@@ -464,8 +464,8 @@ var PRODUCT_DB=[
   "doNotCombine": "No significant conflicts.",
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "Derma Shot",
-  "imageUrl": "https://media.augustinusbader.com/catalog/product/cache/1a4a2600ea10a3f89257e67d78389a05/a/b/ab2022_the-rich-cream-50ml_2.png",
-  "thumbnailUrl": "https://media.augustinusbader.com/catalog/product/cache/1a4a2600ea10a3f89257e67d78389a05/a/b/ab2022_the-rich-cream-50ml_2.png",
+  "imageUrl": "images/products/14.jpg",
+  "thumbnailUrl": "images/products/14.jpg",
   "functionTags": [
    "elasticity support"
   ]
@@ -1639,7 +1639,7 @@ var PRODUCT_DB=[
   ]},
  {
   "id": 51,
-  "imageUrl": "https://www.clinique.com/media/export/cms/products/600x750/cl_sku_61EP01_600x750_0.png",
+  "imageUrl": "images/products/51.jpg",
   "brand": "Clinique",
   "name": "All About Eyes™ Eye Cream with Vitamin C",
   "category": "eye",
@@ -1659,7 +1659,7 @@ var PRODUCT_DB=[
   "doNotCombine": "No significant conflicts.",
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "MC",
-  "thumbnailUrl": "https://www.clinique.com/media/export/cms/products/600x750/cl_sku_61EP01_600x750_0.png"
+  "thumbnailUrl": "images/products/51.jpg"
  ,
   "functionTags": [
    "hydration support",
@@ -1671,7 +1671,7 @@ var PRODUCT_DB=[
   ]},
  {
   "id": 52,
-  "imageUrl": "https://www.clinique.com/media/export/cms/products/600x750/cl_sku_76X201_600x750_0.png",
+  "imageUrl": "images/products/52.jpg",
   "brand": "Clinique",
   "name": "Clarifying Lotion 1",
   "category": "moisturizer",
@@ -1692,7 +1692,7 @@ var PRODUCT_DB=[
   "doNotCombine": "Contains Alcohol Denat. Avoid with retinol, strong actives same session.",
   "doNotCombineTH": "มีแอลกอฮอล์ Denat. หลีกเลี่ยงการใช้ร่วมกับเรตินอล สารออกฤทธิ์แรงในครั้งเดียวกัน",
   "medicubeMode": "None",
-  "thumbnailUrl": "https://www.clinique.com/media/export/cms/products/600x750/cl_sku_76X201_600x750_0.png",
+  "thumbnailUrl": "images/products/52.jpg",
   "exfoliationIntensity": "moderate exfoliant",
   "safetyTags": ["fungal-acne-safe", "comedone-safe"]
  ,
@@ -1702,7 +1702,7 @@ var PRODUCT_DB=[
   ]},
  {
   "id": 53,
-  "imageUrl": "https://www.clinique.com/media/export/cms/products/600x750/cl_sku_7T5R01_600x750_0.png",
+  "imageUrl": "images/products/53.jpg",
   "brand": "Clinique",
   "name": "Dramatically Different Moisturizing Lotion+",
   "category": "moisturizer",
@@ -1722,7 +1722,7 @@ var PRODUCT_DB=[
   "doNotCombine": "No significant conflicts.",
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "MC",
-  "thumbnailUrl": "https://www.clinique.com/media/export/cms/products/600x750/cl_sku_7T5R01_600x750_0.png",
+  "thumbnailUrl": "images/products/53.jpg",
   "functionTags": [
    "hydration support",
    "recovery safe"
@@ -1733,7 +1733,7 @@ var PRODUCT_DB=[
  },
  {
   "id": 54,
-  "imageUrl": "https://www.clinique.com/media/export/cms/products/600x750/cl_sku_KWW301_600x750_0.png",
+  "imageUrl": "images/products/54.jpg",
   "brand": "Clinique",
   "name": "Moisture Surge™ 100H Auto-Replenishing Hydrator",
   "category": "moisturizer",
@@ -1755,7 +1755,7 @@ var PRODUCT_DB=[
   "doNotCombine": "No significant conflicts.",
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "MC",
-  "thumbnailUrl": "https://www.clinique.com/media/export/cms/products/600x750/cl_sku_KWW301_600x750_0.png",
+  "thumbnailUrl": "images/products/54.jpg",
   "functionTags": [
    "hydration support",
    "recovery safe"
@@ -1764,7 +1764,7 @@ var PRODUCT_DB=[
  },
  {
   "id": 55,
-  "imageUrl": "https://www.clinique.com/media/export/cms/products/600x750/cl_sku_6CY401_600x750_0.png",
+  "imageUrl": "images/products/55.jpg",
   "brand": "Clinique",
   "name": "Take The Day Off™ Cleansing Balm",
   "category": "oil cleanser",
@@ -1785,7 +1785,7 @@ var PRODUCT_DB=[
   "doNotCombine": "N/A — wash-off",
   "doNotCombineTH": "ไม่มี — ผลิตภัณฑ์ล้างออก",
   "medicubeMode": "None",
-  "thumbnailUrl": "https://www.clinique.com/media/export/cms/products/600x750/cl_sku_6CY401_600x750_0.png"
+  "thumbnailUrl": "images/products/55.jpg"
  ,
   "functionTags": [
    "pore care",
@@ -1800,7 +1800,8 @@ var PRODUCT_DB=[
   "id": 56,
   "brand": "Cure",
   "name": "Aqua Gel Gentle Exfoliator",
-  "category": "peeling gel",
+  "category": "exfoliant",
+  "subcategory": "peeling gel",
   "ingredients": "Butylene Glycol, Isopropyl Alcohol, Rosmarinus Officinalis (Rosemary) Leaf Extract, Gingko Biloba Leaf Extract, Aloe Barbadensis Leaf Extract, Steartrimonium Bromide, Dicocodimonium Chloride, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Glycerin, Water (Activated Hydrogen Water)",
   "fragranceFree": true,
   "alcoholFree": true,
@@ -2538,8 +2539,8 @@ var PRODUCT_DB=[
   "doNotCombine": "No significant conflicts.",
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "Derma Shot",
-  "imageUrl": "https://cdn.shopify.com/s/files/1/0467/8120/2585/files/Barrier_Renewal_Complex_02562A.jpg",
-  "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0467/8120/2585/files/Barrier_Renewal_Complex_02562A.jpg",
+  "imageUrl": "images/products/79.jpg",
+  "thumbnailUrl": "images/products/79.jpg",
   "functionTags": [
    "barrier support",
    "overnight repair",
@@ -3274,7 +3275,7 @@ var PRODUCT_DB=[
   ]},
  {
   "id": 103,
-  "imageUrl": "https://laglace.shop/uploads/products/69b8defe336a2_Artboard%2035.png",
+  "imageUrl": "images/products/103.jpg",
   "brand": "La Glace",
   "name": "Acne Care Daily Calming Pads",
   "category": "toner",
@@ -3298,7 +3299,7 @@ var PRODUCT_DB=[
   "doNotCombine": "Avoid same session with retinol, AHA, strong vitamin C.",
   "doNotCombineTH": "หลีกเลี่ยงการใช้ในครั้งเดียวกับเรตินอล AHA วิตามินซีเข้มข้น",
   "medicubeMode": "None",
-  "thumbnailUrl": "https://laglace.shop/uploads/products/69b8defe336a2_Artboard%2035.png",
+  "thumbnailUrl": "images/products/103.jpg",
   "exfoliationIntensity": "gentle exfoliant",
   "safetyTags": ["fungal-acne-safe", "comedone-safe", "oily-safe"],
   "functionTags": [
@@ -3309,7 +3310,7 @@ var PRODUCT_DB=[
  },
  {
   "id": 104,
-  "imageUrl": "https://laglace.shop/uploads/products/69b84515249c8_Artboard%201.png",
+  "imageUrl": "images/products/104.jpg",
   "brand": "La Glace",
   "name": "Daily Moisturizing Pads Aqualock12",
   "category": "toner",
@@ -3332,7 +3333,7 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "Booster",
   "makeupPrep": true,
-  "thumbnailUrl": "https://laglace.shop/uploads/products/69b84515249c8_Artboard%201.png",
+  "thumbnailUrl": "images/products/104.jpg",
   "functionTags": [
    "hydration support",
    "recovery safe"
@@ -7705,7 +7706,8 @@ var PRODUCT_DB=[
   "id": 238,
   "brand": "Torriden",
   "name": "DIVE-IN Low Molecular Hyaluronic Acid Mask",
-  "category": "sheet mask",
+  "category": "treatment",
+  "subcategory": "sheet mask",
   "ingredients": "Water, Butylene Glycol, Glycerin, Dipropylene Glycol, Sodium Hyaluronate Crosspolymer, Sodium Hyaluronate, Sodium Acetylated Hyaluronate, Hydrolyzed Sodium Hyaluronate, Hydrolyzed Hyaluronic Acid, Panthenol, Trehalose, Allantoin, Chamomilla Recutita (Matricaria) Flower Extract, Calendula Officinalis Extract, Glyceryl Acrylate/Acrylic Acid Copolymer, PVM/MA Copolymer, Saccharide Isomerate, Carbomer, Xanthan Gum, Tromethamine, Pentylene Glycol, 1,2-Hexanediol, Hydroxyacetophenone, Portulaca Oleracea Extract, Malachite Extract, Ethylhexylglycerin",
   "fragranceFree": true,
   "alcoholFree": true,
@@ -7738,7 +7740,8 @@ var PRODUCT_DB=[
   "id": 239,
   "brand": "Etude",
   "name": "SoonJung Panthensoside Sheet Mask",
-  "category": "sheet mask",
+  "category": "treatment",
+  "subcategory": "sheet mask",
   "ingredients": "Water, Dipropylene Glycol, 1,2-Hexanediol, Panthenol, Madecassoside, Centella Asiatica Leaf Extract, Carbomer, Polyglyceryl-10 Laurate, Glycerin, Polyglyceryl-10 Myristate, Allantoin, Arginine, Trehalose, Ethylhexylglycerin, Disodium EDTA",
   "fragranceFree": true,
   "alcoholFree": true,
@@ -9373,7 +9376,8 @@ var PRODUCT_DB=[
  {
   "brand": "La Glace",
   "name": "Daily Brightening Pads Triple Vit C",
-  "category": "toner pad",
+  "category": "toner",
+  "subcategory": "toner pad",
   "ingredients": "Water (Aqua), Acetyl Hexapeptide-49, Glycereth-26, Hydroxyethyl Urea, Glycerin, Panthenol, Ascorbyl Glucoside, Saccharide Isomerate, 3-O-Ethyl Ascorbic Acid, Ascorbyl Palmitate, PEG-7 Glyceryl Cocoate, PEG-6 Caprylic/Capric Glycerides, Ethylhexylglycerin, Phenoxyethanol, Dipotassium Glycyrrhizate, Aloe Barbadensis Leaf Extract, Centella Asiatica Extract, Pentaerythrityl Tetra-Di-T-Butyl Hydroxyhydrocinnamate, Terminalia Ferdinandiana Fruit Extract, Palmitoyl Tripeptide-8, Beta-Glucan, Butylene Glycol, Sodium Citrate, 1,2-Hexanediol, Dextran, Hyaluronic Acid, Sodium Hyaluronate, Potassium Hyaluronate, Hydroxypropyltrimonium Hyaluronate, Hydrolyzed Hyaluronic Acid, Hydrolyzed Sodium Hyaluronate, Ascorbyl Propyl Hydrolyzed Hyaluronate, Ascorbyl Propyl Hyaluronate, Dimethylsilanol Hyaluronate, Citric Acid",
   "fragranceFree": true,
   "alcoholFree": true,
@@ -9411,7 +9415,8 @@ var PRODUCT_DB=[
  {
   "brand": "La Glace",
   "name": "Ultra Biome Skin Barrier Daily Pads",
-  "category": "toner pad",
+  "category": "toner",
+  "subcategory": "toner pad",
   "ingredients": "Water (Aqua), Glycereth-26, Butylene Glycol, Glycerin, Beta-Glucan, Lactobacillus Ferment Lysate Filtrate, Galactomyces Ferment Filtrate, Glyceryl Glucoside, Panthenol, Phenoxyethanol, Ethylhexylglycerin, Pentylene Glycol, 4-T-Butylcyclohexanol, PEG-6 Caprylic/Capric Glycerides, PEG-7 Glyceryl Cocoate, 1,2-Hexanediol, Ectoin, Cholesterol, Propanediol, Sodium Benzoate, Laminaria Digitata Extract, Lecithin, Cetyl-PG Hydroxyethyl Palmitamide, Saccharide Hydrolysate, Heptasodium Hexacarboxymethyl Dipeptide-12, Acetyl Hexapeptide-8, Acetyl Dipeptide-1 Cetyl Ester, Nonapeptide-1, Copper Tripeptide-1, Tripeptide-1, Pentapeptide-3, Hexapeptide-9, Dipeptide Diaminobutyroyl Benzylamide Diacetate, Palmitoyl Pentapeptide-4, Palmitoyl Tripeptide-1, Palmitoyl Tripeptide-5, Palmitoyl Tetrapeptide-7, Palmitoyl Hexapeptide-12, Ascorbic Acid Polypeptide, Sodium Hyaluronate, Potassium Hyaluronate, Hydroxypropyltrimonium Hyaluronate, Hydrolyzed Hyaluronic Acid, Hyaluronic Acid, Hydrolyzed Sodium Hyaluronate, Sodium Hyaluronate Crosspolymer, Zinc Hydrolyzed Hyaluronate, Sodium Acetylated Hyaluronate, Ascorbyl Propyl Hydrolyzed Hyaluronate, Ascorbyl Propyl Hyaluronate, Dimethylsilanol Hyaluronate, Ceramide EOP, Ceramide NG, Ceramide NP, Ceramide AS, Ceramide AP",
   "fragranceFree": true,
   "alcoholFree": true,
@@ -9703,7 +9708,8 @@ var PRODUCT_DB=[
  {
   "brand": "Dr. Althea",
   "name": "Stretchfit Calming Pad",
-  "category": "toner pad",
+  "category": "toner",
+  "subcategory": "toner pad",
   "ingredients": "Water, Butylene Glycol, Glycerin, 1,2-Hexanediol, Erythritol, Arginine, Panthenol, Carbomer, Ethylhexylglycerin, Xanthan Gum, Polyglyceryl-4 Caprate, Polyglyceryl-6 Caprylate, Disodium EDTA, Zinc PCA, Centella Asiatica Extract, Decyl Glucoside, Camellia Sinensis Leaf Extract, Centella Asiatica Leaf Extract, Cladosiphon Okamuranus Extract, Salix Alba (Willow) Bark Extract, Coffea Arabica (Coffee) Seed Extract, Citrus Aurantium Bergamia (Bergamot) Leaf Extract, Pinus Densiflora Leaf Extract, Asiaticoside, Madecassoside, Asiatic Acid, Madecassic Acid",
   "fragranceFree": true,
   "alcoholFree": true,
@@ -10275,8 +10281,8 @@ var PRODUCT_DB=[
   "doNotCombine": "Essential oils may sting sensitive/broken skin — skip if reactive; fine to follow with actives once rinsed.",
   "doNotCombineTH": "น้ำมันหอมระเหยอาจแสบผิวบอบบาง/ผิวที่เป็นแผล เลี่ยงหากผิวแพ้ง่าย ใช้สารบำรุงต่อได้หลังล้างออก",
   "medicubeMode": "None",
-  "imageUrl": "https://doctoraltheaglobal.com/cdn/shop/files/quickstepsebum_1084187b-1155-4823-9d80-3a374ccf5c3b.jpg?width=800",
-  "thumbnailUrl": "https://doctoraltheaglobal.com/cdn/shop/files/quickstepsebum_1084187b-1155-4823-9d80-3a374ccf5c3b.jpg?width=300",
+  "imageUrl": "images/products/313.jpg",
+  "thumbnailUrl": "images/products/313.jpg",
   "makeupPrep": false,
   "sourceUrl": "https://doctoraltheaglobal.com/products/premium-quick-step-sebum-cleanser",
   "ingredientResearchNote": "INCI: INCIDecoder (dr-althea-premium-quick-step-sebum-cleanser). Flagged EO/fragrance (eucalyptus + peppermint oils). Image: official Dr. Althea CDN. Wave 3 2026-08-02; include-all-flagged.",
@@ -10482,7 +10488,8 @@ var PRODUCT_DB=[
  {
   "brand": "Dr. Althea",
   "name": "Jelly Seal Dewy Mask",
-  "category": "sheet mask",
+  "category": "treatment",
+  "subcategory": "sheet mask",
   "ingredients": "Water, Butylene Glycol, 1,2-Hexanediol, Diglycerin, Polyglycerin-3, Carbomer, Arginine, Allantoin, Polyglyceryl-10 Laurate, Ethylhexylglycerin, Xanthan Gum, Disodium EDTA, Sodium Hyaluronate, Hydroxypropyltrimonium Hyaluronate, Hydrolyzed Hyaluronic Acid, Sodium Acetylated Hyaluronate, Hyaluronic Acid, Hydrolyzed Sodium Hyaluronate, Sodium Hyaluronate Crosspolymer, Nelumbo Nucifera Leaf Extract, Sodium DNA, Potassium Hyaluronate",
   "fragranceFree": true,
   "alcoholFree": true,
@@ -10515,7 +10522,8 @@ var PRODUCT_DB=[
  {
   "brand": "Dr. Althea",
   "name": "Vita Glow Mask",
-  "category": "sheet mask",
+  "category": "treatment",
+  "subcategory": "sheet mask",
   "ingredients": "Water, Glycerin, Hippophae Rhamnoides Water, Niacinamide, Butylene Glycol, 1,2-Hexanediol, Methyl Gluceth-20, Polyglyceryl-10 Laurate, Arginine, Carbomer, Allantoin, Ethylhexylglycerin, Adenosine, Melia Azadirachta Flower Extract, Ocimum Sanctum Leaf Extract, Disodium EDTA, Melia Azadirachta Leaf Extract, Curcuma Longa (Turmeric) Root Extract, Corallina Officinalis Extract, Portulaca Oleracea Extract, Vitis Vinifera (Grape) Seed Extract, Saururus Chinensis Extract, Rice Ferment Filtrate (Sake)",
   "fragranceFree": true,
   "alcoholFree": true,
@@ -10549,7 +10557,8 @@ var PRODUCT_DB=[
  {
   "brand": "Dr. Althea",
   "name": "Cushion Veil Calming Mask",
-  "category": "sheet mask",
+  "category": "treatment",
+  "subcategory": "sheet mask",
   "ingredients": "Water, Butylene Glycol, 1,2-Hexanediol, Diglycerin, Panthenol, Polyglycerin-3, Betula Platyphylla Japonica Juice, Arginine, Carbomer, Allantoin, Polyglyceryl-10 Laurate, Ethylhexylglycerin, Xanthan Gum, Disodium EDTA, Glyceryl Caprylate, Centella Asiatica Extract, Anthemis Nobilis Flower Extract, Asiaticoside, Madecassoside, Asiatic Acid, Madecassic Acid",
   "fragranceFree": true,
   "alcoholFree": true,
@@ -10584,7 +10593,8 @@ var PRODUCT_DB=[
  {
   "brand": "Dr. Althea",
   "name": "345 Relief Cream Mask",
-  "category": "sheet mask",
+  "category": "treatment",
+  "subcategory": "sheet mask",
   "ingredients": "Aqua (Water), Melaleuca Alternifolia (Tea Tree) Leaf Water, Methylpropanediol, 1,2-Hexanediol, Butylene Glycol, Glycerin, Niacinamide, Octyldodeceth-16, Triethylhexanoin, Caprylic/Capric Triglyceride, Pentylene Glycol, Carbomer, Hydroxyethylcellulose, Tromethamine, Allantoin, Trehalose, Caprylyl Glycol, Ethylhexylglycerin, Dipotassium Glycyrrhizate, Disodium EDTA, Panthenol, Glycine Soja (Soybean) Seed Extract, Sodium Hyaluronate, Hydrolyzed Hyaluronic Acid, Pantothenic Acid, Centella Asiatica Leaf Water, Cyclodextrin, Centella Asiatica Extract, Hydrogenated Lecithin, Madecassoside, Ceramide NP, Cholesterol, Camellia Sinensis Leaf Water, Resveratrol, Beta-Glucan, Sodium DNA, Nelumbo Nucifera Leaf Extract",
   "fragranceFree": true,
   "alcoholFree": true,
@@ -10624,7 +10634,8 @@ var PRODUCT_DB=[
  {
   "brand": "Dr. Althea",
   "name": "Aqua Blue Hydration Mask",
-  "category": "sheet mask",
+  "category": "treatment",
+  "subcategory": "sheet mask",
   "ingredients": "Water, Butylene Glycol, Glycerin, Niacinamide, 1,2-Hexanediol, Arginine, Carbomer, Allantoin, Bambusa Vulgaris Water, Ethylhexylglycerin, Hydroxyethylcellulose, Polyglyceryl-10 Laurate, Xanthan Gum, Adenosine, Disodium EDTA, Maltodextrin, Hydrolyzed Gardenia Florida Extract, Spirulina Platensis Extract, Azulene, Candida Bombicola/Glucose/Methyl Rapeseedate Ferment, Simmondsia Chinensis Seed Oil, Agave Tequilana Leaf Extract, Caulerpa Lentillifera Extract, Tocopherol",
   "fragranceFree": true,
   "alcoholFree": true,
@@ -10777,7 +10788,8 @@ var PRODUCT_DB=[
  {
   "brand": "Medicube",
   "name": "Collagen Niacinamide Jelly Cream",
-  "category": "gel cream",
+  "category": "moisturizer",
+  "subcategory": "gel cream",
   "ingredients": "Water, Propanediol, Dipropylene Glycol, Butylene Glycol, Methylpropanediol, Diethoxyethyl Succinate, Ethoxydiglycol, Ammonium Acryloyldimethyltaurate/Beheneth-25 Methacrylate Crosspolymer, Niacinamide, Trehalose, 1,2-Hexanediol, Chlorella Vulgaris Extract, Collagen, Hydrolyzed Collagen, Cynanchum Atratum Extract, Althaea Rosea Flower Extract, Soluble Collagen, Allium Sativum (Garlic) Bulb Extract, Avena Sativa (Oat) Kernel Extract, Bertholletia Excelsa Seed Extract, Brassica Oleracea Italica (Broccoli) Extract, Camellia Sinensis Seed Extract, Salmon Egg Extract, Solanum Lycopersicum (Tomato) Fruit Extract, Spinacia Oleracea (Spinach) Leaf Extract, Vaccinium Angustifolium (Blueberry) Fruit Extract, Wine Extract, Polyglyceryl-10 Isostearate, Tromethamine, Glucose, Polyglyceryl-10 Oleate, Ethylhexylglycerin, Fructooligosaccharides, Fructose, Adenosine, Sodium Phytate, Cyanocobalamin, Tocopherol, Pullulan, Glycerin, Hydroxypropyltrimonium Hyaluronate, Squalane, Soluble Proteoglycan, Hydrolyzed Elastin, Sodium DNA, Carbomer, Xanthan Gum, Fragrance(Parfum)",
   "fragranceFree": false,
   "alcoholFree": true,
@@ -10963,7 +10975,8 @@ var PRODUCT_DB=[
  {
   "brand": "Medicube",
   "name": "Deep Vita C Pads",
-  "category": "toner pad",
+  "category": "toner",
+  "subcategory": "toner pad",
   "ingredients": "Hippophae Rhamnoides Water, Water, Methyl Gluceth-20, Methylpropanediol, Niacinamide, Glycereth-26, Methyl Gluceth-10, Polyglycerin-3, 1,2-Hexanediol, Gluconolactone, 3-O-Ethyl Ascorbic Acid, Ethylhexylglycerin, Cymbopogon Martini Oil, Cymbopogon Nardus (Citronella) Oil, Adenosine, Butylene Glycol, Disodium EDTA, Mentha Viridis (Spearmint) Extract, Lactobacillus/(Lemon/Orange) Peel Extract Ferment Filtrate, Coptis Japonica Extract, Cucumis Melo (Melon) Seed Extract, Litsea Cubeba Fruit Oil, Pelargonium Graveolens Extract, Allantoin, Dipotassium Glycyrrhizate, Panthenol, Sodium Hyaluronate, Lactic Acid, Glucose, Beta-Glucan, Hyaluronic Acid, Glycerin, Caprylic/Capric Triglyceride, Tocopherol, Cetyl Palmitate, Ubiquinone, Polysorbate 80, Sorbitan Stearate, Citric Acid, Hydrogenated Lecithin, Palmitoyl Tripeptide-5, Ergothioneine, Hesperidin, Palmitoyl Tetrapeptide-10, Geraniol, Citronellol, Linalool, Sodium Benzoate",
   "fragranceFree": false,
   "alcoholFree": true,
@@ -11040,7 +11053,8 @@ var PRODUCT_DB=[
  {
   "brand": "Medicube",
   "name": "Red Succinic Acid Panthenol Pads",
-  "category": "toner pad",
+  "category": "toner",
+  "subcategory": "toner pad",
   "ingredients": "Water, Butylene Glycol, Propanediol, Niacinamide, 1,2-Hexanediol, Alcohol, Panthenol, Succinic Acid, Glycerin, Polyglyceryl-10 Laurate, Polyglycerin-3, Tromethamine, Allantoin, Salicylic Acid, Vinyl Dimethicone, Ethylhexylglycerin, Coptis Japonica Root Extract, Xanthan Gum, Disodium EDTA, Cyanocobalamin, Hydrogenated Lecithin, Mentha Piperita (Peppermint) Oil, Citrus Aurantium Bergamia (Bergamot) Fruit Oil, Rosmarinus Officinalis (Rosemary) Leaf Oil, Protease, Juniperus Virginiana Oil, Lavandula Hybrida Oil, Elettaria Cardamomum Seed Extract, Foeniculum Vulgare (Fennel) Seed Extract, Crocus Sativus Flower Extract, Coriandrum Sativum (Coriander) Extract, Tocopherol",
   "fragranceFree": false,
   "alcoholFree": false,
@@ -11149,7 +11163,8 @@ var PRODUCT_DB=[
  {
   "brand": "Medicube",
   "name": "Kojic Acid Turmeric Overnight Wrapping Mask",
-  "category": "sleeping mask",
+  "category": "treatment",
+  "subcategory": "sleeping mask",
   "ingredients": "Polyvinyl Alcohol, Glycerin, Butylene Glycol, Niacinamide, 1,2-Hexanediol, Sodium Hyaluronate, Isopentyldiol, Curcuma Longa (Turmeric) Root Extract, Polyglyceryl-10 Laurate, Propanediol, Glyceryl Glucoside, Ethylhexylglycerin, Xanthan Gum, Adenosine, Disodium EDTA, Glucose, Kojic Acid, Ascorbic Acid, Glycine Soja (Soybean) Oil, Collagen Extract, Retinol",
   "fragranceFree": true,
   "alcoholFree": true,
@@ -11226,7 +11241,8 @@ var PRODUCT_DB=[
  {
   "brand": "Medicube",
   "name": "PDRN Pink Caffeine Overnight Wrapping Mask",
-  "category": "sleeping mask",
+  "category": "treatment",
+  "subcategory": "sleeping mask",
   "ingredients": "Water, Glycerin, Glycereth-26, Polyvinyl Alcohol, Niacinamide, Benzyl Glycol, Xanthan Gum, Algin, C12-14 Alketh-12, Allantoin, Synthetic Fluorphlogopite, Ethylhexylglycerin, Adenosine, Cyanocobalamin, 1,2-Hexanediol, Disodium EDTA, Titanium Dioxide, Sodium DNA, Butylene Glycol, Rosa Damascena Flower Oil, Caffeine, Propanediol, Ascorbic Acid, Tocopheryl Acetate, Chondrus Crispus Extract, Glycine, Dimethylsilanol Hyaluronate, Hydrolyzed Sodium Hyaluronate, Hydrolyzed Hyaluronic Acid, Serine, Glutamic Acid, Sodium Hyaluronate, Potassium Hyaluronate, Hyaluronic Acid, Sodium Hyaluronate Crosspolymer, Hydroxypropyltrimonium Hyaluronate, Aspartic Acid, Leucine, Sodium Hyaluronate Dimethylsilanol, Collagen Extract, Hydrolyzed Elastin, Alanine, Lysine, Sodium Acetylated Hyaluronate, Arginine, Tyrosine, Phenylalanine, Valine, Threonine, Proline, Isoleucine, Caprylyl Glycol, Histidine, Methionine, Cysteine, Mannitol, Acetyl Hexapeptide-1, Copper Tripeptide-1, Palmitoyl Tripeptide-1, Palmitoyl Pentapeptide-4, Collagen, Hexapeptide-9, Nonapeptide-1",
   "fragranceFree": false,
   "alcoholFree": true,
@@ -11265,7 +11281,8 @@ var PRODUCT_DB=[
  {
   "brand": "Medicube",
   "name": "PDRN Pink Collagen Gel Mask",
-  "category": "sheet mask",
+  "category": "treatment",
+  "subcategory": "sheet mask",
   "ingredients": "Water, Glycerin, Methylpropanediol, Acrylates/Ethylhexyl Acrylate Copolymer, Niacinamide, Chondrus Crispus Powder, 1,2-Hexanediol, Butylene Glycol, Betaine, Ceratonia Siliqua (Carob) Gum, Hydroxyacetophenone, Allantoin, Glucomannan, Xanthan Gum, Laureth-21, Panthenol, Polyglyceryl-10 Laurate, Propanediol, Cellulose Gum, Cyamopsis Tetragonoloba (Guar) Gum, Fragrance, Potassium Chloride, Dextrin, Adenosine, Hydrolyzed Collagen, Cyanocobalamin, Ascorbic Acid, Sodium DNA, Tocopherol, Acetyl Hexapeptide-8, Ascorbic Acid Polypeptide, Acetyl Octapeptide-3, Acetyl Tetrapeptide-2, Acetyl Tetrapeptide-3, Acetyl Tetrapeptide-5, Acetyl Tetrapeptide-9, Carnosine, Copper Tripeptide-1, Nonapeptide-1, Palmitoyl Pentapeptide-4, Palmitoyl Tripeptide-1, Palmitoyl Tripeptide-5",
   "fragranceFree": false,
   "alcoholFree": true,
@@ -11303,7 +11320,8 @@ var PRODUCT_DB=[
  {
   "brand": "Medicube",
   "name": "PDRN Pink Vita Coating Sheet Mask",
-  "category": "sheet mask",
+  "category": "treatment",
+  "subcategory": "sheet mask",
   "ingredients": "Water, Methylpropanediol, Glycerin, Niacinamide, Propanediol, Polyglycerin-3, Hydroxyacetophenone, Polyglyceryl-10 Laurate, Allantoin, Butylene Glycol, Carbomer, Ethylhexylglycerin, Tromethamine, Adenosine, 1,2-Hexanediol, Xanthan Gum, Sodium Phytate, Fragrance, Gardenia Florida Fruit Extract, Sodium DNA, Glyceryl Acrylate/Acrylic Acid Copolymer, PVM/MA Copolymer, Glyceryl Glucoside, Sodium Hyaluronate, Cyanocobalamin, Ascorbic Acid, Soluble Collagen",
   "fragranceFree": false,
   "alcoholFree": true,
@@ -11341,7 +11359,8 @@ var PRODUCT_DB=[
  {
   "brand": "Medicube",
   "name": "Super Cica Daily Quick Masks",
-  "category": "sheet mask",
+  "category": "treatment",
+  "subcategory": "sheet mask",
   "ingredients": "Water, Methylpropanediol, Glycerin, Glycereth-26, Dipropylene Glycol, Butylene Glycol, Aloe Barbadensis Leaf, Aloe Barbadensis Leaf Extract, Betaine, Eriobotrya Japonica Leaf Extract, Paeonia Suffruticosa Root Extract, Centella Asiatica Leaf Extract, Centella Asiatica Root Extract, Centella Asiatica Extract, Camellia Sinensis Leaf Extract, Melaleuca Alternifolia Leaf Extract, Albatrellus Confluens Extract, Dipotassium Glycyrrhizate, Hydroxyethyl Urea, Propanediol, 1,2-Hexanediol, Polyglyceryl-10 Oleate, Sodium Hyaluronate, Pentylene Glycol, Sucrose, Madecassoside, Hydrolyzed Sodium Hyaluronate, Potassium Hyaluronate, Hyaluronic Acid, Hydroxypropyltrimonium Hyaluronate, Hydrolyzed Hyaluronic Acid, Sodium Hyaluronate Crosspolymer, Sodium Acetylated Hyaluronate, Melia Azadirachta Flower Extract, Mineral Salts, Asiatic Acid, Madecassic Acid, Asiaticoside, Melia Azadirachta Leaf Extract, Carbomer, Xanthan Gum, Hydroxyacetophenone, Citric Acid, Arginine, Allantoin, Ethylhexylglycerin, Disodium EDTA",
   "fragranceFree": true,
   "alcoholFree": true,
@@ -11379,7 +11398,8 @@ var PRODUCT_DB=[
  {
   "brand": "Medicube",
   "name": "Deep Vita C Daily Quick Masks",
-  "category": "sheet mask",
+  "category": "treatment",
+  "subcategory": "sheet mask",
   "ingredients": "Water, Dipropylene Glycol, Glycerin, Niacinamide, 1,2-Hexanediol, Hydroxyethyl Urea, Hydroxyacetophenone, Hippophae Rhamnoides Water, Polyglyceryl-10 Laurate, Polyglyceryl-4 Laurate, Xanthan Gum, Butylene Glycol, Coptis Japonica Root Extract, Panthenol, Arginine, Ethylhexylglycerin, Carbomer, Disodium EDTA, Allantoin, Glyceryl Acrylate/Acrylic Acid Copolymer, Fragrance, Menthyl Lactate, PVM/MA Copolymer, Paeonia Suffruticosa Root Extract, Dipotassium Glycyrrhizate, Acetyl Glucosamine, Tocopherol, Ascorbic Acid, Polysorbate 20, Retinol, BHT, BHA",
   "fragranceFree": false,
   "alcoholFree": true,
@@ -11909,8 +11929,8 @@ var PRODUCT_DB=[
   "doNotCombine": "A gentle weakly-acidic cleanser. Massage onto damp skin and rinse; fine for daily AM/PM use. No conflicts.",
   "doNotCombineTH": "โฟมล้างหน้าอ่อนโยนค่า pH อ่อน นวดบนผิวหมาด ๆ แล้วล้างออก ใช้ได้เช้า-กลางคืนทุกวัน ไม่มีข้อห้ามใช้ร่วม",
   "medicubeMode": "None",
-  "imageUrl": "https://incidecoder-content.storage.googleapis.com/9c1e5e13-c624-41ae-a2ca-b5d1ecf51c70/products/etude-house-soonjung-ph-6-5-whip-cleanser/etude-house-soonjung-ph-6-5-whip-cleanser_front_photo_original.jpeg",
-  "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/9c1e5e13-c624-41ae-a2ca-b5d1ecf51c70/products/etude-house-soonjung-ph-6-5-whip-cleanser/etude-house-soonjung-ph-6-5-whip-cleanser_front_photo_300x300@1x.jpeg",
+  "imageUrl": "images/products/357.jpg",
+  "thumbnailUrl": "images/products/357.jpg",
   "makeupPrep": false,
   "sourceUrl": "https://incidecoder.com/products/etude-house-soonjung-ph-6-5-whip-cleanser",
   "ingredientResearchNote": "Added 2026-08-12 (Etude House Soon Jung line, Bow request). INCI read verbatim from the INCIDecoder product page (Tier 2 — expected normal for unattended runs); image URL read from the rendered page, never constructed. Official-brand INCI + official image pending an interactive run with Chrome.",
@@ -13260,7 +13280,7 @@ var PRODUCT_DB=[
   "id": 396,
   "brand": "Purito",
   "name": "Dermide Cica Barrier Sleeping Pack",
-  "category": "sleeping mask",
+  "category": "treatment",
   "subcategory": "sleeping mask",
   "ingredients": "Water, Centella Asiatica Extract, Caprylic/Capric Triglyceride, Glycerin, Squalane, Jojoba Seed Oil, Cetearyl Alcohol, Potassium Cetyl Phosphate, Sunflower Seed Oil, Butylene Glycol, Polyglyceryl-3 Methylglucose Distearate, 1,2-Hexanediol, Madecassoside, Asiaticoside, Madecassic Acid, Asiatic Acid, Panthenol, Ceramide NP, Sodium Hyaluronate, Hydroxyacetophenone, Sodium Carbomer, Hydrogenated Lecithin, Hydroxyethylcellulose, Green Tea Extract",
   "fragranceFree": true,
@@ -13672,7 +13692,8 @@ var PRODUCT_DB=[
   "id": 407,
   "brand": "Abib",
   "name": "Sedum Hyaluron Pad",
-  "category": "toner pad",
+  "category": "toner",
+  "subcategory": "toner pad",
   "ingredients": "Water, Methylpropanediol, Sedum Sarmentosum Extract, Glycerin, 1,2-Hexanediol, Propanediol, Sodium Hyaluronate, Cynanchum Atratum Extract, Althaea Rosea Flower Extract, Hydrolyzed Hyaluronic Acid, Hyaluronic Acid, Dipropylene Glycol, Betaine, Trehalose, Sodium Citrate, Allantoin, Succinic Acid, Glyceryl Glucoside, Caprylyl Glycol, Polyglyceryl-10 Laurate, Ethylhexylglycerin, Gluconolactone, Butylene Glycol, Hydroxyethylcellulose, Pentylene Glycol, Acetyl Glucosamine, Glucose, Hydroxyacetophenone, Panthenol, Sorbitol, Benzyl Glycol, Hydrolyzed Glycosaminoglycans, Sodium Hyaluronate Crosspolymer, Hydroxypropyltrimonium Hyaluronate, Dipotassium Phosphate, Acetyl Glutamine, Sodium Acetylated Hyaluronate, Cellulose Gum, Caffeine, Disodium EDTA, Xanthan Gum",
   "fragranceFree": true,
   "alcoholFree": true,
@@ -13747,7 +13768,8 @@ var PRODUCT_DB=[
   "id": 409,
   "brand": "Abib",
   "name": "Gummy Sheet Mask Heartleaf Sticker",
-  "category": "sheet mask",
+  "category": "treatment",
+  "subcategory": "sheet mask",
   "ingredients": "Water, Dipropylene Glycol, Glycerin, Glycereth-26, Houttuynia Cordata Extract, Hydroxyacetophenone, Polyglyceryl-10 Laurate, Caprylyl Glycol, Arginine, Carbomer, Xanthan Gum, Ethylhexylglycerin, 1,2-Hexanediol, Sodium Hyaluronate, Allantoin, Panthenol, Butylene Glycol, Dipotassium Glycyrrhizate, Rosmarinus Officinalis (Rosemary) Leaf Extract, Hydrogenated Lecithin, Niacinamide, Pantolactone, Melaleuca Alternifolia (Tea Tree) Extract, Asiaticoside, Asiatic Acid, Madecassic Acid, Quercetin, Bioflavonoids, Tannic Acid, Disodium EDTA",
   "fragranceFree": true,
   "alcoholFree": true,
