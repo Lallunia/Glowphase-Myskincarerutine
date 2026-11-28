@@ -447,7 +447,14 @@ const SKIN_LIBRARY = [
       "Evidence for eye creams is mostly small or uncontrolled studies. Expect subtle, not dramatic, results.",
       "Sleep, allergy control, not rubbing, sunscreen and concealer are legitimate parts of the plan (Cleveland Clinic)."
     ],
-    "signs": [],
+    "signs": [
+      "Colour is the first clue. Brown points to pigment, blue, purple or pink to vessels, and darkness that shifts with lighting and head angle to structure. Any of these can look blue, purple, brown or black depending on natural skin colour (Cleveland Clinic).",
+      "Stretch test: in daylight, gently stretch the under-eye skin sideways with a fingertip. True pigmentation persists while shadowing resolves (JCAD review). Bluish vascular darkness often stays visible or looks bluer as the skin thins. This is a heuristic, not a validated test.",
+      "Light and angle test: face a window, then tilt your chin up toward overhead light. Darkness that mostly disappears when light fills the hollow is shadow, which points to a structural type (JCAS review).",
+      "Daily pattern: worse on waking, after salty food or in allergy season suggests a vascular or fluid contribution (JCAS review).",
+      "Each side is usually the same. Clinicians can use a Wood's lamp to separate epidermal from dermal pigment, and ultrasound to separate vascular from edematous causes (JCAD review).",
+      "Look-alikes: allergic shiners (dark circles from nasal congestion), nevus of Ota or Hori, melasma reaching the lids, puffiness casting a shadow, and bruising (Cleveland Clinic)."
+    ],
     "helps": [
       "Vitamin C:",
       "Retinol (with vitamin K):",
@@ -2584,7 +2591,14 @@ const SKIN_LIBRARY = [
       "Eye creams, caffeine included, give temporary results at best. None removes fat bags (Johns Hopkins).",
       "Bags are usually cosmetic (Mayo Clinic). Allergies, thyroid eye disease and kidney problems can also cause eye swelling."
     ],
-    "signs": [],
+    "signs": [
+      "Mild swelling, loose or saggy skin, and dark circles caused by the shadow (Mayo Clinic).",
+      "Morning vs evening photos for 5–7 days in the same light. Much worse on waking and better by afternoon suggests fluid; the same all day suggests fat or structure.",
+      "Look-up test: look upward in a mirror without tilting the head. A bulge that becomes more prominent is typical of lower-lid fat prolapse. This is a common clinical observation, not a validated home test.",
+      "Trigger diary: note salt, alcohol, sleep, crying and allergy symptoms. Consistent links point to fluid (Mayo Clinic).",
+      "Puffiness from ordinary causes is usually on both sides. One-sided swelling needs medical review (Cleveland Clinic).",
+      "Look-alikes: allergic reactions or angioedema, contact dermatitis from eye products, allergic shiners, thyroid eye disease, periorbital cellulitis and nephrotic syndrome (Cleveland Clinic)."
+    ],
     "helps": [
       "Cold:",
       "Head elevation",

@@ -2910,7 +2910,7 @@ img { display: block; max-width: 100%; }
 .fsc-th:first-child { text-align: left; }
 .fsc-row { display: grid; grid-template-columns: 1fr 44px 44px 50px; gap: 6px; align-items: center; padding: 7px 12px; border-bottom: 1px solid rgba(174,239,255,0.14); }
 .fsc-row:last-child { border-bottom: none; }
-.fsc-row.unmatched { opacity: 0.62; }
+.fsc-row.unmatched { opacity: 0.9; }
 .fsc-ing-name { font-size: 0.71rem; color: #3A4C5C; line-height: 1.3; padding-right: 4px; }
 .fsc-badge { font-size: 0.68rem; font-weight: 700; text-align: center; border-radius: 8px; padding: 2px 0; }
 .fsc-badge.b-low  { background: rgba(43,140,116,0.12); color: #3E6449; }
@@ -7889,7 +7889,7 @@ body::before{ content:""; position:fixed; inset:0; z-index:-1; pointer-events:no
 .gp-cal-dnum{ font-size:.8rem; font-weight:600; color:var(--ink2); line-height:1; }
 .gp-cal-dot{ width:6px; height:6px; border-radius:50%; box-shadow:0 0 5px rgba(0,0,0,0.08); }
 .gp-cal-cell:hover:not(.empty){ border-color:rgba(174,239,255,0.75); background:rgba(255,255,255,0.78); }
-.gp-cal-cell.past{ opacity:.5; }
+.gp-cal-cell.past{ opacity:.9; }
 .gp-cal-cell.today{ border-color:rgba(127,229,255,0.9); box-shadow:inset 0 0 0 1px rgba(127,229,255,0.5); }
 .gp-cal-cell.today .gp-cal-dnum{ color:var(--gp-midnight); font-weight:800; }
 .gp-cal-cell.today::after{ content:''; position:absolute; bottom:4px; left:50%; transform:translateX(-50%); width:5px; height:5px; border-radius:50%; background:rgba(47,107,125,0.8); box-shadow:0 0 6px rgba(127,229,255,0.6); z-index:2; }
@@ -7904,7 +7904,7 @@ body::before{ content:""; position:fixed; inset:0; z-index:-1; pointer-events:no
   box-shadow:0 0 0 1px rgba(255,255,255,0.7), 0 1px 3px rgba(26,122,90,0.18); pointer-events:none; }
 .gp-cal-cell.done{ background:rgba(233,255,248,0.5); }
 .gp-cal-cell.done.sel{ background:linear-gradient(135deg,rgba(174,239,255,0.55),rgba(233,255,248,0.7)); }
-.gp-cal-cell.past.done{ opacity:.72; }
+.gp-cal-cell.past.done{ opacity:.9; }
 /* past-date check-in card: read-only, never offers to log */
 .gp-checkin-card.past{ display:flex; align-items:center; gap:9px; opacity:.85; }
 .gp-checkin-card.past .gp-checkin-check{ color:#8FA3AE; }
@@ -7979,7 +7979,7 @@ body::before{ content:""; position:fixed; inset:0; z-index:-1; pointer-events:no
 .gpg-jlist{ display:flex; flex-direction:column; gap:7px; }
 .gpg-jrow{ display:flex; align-items:center; gap:11px; padding:10px 13px; border-radius:13px; background:rgba(255,255,255,0.5); border:1px solid rgba(255,255,255,0.7); }
 .gpg-jrow.now{ background:linear-gradient(135deg,rgba(174,239,255,0.4),rgba(255,255,255,0.55)); border-color:rgba(127,229,255,0.65); }
-.gpg-jrow.done{ opacity:.62; }
+.gpg-jrow.done{ opacity:.9; }
 .gpg-jdot{ width:10px; height:10px; border-radius:50%; flex-shrink:0; box-shadow:0 0 5px rgba(0,0,0,.1); }
 .gpg-jmain{ flex:1; min-width:0; }
 .gpg-jmain b{ display:block; font-family:'Playfair Display',serif; font-size:.92rem; font-weight:600; color:var(--gp-midnight); }
@@ -7997,7 +7997,7 @@ body::before{ content:""; position:fixed; inset:0; z-index:-1; pointer-events:no
 .gpg-jmeta{ display:block; font-size:.68rem; color:var(--ink3); margin-top:4px; opacity:.9; }
 .gpg-jnote{ font-size:.68rem; line-height:1.4; margin-top:6px; color:var(--ink3); font-style:italic; }
 .gpg-jnote.start{ font-style:normal; color:#2E6B7D; font-weight:600; }
-.gpg-jrow.skip{ opacity:.62; background:rgba(240,242,245,0.5); }
+.gpg-jrow.skip{ opacity:.9; background:rgba(240,242,245,0.5); }
 .gpg-jrow.skip .gpg-jdot{ filter:grayscale(.5); }
 .gpg-jst.skip{ background:rgba(180,190,200,0.22); color:var(--ink3); }
 .gpg-jrow.is-start{ border-color:rgba(127,229,255,0.55); }
