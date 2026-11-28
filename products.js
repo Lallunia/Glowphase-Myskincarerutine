@@ -13794,7 +13794,8 @@ var PRODUCT_DB=[
   ],
   "functionTags": [
    "calming",
-   "redness support"
+   "redness support",
+   "recovery safe"
   ],
   "safetyTags": [
    "recovery-safe",
@@ -13832,7 +13833,9 @@ var PRODUCT_DB=[
   ],
   "functionTags": [
    "hydration support",
-   "barrier support"
+   "barrier support",
+   "glow support",
+   "recovery safe"
   ],
   "safetyTags": [
    "recovery-safe",
@@ -13941,7 +13944,8 @@ var PRODUCT_DB=[
    "centella"
   ],
   "functionTags": [
-   "calming"
+   "calming",
+   "recovery safe"
   ],
   "safetyTags": [
    "comedone-safe"
@@ -14347,7 +14351,8 @@ var PRODUCT_DB=[
    "houttuynia"
   ],
   "functionTags": [
-   "pore care"
+   "pore care",
+   "recovery safe"
   ],
   "safetyTags": [
    "avoid-damaged-barrier"
