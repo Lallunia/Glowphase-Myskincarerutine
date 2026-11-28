@@ -7,11 +7,30 @@ Full notes archive: `Docs/claude_memory_export/` (45 detailed notes from Claude'
 ---
 
 ## 1. What this is
-**Glowphase** is a skincare routine web app (Korean-skincare inspired). It builds a personalised, phased routine from the products the user **owns**, with a rolling real-dated calendar, safety/conflict checks, weekly + daily skin check-ins, a product library (**~368 products**), and a Skin Knowledge page.
+**Glowphase** is a skincare routine web app (Korean-skincare inspired). It builds a personalised, phased routine from the products the user **owns**, with a rolling real-dated calendar, safety/conflict checks, weekly + daily skin check-ins, a product library (**398 products**), and a Skin Knowledge page.
 
 - Static site. **No backend, no bundler, no modules, no fetch.** Runs from `file://` or a local server.
 - Plain HTML / CSS / JS. English + Thai (i18n).
 - Owner goes by **Bow** (speaks Swedish, English, Thai). Keep replies short, clear headings, bold the key numbers.
+
+## 1a. Where we are now (2026-11-28 — verify, don't trust)
+**Live:** https://lallunia.github.io/Glowphase-Myskincarerutine/ · repo `Lallunia/Glowphase-Myskincarerutine`, HEAD `48b37ff`, live files byte-identical to `Glowphasebeta5.0_working/`.
+**Build:** style.css v291 · script.js v264 · products.js v57 (**398 products / 57 brands / 16 categories**, every one with curated `functionTags`, `safetyTags` and Thai fields) · translations.js v126 · ingredient-library.js v18 (**870 profiles, 32 families, 100% Thai**).
+
+**Shipped recently — older docs don't mention these:**
+- **Workbook → `products.js` exporter** (see §4 rule 7). The Excel sheet is now the only source of truth and `products.js` is generated; columns AD–AR mirror the site DB.
+- **Tag vocabulary review:** 3 invented function tags dropped (`uv protection`, `gentle cleansing`, `antioxidant support` — sunscreen is already a category, "gentle" is `recovery safe`, antioxidant is `glow support`), and 2 `recovery safe` tags reverted (#393, #404) because their curated flags (fragrance / essential oils / `avoid-damaged-barrier`) contradict them.
+- **Quiz V2 is LIVE** in the Routine Builder: 19 questions (`QV`, `qvRender`, `_qvResultHTML`), per-question "how do I know" and "why we ask" explainers, multi-axis profile + engine-phase result screen, `adaptV2Answers()` bridging into the legacy answer shape.
+- **Header fix:** nav pills no longer collide with the logo. `.nav-logo-img` is 72px inside the 88px bar (56/48/44px on the 72/64/60px mobile bars) and `.nav-links` uses `justify-content: safe center` + `min-width: 0` so overflow can no longer render the first pill over the logo.
+
+**Known open items (ranked by risk):**
+1. *(Done 2026-11-28)* **Product images are local** — all 398 files live in `images/products/` (386 downloaded, 0 fetch failures; the 10 files over 1 MB re-encoded to WebP, 27.1 MB → 0.6 MB, folder 33.3 MB). Only follow-up left: **publishing must include `images/products/`** with the runtime set, or the site's cards point at files GitHub does not have.
+2. **Quiz V2 is English-only** — no `t()` calls in `qvRender()`; all 19 questions and their explainers are hardcoded EN.
+3. **Quiz axes do not feed scoring yet** — `qvProfile()` is consumed by the result screen and `adaptV2Answers()` only; `scoreProductForUser()` still reads legacy answers.
+4. **`adaptV2Answers()` still stores translated labels** (`t('o_dry')` …), so the EN↔TH saved-routine bug survives the quiz rebuild; no saved-routine migration exists (`migrate` appears 0 times in script.js).
+5. **No local `.git`** — only the GitHub remote clone is versioned. 131 MB sits untriaged in `to delete/`; daily product adds lapsed (last `Logs/daily_product_log` is 2026-10-12).
+6. **Four plans need re-verification before anyone builds them:** `PLAN_adaptive_treatment_nights`, `PLAN_phase3_exfoliant_coherence`, `PLAN_phase_aware_barrier`, `PLAN_product_placement` — all written against script.js v236–v245 line numbers; the engine is now v264.
+7. **No committed regression harness** — only `Scripts and Tools/weekly_verify.py` and `tests/checkin_test.js`. The 3,239-assertion engine harness lived in a chat session and was never saved.
 
 ## 2. Role & hard rules
 You are a senior frontend developer, UX designer and skincare product strategist.
@@ -27,7 +46,7 @@ You are a senior frontend developer, UX designer and skincare product strategist
 ```
 Glowphasebeta5.0_working/   ← ACTIVE DEV COPY (never reorganise)
   index.html
-  products.js               (PRODUCT_DB — global var, ~368 products)
+  products.js               (PRODUCT_DB — 398 products, GENERATED from the workbook — never hand-edit)
   translations.js           (const T EN+TH, let LANG, t(), tFmt())
   ingredient-scores.js      (INGREDIENT_SCORES lookup, generated)
   ingredient-library.js     (INGREDIENT_LIBRARY — 870 researched profiles, Ingredient Library page)
@@ -42,7 +61,7 @@ Docs/                       ← all .md docs (ROADMAP_HANDOFF.md = single copy, 
 Research/                   ← SKINCARE_RESEARCH.md, Ingredients/, Skin/, Ingredients Database.xlsx
 Product Data/               ← live product Excel (source of truth for products)
 Design Previews/            ← standalone mockups (no dependency on runtime files)
-Scripts and Tools/          ← sync_github_upload.sh, python utilities, tests/
+Scripts and Tools/          ← build_products_from_workbook.js, sync_github_upload.sh, python utilities, tests/
 _archive/                   ← backups + junk
 ```
 
@@ -55,13 +74,15 @@ _archive/                   ← backups + junk
 ## 4. Workflow rules
 1. **Cache-bust:** after editing any runtime file, bump its `?v=N` in `index.html`. Browsers cache `index.html` itself — test with `index.html?cb=N` or hard-refresh.
 2. **Backup before big edits** (copy to `_archive/backups/<file>/` with timestamp).
-3. **Sync:** after editing runtime files run `bash "Scripts and Tools/sync_github_upload.sh"` (copies the runtime set to `Glowphase_github_upload/`, `node -c` checks). It does NOT push; Bow pushes to GitHub manually.
+3. **Sync:** after editing runtime files run `bash "Scripts and Tools/sync_github_upload.sh"` (copies the runtime set to `Glowphase_github_upload/`, `node -c` checks, keeps `images/`). The three pack folders (project root: `Glowphase_CLOUD`, `Glowphase_HANDOVER`, `Glowphase_PUSH`) get the same runtime set copied in, their `MANIFEST.md` runtime row + a "Changes in this build" row updated, then the three zips are rebuilt. Sync does NOT publish — see rule 8 below.
 4. **Syntax check:** `node --check` every JS file you touch.
 5. **Verify with a real harness:** load the REAL `script.js` in a Node `vm` (never a retyped copy). Test against Bow's real exported routine, not only synthetic profiles. Assert on rendered steps, not name-anywhere-in-HTML.
 6. **Thai text:** never edit `script.js`/`translations.js` via latin1 read/write — it mangles Thai. Use `\uXXXX` escapes or byte-safe replaces, then verify with `node --check` and print the decoded string.
-7. **Products:** the Excel workbook is source of truth FIRST, then mirror into `products.js`. Insert anchor in products.js can vary (`\n }\n];\n` vs `\n}\n];\n`) — check with `tail -c 120 products.js | cat -A` before scripted inserts.
-8. **Last known versions (verify against index.html):** style.css v284 · script.js v261 · translations.js v126 · products.js v49 · ingredient-scores.js v24 · ingredient-library.js v17 · skin-library.js v1 · skin-knowledge.js v1.
-9. **Required runtime files — never omit:** `ingredient-library.js`, `skin-library.js` and `skin-knowledge.js` are loaded directly by `index.html` and are required, not optional extras. `ingredient-library.js` renders the Ingredient Library (870 profiles), `skin-library.js` holds the 33 skin profiles and `skin-knowledge.js` runs the Skin Knowledge page. Drop any one of them and that page 404s or renders empty. Upload the full set every time: `index.html`, `style.css`, the seven `.js` files, the 3 logos and `knowledge.md` — 13 files, nothing omitted. There is no shorter list; the old 8-file list that left these three out is obsolete.
+7. **Products: the workbook is the ONLY source of truth.** Edit `Product Data/skincare_products for web_UPDATED.xlsx`, then run `node "Scripts and Tools/build_products_from_workbook.js"` (writes `products.js`) and bump `products.js?v=` in `index.html`. Never hand-edit `products.js` any more — the exporter rewrites the whole file from the sheet (columns AD–AR are the site-DB mirror of `PRODUCT_DB`). Gates: `--check` reports only and exits 1 on any blocker (missing required field, unknown category/subcategory/tag/intensity value); `--verify` compares sheet vs file without writing. Unknown *field* names are deliberately only loud warnings (`⚠`) — they never block.
+   **Publishing:** `--out` regenerates, `--verify` must say `identical: all N products match on every field`, then sync + push.
+8. **Publishing (`git push`):** the project folder is not a git repo; push from a throwaway clone, and **clone with `-c core.autocrlf=false`** — cloning first and setting the config afterwards makes `git add -A` rewrite line endings on untouched files (this happened in `c3d3d80` and needed `48b37ff` to undo). Copy the runtime set in, commit as `Lallunia <285929122+Lallunia@users.noreply.github.com>`, push to `Lallunia/Glowphase-Myskincarerutine` using credentials from `git credential fill` (never echo the token). Then confirm Pages serves the new `?v=` and that the downloaded file's hash equals the local one.
+9. **Last known versions (verify against index.html — current 2026-11-28):** style.css v291 · script.js v264 · translations.js v126 · products.js v57 · ingredient-scores.js v25 · ingredient-library.js v18 · skin-library.js v3 · skin-knowledge.js v1.
+10. **Required runtime files — never omit:** `ingredient-library.js`, `skin-library.js` and `skin-knowledge.js` are loaded directly by `index.html` and are required, not optional extras. `ingredient-library.js` renders the Ingredient Library (870 profiles), `skin-library.js` holds the 33 skin profiles and `skin-knowledge.js` runs the Skin Knowledge page. Drop any one of them and that page 404s or renders empty. Upload the full set every time: `index.html`, `style.css`, the seven `.js` files, the 3 logos and `knowledge.md` — 13 files, nothing omitted. There is no shorter list; the old 8-file list that left these three out is obsolete.
 
 ## 5. Design system — "Aurora Ice Princess Y2K"
 Canonical source: `Docs/GLOWPHASE_DESIGN_SYSTEM.md`. **Run a brand check on every UI change, unprompted** (fonts, colours, glass aesthetic).
@@ -117,7 +138,7 @@ Full detail: `Docs/ROADMAP_HANDOFF.md`, `Research/SKINCARE_RESEARCH.md`, `Docs/c
 - `const T` in translations.js is lexically scoped — read with `vm.runInContext('T.en.key', ctx)`.
 
 ## 9. Open work (priority order)
-1. **Quiz Engine Phase B** — build the new multi-axis quiz (16 sign-based questions + 3 follow-ups) into index/script.js: answer keys + saved-routine migration, new UI with existing components, wire axes into scoring/gates/caps/avoid-lists, mass simulation. Spec = `qvProfile()` in `quiz-v2-preview.html` + `Docs/QUIZ_ENGINE_REBUILD_PLAN.md`. Skin model: base type (dry/normal/combo/oily) + 7 sliders (Oil, Water, Barrier, Sensitivity, Congestion, Pigment, Aging) + states + conditions + concerns + safety gates. Store **answer keys, not translated labels** (fixes the EN↔TH bug).
+1. **Quiz V2 follow-through** — the quiz is LIVE (19 questions in `QV`, `qvRender`, `_qvResultHTML`; see §1a). What remains of the old Phase B: Thai translation of the 19 questions and their how/why explainers; wiring the axes into `scoreProductForUser`, phase assignment and the exfoliation caps; and switching `adaptV2Answers()` from translated labels to stable answer keys with a one-time saved-routine migration (this is the EN↔TH bug).
 2. **#179 Progression engine** — concern lifecycle driven by WSC/DSC, suggest-only.
 3. **#176 Multi-concern rotation in P3/P4** — big `script.js` change, needs planning + approval, respects layering rules.
 4. **3b-2 serum sub-type bias** — evaluate if goal-scoring already covers it.

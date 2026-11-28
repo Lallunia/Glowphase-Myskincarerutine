@@ -1641,10 +1641,12 @@ function _gph(cat) {
 
 // Single safe accessor for product display icon — used everywhere
 // Priority: imageUrl (from Excel) > image (legacy) > icon > SVG placeholder
-function prodEmoji(p) {
+function prodEmoji(p, small) {
   if (!p) return '<img src="' + _gph('other') + '" class="prod-img-fallback" alt="">';
   var cat = normalizedCategory(p);
-  var imgSrc = p.imageUrl || p.image || null;
+  // small = card/grid context (46–72px box): use the grid thumbnail when the workbook
+  // supplies one, so the library does not download 398 full-size photos.
+  var imgSrc = (small && p.thumbnailUrl) ? p.thumbnailUrl : (p.imageUrl || p.image || null);
   if (imgSrc) {
     // Real product image — lazy load, fall back to category SVG if broken
     return '<img src="' + imgSrc + '" alt="' + (p.name||'').replace(/"/g,'&quot;') + '" class="prod-img-real" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=_gph(\'' + cat + '\');this.className=\'prod-img-fallback\'">';
@@ -2174,7 +2176,7 @@ function renderLibrary(){
       ].filter(Boolean);
       return `
       <div class="product-row" data-product-id="${p.id}" role="button" tabindex="0" aria-label="View details for ${p.brand} ${p.name}">
-        <div class="prod-emoji-sm">${prodEmoji(p)}</div>
+        <div class="prod-emoji-sm">${prodEmoji(p, true)}</div>
         <div class="prod-info">
           <div class="prod-name-row"><span class="prod-name-sm">${p.name}</span><span class="prod-cat-tag">${displayCategory(p)}</span></div>
           <div class="prod-flags">
@@ -4991,7 +4993,7 @@ function renderProductList(){
           <div class="prod-brand-list">
             ${prods.map(p=>`
               <div class="prod-pick-card ${builderState.selectedIds.includes(p.id)?'selected':''}" id="bpk-${p.id}" onclick="toggleBuilderProduct(${p.id},this)">
-                <div class="prod-pick-emoji">${prodEmoji(p)}</div>
+                <div class="prod-pick-emoji">${prodEmoji(p, true)}</div>
                 <div class="prod-pick-info">
                   <div class="prod-pick-brand">${p.brand}</div>
                   <div class="prod-pick-name">${p.name}</div>
