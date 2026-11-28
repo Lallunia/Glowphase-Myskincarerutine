@@ -13944,8 +13944,7 @@ var PRODUCT_DB=[
    "centella"
   ],
   "functionTags": [
-   "calming",
-   "recovery safe"
+   "calming"
   ],
   "safetyTags": [
    "comedone-safe"
@@ -14351,8 +14350,7 @@ var PRODUCT_DB=[
    "houttuynia"
   ],
   "functionTags": [
-   "pore care",
-   "recovery safe"
+   "pore care"
   ],
   "safetyTags": [
    "avoid-damaged-barrier"
