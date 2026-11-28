@@ -53,7 +53,28 @@ const SKIN_LIBRARY = [
       "Smoking (DermNet). UV for solar comedones (DermNet – Comedo).",
       "Diet (high-glycaemic, dairy) is associated with acne, but not proven causal (AAD diet; Juhl 2018)."
     ],
-    "myths": [],
+    "myths": [
+      {
+        "myth": "Blackheads are dirt",
+        "fact": "The colour is melanin, oxidised lipids and packed cells (DermNet; ScienceDirect Topics)"
+      },
+      {
+        "myth": "Pore strips fix blackheads",
+        "fact": "They clear pores only temporarily and can irritate (Cleveland Clinic)"
+      },
+      {
+        "myth": "All nose dots are blackheads",
+        "fact": "Many are sebaceous filaments, a normal structure that can't be eliminated (Cleveland Clinic; Vasani 2025)"
+      },
+      {
+        "myth": "Scrubs clean out pores",
+        "fact": "Scrubbing irritates and worsens acne (AAD)"
+      },
+      {
+        "myth": "Hot steam \"opens\" pores permanently",
+        "fact": "The AAD advises against hot water for pore care (AAD pores)"
+      }
+    ],
     "timeline": "Weeks 1–4: dryness. Blackheads may seem to \"surface\". A brief retinoid flare is possible (15.4% vs 8.7% on vehicle in mild acne) (Del Rosso 2010).",
     "seeDerm": [
       "No improvement after about 12 weeks of consistent OTC care (AAD).",
@@ -104,7 +125,13 @@ const SKIN_LIBRARY = [
       "Moisturizer:",
       "Professional options:"
     ],
-    "avoid": [],
+    "avoid": [
+      "Picking or squeezing",
+      "Physical scrubs and over-washing",
+      "Heavy oils, pomades and comedogenic cosmetics (DermNet)",
+      "Stacking a retinoid with AHA/BHA on the same night",
+      "In pregnancy, stop retinoids and check with your doctor"
+    ],
     "triggers": [
       "Oily pomades and cosmetics. Specific comedogenic ingredients cited include isopropyl myristate and propylene glycol (DermNet).",
       "Over-hydrating the skin with heavy moisturizers, or premenstrual swelling of the skin (DermNet).",
@@ -113,7 +140,28 @@ const SKIN_LIBRARY = [
       "Diet: high-glycaemic foods and dairy are associated with acne, but the evidence is mixed and mostly observational (AAD diet; Juhl 2018).",
       "Humidity and sweat (Cleveland Clinic)."
     ],
-    "myths": [],
+    "myths": [
+      {
+        "myth": "Whiteheads mean your face is dirty",
+        "fact": "They come from follicular hyperkeratinization, sebum and androgens, not dirt (DermNet)"
+      },
+      {
+        "myth": "Scrubbing harder clears them",
+        "fact": "Scrubbing irritates acne-prone skin and makes acne worse (AAD)"
+      },
+      {
+        "myth": "Spot-treat only the bumps you see",
+        "fact": "Invisible microcomedones sit in normal-looking skin, so apply to the whole area (Oulès & Saurat 2026; AAD)"
+      },
+      {
+        "myth": "Oily skin shouldn't moisturize",
+        "fact": "Acne skin shows higher TEWL, and treatment worsens barrier function (Sukanjanapong 2024)"
+      },
+      {
+        "myth": "Benzoyl peroxide is the best whitehead fix",
+        "fact": "Retinoids target comedone formation. Azelaic acid matched tretinoin on comedones (Katsambas 1989)"
+      }
+    ],
     "timeline": "Weeks 0–4: mild dryness or peeling is common. A retinoid can briefly increase inflamed lesions. In trials of 4,550 people, flares (≥10% more inflamed lesions at week 2) happened in 15.4% of mild-acne ",
     "seeDerm": [
       "No improvement after 12 weeks of consistent OTC retinoid or azelaic acid use (AAD).",
@@ -163,7 +211,13 @@ const SKIN_LIBRARY = [
       "Retinoids:",
       "Blotting papers"
     ],
-    "avoid": [],
+    "avoid": [
+      "One heavy cream all over, which can congest the T-zone; one mattifying gel all over",
+      "Stripping cleansers and alcohol-based toners",
+      "Physical scrubs and washcloths",
+      "Applying BHA or AHA to dry cheeks on the same schedule as the T-zone",
+      "Pregnancy: retinoids are avoided (AAD), and hydroquinone and high-% leave-on salicylic acid are usually avoided too"
+    ],
     "triggers": [
       "Hot, humid weather and summer, which increase T-zone oil (JCAD).",
       "Cold, dry air and indoor heating, which dry the cheeks (AAD).",
@@ -171,7 +225,24 @@ const SKIN_LIBRARY = [
       "Hormonal shifts (puberty, cycle, pregnancy), stress and medications (Cleveland Clinic).",
       "Heavy, comedogenic products on the T-zone."
     ],
-    "myths": [],
+    "myths": [
+      {
+        "myth": "Combination skin needs two completely separate routines",
+        "fact": "The AAD suggests zone-targeted moisturizing (AAD). In practice, one gentle base routine with spot-applied actives works"
+      },
+      {
+        "myth": "Your skin type is permanent",
+        "fact": "Seasons, hormones and age change it (Cleveland Clinic); sebum rises in summer and humid climates (JCAD)"
+      },
+      {
+        "myth": "Oily areas should be scrubbed hard",
+        "fact": "Scrubbing irritates. Wash gently with fingertips (AAD)"
+      },
+      {
+        "myth": "An oily T-zone means you inherited oily skin",
+        "fact": "Sebum heritability was only about 0.21 in a large twin study (Twin Res Hum Genet)"
+      }
+    ],
     "timeline": "Less midday shine with niacinamide: measurable at 2–4 weeks (JCAD).",
     "seeDerm": [
       "Flaky, red, greasy patches around the brows, nose or hairline that keep returning (possible seborrheic dermatitis).",
@@ -235,7 +306,28 @@ const SKIN_LIBRARY = [
       "Comedogenic products, friction and scrubbing (AAD; DermNet).",
       "Delaying effective treatment: the key modifiable scarring factor (Tan 2017)."
     ],
-    "myths": [],
+    "myths": [
+      {
+        "myth": "A strong spot treatment will shrink a cyst",
+        "fact": "Topicals are usually ineffective for nodulocystic acne (DermNet)"
+      },
+      {
+        "myth": "Popping a cyst gets it out",
+        "fact": "It raises the risk of scarring and infection (Cleveland Clinic)"
+      },
+      {
+        "myth": "Wait it out; you'll grow out of it",
+        "fact": "Treatment delay is a key modifiable scarring risk (Tan 2017)"
+      },
+      {
+        "myth": "Antibiotics alone fix nodular acne",
+        "fact": "The AAD says oral antibiotics don't treat nodular acne alone, and guidelines limit their use (AAD; summary)"
+      },
+      {
+        "myth": "Cystic acne is caused by poor hygiene",
+        "fact": "Genetics, hormones and medications are key drivers (DermNet)"
+      }
+    ],
     "timeline": "Individual nodules may take weeks to settle. An injection shrinks a cyst quickly (Cleveland Clinic).",
     "seeDerm": [
       "Any deep, painful nodules or cysts. This profile is referral-first (AAD).",
@@ -289,7 +381,12 @@ const SKIN_LIBRARY = [
       "Panthenol, β-glucan, sodium PCA",
       "Gentle, non-alkaline cleansers"
     ],
-    "avoid": [],
+    "avoid": [
+      "All exfoliants, retinoids, BPO, vitamin C (L-ascorbic acid), scrubs, peels and devices until healed",
+      "Fragrance, essential oils, alcohol, menthol, camphor and SLS",
+      "Lipid products with only one barrier lipid (for example \"ceramide only\"), which can delay repair",
+      "Hot showers, and trying several new products at once"
+    ],
     "triggers": [
       "Over-exfoliation: acids, scrubs, peels, frequent retinoid use (AAD exfoliation).",
       "Alkaline soaps, hot water, rubbing with towels (AAD tips).",
@@ -297,7 +394,28 @@ const SKIN_LIBRARY = [
       "Cold, wind, low humidity, sun and sunburn (TEWL review).",
       "Stress and poor sleep (Garg 2001)."
     ],
-    "myths": [],
+    "myths": [
+      {
+        "myth": "Any ceramide cream fixes the barrier",
+        "fact": "single or dual lipids can delay repair; all three physiological lipids are needed (Mao-Qiang 1996)"
+      },
+      {
+        "myth": "Petrolatum just sits on top and suffocates skin",
+        "fact": "it penetrates the stratum-corneum interstices and accelerates recovery (Ghadially 1992)"
+      },
+      {
+        "myth": "Stinging means it's working",
+        "fact": "persistent stinging and burning are hallmarks of irritant barrier damage (DermNet ICD)"
+      },
+      {
+        "myth": "Skin pH doesn't matter",
+        "fact": "pH controls the lipid-making enzymes and proteases (MDPI pH review)"
+      },
+      {
+        "myth": "3:1:1 is the one perfect ratio",
+        "fact": "the best dominant lipid varied by model, with cholesterol-dominant best in aged skin (Zettersten 1997)"
+      }
+    ],
     "timeline": "72 hours: acute lab injuries recover in this time (JLR review42904-9/fulltext)). Mild over-exfoliation often feels better within days.",
     "seeDerm": [
       "No improvement after 4–6 weeks of a stripped-back routine.",
@@ -340,7 +458,13 @@ const SKIN_LIBRARY = [
       "Lifestyle:",
       "In-office options (names only):"
     ],
-    "avoid": [],
+    "avoid": [
+      "Strong AHAs/BHAs, high-% L-ascorbic acid or prescription retinoids on the lids without guidance",
+      "Rubbing or scrubbing the eye area",
+      "Fragranced eye products",
+      "Expecting a cream to fix hollows",
+      "Unsupervised hydroquinone, and topical steroids near the eyes"
+    ],
     "triggers": [
       "Allergies and nasal congestion (Cleveland Clinic)",
       "Eye rubbing and dermatitis around the eyes, which can leave PIH (JCAD review)",
@@ -349,7 +473,24 @@ const SKIN_LIBRARY = [
       "Prostaglandin eye drops (don't stop prescribed drops, but talk to your eye doctor) (JCAD review)",
       "Irritating eye products (fragrance, strong acids)"
     ],
-    "myths": [],
+    "myths": [
+      {
+        "myth": "Dark circles mean you're tired",
+        "fact": "Genetics, pigment, anatomy and allergies are major causes. Sleep is only one factor (JCAD review)"
+      },
+      {
+        "myth": "Caffeine eye products are proven to erase dark circles",
+        "fact": "A placebo-controlled trial found caffeine gel no better than plain gel (JAPS trial)"
+      },
+      {
+        "myth": "Vitamin C bleaches under-eye pigment",
+        "fact": "In the key study it worked mainly by thickening the dermis, not by significantly lowering melanin (Ohshima 2009)"
+      },
+      {
+        "myth": "One eye cream fixes every type",
+        "fact": "Pigmented, vascular and structural types have different causes and treatments (Huang 2014 via JCAD)"
+      }
+    ],
     "timeline": "Minutes–hours: cold and caffeine gels may temporarily reduce puffiness-related shadow (JAPS trial)",
     "seeDerm": [
       "A dark circle or swelling under only one eye, or darkness with a lot of swelling (Cleveland Clinic)",
@@ -399,7 +540,13 @@ const SKIN_LIBRARY = [
       "Water intake:",
       "Lifestyle:"
     ],
-    "avoid": [],
+    "avoid": [
+      "High-pH bar soaps and strong sulfate foams",
+      "Stacking acids and retinoids while tight",
+      "Hot water and rubbing with towels",
+      "Relying on a humectant serum alone without a moisturizer to seal it in",
+      "Alcohol-heavy toners and clay masks used several times a week"
+    ],
     "triggers": [
       "Alkaline or foaming soaps, hot water and long showers (MDPI pH review; AAD tips).",
       "Over-exfoliation, retinoids and benzoyl peroxide. BPO raises TEWL (JCAD; AAD exfoliation).",
@@ -408,7 +555,24 @@ const SKIN_LIBRARY = [
       "Skipping moisturizer on oily skin.",
       "Psychological stress, which slows barrier recovery (Garg 2001)."
     ],
-    "myths": [],
+    "myths": [
+      {
+        "myth": "Dehydrated and dry skin are the same",
+        "fact": "dry skin lacks oil/lipids; dehydrated skin lacks water and can be oily (MNT; Sci Rep 2025)"
+      },
+      {
+        "myth": "Drinking 8 glasses of water will fix it",
+        "fact": "extra water may modestly help low drinkers, but the evidence is weak. Topical care matters more (Akdeniz 2018; Palma 2015)"
+      },
+      {
+        "myth": "Oily skin doesn't need moisturizer",
+        "fact": "oily skin can have low hydration and high TEWL (Sci Rep 2025; Sukanjanapong 2024)"
+      },
+      {
+        "myth": "Squeaky-clean means clean",
+        "fact": "alkaline cleansing raises pH and impairs lipid enzymes (MDPI pH review)"
+      }
+    ],
     "timeline": "Hours: a humectant plus moisturizer plumps dehydration lines right away. This is temporary.",
     "seeDerm": [
       "Tightness with persistent redness, burning, scaling or cracks despite 2–4 weeks of gentle care.",
@@ -456,7 +620,13 @@ const SKIN_LIBRARY = [
       "Drinking water:",
       "Sunscreen daily:"
     ],
-    "avoid": [],
+    "avoid": [
+      "Treating dehydration lines as aging by adding strong retinoids or acids to a tight, irritated face",
+      "Stripping cleansers, very hot water, and physical scrubs",
+      "Pure HA serum left alone on skin in very dry air without a moisturizer on top",
+      "Using too many products at once",
+      "Fragranced, alcohol-heavy toners if skin stings"
+    ],
     "triggers": [
       "Low humidity, air travel, heating/AC, wind (Cleveland Clinic)",
       "Hot showers, long baths, rough towel-drying (Cleveland Clinic)",
@@ -464,7 +634,24 @@ const SKIN_LIBRARY = [
       "Skipping moisturizer on oily skin",
       "Irritation in general: AAD notes irritation makes aging signs more noticeable (AAD – Maximize anti-aging products)"
     ],
-    "myths": [],
+    "myths": [
+      {
+        "myth": "Oily skin can't be dehydrated",
+        "fact": "Water content and oil production are separate. Acne-prone skin can have both high TEWL and high sebum (Glowphase soobooji position), and dehydrated skin is defined by lack of water, not oil (Healthline)"
+      },
+      {
+        "myth": "The pinch test tells you your skin's hydration",
+        "fact": "It comes from the whole-body turgor check, which changes mainly in moderate-to-severe dehydration (StatPearls), and it is confounded by age-related elasticity loss (Park 2022)"
+      },
+      {
+        "myth": "Drinking more water will erase the lines",
+        "fact": "Evidence that fluid intake changes skin hydration is limited and low quality (Akdeniz 2018)"
+      },
+      {
+        "myth": "Dehydration lines are wrinkles",
+        "fact": "They are surface water changes that plump within minutes of moisturizing (AAD), while wrinkles involve dermal collagen loss (Park 2022)"
+      }
+    ],
     "timeline": "Minutes to hours: visible plumping after moisturizer (AAD; Draelos 2021)",
     "seeDerm": [
       "Persistent itching, scaling, cracking or redness, which may be eczema or dermatitis",
@@ -513,7 +700,13 @@ const SKIN_LIBRARY = [
       "Lactic acid",
       "Niacinamide"
     ],
-    "avoid": [],
+    "avoid": [
+      "Hot water, long baths, washcloths and scrubbing",
+      "Products with alcohol, fragrance or AHAs, and lotions as the main moisturizer; dry skin needs creams or ointments",
+      "Bar soap; switch to synthetic-detergent or emollient cleansers",
+      "Stacking several new actives at once; start with one product",
+      "Pregnancy: retinoids are avoided (AAD), and hydroquinone and high-% leave-on salicylic acid are usually avoided too"
+    ],
     "triggers": [
       "Low humidity, air conditioning, direct heat, winter indoor heating (DermNet; AAD).",
       "Long, hot showers, frequent bathing, soaps and detergents (DermNet; AAD).",
@@ -521,7 +714,24 @@ const SKIN_LIBRARY = [
       "Medical conditions: hypothyroidism, chronic kidney disease, malnutrition, postmenopausal status, atopic dermatitis (DermNet).",
       "Smoking (Rotterdam); rough clothing (DermNet)."
     ],
-    "myths": [],
+    "myths": [
+      {
+        "myth": "Drinking more water cures dry skin",
+        "fact": "Dermatologists treat xerosis mainly with topical emollients and by removing aggravating factors. DermNet lists adequate hydration as only one of several preventive measures (DermNet)"
+      },
+      {
+        "myth": "Oils and butters are the best moisturizers for very dry skin",
+        "fact": "The AAD notes butters and oils \"tend to liquefy on the skin\", so ointments and thick creams work better (AAD)"
+      },
+      {
+        "myth": "Scrubbing off flakes helps",
+        "fact": "The AAD advises not to exfoliate dry skin (AAD)"
+      },
+      {
+        "myth": "Dry skin is mostly genetic",
+        "fact": "Heritability of skin humidity was only about 0.11–0.13 in a large twin study (Twin Res Hum Genet)"
+      }
+    ],
     "timeline": "Comfort and less flaking: within about 2 weeks of consistent care (AAD).",
     "seeDerm": [
       "Dryness with intense itch, red patches or cracks that bleed, or no improvement after about 2 weeks of care (AAD; DermNet).",
@@ -569,7 +779,14 @@ const SKIN_LIBRARY = [
       "Sunscreen daily:",
       "Professional (names only):"
     ],
-    "avoid": [],
+    "avoid": [
+      "Scrubbing hard or using gritty scrubs",
+      "Exfoliating more often than your skin-type cap, or combining an AHA night with a retinoid night",
+      "Aggressive exfoliation on darker skin, which can cause dark spots",
+      "AHAs without SPF",
+      "Oxidised vitamin C serums (turned dark orange or brown), which are less effective",
+      "Pregnancy: retinoids are avoided"
+    ],
     "triggers": [
       "Dry indoor air, cold weather, hot water and harsh cleansers, all of which cause dehydration and poor shedding.",
       "Sun exposure and skipping SPF (Randhawa 2016).",
@@ -577,7 +794,24 @@ const SKIN_LIBRARY = [
       "Over-exfoliation, which leaves an irritated, dull, tight surface (AAD exfoliation).",
       "Smoking, poor sleep and illness are commonly linked with a dull complexion. This is linked but not well quantified in the sources reviewed."
     ],
-    "myths": [],
+    "myths": [
+      {
+        "myth": "Dull skin just needs more exfoliation",
+        "fact": "Hydration and a smooth surface drive how evenly skin reflects light (Cosmetics & Toiletries), and over-exfoliation causes irritation and, in darker skin, dark spots (AAD exfoliation)"
+      },
+      {
+        "myth": "Higher vitamin C percentages are always better",
+        "fact": "Absorption and benefit plateau around 20%, and higher levels add irritation (Al-Niaimi & Chiang 2017)"
+      },
+      {
+        "myth": "Sallowness is only about tiredness",
+        "fact": "Yellowing is linked to glycation of collagen, and 5% niacinamide limited it in a 12-week RCT (Dermatology Times)"
+      },
+      {
+        "myth": "AHAs make you sun-sensitive forever",
+        "fact": "The increase is temporary and gone about a week after stopping (FDA)"
+      }
+    ],
     "timeline": "Hydration makes a visible difference within days to about 2 weeks.",
     "seeDerm": [
       "Dullness comes with persistent redness, scaling or itching (possible dermatitis, rosacea or seborrheic dermatitis).",
@@ -632,7 +866,28 @@ const SKIN_LIBRARY = [
       "Fragrance, including masking fragrance in \"unscented\" products (AAD).",
       "Rubbing emollients back and forth, which can trigger itch and block follicles (Eczema UK)."
     ],
-    "myths": [],
+    "myths": [
+      {
+        "myth": "Unscented\" is safe for eczema",
+        "fact": "Unscented products can contain masking fragrance. Choose \"fragrance-free\" (AAD)"
+      },
+      {
+        "myth": "Lotions are best because they absorb fast",
+        "fact": "Lotions moisturize least. Creams and ointments seal in moisture better (NEA)"
+      },
+      {
+        "myth": "Moisturizer is only cosmetic",
+        "fact": "Moisturizers reduce flares (RR 0.33) and severity (Cochrane via Karger)"
+      },
+      {
+        "myth": "Eczema is caused by poor hygiene or dirty skin",
+        "fact": "It stems from barrier genes such as filaggrin plus immune dysregulation (MedlinePlus Genetics). Over-washing with soap aggravates it (Cleveland Clinic)"
+      },
+      {
+        "myth": "There is one \"best\" eczema cream ingredient",
+        "fact": "The AAD and Cochrane find no single ingredient superior. Consistent use matters most (AAD 2023 via Guideline Central)"
+      }
+    ],
     "timeline": "Facial eczema symptoms usually take several weeks to settle with treatment (Cleveland Clinic).",
     "seeDerm": [
       "Weeping, crusting (especially yellow/honey crusts), pus or fever, which suggest infection. *S. aureus* infection is a known complication (DermNet).",
@@ -677,14 +932,42 @@ const SKIN_LIBRARY = [
       "Retinaldehyde:",
       "How to use:"
     ],
-    "avoid": [],
+    "avoid": [
+      "Starting several anti-aging products at once, or products that sting or burn unless prescribed",
+      "Stacking a retinoid with an AHA/BHA on the same night",
+      "Tanning, including tanning beds",
+      "Retinoids during pregnancy (AAD; FDA label)",
+      "Assuming price equals results",
+      "Counterfeit at-home devices bought online"
+    ],
     "triggers": [
       "Unprotected UV, tanning and tanning beds (AAD)",
       "Smoking",
       "Chronic dryness and irritation, overusing actives (AAD)",
       "Repeated squinting (uncorrected vision, no sunglasses)"
     ],
-    "myths": [],
+    "myths": [
+      {
+        "myth": "90% of aging is caused by the sun",
+        "fact": "The best-cited study estimated ~80% of visible facial signs in Caucasian women, with sagging mainly age-driven (Flament 2013)"
+      },
+      {
+        "myth": "Sunscreen only prevents burns and cancer",
+        "fact": "Daily use slowed skin aging in a 903-person RCT (Hughes 2013)"
+      },
+      {
+        "myth": "A cream can reverse photoaging",
+        "fact": "Even prescription tretinoin's label says it does not reverse photoaging or eliminate wrinkles (FDA label)"
+      },
+      {
+        "myth": "Peptides work like retinol",
+        "fact": "Only a couple of topical-peptide RCTs exist, and the effects are modest (Jfri 2026)"
+      },
+      {
+        "myth": "Higher-% vitamin C is always better",
+        "fact": "Above 20% gives no extra benefit and more irritation (Al-Niaimi & Chiang 2017)"
+      }
+    ],
     "timeline": "Days: moisturizer plumping only (AAD)",
     "seeDerm": [
       "You want prescription retinoids or in-office treatments. Botulinum toxin requires in-depth medical knowledge to inject safely (AAD – Wrinkles).",
@@ -743,7 +1026,28 @@ const SKIN_LIBRARY = [
       "Immunosuppression, including HIV and transplant (DermNet).",
       "Inappropriate topical corticosteroids (MDPI 2025)."
     ],
-    "myths": [],
+    "myths": [
+      {
+        "myth": "Fungal acne is a type of acne",
+        "fact": "It is a yeast folliculitis without comedones (DermNet)"
+      },
+      {
+        "myth": "Stronger acne treatment will clear it",
+        "fact": "75% of MF patients had already failed acne treatment. Antibiotics can worsen it, and antifungals are needed (MDPI 2025; Dermatology Times)"
+      },
+      {
+        "myth": "Using \"FA-safe\" products cures fungal acne",
+        "fact": "FA-safe lists are in-vitro-based and community-derived. Antifungals treat it (DermApproved; MDPI 2025)"
+      },
+      {
+        "myth": "All oils feed Malassezia",
+        "fact": "It depends on the lipid. Squalane is a hydrocarbon, and C8–10 triglycerides fall below the growth range, while palmitic/oleic acids and polysorbates support growth in vitro (Liebregts 2025; Celis 2017)"
+      },
+      {
+        "myth": "Once cleared, it's gone",
+        "fact": "25% relapsed within about 4 months even with follow-up, so maintenance is key (MDPI 2025)"
+      }
+    ],
     "timeline": "Topical: papules flatten after about 4 weeks on average (27 ± 16 days). Topical cure rates of 80–88% are reported at 4–8 weeks (MDPI 2025).",
     "seeDerm": [
       "No clear improvement after 4 weeks of consistent antifungal washing.",
@@ -810,7 +1114,28 @@ const SKIN_LIBRARY = [
       "Diet: high-glycaemic foods and dairy are associated, but not proven causal (AAD diet; Juhl 2018).",
       "Picking chin spots, over-scrubbing (AAD)."
     ],
-    "myths": [],
+    "myths": [
+      {
+        "myth": "Acne ends after your teens",
+        "fact": "35.2% of women in their 30s and 26.3% in their 40s report acne (Collier 2008)"
+      },
+      {
+        "myth": "Hormonal acne means your hormone levels are abnormal",
+        "fact": "Testing is needed only if there are signs like hirsutism or irregular periods (Tan 2018)"
+      },
+      {
+        "myth": "Chin acne always means hormones (face mapping)",
+        "fact": "Perimenstrual flares affect the forehead and cheeks as often as other areas (Geller 2014)"
+      },
+      {
+        "myth": "Only pills can treat hormonal acne",
+        "fact": "BPO, adapalene, azelaic and salicylic acid are recommended OTC for adult acne (AAD)"
+      },
+      {
+        "myth": "Antibiotics are the only step after topicals",
+        "fact": "SAFA showed spironolactone is an effective alternative for women (Santer 2023)"
+      }
+    ],
     "timeline": "Topicals: fewer breakouts at 4–8 weeks, clearing by about 16 weeks (AAD). Judge over at least 2–3 cycles.",
     "seeDerm": [
       "Acne plus irregular or absent periods, excess hair, scalp thinning, or rapid weight change (possible PCOS or another endocrine cause) (WHO; Tan 2018).",
@@ -881,7 +1206,28 @@ const SKIN_LIBRARY = [
       "Hormonal shifts: perimenstrual flares (see hormonal-acne).",
       "Diet (associated, not proven causal):"
     ],
-    "myths": [],
+    "myths": [
+      {
+        "myth": "Acne is caused by too many bacteria",
+        "fact": "C. acnes levels are similar in acne and healthy skin. Strain imbalance and immune activation matter (Dréno 2018)"
+      },
+      {
+        "myth": "Stronger BPO (10%) works better",
+        "fact": "2.5% matched higher strengths on inflammatory lesions with less irritation (Mills 1986; AAD)"
+      },
+      {
+        "myth": "Popping a pimple clears it faster",
+        "fact": "Popping makes acne worse (AAD)"
+      },
+      {
+        "myth": "Diet has nothing to do with acne, or diet alone can fix it",
+        "fact": "Low-GL diets show some benefit, but diet alone isn't enough and the evidence is mixed (AAD diet)"
+      },
+      {
+        "myth": "Mild acne doesn't scar",
+        "fact": "69% of scarred patients had mild or moderate acne, and treatment delay is a key modifiable risk (Tan 2017)"
+      }
+    ],
     "timeline": "Weeks 1–4: dryness or peeling. A retinoid \"flare\" (≥10% more inflamed lesions) appeared in 15.4% of mild-acne patients on tretinoin alone vs 8.7% on vehicle (Del Rosso 2010).",
     "seeDerm": [
       "Deep, painful nodules or cysts, or any scarring (AAD; Tan 2017).",
@@ -936,14 +1282,43 @@ const SKIN_LIBRARY = [
       "Vitamin C, AHAs, lipoic acid",
       "Peptides:"
     ],
-    "avoid": [],
+    "avoid": [
+      "Soap and deodorant bars; switch to a mild cleanser",
+      "Fragrance, and anything that stings or burns",
+      "Starting several anti-aging products at once",
+      "Physical scrubs and frequent strong peels; slow barrier recovery means damage lasts longer",
+      "Waxing on thin skin without caution",
+      "\"Look 10 years younger overnight\" claims; creams give modest results",
+      "Pregnancy (for perimenopausal users who could conceive): retinoids are avoided (AAD)"
+    ],
     "triggers": [
       "UV exposure and tanning beds; smoking, which \"greatly speeds up\" aging; alcohol; repeated expressions and squinting; high sugar and refined carbohydrates (evidence limited) (AAD).",
       "Products that sting or burn, since irritation \"accelerates aging\" (AAD).",
       "Soap and deodorant bars (AAD); hot water; low humidity (DermNet).",
       "Medications common in later life: statins and diuretics are linked to generalized dryness (Rotterdam)."
     ],
-    "myths": [],
+    "myths": [
+      {
+        "myth": "It's too late to start a retinoid in your 70s or 80s",
+        "fact": "0.4% retinol improved fine wrinkles and collagen production in adults aged 80–96 (Kafi summary)"
+      },
+      {
+        "myth": "Sunscreen only matters for the young",
+        "fact": "The 4-year RCT showed less aging \"even in middle age\" (ACP)"
+      },
+      {
+        "myth": "HRT is the answer for menopausal skin",
+        "fact": "A 2025 review found HRT is not currently indicated for skin alone because of insufficient benefit–risk data (Physician's Weekly / Sattler et al.)"
+      },
+      {
+        "myth": "More expensive anti-aging creams work better",
+        "fact": "\"Effective anti-aging products come in all price ranges\" (AAD)"
+      },
+      {
+        "myth": "Menopause only affects wrinkles",
+        "fact": "It also brings dryness, bruising, acne, facial hair, hair thinning and slower healing (AAD)"
+      }
+    ],
     "timeline": "Hydration and plumping of fine lines: days with a good moisturizer (AAD).",
     "seeDerm": [
       "Any new, changing, bleeding or non-healing spot or sore, or a mole meeting ABCDE criteria (Glowphase flag). Photoaged skin has more benign and malignant growths (DermNet).",
@@ -1005,7 +1380,32 @@ const SKIN_LIBRARY = [
       "Irritation and inflammation, from harsh topicals and aggressive procedures (Trivedi review).",
       "Heat: laser-induced PIH correlates with thermal injury (Trivedi review). Avoiding saunas and hot yoga is a common expert precaution, but direct clinical evidence is limited."
     ],
-    "myths": [],
+    "myths": [
+      {
+        "myth": "Exfoliate harder or get a strong peel to remove melasma",
+        "fact": "Irritation and heat drive rebound and PIH. Lasers show 64–81% recurrence by 3 months and are third-line (Trivedi review)"
+      },
+      {
+        "myth": "Any SPF is enough",
+        "fact": "Visible light also triggers pigment. Iron-oxide tinted SPF improved outcomes (77% vs 61% MASI improvement) (Dermatology Times)"
+      },
+      {
+        "myth": "I'm indoors, so no sunscreen is needed",
+        "fact": "Visible light (400–700 nm) and UVA stimulate melanogenesis (Sofen 2016). Protect daily near windows too"
+      },
+      {
+        "myth": "Melasma is just a pigment problem",
+        "fact": "It also involves more and larger blood vessels (VEGF), hormone receptors and dermal changes (Kim 2007; Elbuluk 2017)"
+      },
+      {
+        "myth": "Only women get it",
+        "fact": "About 10% of cases are men (Medscape)"
+      },
+      {
+        "myth": "Once cleared, it's gone for good",
+        "fact": "It is chronic and relapses without ongoing photoprotection and topicals (Sofen 2016)"
+      }
+    ],
     "timeline": "The AAD says it \"usually takes between 3 to 12 months to see results\", and longer for long-standing melasma (AAD).",
     "seeDerm": [
       "Stubborn melasma (Glowphase referral flag): no improvement after 3–6 months of strict tinted SPF plus OTC topicals.",
@@ -1051,14 +1451,37 @@ const SKIN_LIBRARY = [
       "Vitamin C and AHAs",
       "Lifestyle:"
     ],
-    "avoid": [],
+    "avoid": [
+      "Washing more than twice a day (plus after sweating), washcloths and scrubbing",
+      "Products that sting or burn",
+      "Tanning and tanning beds",
+      "Believing \"clinically proven\" means FDA-approved; it does not",
+      "Pregnancy: retinoids are avoided (AAD), and hydroquinone and high-% leave-on salicylic acid are usually avoided too"
+    ],
     "triggers": [
       "Harsh or frequent cleansing, scrubbing, or alcohol-based cleansers (AAD).",
       "Starting several anti-ageing products at once, which \"can irritate your skin\" (AAD).",
       "Seasonal and climate changes, stress, hormones (puberty, pregnancy, breastfeeding), medicines and diet (Cleveland Clinic).",
       "UV exposure, smoking and alcohol, which speed up skin ageing (AAD)."
     ],
-    "myths": [],
+    "myths": [
+      {
+        "myth": "Normal skin doesn't need a routine",
+        "fact": "Dermatologists still recommend daily cleansing, moisturizer and sunscreen (Cleveland Clinic), and daily sunscreen measurably slowed ageing in an RCT (ACP)"
+      },
+      {
+        "myth": "Your skin type is fixed for life",
+        "fact": "Age, hormones, seasons and climate change it (Cleveland Clinic)"
+      },
+      {
+        "myth": "Expensive means more effective",
+        "fact": "\"Effective anti-aging products come in all price ranges\" (AAD)"
+      },
+      {
+        "myth": "Using many actives speeds results",
+        "fact": "Several products at once can irritate the skin; start with one (AAD)"
+      }
+    ],
     "timeline": "Moisturizers can plump fine lines within days. Most active products need at least 6 weeks, sometimes 3 months (AAD).",
     "seeDerm": [
       "A mole that changes or meets ABCDE criteria (asymmetry, border, colour, diameter, evolving) (Glowphase referral flag).",
@@ -1109,7 +1532,15 @@ const SKIN_LIBRARY = [
       "Azelaic acid 10%:",
       "Benzoyl peroxide"
     ],
-    "avoid": [],
+    "avoid": [
+      "Washing more than twice a day (except after sweating), scrubbing, washcloths",
+      "Oil-based or alcohol-based cleansers",
+      "Skipping moisturizer",
+      "Sunscreens with fragrance and oils; the AAD suggests zinc oxide/titanium dioxide formulas",
+      "Stacking BHA + AHA + retinoid on one night",
+      "If fungal acne is suspected: many oils (C11–24 fatty acids), esters, polysorbates and ferments",
+      "Pregnancy: retinoids are avoided (AAD), and hydroquinone and high-% leave-on salicylic acid are usually avoided too"
+    ],
     "triggers": [
       "Heat, humidity, summer (JCAD); sweating without washing afterwards (AAD).",
       "Puberty, the menstrual cycle, pregnancy, stress and medications (Cleveland Clinic; JCAD).",
@@ -1117,7 +1548,28 @@ const SKIN_LIBRARY = [
       "Harsh, oil- or alcohol-based cleansers and scrubbing, which irritate (AAD; AAD).",
       "Touching the face, which spreads oil and bacteria (AAD)."
     ],
-    "myths": [],
+    "myths": [
+      {
+        "myth": "Oily skin doesn't need moisturizer",
+        "fact": "The AAD advises applying moisturizer after cleansing, choosing oil-free, noncomedogenic formulas (AAD)"
+      },
+      {
+        "myth": "Washing more often removes oil for good",
+        "fact": "The AAD advises washing up to twice daily and after sweating, without scrubbing (AAD)"
+      },
+      {
+        "myth": "Oily skin is entirely genetic",
+        "fact": "Sebum heritability was about 0.21; shared environment mattered more (Twin Res Hum Genet)"
+      },
+      {
+        "myth": "Dehydration makes your skin produce more oil",
+        "fact": "Acne-prone skin shows both higher TEWL and higher sebum, but a causal link is not proven (Glowphase position; see soobooji)"
+      },
+      {
+        "myth": "Oily skin stays oily forever",
+        "fact": "Sebum declines after menopause in women and in the 6th–7th decade in men (JCAD)"
+      }
+    ],
     "timeline": "Less oil with niacinamide: 2–4 weeks (JCAD).",
     "seeDerm": [
       "Painful nodules or cysts, scarring, or acne that has not improved after 12 weeks of consistent OTC care (Glowphase referral flags).",
@@ -1168,7 +1620,13 @@ const SKIN_LIBRARY = [
       "Strict sun protection",
       "Professional:"
     ],
-    "avoid": [],
+    "avoid": [
+      "All exfoliants and retinoids until at least 2 weeks after symptoms fully resolve",
+      "Foaming or alkaline cleansers and hot water",
+      "Fragrance, alcohol, menthol and camphor",
+      "Picking at or peeling flakes, and makeup wipes or rubbing",
+      "\"Fixing\" with new products"
+    ],
     "triggers": [
       "Layering multiple exfoliating products, or acid and retinoid on the same night (AAD).",
       "At-home peels, high-% AHA above 10% or low-pH products (FDA).",
@@ -1176,7 +1634,28 @@ const SKIN_LIBRARY = [
       "Sun exposure without SPF (FDA); hot water; fragrance and alcohol in products (AAD rosacea tips).",
       "Procedures such as waxing, laser or microneedling done on already-irritated skin (common professional caution)."
     ],
-    "myths": [],
+    "myths": [
+      {
+        "myth": "Tingling means the acid is working",
+        "fact": "persistent burning and redness mean irritation, and dermatologists advise stopping (AAD)"
+      },
+      {
+        "myth": "Peeling means dead skin is coming off, so exfoliate more",
+        "fact": "peeling with redness is irritant dermatitis (DermNet ICD)"
+      },
+      {
+        "myth": "Exfoliated skin is \"fresh\", so it doesn't need SPF",
+        "fact": "AHAs double UV cell damage; use SPF for a week after stopping (FDA)"
+      },
+      {
+        "myth": "Scrubs are gentler than acids",
+        "fact": "the AAD recommends mild chemical over mechanical exfoliation for dry or sensitive skin (AAD)"
+      },
+      {
+        "myth": "Any ceramide product repairs it",
+        "fact": "a complete three-lipid mix is needed; partial mixes delay recovery (Mao-Qiang 1996)"
+      }
+    ],
     "timeline": "1–3 days: stinging begins to ease once exfoliants stop. Acute lab-model barrier recovery takes about 72 hours (JLR review42904-9/fulltext)).",
     "seeDerm": [
       "Blistering, oozing, swelling or severe pain (chemical burn), or signs of infection.",
@@ -1234,7 +1713,28 @@ const SKIN_LIBRARY = [
       "Fluoride toothpaste, tartar-control products, dental materials, chewing gum (DermNet; StatPearls; AJCD 2014).",
       "UV light, heat, wind (DermNet)."
     ],
-    "myths": [],
+    "myths": [
+      {
+        "myth": "It's acne around the mouth, so use acne products",
+        "fact": "POD has no comedones and is a distinct eruption (DermNet). Irritating actives can worsen an already leaky barrier (Dirschka 2004)"
+      },
+      {
+        "myth": "Hydrocortisone calms it, so keep using it",
+        "fact": "Steroids are the main trigger, and stopping them causes a rebound. Do not reapply (AAD; DermNet)"
+      },
+      {
+        "myth": "Dry, flaky skin needs a thicker cream",
+        "fact": "Occlusive emollients and layered cosmetics are triggers. Foundation + moisturizer + night cream raised risk 13-fold (Medscape)"
+      },
+      {
+        "myth": "Any moisturizer causes it",
+        "fact": "Moisturizer alone showed no increased risk. It is the layering that matters (Medscape)"
+      },
+      {
+        "myth": "Azelaic acid will fix it at home",
+        "fact": "Evidence is contradictory. Oral tetracyclines and topical metronidazole/erythromycin/pimecrolimus have the best data (Scoping review 2026; AJCD 2014)"
+      }
+    ],
     "timeline": "\"This rash tends to clear slowly. It may take a few weeks or a few months to clear completely\" (AAD).",
     "seeDerm": [
       "Always, if you suspect POD. Diagnosis and prescription treatment are usually needed, and it is on Glowphase's referral list. The AAD advises seeing a dermatologist if self-care doesn't clear it (AAD).",
@@ -1283,14 +1783,37 @@ const SKIN_LIBRARY = [
       "Other topicals studied:",
       "SPF 30+ broad spectrum every day"
     ],
-    "avoid": [],
+    "avoid": [
+      "Scrubs, frequent strong acids, peel pads and \"more exfoliation to fade marks\"",
+      "Picking or squeezing new spots",
+      "Hot water, steaming and facial saunas on the marks",
+      "Stacking brightening serums with no anti-inflammatory purpose",
+      "Pregnancy: retinoids and high-% leave-on salicylic acid are avoided"
+    ],
     "triggers": [
       "New inflamed acne lesions, and picking or squeezing them (AAD acne in darker skin).",
       "Heat, hot showers, exercise, alcohol and spicy food make vascular redness more visible. The same vasodilator triggers are described for flushing (DermNet flushing).",
       "Over-exfoliation and irritating products. Anything that inflames the skin keeps vessels dilated (AAD exfoliation).",
       "UV exposure. Sun protection is part of every PIE plan, and 10% vitamin C reduced UVB-induced erythema by 52% in studies (Al-Niaimi & Chiang 2017)."
     ],
-    "myths": [],
+    "myths": [
+      {
+        "myth": "Red marks are scars",
+        "fact": "PIE tends to resolve over time, unlike true scars (Bae-Harboe & Graber 2013)"
+      },
+      {
+        "myth": "Any dark-spot serum will fade red marks",
+        "fact": "PIE is residual erythema from vessels, not a pigment change (Bae-Harboe & Graber 2013). Most brighteners act on melanin (Hakozaki 2002)"
+      },
+      {
+        "myth": "Exfoliating harder removes red marks",
+        "fact": "PIE involves vasodilation and inflammatory cytokines (Yang 2025). Irritation adds inflammation"
+      },
+      {
+        "myth": "Nothing works except lasers",
+        "fact": "15% azelaic acid beat placebo for PIE in an RCT (Shucheng 2024), although lasers are faster for stubborn marks"
+      }
+    ],
     "timeline": "PAE usually resolves within about 12 months without treatment but can persist (Ruchiatan 2025).",
     "seeDerm": [
       "Marks are still clearly red after 6–12 months of gentle care.",
@@ -1343,7 +1866,14 @@ const SKIN_LIBRARY = [
       "Vitamin C (limited evidence).",
       "Kojic acid, glycolic acid, soy, licorice, arbutin and N-acetylglucosamine (limited evidence)."
     ],
-    "avoid": [],
+    "avoid": [
+      "Picking, squeezing and scrubbing",
+      "Aggressive exfoliation in darker skin tones, because it \"can lead to increased pigmentation\"",
+      "Liquid bleach, and imported \"lightening\" creams with unlisted steroids or mercury",
+      "Stacking several strong actives on the same night",
+      "Fragranced or irritating products",
+      "Pregnancy: avoid retinoids and hydroquinone, and check with your doctor"
+    ],
     "triggers": [
       "Inflamed acne, especially lesions that are picked or squeezed (AAD acne in darker skin).",
       "Eczema, psoriasis, insect bites, burns, cuts, waxing and shaving bumps (AAD; Davis & Callender 2010).",
@@ -1351,7 +1881,24 @@ const SKIN_LIBRARY = [
       "Sun and visible light (MDedge).",
       "Retinoid dermatitis. In one 40-week tretinoin trial for PIH (n=54), 50% developed retinoid dermatitis, which is a warning to ramp slowly (Davis & Callender 2010)."
     ],
-    "myths": [],
+    "myths": [
+      {
+        "myth": "Dark marks are scars",
+        "fact": "PIH changes only the colour, and both PIH and PIE tend to resolve over time, unlike true scars (Bae-Harboe & Graber 2013)"
+      },
+      {
+        "myth": "Darker skin doesn't need sunscreen",
+        "fact": "Visible light causes persistent darkening mainly in Fitzpatrick IV–VI, and iron-oxide tints block it (MDedge)"
+      },
+      {
+        "myth": "Stronger exfoliation fades marks faster",
+        "fact": "Irritation from the treatment itself can cause or worsen PIH (Davis & Callender 2010)"
+      },
+      {
+        "myth": "Niacinamide works by blocking melanin production",
+        "fact": "It does not inhibit tyrosinase. It reduces melanosome transfer to skin cells (Hakozaki 2002)"
+      }
+    ],
     "timeline": "Shallow (epidermal) spots take 6–12 months to fade. Deep discoloration can take years (AAD). Dermal PIH may be permanent (Davis & Callender 2010).",
     "seeDerm": [
       "Marks are grey-blue (possibly dermal) or show no improvement after 3–6 months of consistent care.",
@@ -1414,7 +1961,28 @@ const SKIN_LIBRARY = [
       "Hormonal phases, e.g. ovulation (Roh 2006).",
       "Chronic acne (Lee 2016)."
     ],
-    "myths": [],
+    "myths": [
+      {
+        "myth": "Pores open and close with hot and cold water",
+        "fact": "Pores have no muscles. The AAD advises avoiding hot water and scrubbing (AAD)"
+      },
+      {
+        "myth": "You can get rid of sebaceous filaments",
+        "fact": "They are a normal structure and can only be minimised (Cleveland Clinic)"
+      },
+      {
+        "myth": "Big pores mean acne",
+        "fact": "In one study, acne severity wasn't associated with pore size, but sebum was (Roh 2006)"
+      },
+      {
+        "myth": "Any product can shrink pores permanently",
+        "fact": "Pore-shrinking treatments are \"not very effective\" (DermNet)"
+      },
+      {
+        "myth": "Pollution is the main cause",
+        "fact": "In 1 million people, pollution showed no significant correlation, while sun and low humidity did (Zhou 2024)"
+      }
+    ],
     "timeline": "Oil reduction with niacinamide showed up at 2–4 weeks in trials (Draelos 2006).",
     "seeDerm": [
       "A sudden increase in oiliness with irregular periods, excess hair or scalp hair thinning (possible hyperandrogenism/PCOS) (WHO).",
@@ -1464,7 +2032,13 @@ const SKIN_LIBRARY = [
       "Green-tinted primers or tinted SPF",
       "Lifestyle:"
     ],
-    "avoid": [],
+    "avoid": [
+      "Exfoliants (especially scrubs), alcohol-based products and topical steroids on the face (DermNet rosacea)",
+      "Fragrance, essential oils, menthol and camphor (\"cooling\" products)",
+      "Hot water, saunas, steaming and hot yoga if they trigger you",
+      "Starting several new products at once",
+      "Strong retinoids or glycolic acid while redness is active"
+    ],
     "triggers": [
       "Environment: sun 81%, hot weather 75%, wind 57%, humidity 44%, indoor heat 41%.",
       "Lifestyle: emotional stress 79%, heavy exercise 56%, alcohol 52%, hot baths 51%, cold weather 46%.",
@@ -1472,7 +2046,24 @@ const SKIN_LIBRARY = [
       "Products: certain skincare products 41%, cosmetics 27%.",
       "Other: medications 15%."
     ],
-    "myths": [],
+    "myths": [
+      {
+        "myth": "Red skin needs stronger acne or exfoliating products",
+        "fact": "Exfoliants and alcohol-based products are specifically advised against for rosacea-type redness (DermNet rosacea)"
+      },
+      {
+        "myth": "Rosacea only affects fair-skinned people",
+        "fact": "It is increasingly diagnosed in people of Asian, Latin American and African ancestry (AAD causes)"
+      },
+      {
+        "myth": "Flushing is always harmless",
+        "fact": "Most is, but flushing can be caused by medications or rare hormone-secreting tumours (DermNet flushing)"
+      },
+      {
+        "myth": "Everyone with redness has the same triggers",
+        "fact": "Triggers vary. Sun (81%) and stress (79%) are the most common, but individual diaries are recommended (NRS)"
+      }
+    ],
     "timeline": "Irritation redness from a product usually settles within days to 2 weeks after stopping the product and simplifying the routine.",
     "seeDerm": [
       "Persistent central-face redness for more than about 4 weeks, flushing plus bumps or visible vessels, burning or stinging, or eye symptoms (possible rosacea) (AAD).",
@@ -1528,7 +2119,28 @@ const SKIN_LIBRARY = [
       "Topical steroids can aggravate rosacea and cause steroid-induced rosacea (DermNet).",
       "Over-cleansing: a case-control study (999 cases, 1,010 controls) linked excessive cleansing with rosacea (JDermis review). This is an association."
     ],
-    "myths": [],
+    "myths": [
+      {
+        "myth": "Rosacea is caused by poor hygiene",
+        "fact": "It is driven by inflammation, including cathelicidin, nerves/vessels and Demodex (AAD). Over-cleansing is actually linked with it (JDermis review)"
+      },
+      {
+        "myth": "Rosacea only affects fair-skinned people",
+        "fact": "It is increasingly diagnosed in Asian, Latin American and African-ancestry people (AAD). The 2024 survey found 2.3–4.3% across ethnic groups (NRS 2024)"
+      },
+      {
+        "myth": "Rosacea is just adult acne, so treat it with acne products",
+        "fact": "Rosacea lacks comedones, and irritants like glycolic/lactic acid are on the AAD avoid list (DermNet; AAD)"
+      },
+      {
+        "myth": "Hydrocortisone calms rosacea",
+        "fact": "Topical steroids aggravate it and can cause steroid-induced rosacea (DermNet)"
+      },
+      {
+        "myth": "Everyone has the same triggers",
+        "fact": "Triggers vary widely. Sun led at 81%, but products affected 41% and dairy only 8% (NRS survey)"
+      }
+    ],
     "timeline": "Rosacea is chronic. The aim is control, meaning normalised skin tone and fewer flares, rather than removing every trace of colour (NRS 2019).",
     "seeDerm": [
       "Any suspected rosacea: confirmation and prescription therapy make clear or near-clear skin possible for more patients (NRS 2019).",
@@ -1582,7 +2194,14 @@ const SKIN_LIBRARY = [
       "Retinoids:",
       "Professional (names only):"
     ],
-    "avoid": [],
+    "avoid": [
+      "Gritty scrubs, brushes and aggressive rubbing",
+      "Layering an AHA, a BHA and a retinoid on the same night",
+      "Aggressive exfoliation on darker skin tones, which can cause dark spots",
+      "Squeezing bumps: comedones scar and pigment, and KP won't clear",
+      "AHAs without daily SPF",
+      "Pregnancy: avoid retinoids and high-% leave-on salicylic acid"
+    ],
     "triggers": [
       "Cold, dry weather and low humidity, and frequent swimming (for KP) (AAD KP).",
       "Hot water, long showers and harsh foaming cleansers.",
@@ -1590,7 +2209,28 @@ const SKIN_LIBRARY = [
       "Retinoids or benzoyl peroxide without moisturizer. The AAD advises checking these before exfoliating (AAD exfoliation).",
       "Heavy comedogenic products (for closed comedones) (AAD acne in darker skin)."
     ],
-    "myths": [],
+    "myths": [
+      {
+        "myth": "Scrubbing is the best way to smooth skin",
+        "fact": "Chemical exfoliation with moisturizer is gentler. The AAD warns against over-exfoliating and against aggressive methods on darker skin (AAD exfoliation)"
+      },
+      {
+        "myth": "All tiny bumps are clogged pores",
+        "fact": "KP bumps are keratin plugs in hair follicles, which is different from comedones (AAD KP; DermNet comedonal acne)"
+      },
+      {
+        "myth": "KP can be cured",
+        "fact": "Treatment controls it. It often clears gradually over years (AAD KP treatment)"
+      },
+      {
+        "myth": "Urea is just a moisturizer",
+        "fact": "At higher concentrations it is keratolytic, and it also upregulates barrier proteins (Piquero-Casals 2021)"
+      },
+      {
+        "myth": "Stronger peels give lasting KP results",
+        "fact": "Glycolic peels at 50–70% showed no sustained benefit at 5 years (Dampa 2025)"
+      }
+    ],
     "timeline": "Flaky roughness improves within days to 2–4 weeks of consistent moisturizing and gentle exfoliation. Urea effects on KP were seen from week 1 (Dampa 2025).",
     "seeDerm": [
       "There is no improvement after 4–6 weeks of consistent care (AAD KP treatment).",
@@ -1651,7 +2291,28 @@ const SKIN_LIBRARY = [
       "Occlusive, oily products. These are a documented risk for Malassezia folliculitis (DermNet MF), and extrapolating that to SD is reasonable but not proven.",
       "Stopping maintenance: SD relapses when treatment stops (Turchin 2025)."
     ],
-    "myths": [],
+    "myths": [
+      {
+        "myth": "Flakes mean dry skin, so use a rich oil",
+        "fact": "SD affects oil-rich areas and is driven by lipid-dependent Malassezia (DermNet; MDPI 2025)"
+      },
+      {
+        "myth": "It's caused by poor hygiene and is contagious",
+        "fact": "It is not contagious (Cleveland Clinic). It reflects host susceptibility to normal yeast (JCAD)"
+      },
+      {
+        "myth": "Hydrocortisone is the best fix",
+        "fact": "It relapses sooner than antifungals (JCAD management). Ketoconazole matches steroids with fewer adverse effects (Turchin 2025)"
+      },
+      {
+        "myth": "More sebum always means worse SD",
+        "fact": "Some very oily people never get SD. Lipid composition and immune response matter (JCAD)"
+      },
+      {
+        "myth": "Once cleared, it's gone",
+        "fact": "It is chronic. Weekly maintenance prevents flares (AAD treatment)"
+      }
+    ],
     "timeline": "Antifungal trials measure clearance at 4 weeks (Turchin 2025). Ciclopirox separates from vehicle by day 28 (JCAD management).",
     "seeDerm": [
       "No improvement after about 4 weeks of consistent antifungal washing.",
@@ -1699,13 +2360,38 @@ const SKIN_LIBRARY = [
       "Stress management",
       "Professional:"
     ],
-    "avoid": [],
+    "avoid": [
+      "Fragrance and essential oils, alcohol-heavy toners, menthol, camphor, SLS",
+      "Frequent or strong AHAs",
+      "Starting several products at once"
+    ],
     "triggers": [
       "Four categories: physical (UV, heat, cold, wind), chemical (cosmetics, soaps, water, pollutants), psychological (stress) and hormonal (menstrual cycle) (Misery 2016).",
       "Cincinnati data, sensitive vs non-sensitive: stress 63% vs 24%; rough fabrics 71% vs 43%; menstrual cycle 60% vs 33% of women. Sensitive people are about 7× more likely to report cosmetic reactions an",
       "Ingredients often implicated: fragrance, alcohol, menthol, camphor, glycolic and lactic acid, urea, SLS (AAD rosacea tips); lactic acid, propylene glycol, cocamidopropyl betaine (DermNet)."
     ],
-    "myths": [],
+    "myths": [
+      {
+        "myth": "Sensitive skin always looks red",
+        "fact": "the skin can look normal; symptoms are sensations (Misery 2016)"
+      },
+      {
+        "myth": "Only a few people have it",
+        "fact": "about 71% report some degree (Chen 2020 / MDPI review)"
+      },
+      {
+        "myth": "It's \"all in your head",
+        "fact": "measurable nerve-fibre and TRPV1 changes are documented (MDPI review)"
+      },
+      {
+        "myth": "Natural\" or essential-oil products are safest",
+        "fact": "fragrance is a leading irritant and allergen to avoid (AAD rosacea tips)"
+      },
+      {
+        "myth": "Hypoallergenic\" guarantees no reaction",
+        "fact": "dermatologists still advise a 7–10 day test (AAD)"
+      }
+    ],
     "timeline": "1–2 weeks after simplifying: fewer stinging episodes.",
     "seeDerm": [
       "Persistent redness, flushing, visible vessels or bumps (possible rosacea).",
@@ -1753,7 +2439,13 @@ const SKIN_LIBRARY = [
       "Petrolatum as a spot occlusive",
       "Professional options:"
     ],
-    "avoid": [],
+    "avoid": [
+      "Alkaline bar soap, high-foam sulfate cleansers, and washing more than twice a day",
+      "Alcohol-heavy \"pore-tightening\" toners and menthol",
+      "Scrubs and daily clay masks",
+      "Two strong actives on the same night, or introducing more than one new active at a time",
+      "Oils and esters if fungal acne is suspected"
+    ],
     "triggers": [
       "Double-foaming or alkaline cleansers and \"squeaky-clean\" washing (MDPI pH review).",
       "Skipping moisturizer \"because I'm oily\".",
@@ -1762,7 +2454,28 @@ const SKIN_LIBRARY = [
       "Low humidity, heating or air-conditioning (TEWL review).",
       "Stress, which slows barrier recovery (Garg 2001)."
     ],
-    "myths": [],
+    "myths": [
+      {
+        "myth": "Dehydration makes skin produce more oil",
+        "fact": "barrier damage, high sebum and comedones are linked, but causation is unproven (Sukanjanapong 2024; Yamamoto 1995)"
+      },
+      {
+        "myth": "Oily skin should skip moisturizer",
+        "fact": "oily and acne skin can have high TEWL; moisturizers support barrier and acne treatment (JCAD; AAD rosacea/moisturizer tips)"
+      },
+      {
+        "myth": "Oil on the skin means it's moisturized",
+        "fact": "sebum ≠ stratum-corneum water; high-sebum, low-hydration skin exists (Sci Rep 2025)"
+      },
+      {
+        "myth": "Stronger cleansing clears clogged pores faster",
+        "fact": "alkaline cleansing disturbs pH and barrier enzymes (MDPI pH review); closed comedones respond to retinoids over ≥12 weeks (AAD 202403389-5/fulltext))"
+      },
+      {
+        "myth": "All oils clog pores",
+        "fact": "a linoleic-acid-rich topical reduced microcomedones in a small RCT (Letawe 1998). Individual tolerance varies"
+      }
+    ],
     "timeline": "1–2 weeks: less tightness and rebound shine feels calmer. Flaky patches settle once cleansing is gentler.",
     "seeDerm": [
       "Painful, cystic or scarring acne, or no improvement after 12 weeks of consistent OTC care (Glowphase referral flag; AAD 202403389-5/fulltext)).",
@@ -1807,14 +2520,42 @@ const SKIN_LIBRARY = [
       "AHAs (glycolic or lactic up to 10%, pH ≥3.5).",
       "Prescription options:"
     ],
-    "avoid": [],
+    "avoid": [
+      "Tanning, including tanning beds, and skipping SPF on cloudy or indoor-window days",
+      "Trying to \"fade\" a spot that meets any ABCDE criterion",
+      "Over-exfoliating (several acids plus scrubs), which causes irritation without faster fading",
+      "Using AHAs without sunscreen",
+      "Unregulated \"spot remover\" creams or DIY acids",
+      "Pregnancy: avoid retinoids and hydroquinone"
+    ],
     "triggers": [
       "Cumulative sun exposure, sunburns and midday sun from 10 a.m. to 2 p.m. (Mayo).",
       "Tanning beds (Mayo).",
       "Stopping sun protection after treatment: spots can come back (Cleveland Clinic).",
       "AHAs increase UV sensitivity while in use. After 4 weeks, sensitivity to UV reddening rose 18% and UV cell damage doubled. The effect is reversible within a week of stopping (FDA)."
     ],
-    "myths": [],
+    "myths": [
+      {
+        "myth": "Liver spots are caused by liver problems",
+        "fact": "They are caused by UV and are only named for the colour (Cleveland Clinic)"
+      },
+      {
+        "myth": "Sunspots are just freckles",
+        "fact": "Freckles start in early childhood, measure 1–2 mm and fade in winter. Lentigines appear later, are larger and don't fade seasonally (Cleveland Clinic freckles)"
+      },
+      {
+        "myth": "A brown spot on an older person is always harmless",
+        "fact": "Sunspots can resemble skin cancer, so black, growing, irregular or bleeding spots need a doctor (Mayo)"
+      },
+      {
+        "myth": "Creams work as well as lasers",
+        "fact": "Across 41 trials, lasers outperformed other modalities (Mardani 2025)"
+      },
+      {
+        "myth": "Sunscreen only prevents",
+        "fact": "Strict sun protection may modestly lighten existing lentigines (DermNet)"
+      }
+    ],
     "timeline": "Sunspots do not fade on their own. They persist all year (DermNet).",
     "seeDerm": [
       "Any ABCDE feature, a new spot after 40 that looks different from your others (\"ugly duckling\"), or a spot that itches, bleeds or crusts (AAD ABCDEs; Mayo).",
@@ -1862,7 +2603,24 @@ const SKIN_LIBRARY = [
       "Irritating or fragranced eye products and lash glues (contact dermatitis)",
       "Smoking (Mayo Clinic)"
     ],
-    "myths": [],
+    "myths": [
+      {
+        "myth": "Caffeine eye cream shrinks bags",
+        "fact": "A placebo-controlled trial found 3% caffeine gel no better than plain gel. Cooling did the work (JAPS trial)"
+      },
+      {
+        "myth": "Bags are caused only by lack of sleep",
+        "fact": "Aging, heredity, fat changes, allergies and salt all contribute (Mayo Clinic)"
+      },
+      {
+        "myth": "Bags are just loose ligaments",
+        "fact": "MRI shows increasing lower-lid fat is the largest contributor to age-related bulging (Darcy 2008)"
+      },
+      {
+        "myth": "Eye creams can permanently remove bags",
+        "fact": "OTC products only help temporarily. Lasting change needs medical treatment (Johns Hopkins)"
+      }
+    ],
     "timeline": "Minutes–hours: cold and cooling gels reduce morning fluid puffiness temporarily (JAPS trial; Mayo Clinic)",
     "seeDerm": [
       "Emergency: swelling of lips, tongue or throat, trouble breathing or swallowing (angioedema/anaphylaxis) (Cleveland Clinic – Facial swelling).",
@@ -1908,14 +2666,41 @@ const SKIN_LIBRARY = [
       "Tolerability:",
       "Limits:"
     ],
-    "avoid": [],
+    "avoid": [
+      "Believing \"lifting/firming\" claims on creams",
+      "Aggressive exfoliation on thin, dry mature skin",
+      "Layering several anti-aging products at once",
+      "Retinoids in pregnancy",
+      "Unregulated at-home devices and DIY injectables"
+    ],
     "triggers": [
       "Cumulative UV, tanning (AAD)",
       "Smoking",
       "Estrogen decline (Int J Womens Dermatol 2019)",
       "Dryness and irritation, which make aging signs more visible (AAD)"
     ],
-    "myths": [],
+    "myths": [
+      {
+        "myth": "Firming creams tighten sagging skin",
+        "fact": "Sagging mainly tracks with chronological, structural aging (Flament 2013), and even tretinoin does not reverse photoaging (FDA label)"
+      },
+      {
+        "myth": "Bakuchiol is proven \"as good as retinol",
+        "fact": "One 44-person, 12-week trial found no significant difference. Larger studies are needed (Dhaliwal 2019; BAD)"
+      },
+      {
+        "myth": "It's too late for retinoids after 60",
+        "fact": "Retinol improved wrinkles and procollagen in adults with a mean age of 87 (Kafi 2007)"
+      },
+      {
+        "myth": "Collagen loss is steady, so menopause doesn't matter",
+        "fact": "Up to 30% of dermal collagen may be lost in the first 5 years after menopause (Int J Womens Dermatol 2019)"
+      },
+      {
+        "myth": "Expensive creams work better",
+        "fact": "AAD says price does not predict effectiveness (AAD)"
+      }
+    ],
     "timeline": "Immediately: moisturizers soften fine surface lines (AAD)",
     "seeDerm": [
       "You want in-office options for sagging, volume loss or deep folds. Treatments like botulinum toxin need in-depth medical knowledge to inject safely (AAD – Wrinkles).",
