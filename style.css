@@ -1492,15 +1492,22 @@ img { display: block; max-width: 100%; }
     inset 0 1px 0 rgba(255,255,255,0.95);
 }
 .search-input::placeholder {
-  /* Switched from italic Playfair (decorative) to DM Sans (functional) —
-     part of the premium/clean redesign, 2026-07-19. */
-  color: #8A858E;
-  font-family: 'DM Sans', sans-serif;
-  font-style: normal;
-  font-size: 0.84rem;
-  letter-spacing: 0.1px;
-  opacity: 0.8;
-}
+    /* Placeholder ink: #4B4348 (--gp-shadow) at full strength. The previous
+       #8A858E at 0.8 opacity measured 2.65:1 on all four search fields. */
+    color: var(--ink3);
+    font-family: 'DM Sans', sans-serif;
+    font-style: normal;
+    font-size: 0.84rem;
+    letter-spacing: 0.1px;
+    opacity: 1;
+  }
+
+  /* Rename field too: the UA default #757575 only just cleared 4.5:1 and was
+     the last placeholder on the site without a palette colour. */
+  .rename-input::placeholder {
+    color: var(--ink3);
+    opacity: 1;
+  }
 
 .filter-row { display: flex; gap: var(--sp-2); flex-wrap: wrap; margin-bottom: var(--sp-4); align-items: center; }
 .filter-label {
@@ -5011,13 +5018,13 @@ img { display: block; max-width: 100%; }
     0 1px 4px rgba(120,160,180,0.06);
   transition: all 0.24s var(--ease);
 }
-.prod-search-input::placeholder {
-  color: var(--ink3);
-  font-family: 'DM Sans', sans-serif;
-  font-size: 0.82rem;
-  font-weight: 400;
-  opacity: 0.55;
-}
+  .prod-search-input::placeholder {
+    color: var(--ink3);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 400;
+    opacity: 1;
+  }
 .prod-search-input:focus {
   outline: none;
   border-color: rgba(174,239,255,0.75);
