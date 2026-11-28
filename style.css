@@ -120,7 +120,7 @@
      These stay WARM on purpose. Green/amber/red is one of the few near-universal
      colour conventions and this app's danger state has real consequences. An iced
      version was mocked and rejected. Do not convert. */
-  --st-ok-tint:    #F2F6F3;   --st-ok-ink:    #477356;   /* 4.99:1 */
+  --st-ok-tint:    #F2F6F3;   --st-ok-ink:    #3E6449;   /* 4.99:1 */
   --st-warn-tint:  #F8F5EE;   --st-warn-ink:  #7A5C1B;   /* 4.63:1 */
   --st-bad-tint:   #F9F2F2;   --st-bad-ink:   #9E464D;   /* 5.53:1 */
 
@@ -1681,7 +1681,7 @@ img { display: block; max-width: 100%; }
 .ing-scale-cols{ display:flex; overflow-x:auto; gap:0; padding-bottom:6px; -webkit-overflow-scrolling:touch; }
 .ing-scale-col{ flex:0 0 78px; text-align:center; padding:6px 4px 0; border-top:1px solid rgba(199,180,255,0.3); }
 .ing-scale-num{ display:block; font-size:0.68rem; font-weight:800; margin-bottom:3px; }
-.ing-scale-num.safe{ color:#477356; }
+.ing-scale-num.safe{ color:#3E6449; }
 .ing-scale-num.warn{ color:#5B7090; }
 .ing-scale-num.danger{ color:#8A5A6E; }
 .ing-scale-txt{ display:block; font-size:0.58rem; line-height:1.4; color:#3F5A70; }
@@ -2906,7 +2906,7 @@ img { display: block; max-width: 100%; }
 .fsc-row.unmatched { opacity: 0.62; }
 .fsc-ing-name { font-size: 0.71rem; color: #3A4C5C; line-height: 1.3; padding-right: 4px; }
 .fsc-badge { font-size: 0.68rem; font-weight: 700; text-align: center; border-radius: 8px; padding: 2px 0; }
-.fsc-badge.b-low  { background: rgba(43,140,116,0.12); color: #477356; }
+.fsc-badge.b-low  { background: rgba(43,140,116,0.12); color: #3E6449; }
 .fsc-badge.b-mid  { background: rgba(91,112,144,0.13); color: #5B7090; }
 .fsc-badge.b-high { background: rgba(154,96,32,0.13);  color: #9A6020; }
 .fsc-notscored { grid-column: 2 / 5; font-size: 0.68rem; font-weight: 500; color: #4A6888; text-align: center; letter-spacing: 0.01em; }
@@ -2971,7 +2971,7 @@ img { display: block; max-width: 100%; }
 .ing-meter-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .ing-meter-label { font-size: 0.68rem; font-weight: 600; color: #4A6780; }
 .ing-meter-val { font-size: 0.68rem; font-weight: 700; }
-.ing-meter-val.safe   { color: #477356; }
+.ing-meter-val.safe   { color: #3E6449; }
 .ing-meter-val.warn   { color: #5B7090; }
 .ing-meter-val.danger { color: #8A5A6E; }
 .ing-meter-track {
