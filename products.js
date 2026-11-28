@@ -63,7 +63,11 @@ var PRODUCT_DB=[
   "functionTags": [
    "barrier support"
   ]
- },
+ ,
+  "safetyTags": [
+   "comedone-safe",
+   "avoid-damaged-barrier"
+  ]},
  {
   "id": 3,
   "brand": "Aestura",
@@ -225,7 +229,11 @@ var PRODUCT_DB=[
   "functionTags": [
    "pore care"
   ]
- },
+ ,
+  "safetyTags": [
+   "comedone-safe",
+   "avoid-damaged-barrier"
+  ]},
  {
   "id": 8,
   "brand": "Anua",
@@ -394,7 +402,12 @@ var PRODUCT_DB=[
   "safetyTags": [
    "comedone-safe"
   ]
- },
+ ,
+  "functionTags": [
+   "pore care",
+   "calming",
+   "glow support"
+  ]},
  {
   "id": 13,
   "imageUrl": "https://media.augustinusbader.com/catalog/product/cache/1a4a2600ea10a3f89257e67d78389a05/a/b/ab2022-the-cream-50ml-v2_1.png",
@@ -456,7 +469,10 @@ var PRODUCT_DB=[
   "functionTags": [
    "elasticity support"
   ]
- },
+ ,
+  "safetyTags": [
+   "recovery-safe"
+  ]},
  {
   "id": 15,
   "brand": "Beauty of Joseon",
@@ -486,7 +502,11 @@ var PRODUCT_DB=[
   "safetyTags": [
    "comedone-safe"
   ]
- },
+ ,
+  "functionTags": [
+   "pore care",
+   "calming"
+  ]},
  {
   "id": 16,
   "brand": "Beauty of Joseon",
@@ -677,7 +697,16 @@ var PRODUCT_DB=[
   "medicubeMode": "None",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0558/4135/7989/files/green-plum-refreshing-cleanser-1-front.webp",
   "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0558/4135/7989/files/green-plum-refreshing-cleanser-1-front.webp"
- },
+ ,
+  "functionTags": [
+   "pore care",
+   "recovery safe",
+   "calming"
+  ],
+  "safetyTags": [
+   "comedone-safe",
+   "recovery-safe"
+  ]},
  {
   "id": 22,
   "brand": "Beauty of Joseon",
@@ -705,7 +734,12 @@ var PRODUCT_DB=[
   "safetyTags": [
    "comedone-safe"
   ]
- },
+ ,
+  "functionTags": [
+   "glow support",
+   "hydration support",
+   "pore care"
+  ]},
  {
   "id": 23,
   "brand": "Beauty of Joseon",
@@ -733,7 +767,11 @@ var PRODUCT_DB=[
   "safetyTags": [
    "comedone-safe"
   ]
- },
+ ,
+  "functionTags": [
+   "pore care",
+   "calming"
+  ]},
  {
   "id": 24,
   "brand": "Beauty of Joseon",
@@ -761,7 +799,12 @@ var PRODUCT_DB=[
   "functionTags": [
    "elasticity support"
   ]
- },
+ ,
+  "safetyTags": [
+   "comedone-safe",
+   "oily-safe",
+   "avoid-damaged-barrier"
+  ]},
  {
   "id": 25,
   "brand": "Beauty of Joseon",
@@ -787,7 +830,11 @@ var PRODUCT_DB=[
   "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0558/4135/7989/files/relief-sunscreen-1-front.webp",
   "daytimeOnly": true,
   "safetyTags": ["comedone-safe", "oily-safe"]
- },
+ ,
+  "functionTags": [
+   "hydration support",
+   "calming"
+  ]},
  {
   "id": 26,
   "brand": "Beauty of Joseon",
@@ -819,7 +866,12 @@ var PRODUCT_DB=[
   "safetyTags": [
    "avoid-damaged-barrier"
   ]
- },
+ ,
+  "functionTags": [
+   "elasticity support",
+   "hydration support",
+   "overnight repair"
+  ]},
  {
   "id": 27,
   "brand": "Beauty of Joseon",
@@ -907,7 +959,10 @@ var PRODUCT_DB=[
   "safetyTags": [
    "comedone-safe"
   ]
- },
+ ,
+  "functionTags": [
+   "calming"
+  ]},
  {
   "id": 30,
   "brand": "COSRX",
@@ -1086,7 +1141,12 @@ var PRODUCT_DB=[
   "imageUrl": "https://cdn.shopify.com/s/files/1/0513/3775/6828/files/full-fit-propolis-synergy-toner-cosrx-official-1.jpg",
   "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0513/3775/6828/files/full-fit-propolis-synergy-toner-cosrx-official-1.jpg",
   "safetyTags": ["comedone-safe", "oily-safe"]
- },
+ ,
+  "functionTags": [
+   "hydration support",
+   "glow support",
+   "calming"
+  ]},
  {
   "id": 36,
   "brand": "COSRX",
@@ -1114,7 +1174,11 @@ var PRODUCT_DB=[
   "safetyTags": [
    "comedone-safe"
   ]
- },
+ ,
+  "functionTags": [
+   "pore care",
+   "calming"
+  ]},
  {
   "id": 37,
   "brand": "COSRX",
@@ -1275,7 +1339,12 @@ var PRODUCT_DB=[
   "safetyTags": [
    "comedone-safe"
   ]
- },
+ ,
+  "functionTags": [
+   "pore care",
+   "calming",
+   "barrier support"
+  ]},
  {
   "id": 42,
   "brand": "CeraVe",
@@ -1334,7 +1403,12 @@ var PRODUCT_DB=[
   "safetyTags": [
    "comedone-safe"
   ]
- },
+ ,
+  "functionTags": [
+   "calming",
+   "barrier support",
+   "hydration support"
+  ]},
  {
   "id": 44,
   "brand": "CeraVe",
@@ -1428,7 +1502,11 @@ var PRODUCT_DB=[
   "thumbnailUrl": "https://www.cerave.com/-/media/project/loreal/brand-sites/cerave/americas/us/products-v3/renewing-sa-cleanser/700x700/renewing_sa_cleanser_8oz_front_new-700x700-v2.jpg?rev=06afd4d433644497b84c85d5562b0484",
   "exfoliationIntensity": "barrier-safe exfoliant",
   "safetyTags": ["fungal-acne-safe", "comedone-safe"]
- },
+ ,
+  "functionTags": [
+   "pore care",
+   "calming"
+  ]},
  {
   "id": 47,
   "brand": "CeraVe",
@@ -1488,7 +1566,12 @@ var PRODUCT_DB=[
   "safetyTags": [
    "comedone-safe"
   ]
- },
+ ,
+  "functionTags": [
+   "calming",
+   "hydration support",
+   "barrier support"
+  ]},
  {
   "id": 49,
   "brand": "Cetaphil",
@@ -1545,7 +1628,15 @@ var PRODUCT_DB=[
   "medicubeMode": "MC",
   "imageUrl": "https://incidecoder-content.storage.googleapis.com/d58f5139-204b-4676-b5a5-d7e4b2f49bc2/products/cetaphil-moisturising-lotion-india/cetaphil-moisturising-lotion-india_front_photo_original.jpeg",
   "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/d58f5139-204b-4676-b5a5-d7e4b2f49bc2/products/cetaphil-moisturising-lotion-india/cetaphil-moisturising-lotion-india_front_photo_300x300@1x.jpeg"
- },
+ ,
+  "functionTags": [
+   "hydration support",
+   "barrier support"
+  ],
+  "safetyTags": [
+   "recovery-safe",
+   "sensitive-skin-safe"
+  ]},
  {
   "id": 51,
   "imageUrl": "https://www.clinique.com/media/export/cms/products/600x750/cl_sku_61EP01_600x750_0.png",
@@ -1569,7 +1660,15 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "MC",
   "thumbnailUrl": "https://www.clinique.com/media/export/cms/products/600x750/cl_sku_61EP01_600x750_0.png"
- },
+ ,
+  "functionTags": [
+   "hydration support",
+   "elasticity support",
+   "glow support"
+  ],
+  "safetyTags": [
+   "recovery-safe"
+  ]},
  {
   "id": 52,
   "imageUrl": "https://www.clinique.com/media/export/cms/products/600x750/cl_sku_76X201_600x750_0.png",
@@ -1596,7 +1695,11 @@ var PRODUCT_DB=[
   "thumbnailUrl": "https://www.clinique.com/media/export/cms/products/600x750/cl_sku_76X201_600x750_0.png",
   "exfoliationIntensity": "moderate exfoliant",
   "safetyTags": ["fungal-acne-safe", "comedone-safe"]
- },
+ ,
+  "functionTags": [
+   "pore care",
+   "glow support"
+  ]},
  {
   "id": 53,
   "imageUrl": "https://www.clinique.com/media/export/cms/products/600x750/cl_sku_7T5R01_600x750_0.png",
@@ -1683,7 +1786,16 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มี — ผลิตภัณฑ์ล้างออก",
   "medicubeMode": "None",
   "thumbnailUrl": "https://www.clinique.com/media/export/cms/products/600x750/cl_sku_6CY401_600x750_0.png"
- },
+ ,
+  "functionTags": [
+   "pore care",
+   "recovery safe"
+  ],
+  "safetyTags": [
+   "comedone-safe",
+   "recovery-safe",
+   "sensitive-skin-safe"
+  ]},
  {
   "id": 56,
   "brand": "Cure",
@@ -1711,7 +1823,11 @@ var PRODUCT_DB=[
   "safetyTags": [
    "comedone-safe"
   ]
- },
+ ,
+  "functionTags": [
+   "pore care",
+   "calming"
+  ]},
  {
   "id": 57,
   "brand": "Dr. Althea",
@@ -1974,7 +2090,12 @@ var PRODUCT_DB=[
   "safetyTags": [
    "comedone-safe"
   ]
- },
+ ,
+  "functionTags": [
+   "pore care",
+   "calming",
+   "glow support"
+  ]},
  {
   "id": 65,
   "brand": "Dr. Barbara Sturm",
@@ -2094,7 +2215,10 @@ var PRODUCT_DB=[
   "functionTags": [
    "barrier support"
   ]
- },
+ ,
+  "safetyTags": [
+   "comedone-safe"
+  ]},
  {
   "id": 69,
   "imageUrl": "https://static.thcdn.com/productimg/original/15840346-2055323085280879.jpg",
@@ -2121,7 +2245,11 @@ var PRODUCT_DB=[
   "functionTags": [
    "barrier support"
   ]
- },
+ ,
+  "safetyTags": [
+   "comedone-safe",
+   "avoid-damaged-barrier"
+  ]},
  {
   "id": 71,
   "imageUrl": "https://static.thcdn.com/productimg/original/15147266-1815323085028960.jpg",
@@ -2185,7 +2313,12 @@ var PRODUCT_DB=[
    "hydration support",
    "elasticity support"
   ]
- },
+ ,
+  "safetyTags": [
+   "comedone-safe",
+   "oily-safe",
+   "avoid-damaged-barrier"
+  ]},
  {
   "id": 73,
   "imageUrl": "https://static.thcdn.com/productimg/original/16157036-1285323084782429.jpg",
@@ -2212,7 +2345,15 @@ var PRODUCT_DB=[
   "medicubeMode": "None",
   "thumbnailUrl": "https://static.thcdn.com/productimg/original/16157036-1285323084782429.jpg",
   "daytimeOnly": true
- },
+ ,
+  "functionTags": [
+   "calming",
+   "hydration support"
+  ],
+  "safetyTags": [
+   "comedone-safe",
+   "recovery-safe"
+  ]},
  {
   "id": 74,
   "brand": "Drunk Elephant",
@@ -2272,7 +2413,11 @@ var PRODUCT_DB=[
   "functionTags": [
    "glow support"
   ]
- },
+ ,
+  "safetyTags": [
+   "comedone-safe",
+   "avoid-damaged-barrier"
+  ]},
  {
   "id": 76,
   "brand": "Drunk Elephant",
@@ -2300,7 +2445,11 @@ var PRODUCT_DB=[
   "functionTags": [
    "hydration support"
   ]
- },
+ ,
+  "safetyTags": [
+   "comedone-safe",
+   "oily-safe"
+  ]},
  {
   "id": 77,
   "brand": "Drunk Elephant",
@@ -2331,7 +2480,12 @@ var PRODUCT_DB=[
    "avoid-damaged-barrier",
    "fungal-acne-safe"
   ]
- },
+ ,
+  "functionTags": [
+   "pore care",
+   "glow support",
+   "overnight repair"
+  ]},
  {
   "id": 78,
   "imageUrl": "https://static.thcdn.com/productimg/original/10364543-1855326899332361.jpg",
@@ -2358,7 +2512,11 @@ var PRODUCT_DB=[
   "functionTags": [
    "elasticity support"
   ]
- },
+ ,
+  "safetyTags": [
+   "comedone-safe",
+   "avoid-damaged-barrier"
+  ]},
  {
   "id": 79,
   "brand": "EltaMD",
@@ -2420,7 +2578,11 @@ var PRODUCT_DB=[
   "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0467/8120/2585/files/2-award.png",
   "daytimeOnly": true,
   "safetyTags": ["comedone-safe", "oily-safe"]
- },
+ ,
+  "functionTags": [
+   "calming",
+   "redness support"
+  ]},
  {
   "id": 81,
   "brand": "Eucerin",
@@ -2444,7 +2606,16 @@ var PRODUCT_DB=[
   "medicubeMode": "Booster",
   "imageUrl": "https://images-1.eucerin.com/~/media/eucerin%20relaunch%20media/media-center-items/1/3/f/7462a571b52d4dd7a2784d413af41228-screen.jpg",
   "thumbnailUrl": "https://images-1.eucerin.com/~/media/eucerin%20relaunch%20media/media-center-items/1/3/f/7462a571b52d4dd7a2784d413af41228-screen.jpg"
- },
+ ,
+  "functionTags": [
+   "glow support",
+   "hydration support"
+  ],
+  "safetyTags": [
+   "comedone-safe",
+   "oily-safe",
+   "avoid-damaged-barrier"
+  ]},
  {
   "id": 82,
   "brand": "Eucerin",
@@ -2470,7 +2641,10 @@ var PRODUCT_DB=[
   "thumbnailUrl": "https://images-1.eucerin.com/~/media/eucerin%20relaunch%20media/media-center-items/1/4/0/e8092d0879fe468daf42b6e4cd8af6a5-screen.jpg",
   "daytimeOnly": true,
   "safetyTags": ["comedone-safe", "oily-safe"]
- },
+ ,
+  "functionTags": [
+   "pore care"
+  ]},
  {
   "id": 83,
   "brand": "Eucerin",
@@ -2527,7 +2701,14 @@ var PRODUCT_DB=[
   "medicubeMode": "None",
   "imageUrl": "https://cdn.shopify.com/s/files/1/2474/1834/files/Farmacy_GreenCleanCleansingBalm_100ml_Hero.jpg",
   "thumbnailUrl": "https://cdn.shopify.com/s/files/1/2474/1834/files/Farmacy_GreenCleanCleansingBalm_100ml_Hero.jpg"
- },
+ ,
+  "functionTags": [
+   "pore care",
+   "calming"
+  ],
+  "safetyTags": [
+   "comedone-safe"
+  ]},
  {
   "id": 85,
   "brand": "Farmacy",
@@ -2585,7 +2766,10 @@ var PRODUCT_DB=[
   "functionTags": [
    "hydration support"
   ]
- },
+ ,
+  "safetyTags": [
+   "comedone-safe"
+  ]},
  {
   "id": 87,
   "imageUrl": "https://www.fresh.com/dw/image/v2/BDJQ_PRD/on/demandware.static/-/Sites-fresh_master_catalog/default/dwf472c5d3/product_images/H00006238_plp.jpg",
@@ -2613,7 +2797,11 @@ var PRODUCT_DB=[
   "safetyTags": [
    "comedone-safe"
   ]
- },
+ ,
+  "functionTags": [
+   "calming",
+   "hydration support"
+  ]},
  {
   "id": 88,
   "brand": "Glow Recipe",
@@ -3081,7 +3269,12 @@ var PRODUCT_DB=[
   "functionTags": [
    "pore care"
   ]
- },
+ ,
+  "safetyTags": [
+   "comedone-safe",
+   "oily-safe",
+   "avoid-damaged-barrier"
+  ]},
  {
   "id": 103,
   "imageUrl": "https://laglace.shop/uploads/products/69b8defe336a2_Artboard%2035.png",
@@ -3172,7 +3365,16 @@ var PRODUCT_DB=[
   "doNotCombineTH": "มีน้ำหอม",
   "medicubeMode": "Derma Shot",
   "thumbnailUrl": "https://www.cremedelamer.com/media/export/cms/products/340x340/LM_SKU_332002_26766_340x340_0.png"
- },
+ ,
+  "functionTags": [
+   "barrier support",
+   "hydration support",
+   "elasticity support"
+  ],
+  "safetyTags": [
+   "comedone-safe",
+   "avoid-damaged-barrier"
+  ]},
  {
   "id": 106,
   "imageUrl": "https://static.thcdn.com/productimg/original/16432937-2065335529910075.jpg",
@@ -3197,7 +3399,15 @@ var PRODUCT_DB=[
   "medicubeMode": "None",
   "thumbnailUrl": "https://static.thcdn.com/productimg/original/16432937-2065335529910075.jpg",
   "daytimeOnly": true
- },
+ ,
+  "functionTags": [
+   "calming"
+  ],
+  "safetyTags": [
+   "comedone-safe",
+   "oily-safe",
+   "avoid-damaged-barrier"
+  ]},
  {
   "id": 107,
   "imageUrl": "https://static.thcdn.com/productimg/original/13938508-3695335528324410.jpg",
@@ -3258,7 +3468,11 @@ var PRODUCT_DB=[
   "functionTags": [
    "pore care"
   ]
- },
+ ,
+  "safetyTags": [
+   "comedone-safe",
+   "avoid-damaged-barrier"
+  ]},
  {
   "id": 109,
   "imageUrl": "https://static.thcdn.com/productimg/original/11091821-1415335527893589.jpg",
@@ -3287,7 +3501,10 @@ var PRODUCT_DB=[
   "functionTags": [
    "pore care"
   ]
- },
+ ,
+  "safetyTags": [
+   "avoid-damaged-barrier"
+  ]},
  {
   "id": 110,
   "imageUrl": "https://static.thcdn.com/productimg/original/17222049-1425335527733431.jpg",
@@ -3406,7 +3623,15 @@ var PRODUCT_DB=[
   "imageUrl": "https://cdn.shopify.com/s/files/1/0255/0189/2660/files/PDPImage_1000x1000_LSM.jpg",
   "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0255/0189/2660/files/PDPImage_1000x1000_LSM.jpg",
   "isFaceProduct": false
- },
+ ,
+  "functionTags": [
+   "hydration support",
+   "overnight repair",
+   "barrier support"
+  ],
+  "safetyTags": [
+   "avoid-damaged-barrier"
+  ]},
  {
   "id": 114,
   "brand": "Laneige",
@@ -3437,7 +3662,11 @@ var PRODUCT_DB=[
    "elasticity support",
    "barrier support"
   ]
- },
+ ,
+  "safetyTags": [
+   "comedone-safe",
+   "avoid-damaged-barrier"
+  ]},
  {
   "id": 115,
   "brand": "Laneige",
@@ -3534,7 +3763,10 @@ var PRODUCT_DB=[
    "glow support",
    "hydration support"
   ]
- },
+ ,
+  "safetyTags": [
+   "avoid-damaged-barrier"
+  ]},
  {
   "id": 118,
   "brand": "Medicube",
@@ -3595,7 +3827,10 @@ var PRODUCT_DB=[
    "elasticity support",
    "hydration support"
   ]
- },
+ ,
+  "safetyTags": [
+   "avoid-damaged-barrier"
+  ]},
  {
   "id": 120,
   "brand": "Medicube",
@@ -3721,7 +3956,10 @@ var PRODUCT_DB=[
   "functionTags": [
    "elasticity support"
   ]
- },
+ ,
+  "safetyTags": [
+   "recovery-safe"
+  ]},
  {
   "id": 124,
   "brand": "Mediheal",
@@ -3781,7 +4019,10 @@ var PRODUCT_DB=[
   "functionTags": [
    "glow support"
   ]
- },
+ ,
+  "safetyTags": [
+   "comedone-safe"
+  ]},
  {
   "id": 126,
   "brand": "Medik8",
@@ -3811,7 +4052,11 @@ var PRODUCT_DB=[
   "safetyTags": [
    "avoid-damaged-barrier"
   ]
- },
+ ,
+  "functionTags": [
+   "elasticity support",
+   "overnight repair"
+  ]},
  {
   "id": 127,
   "brand": "Murad",
@@ -4021,7 +4266,11 @@ var PRODUCT_DB=[
   "medicubeMode": "Booster",
   "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/30629b70-26c3-43b3-9d68-50ba4eb40dc0/products/paulas-choice-clinical-niacinamide-20-treatment/paulas-choice-clinical-niacinamide-20-treatment_front_photo_300x300@1x.jpeg",
   "safetyTags": ["comedone-safe", "oily-safe"]
- },
+ ,
+  "functionTags": [
+   "pore care",
+   "glow support"
+  ]},
  {
   "id": 134,
   "brand": "Paula's Choice",
@@ -4108,7 +4357,15 @@ var PRODUCT_DB=[
   "doNotCombineTH": "ไม่มีข้อห้ามสำคัญ",
   "medicubeMode": "Derma Shot",
   "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/780dc19e-c753-4089-8503-2062fff48cfe/products/paulas-choice-rescue-repair-intensive-moisturizer/paulas-choice-rescue-repair-intensive-moisturizer_front_photo_300x300@1x.jpeg"
- },
+ ,
+  "functionTags": [
+   "barrier support",
+   "calming",
+   "hydration support"
+  ],
+  "safetyTags": [
+   "recovery-safe"
+  ]},
  {
   "id": 137,
   "imageUrl": "https://incidecoder-content.storage.googleapis.com/eca4b339-adc6-45a0-9f47-4e236ca298ca/products/purito-oat-in-calming-gel-cream/purito-oat-in-calming-gel-cream_front_photo_original.jpeg",
@@ -4315,7 +4572,12 @@ var PRODUCT_DB=[
   "imageUrl": "https://cdn.shopify.com/s/files/1/0940/1807/6983/files/01_200ml.jpg",
   "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0940/1807/6983/files/01_200ml.jpg",
   "safetyTags": ["comedone-safe", "oily-safe"]
- },
+ ,
+  "functionTags": [
+   "hydration support",
+   "barrier support",
+   "calming"
+  ]},
  {
   "id": 143,
   "brand": "Rhode",
@@ -4444,7 +4706,16 @@ var PRODUCT_DB=[
   "medicubeMode": "None",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0606/5451/8510/files/cleanser-main-png-2000x2000-revision.png",
   "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0606/5451/8510/files/cleanser-main-png-2000x2000-revision.png"
- },
+ ,
+  "functionTags": [
+   "recovery safe",
+   "glow support"
+  ],
+  "safetyTags": [
+   "comedone-safe",
+   "recovery-safe",
+   "fungal-acne-safe"
+  ]},
  {
   "id": 147,
   "brand": "Round Lab",
@@ -4499,7 +4770,14 @@ var PRODUCT_DB=[
   "medicubeMode": "None",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0651/7656/8022/files/Dokdo_Cleansing_Balm_50ml.webp",
   "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0651/7656/8022/files/Dokdo_Cleansing_Balm_50ml.webp"
- },
+ ,
+  "functionTags": [
+   "pore care",
+   "calming"
+  ],
+  "safetyTags": [
+   "comedone-safe"
+  ]},
  {
   "id": 149,
   "brand": "Round Lab",
@@ -4525,7 +4803,14 @@ var PRODUCT_DB=[
   "medicubeMode": "None",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0651/7656/8022/files/1025-dokdo-cleansing-oil-round-lab-1_e3e7ee17-149e-4bcb-814d-88ce57e96d63.jpg",
   "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0651/7656/8022/files/1025-dokdo-cleansing-oil-round-lab-1_e3e7ee17-149e-4bcb-814d-88ce57e96d63.jpg"
- },
+ ,
+  "functionTags": [
+   "pore care",
+   "calming"
+  ],
+  "safetyTags": [
+   "comedone-safe"
+  ]},
  {
   "id": 150,
   "brand": "Round Lab",
@@ -4550,7 +4835,15 @@ var PRODUCT_DB=[
   "medicubeMode": "MC",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0651/7656/8022/files/1025-dokdo-cream-round-lab-1_66b8271b-613f-4510-82e8-b15abb0f1e37.jpg",
   "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0651/7656/8022/files/1025-dokdo-cream-round-lab-1_66b8271b-613f-4510-82e8-b15abb0f1e37.jpg"
- },
+ ,
+  "functionTags": [
+   "hydration support",
+   "barrier support"
+  ],
+  "safetyTags": [
+   "comedone-safe",
+   "recovery-safe"
+  ]},
  {
   "id": 151,
   "brand": "Round Lab",
@@ -4670,7 +4963,11 @@ var PRODUCT_DB=[
   "safetyTags": [
    "comedone-safe"
   ]
- },
+ ,
+  "functionTags": [
+   "calming",
+   "hydration support"
+  ]},
  {
   "id": 155,
   "brand": "Round Lab",
@@ -4759,7 +5056,12 @@ var PRODUCT_DB=[
   "functionTags": [
    "hydration support"
   ]
- },
+ ,
+  "safetyTags": [
+   "comedone-safe",
+   "recovery-safe",
+   "oily-safe"
+  ]},
  {
   "id": 158,
   "brand": "Round Lab",
@@ -4817,7 +5119,11 @@ var PRODUCT_DB=[
   "safetyTags": [
    "comedone-safe"
   ]
- },
+ ,
+  "functionTags": [
+   "calming",
+   "hydration support"
+  ]},
  {
   "id": 160,
   "brand": "Round Lab",
@@ -4844,7 +5150,11 @@ var PRODUCT_DB=[
   "safetyTags": [
    "comedone-safe"
   ]
- },
+ ,
+  "functionTags": [
+   "calming",
+   "redness support"
+  ]},
  {
   "id": 161,
   "brand": "Round Lab",
@@ -4898,7 +5208,12 @@ var PRODUCT_DB=[
   "imageUrl": "https://incidecoder-content.storage.googleapis.com/858498b8-739e-47c1-aab2-d08aa4baba76/products/sk-ii-facial-treatment-essence/sk-ii-facial-treatment-essence_front_photo_original.jpeg",
   "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/858498b8-739e-47c1-aab2-d08aa4baba76/products/sk-ii-facial-treatment-essence/sk-ii-facial-treatment-essence_front_photo_300x300@1x.jpeg",
   "safetyTags": ["comedone-safe", "oily-safe"]
- },
+ ,
+  "functionTags": [
+   "glow support",
+   "hydration support",
+   "elasticity support"
+  ]},
  {
   "id": 163,
   "brand": "Shiseido",
@@ -4927,7 +5242,13 @@ var PRODUCT_DB=[
   "functionTags": [
    "redness support"
   ]
- },
+ ,
+  "safetyTags": [
+   "comedone-safe",
+   "oily-safe",
+   "avoid-damaged-barrier",
+   "fungal-acne-safe"
+  ]},
  {
   "id": 164,
   "brand": "Skin1004",
@@ -4952,7 +5273,14 @@ var PRODUCT_DB=[
   "medicubeMode": "None",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0590/4538/0253/files/skin1004-cleanser-centella-light-cleansing-oil-42321970594038.jpg",
   "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0590/4538/0253/files/skin1004-cleanser-centella-light-cleansing-oil-42321970594038.jpg"
- },
+ ,
+  "functionTags": [
+   "pore care",
+   "calming"
+  ],
+  "safetyTags": [
+   "comedone-safe"
+  ]},
  {
   "id": 165,
   "brand": "Skin1004",
@@ -5239,7 +5567,11 @@ var PRODUCT_DB=[
   "safetyTags": [
    "avoid-damaged-barrier"
   ]
- },
+ ,
+  "functionTags": [
+   "elasticity support",
+   "overnight repair"
+  ]},
  {
   "id": 174,
   "brand": "The Inkey List",
@@ -5324,7 +5656,11 @@ var PRODUCT_DB=[
   "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/94fcc88c-1111-4282-b48d-8b04de8385fd/products/the-ordinary-glycolic-acid-7-toning-solution-6/the-ordinary-glycolic-acid-7-toning-solution-6_front_photo_300x300@1x.jpeg",
   "exfoliationIntensity": "moderate exfoliant",
   "safetyTags": ["comedone-safe", "oily-safe"]
- },
+ ,
+  "functionTags": [
+   "pore care",
+   "glow support"
+  ]},
  {
   "id": 177,
   "imageUrl": "https://incidecoder-content.storage.googleapis.com/9ad01f1a-9e1b-4f1d-ad5c-1b7a95d236ea/products/the-ordinary-hyaluronic-acid-2-b5/the-ordinary-hyaluronic-acid-2-b5_front_photo_original.jpeg",
@@ -5437,7 +5773,11 @@ var PRODUCT_DB=[
   "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/001eccb5-fdc8-46db-b018-13ac06c80138/products/the-ordinary-retinal-0-2-emulsion/the-ordinary-retinal-0-2-emulsion_front_photo_300x300@1x.jpeg",
   "retinoidIntensity": "moderate retinoid",
   "safetyTags": ["avoid-damaged-barrier", "comedone-safe", "oily-safe"]
- },
+ ,
+  "functionTags": [
+   "elasticity support",
+   "overnight repair"
+  ]},
  {
   "id": 181,
   "brand": "Torriden",
@@ -5466,7 +5806,12 @@ var PRODUCT_DB=[
   "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0920/1644/3758/files/01_99b3b498-7ff6-4b24-89ef-1b788f112395.jpg",
   "exfoliationIntensity": "barrier-safe exfoliant",
   "safetyTags": ["fungal-acne-safe", "comedone-safe", "oily-safe"]
- },
+ ,
+  "functionTags": [
+   "pore care",
+   "calming",
+   "hydration support"
+  ]},
  {
   "id": 182,
   "brand": "Torriden",
@@ -5588,7 +5933,11 @@ var PRODUCT_DB=[
   "safetyTags": [
    "comedone-safe"
   ]
- },
+ ,
+  "functionTags": [
+   "calming",
+   "barrier support"
+  ]},
  {
   "id": 186,
   "imageUrl": "https://www.vanicream.com/product/images/pump-tc22o-front.jpg",
@@ -5616,7 +5965,11 @@ var PRODUCT_DB=[
   "safetyTags": [
    "comedone-safe"
   ]
- },
+ ,
+  "functionTags": [
+   "barrier support",
+   "hydration support"
+  ]},
  {
   "id": 187,
   "brand": "d’Alba",
@@ -5642,7 +5995,14 @@ var PRODUCT_DB=[
   "makeupPrep": true,
   "imageUrl": "https://cdn.shopify.com/s/files/1/0591/1094/9047/files/100ml_18802f44-6c65-4476-af0b-7a8e86a25e8c.png",
   "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0591/1094/9047/files/100ml_18802f44-6c65-4476-af0b-7a8e86a25e8c.png"
- },
+ ,
+  "functionTags": [
+   "glow support",
+   "hydration support"
+  ],
+  "safetyTags": [
+   "avoid-damaged-barrier"
+  ]},
  {
   "id": 188,
   "brand": "d’Alba",
@@ -5744,7 +6104,12 @@ var PRODUCT_DB=[
    "elasticity support",
    "hydration support"
   ]
- },
+ ,
+  "safetyTags": [
+   "comedone-safe",
+   "oily-safe",
+   "fungal-acne-safe"
+  ]},
  {
   "id": 191,
   "brand": "Haruharu Wonder",
@@ -5818,7 +6183,11 @@ var PRODUCT_DB=[
   "safetyTags": [
    "comedone-safe"
   ]
- },
+ ,
+  "functionTags": [
+   "calming",
+   "hydration support"
+  ]},
  {
   "id": 193,
   "brand": "Haruharu Wonder",
@@ -5887,7 +6256,16 @@ var PRODUCT_DB=[
   "sourceUrl": "https://haruharuwonder.com/products/haruharuwonder-black-rice-moisture-cleansing-oil",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0707/0190/8217/files/cleansingoil_icon_f208744a-4ebf-4944-b2cd-8177738f1879.png",
   "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0707/0190/8217/files/cleansingoil_icon_f208744a-4ebf-4944-b2cd-8177738f1879.png"
- },
+ ,
+  "functionTags": [
+   "pore care",
+   "recovery safe"
+  ],
+  "safetyTags": [
+   "comedone-safe",
+   "recovery-safe",
+   "sensitive-skin-safe"
+  ]},
  {
   "id": 195,
   "brand": "Haruharu Wonder",
@@ -6076,7 +6454,17 @@ var PRODUCT_DB=[
   "sourceUrl": "https://haruharuwonder.com/products/haruharuwonder-haruharu-wonder-centella-sunflower-makeup-melting-cleansing-balm-100g",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0707/0190/8217/files/centella_sunflower_makeup-melting_cleansing_balm_100g.jpg",
   "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0707/0190/8217/files/centella_sunflower_makeup-melting_cleansing_balm_100g.jpg"
- },
+ ,
+  "functionTags": [
+   "pore care",
+   "recovery safe",
+   "calming"
+  ],
+  "safetyTags": [
+   "comedone-safe",
+   "recovery-safe",
+   "sensitive-skin-safe"
+  ]},
  {
   "id": 200,
   "brand": "Mixsoon",
@@ -6109,7 +6497,11 @@ var PRODUCT_DB=[
   "safetyTags": [
    "comedone-safe"
   ]
- },
+ ,
+  "functionTags": [
+   "calming",
+   "redness support"
+  ]},
  {
   "id": 201,
   "brand": "Mixsoon",
@@ -6138,7 +6530,15 @@ var PRODUCT_DB=[
   "sourceUrl": "https://mixsoon.us/collections/best/products/mixsoon-bean-cleansing-oil-195ml",
   "imageUrl": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/cleansingoilbestsellers.png",
   "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/cleansingoilbestsellers.png"
- },
+ ,
+  "functionTags": [
+   "pore care",
+   "calming"
+  ],
+  "safetyTags": [
+   "comedone-safe",
+   "avoid-damaged-barrier"
+  ]},
  {
   "id": 202,
   "brand": "Mixsoon",
@@ -6205,7 +6605,12 @@ var PRODUCT_DB=[
   "imageUrl": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/beanessencebestseller.png",
   "thumbnailUrl": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/beanessencebestseller.png",
   "safetyTags": ["comedone-safe", "oily-safe"]
- },
+ ,
+  "functionTags": [
+   "hydration support",
+   "glow support",
+   "barrier support"
+  ]},
  {
   "id": 204,
   "imageUrl": "https://media.meds.se/meds/images/image-png-2024-01-29-110423159/460/460/fill/c/glacier-water-hyaluronic-acid-serum-png.png",
@@ -6352,7 +6757,11 @@ var PRODUCT_DB=[
   "safetyTags": [
    "comedone-safe"
   ]
- },
+ ,
+  "functionTags": [
+   "calming",
+   "glow support"
+  ]},
  {
   "id": 208,
   "brand": "numbuzin",
@@ -6431,7 +6840,10 @@ var PRODUCT_DB=[
    "elasticity support",
    "barrier support"
   ]
- },
+ ,
+  "safetyTags": [
+   "avoid-damaged-barrier"
+  ]},
  {
   "id": 210,
   "brand": "numbuzin",
@@ -6469,7 +6881,13 @@ var PRODUCT_DB=[
   "functionTags": [
    "glow support"
   ]
- },
+ ,
+  "safetyTags": [
+   "comedone-safe",
+   "oily-safe",
+   "avoid-damaged-barrier",
+   "fungal-acne-safe"
+  ]},
  {
   "id": 211,
   "brand": "numbuzin",
@@ -6541,7 +6959,12 @@ var PRODUCT_DB=[
   "functionTags": [
    "glow support"
   ]
- },
+ ,
+  "safetyTags": [
+   "comedone-safe",
+   "oily-safe",
+   "fungal-acne-safe"
+  ]},
  {
   "id": 214,
   "imageUrl": "https://incidecoder-content.storage.googleapis.com/40139897-a9fb-4a0e-8240-ff3125772239/products/skintific-5x-ceramide-barrier-repair-serum/skintific-5x-ceramide-barrier-repair-serum_front_photo_original.jpeg",
@@ -6771,7 +7194,10 @@ var PRODUCT_DB=[
   "functionTags": [
    "pore care"
   ]
- },
+ ,
+  "safetyTags": [
+   "comedone-safe"
+  ]},
  {
   "id": 224,
   "brand": "Dr. Althea",
@@ -6962,7 +7388,12 @@ var PRODUCT_DB=[
   "safetyTags": [
    "comedone-safe"
   ]
- },
+ ,
+  "functionTags": [
+   "calming",
+   "barrier support",
+   "hydration support"
+  ]},
  {
   "id": 230,
   "imageUrl": "https://cdn.shopify.com/s/files/1/0723/3775/2306/files/150ml.png?v=1774417527",
@@ -7071,7 +7502,11 @@ var PRODUCT_DB=[
   "exfoliationIntensity": "gentle exfoliant",
   "safetyTags": ["fungal-acne-safe", "comedone-safe"],
   "ingredientResearchNote": "Verified 2026-07-22 against the brand official catalogue AND transcribed from INCIDecoder. Replaces the synthesized 2026-05-21 INCI. Name corrected to the official catalogue name (int.aestura.com); only one Theracne cleanser exists. REMOVED false active claim: the old record listed \"bha\" — there is NO salicylic acid or BHA in this formula. Contains Gluconolactone (a PHA) low in the list — flagged for exfoliation-axis review."
- },
+ ,
+  "functionTags": [
+   "pore care",
+   "calming"
+  ]},
  {
   "id": 233,
   "brand": "Purito",
@@ -7433,7 +7868,10 @@ var PRODUCT_DB=[
    "redness support",
    "calming"
   ]
- },
+ ,
+  "safetyTags": [
+   "sensitive-skin-safe"
+  ]},
  {
   "id": 247,
   "brand": "COSRX",
@@ -7664,7 +8102,11 @@ var PRODUCT_DB=[
   "ingredientResearchNote": "Formula-Score coverage 100% (41/41 ingredients resolved). All ingredients now have a research profile in the Glowphase ingredient DB (gap closed 2026-07-20).",
   "daytimeOnly": true,
   "safetyTags": ["comedone-safe", "oily-safe"]
- },
+ ,
+  "functionTags": [
+   "calming",
+   "redness support"
+  ]},
  {
   "id": 254,
   "brand": "AXIS-Y",
@@ -7727,7 +8169,13 @@ var PRODUCT_DB=[
   "imageUrl": "https://incidecoder-content.storage.googleapis.com/d5c540b3-4b2e-41ed-9151-0ba903fe0b73/products/axis-y-quinoa-one-step-balanced-gel-cleanser/axis-y-quinoa-one-step-balanced-gel-cleanser_front_photo_original.jpeg",
   "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/d5c540b3-4b2e-41ed-9151-0ba903fe0b73/products/axis-y-quinoa-one-step-balanced-gel-cleanser/axis-y-quinoa-one-step-balanced-gel-cleanser_front_photo_300x300@2x.jpeg",
   "ingredientResearchNote": "Formula-Score coverage 100% (21/21 ingredients resolved). All ingredients now have a research profile in the Glowphase ingredient DB (gap closed 2026-07-20)."
- },
+ ,
+  "functionTags": [
+   "calming"
+  ],
+  "safetyTags": [
+   "comedone-safe"
+  ]},
  {
   "id": 256,
   "brand": "Isntree",
@@ -7895,7 +8343,15 @@ var PRODUCT_DB=[
   "imageUrl": "https://incidecoder-content.storage.googleapis.com/94040a84-2cb3-4fea-aacd-8418b9871a21/products/torriden-dive-in-low-molecular-hyaluronic-acid-cleansing-foam/torriden-dive-in-low-molecular-hyaluronic-acid-cleansing-foam_front_photo_original.jpeg",
   "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/94040a84-2cb3-4fea-aacd-8418b9871a21/products/torriden-dive-in-low-molecular-hyaluronic-acid-cleansing-foam/torriden-dive-in-low-molecular-hyaluronic-acid-cleansing-foam_front_photo_300x300@2x.jpeg",
   "ingredientResearchNote": "Formula-Score coverage 100% (32/32 ingredients resolved). All ingredients now have a research profile in the Glowphase ingredient DB (gap closed 2026-07-20)."
- },
+ ,
+  "functionTags": [
+   "recovery safe",
+   "hydration support"
+  ],
+  "safetyTags": [
+   "comedone-safe",
+   "recovery-safe"
+  ]},
  {
   "id": 261,
   "brand": "Torriden",
@@ -7994,7 +8450,15 @@ var PRODUCT_DB=[
   "imageUrl": "https://incidecoder-content.storage.googleapis.com/3c16603a-ee81-46fc-aceb-3dde3e083fbb/products/torriden-dive-in-cleansing-oil/torriden-dive-in-cleansing-oil_front_photo_original.jpeg",
   "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/3c16603a-ee81-46fc-aceb-3dde3e083fbb/products/torriden-dive-in-cleansing-oil/torriden-dive-in-cleansing-oil_front_photo_300x300@2x.jpeg",
   "ingredientResearchNote": "Formula-Score coverage 100% (26/26 ingredients resolved). All ingredients now have a research profile in the Glowphase ingredient DB (gap closed 2026-07-20)."
- },
+ ,
+  "functionTags": [
+   "pore care",
+   "calming",
+   "hydration support"
+  ],
+  "safetyTags": [
+   "comedone-safe"
+  ]},
  {
   "id": 264,
   "brand": "Torriden",
@@ -8063,7 +8527,11 @@ var PRODUCT_DB=[
    "elasticity support",
    "hydration support"
   ]
- },
+ ,
+  "safetyTags": [
+   "comedone-safe",
+   "avoid-damaged-barrier"
+  ]},
  {
   "id": 266,
   "brand": "Mixsoon",
@@ -8123,7 +8591,11 @@ var PRODUCT_DB=[
   "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/7f79d7e1-78b1-4a18-996f-6c8d8087d421/products/mixsoon-bifida-ferment-essence-2/mixsoon-bifida-ferment-essence-2_front_photo_300x300@2x.jpeg",
   "ingredientResearchNote": "Formula-Score coverage 100% (4/4 ingredients resolved). All ingredients now have a research profile in the Glowphase ingredient DB (gap closed 2026-07-20).",
   "safetyTags": ["comedone-safe", "oily-safe"]
- },
+ ,
+  "functionTags": [
+   "barrier support",
+   "hydration support"
+  ]},
  {
   "id": 268,
   "brand": "Mixsoon",
@@ -8181,7 +8653,11 @@ var PRODUCT_DB=[
   "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/33644e14-acc2-4dd0-9beb-bdba32cba808/products/mixsoon-galactomyces-ferment-essence/mixsoon-galactomyces-ferment-essence_front_photo_300x300@2x.jpeg",
   "ingredientResearchNote": "Formula-Score coverage 100% (2/2 ingredients resolved). All ingredients now have a research profile in the Glowphase ingredient DB (gap closed 2026-07-20).",
   "safetyTags": ["comedone-safe", "oily-safe"]
- },
+ ,
+  "functionTags": [
+   "glow support",
+   "hydration support"
+  ]},
  {
   "id": 270,
   "brand": "Mixsoon",
@@ -8241,7 +8717,17 @@ var PRODUCT_DB=[
   "imageUrl": "https://incidecoder-content.storage.googleapis.com/763f7f73-fee2-4941-9490-de82da649143/products/mixsoon-centella-cleansing-water/mixsoon-centella-cleansing-water_front_photo_original.jpeg",
   "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/763f7f73-fee2-4941-9490-de82da649143/products/mixsoon-centella-cleansing-water/mixsoon-centella-cleansing-water_front_photo_300x300@2x.jpeg",
   "ingredientResearchNote": "Formula-Score coverage 100% (19/19 ingredients resolved). All ingredients now have a research profile in the Glowphase ingredient DB (gap closed 2026-07-20)."
- },
+ ,
+  "functionTags": [
+   "recovery safe",
+   "calming",
+   "redness support"
+  ],
+  "safetyTags": [
+   "comedone-safe",
+   "recovery-safe",
+   "sensitive-skin-safe"
+  ]},
  {
   "id": 272,
   "brand": "Round Lab",
@@ -8276,7 +8762,14 @@ var PRODUCT_DB=[
   "thumbnailUrl": "https://incidecoder-content.storage.googleapis.com/6e68933e-8e72-4bbb-aaeb-09f17240fba2/products/round-lab-365-tone-up-sun-cream/round-lab-365-tone-up-sun-cream_front_photo_300x300@1x.jpeg",
   "daytimeOnly": true,
   "ingredientResearchNote": "Added 2026-07-22 at Bow's request as the TONE-UP companion to the 1025 Dokdo Sun Cream (Bow: \"I want both\"). INCI transcribed from INCIDecoder; verified as a real, distinct Round Lab product (365 line, separate from the 1025 Dokdo line). Hybrid tone-up sunscreen: chemical filters + Zinc Oxide/Titanium Dioxide, tinted with iron oxides + calamine. No fragrance or essential oil."
- },
+ ,
+  "functionTags": [
+   "glow support",
+   "hydration support"
+  ],
+  "safetyTags": [
+   "recovery-safe"
+  ]},
  {
   "id": 273,
   "brand": "SKINTIFIC",
@@ -8537,7 +9030,12 @@ var PRODUCT_DB=[
   "sourceUrl": "https://incidecoder.com/products/isntree-yam-root-vegan-milk-cleanser",
   "ingredientResearchNote": "Added 2026-07-27 (weekly maintenance, thin-brand fill). INCI + product image sourced from INCIDecoder (Tier 2 — the expected normal for unattended runs); INCI read verbatim from the product page, image URL read from the rendered page (never constructed). Official brand INCI + official-image upgrade pending an interactive run with Chrome.",
   "id": 279
- },
+ ,
+  "functionTags": [
+   "calming",
+   "hydration support",
+   "barrier support"
+  ]},
  {
   "brand": "AXIS-Y",
   "name": "Advanced Aqua Boosting Ampoule",
@@ -8607,7 +9105,12 @@ var PRODUCT_DB=[
   "sourceUrl": "https://incidecoder.com/products/axis-y-new-skin-resolution-gel-mask",
   "ingredientResearchNote": "Added 2026-07-27 (weekly maintenance, thin-brand fill). INCI + product image sourced from INCIDecoder (Tier 2 — the expected normal for unattended runs); INCI read verbatim from the product page, image URL read from the rendered page (never constructed). Official brand INCI + official-image upgrade pending an interactive run with Chrome.",
   "id": 281
- },
+ ,
+  "functionTags": [
+   "calming",
+   "hydration support",
+   "redness support"
+  ]},
  {
   "brand": "SKIN1004",
   "name": "Madagascar Centella Toning Toner",
@@ -9160,7 +9663,11 @@ var PRODUCT_DB=[
   "safetyTags": [
    "comedone-safe"
   ]
- },
+ ,
+  "functionTags": [
+   "calming",
+   "barrier support"
+  ]},
  {
   "brand": "Dr. Althea",
   "name": "Cica Relief Sun Essence SPF50+",
@@ -9485,7 +9992,10 @@ var PRODUCT_DB=[
   "safetyTags": [
    "comedone-safe"
   ]
- },
+ ,
+  "functionTags": [
+   "calming"
+  ]},
  {
   "brand": "Dr. Althea",
   "name": "Aqua Glowing Sunscreen",
@@ -9669,7 +10179,10 @@ var PRODUCT_DB=[
    "elasticity support",
    "overnight repair"
   ]
- },
+ ,
+  "safetyTags": [
+   "comedone-safe"
+  ]},
  {
   "brand": "Dr. Althea",
   "name": "15% Calamine Spot Powder",
@@ -9771,7 +10284,14 @@ var PRODUCT_DB=[
   "sourceUrl": "https://doctoraltheaglobal.com/products/premium-quick-step-sebum-cleanser",
   "ingredientResearchNote": "INCI: INCIDecoder (dr-althea-premium-quick-step-sebum-cleanser). Flagged EO/fragrance (eucalyptus + peppermint oils). Image: official Dr. Althea CDN. Wave 3 2026-08-02; include-all-flagged.",
   "id": 313
- },
+ ,
+  "functionTags": [
+   "pore care",
+   "calming"
+  ],
+  "safetyTags": [
+   "comedone-safe"
+  ]},
  {
   "brand": "Dr. Althea",
   "name": "Melaclear Cream",
@@ -9879,7 +10399,16 @@ var PRODUCT_DB=[
   "sourceUrl": "https://doctoraltheaglobal.com/products/pure-grinding-cleansing-balm",
   "ingredientResearchNote": "INCI: INCIDecoder (dr-althea-pure-grinding-cleansing-balm). Image: official Dr. Althea CDN. Wave 3 2026-08-02; include-all-flagged.",
   "id": 316
- },
+ ,
+  "functionTags": [
+   "pore care",
+   "recovery safe"
+  ],
+  "safetyTags": [
+   "comedone-safe",
+   "recovery-safe",
+   "sensitive-skin-safe"
+  ]},
  {
   "brand": "Dr. Althea",
   "name": "Pore Refresh Grinding Cleansing Balm",
@@ -9912,7 +10441,11 @@ var PRODUCT_DB=[
   "functionTags": [
    "pore care"
   ]
- },
+ ,
+  "safetyTags": [
+   "comedone-safe",
+   "recovery-safe"
+  ]},
  {
   "brand": "Dr. Althea",
   "name": "Amino Acid Gentle Bubble Cleanser",
@@ -9944,7 +10477,11 @@ var PRODUCT_DB=[
   "safetyTags": [
    "comedone-safe"
   ]
- },
+ ,
+  "functionTags": [
+   "calming",
+   "barrier support"
+  ]},
  {
   "brand": "Dr. Althea",
   "name": "Jelly Seal Dewy Mask",
@@ -10194,7 +10731,11 @@ var PRODUCT_DB=[
    "elasticity support",
    "barrier support"
   ]
- },
+ ,
+  "safetyTags": [
+   "comedone-safe",
+   "avoid-damaged-barrier"
+  ]},
  {
   "brand": "Medicube",
   "name": "PDRN Pink Collagen Capsule Cream",
@@ -10380,7 +10921,10 @@ var PRODUCT_DB=[
    "calming",
    "hydration support"
   ]
- },
+ ,
+  "safetyTags": [
+   "avoid-damaged-barrier"
+  ]},
  {
   "brand": "Medicube",
   "name": "Zero Pore Blackhead Deep Cleansing Oil",
@@ -10414,7 +10958,11 @@ var PRODUCT_DB=[
   "functionTags": [
    "pore care"
   ]
- },
+ ,
+  "safetyTags": [
+   "comedone-safe",
+   "avoid-damaged-barrier"
+  ]},
  {
   "brand": "Medicube",
   "name": "Deep Vita C Pads",
@@ -10488,7 +11036,10 @@ var PRODUCT_DB=[
    "redness support",
    "calming"
   ]
- },
+ ,
+  "safetyTags": [
+   "avoid-damaged-barrier"
+  ]},
  {
   "brand": "Medicube",
   "name": "Red Succinic Acid Panthenol Pads",
@@ -10551,7 +11102,15 @@ var PRODUCT_DB=[
   "sourceUrl": "https://medicube.us/products/super-cica-exfoliating-cleansing-balm-vegan",
   "ingredientResearchNote": "INCI: INCIDecoder (medicube super-cica-exfoliating-cleansing-balm). Flagged EO/fragrance (chamomile flower oil). Image: official Medicube CDN. Medicube wave 2026-08-02; include-all-flagged.",
   "id": 335
- },
+ ,
+  "functionTags": [
+   "pore care",
+   "calming"
+  ],
+  "safetyTags": [
+   "comedone-safe",
+   "avoid-damaged-barrier"
+  ]},
  {
   "brand": "Medicube",
   "name": "No Cast Just Glow Collagen Sunscreen",
@@ -10662,7 +11221,11 @@ var PRODUCT_DB=[
    "elasticity support",
    "glow support"
   ]
- },
+ ,
+  "safetyTags": [
+   "comedone-safe",
+   "fungal-acne-safe"
+  ]},
  {
   "brand": "Medicube",
   "name": "PDRN Pink Caffeine Overnight Wrapping Mask",
@@ -11355,7 +11918,11 @@ var PRODUCT_DB=[
   "sourceUrl": "https://incidecoder.com/products/etude-house-soonjung-ph-6-5-whip-cleanser",
   "ingredientResearchNote": "Added 2026-08-12 (Etude House Soon Jung line, Bow request). INCI read verbatim from the INCIDecoder product page (Tier 2 — expected normal for unattended runs); image URL read from the rendered page, never constructed. Official-brand INCI + official image pending an interactive run with Chrome.",
   "id": 357
- },
+ ,
+  "functionTags": [
+   "calming",
+   "barrier support"
+  ]},
  {
   "brand": "Etude",
   "name": "SoonJung Hydro Barrier Cream",
@@ -11542,7 +12109,9 @@ var PRODUCT_DB=[
   "activeIngredients": [
    "vitamin e"
   ],
-  "safetyTags": [],
+  "safetyTags": [
+   "avoid-damaged-barrier"
+  ],
   "description": "A glossy, non-sticky lip balm with shea and murumuru butters plus a berry-fruit antioxidant blend and vitamin E to soften and add shine. A lip-care product (non-facial); contains fragrance.",
   "descriptionTH": "ลิปบาล์มเนื้อวาวไม่เหนียวเหนอะ ผสมเชียบัตเตอร์และมูรูมูรูบัตเตอร์ พร้อมสารต้านอนุมูลอิสระจากผลเบอร์รีและวิตามินอี ช่วยให้ริมฝีปากนุ่มและเงางาม เป็นผลิตภัณฑ์สำหรับริมฝีปาก (ไม่ใช่ผลิตภัณฑ์สำหรับใบหน้า) มีน้ำหอม",
   "bestFor": "dry lips wanting gloss and softening care",
@@ -11559,7 +12128,12 @@ var PRODUCT_DB=[
   "sourceUrl": "https://incidecoder.com/products/laneige-lip-glowy-balm",
   "ingredientResearchNote": "Added 2026-09-13 (Laneige batch of 10 — completing a thin priority brand, weekly maintenance run). INCI read verbatim from the INCIDecoder product page (Tier 2 — expected normal for unattended runs); image URL read from the rendered page, never constructed. Official-brand INCI + official image pending an interactive Chrome run. Coverage: all INCI tokens resolve (synonyms/cards added this run).",
   "id": 363
- },
+ ,
+  "functionTags": [
+   "hydration support",
+   "barrier support",
+   "glow support"
+  ]},
  {
   "brand": "Laneige",
   "name": "Water Bank Blue Hyaluronic Revitalizing Toner",
@@ -11729,7 +12303,11 @@ var PRODUCT_DB=[
   "sourceUrl": "https://incidecoder.com/products/laneige-water-bank-blue-hyaluronic-cleansing-gel",
   "ingredientResearchNote": "Added 2026-09-13 (Laneige batch of 10 — completing a thin priority brand, weekly maintenance run). INCI read verbatim from the INCIDecoder product page (Tier 2 — expected normal for unattended runs); image URL read from the rendered page, never constructed. Official-brand INCI + official image pending an interactive Chrome run. Coverage: all INCI tokens resolve (synonyms/cards added this run).",
   "id": 368
- },
+ ,
+  "functionTags": [
+   "calming",
+   "hydration support"
+  ]},
  {
   "brand": "Laneige",
   "name": "Perfect Renew 3X Signature Serum",
@@ -11825,7 +12403,11 @@ var PRODUCT_DB=[
   "sourceUrl": "https://incidecoder.com/products/isntree-chestnut-aha-8-clear-essence",
   "ingredientResearchNote": "Added 2026-09-14 (Isntree batch of 10 — completing a thin priority brand, weekly maintenance run). INCI read verbatim from the INCIDecoder product page (Tier 2 — expected normal for unattended runs); image URL read from the rendered page, never constructed. Official-brand INCI + official image pending an interactive Chrome run. Coverage: all INCI tokens resolve (synonyms/cards added this run). Contains lavender & rosemary leaf extracts (fragrance allergens) — flagged in Do Not Combine.",
   "id": 371
- },
+ ,
+  "functionTags": [
+   "pore care",
+   "glow support"
+  ]},
  {
   "brand": "Isntree",
   "name": "Chestnut PHA 5% Clear Cream",
@@ -11835,7 +12417,10 @@ var PRODUCT_DB=[
   "alcoholFree": true,
   "eoFree": true,
   "activeIngredients": ["pha", "ceramides", "centella"],
-  "safetyTags": [],
+  "safetyTags": [
+   "comedone-safe",
+   "recovery-safe"
+  ],
   "exfoliationIntensity": "barrier-safe exfoliant",
   "description": "A moisturising exfoliating cream built on 5% gluconolactone (PHA) — the gentlest acid class — with ceramide NP, shea butter, jojoba and centella to buffer it. It smooths and refines while supporting the barrier, so it exfoliates without the sting of an AHA/BHA.",
   "descriptionTH": "ครีมผลัดผิวเพิ่มความชุ่มชื้น สูตรกลูโคโนแลกโทน 5% (PHA) ซึ่งเป็นกรดกลุ่มอ่อนโยนที่สุด เสริมด้วยเซราไมด์ NP เชียบัตเตอร์ โจโจบา และเซนเทลลาเพื่อลดการระคายเคือง ช่วยปรับผิวให้เรียบเนียนพร้อมดูแลเกราะผิว จึงผลัดผิวได้โดยไม่แสบเหมือน AHA/BHA",
@@ -11852,7 +12437,12 @@ var PRODUCT_DB=[
   "sourceUrl": "https://incidecoder.com/products/isntree-chestnut-pha-5-clear-cream",
   "ingredientResearchNote": "Added 2026-09-14 (Isntree batch of 10 — completing a thin priority brand, weekly maintenance run). INCI read verbatim from the INCIDecoder product page (Tier 2 — expected normal for unattended runs); image URL read from the rendered page, never constructed. Official-brand INCI + official image pending an interactive Chrome run. Coverage: all INCI tokens resolve (synonyms/cards added this run).",
   "id": 372
- },
+ ,
+  "functionTags": [
+   "pore care",
+   "hydration support",
+   "barrier support"
+  ]},
  {
   "brand": "Isntree",
   "name": "Cica Relief Ampoule",
@@ -11980,7 +12570,11 @@ var PRODUCT_DB=[
   "sourceUrl": "https://incidecoder.com/products/isntree-hyaluronic-acid-low-ph-cleansing-foam",
   "ingredientResearchNote": "Added 2026-09-14 (Isntree batch of 10 — completing a thin priority brand, weekly maintenance run). INCI read verbatim from the INCIDecoder product page (Tier 2 — expected normal for unattended runs); image URL read from the rendered page, never constructed. Official-brand INCI + official image pending an interactive Chrome run. Coverage: all INCI tokens resolve (synonyms/cards added this run).",
   "id": 376
- },
+ ,
+  "functionTags": [
+   "calming",
+   "hydration support"
+  ]},
  {
   "brand": "Isntree",
   "name": "Hyaluronic Acid Natural Sun Cream SPF50+",
@@ -12382,7 +12976,10 @@ var PRODUCT_DB=[
   "rice",
   "niacinamide"
  ],
- "safetyTags": [],
+ "safetyTags": [
+   "recovery-safe",
+   "sensitive-skin-safe"
+  ],
  "description": "A rich overnight rice mask with up to 65% rice extract plus niacinamide and nourishing sunflower/olive-derived emollients that brightens, nourishes and hydrates while you sleep. Applied as the last PM step a few nights a week.",
  "descriptionTH": "สลีปปิ้งมาสก์ข้าวเนื้อเข้มข้นสำหรับกลางคืน มีสารสกัดข้าวสูงถึง 65% พร้อมไนอาซินาไมด์และน้ำมันบำรุงจากทานตะวัน/มะกอก ช่วยให้ผิวกระจ่างใส บำรุง และชุ่มชื้นระหว่างนอนหลับ ใช้เป็นสเต็ปสุดท้ายตอนกลางคืนสัปดาห์ละหลายคืน",
  "bestFor": "dull, dry skin wanting overnight brightening and nourishment",
@@ -12547,7 +13144,10 @@ var PRODUCT_DB=[
    "calming",
    "hydration support"
   ]
- },
+ ,
+  "safetyTags": [
+   "comedone-safe"
+  ]},
  {
   "id": 393,
   "brand": "Purito",
@@ -13009,7 +13609,10 @@ var PRODUCT_DB=[
    "green tea",
    "ceramides"
   ],
-  "safetyTags": [],
+  "safetyTags": [
+   "comedone-safe",
+   "recovery-safe"
+  ],
   "description": "A twistable sunstick giving broad-spectrum SPF50+ PA++++ from a modern chemical filter blend (ethylhexyl methoxycinnamate, DHHB, Tinosorb S, octocrylene), cushioned by centella, green tea, aloe and ceramide NP. Convenient for on-the-go reapplication over or under makeup.",
   "descriptionTH": "กันแดดแบบแท่งหมุนขึ้น ให้ค่าปกป้องแบบบรอดสเปคตรัม SPF50+ PA++++ ด้วยสารกรองแสงเคมียุคใหม่ (Ethylhexyl Methoxycinnamate, DHHB, Tinosorb S, Octocrylene) เสริมบัวบก ชาเขียว ว่านหางจระเข้ และเซราไมด์ NP สะดวกสำหรับทาซ้ำระหว่างวัน ทับได้ทั้งบนและใต้เมกอัพ",
   "bestFor": "all skin types wanting a portable broad-spectrum facial SPF for touch-ups",
