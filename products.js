@@ -2423,14 +2423,11 @@ var PRODUCT_DB=[
   "brand": "Drunk Elephant",
   "name": "Protini™ Polypeptide Firming Refillable Moisturizer",
   "category": "moisturizer",
-  "ingredients": "Water/Aqua/Eau, Dimethyl Isosorbide, Ascorbic Acid, Laureth-23, Glycerin, Tocopherol, Lactobacillus/Pumpkin Ferment Extract, Sclerocarya Birrea Seed Oil, Dipotassium Glycyrrhizate, Glycyrrhiza Glabra (Licorice) Root Extract, Vitis Vinifera (Grape) Juice Extract, Ferulic Acid, Phyllanthus Emblica Fruit Extract, Camellia Sinensis Leaf Extract, Lactobacillus/Punica Granatum Fruit Ferment Extract, Propanediol, Gluconolactone, Sodium Hyaluronate Crosspolymer, Sodium Hyaluronate, Oryza Sativa (Rice) Bran Extract, Glutamylamidoethyl Imidazole, Tetrahydrobisdemethoxydiferuloylmethane, Tetrahydrodemethoxydiferuloylmethane, Tetrahydrodiferuloylmethane, Pentylene Glycol, Caprylhydroxamic Acid, Leuconostoc/Radish Root Ferment Filtrate, Sorbic Acid, Phenoxyethanol, Sodium Benzoate, Caprylyl Glycol, Chondrus Crispus (Carrageenan) Extract, Ethylhexylglycerin.",
+  "ingredients": "Water/Aqua/Eau, Dicaprylyl Carbonate, Glycerin, Cetearyl Alcohol, Cetearyl Olivate, Sorbitan Olivate, Sclerocarya Birrea Seed Oil, Bacillus/Folic Acid Ferment Extract, Nymphaea Alba Root Extract, sh-Oligopeptide-1, sh-Oligopeptide-2, sh-Polypeptide-1, sh-Polypeptide-9, sh-Polypeptide-11, Copper Palmitoyl Heptapeptide-14, Heptapeptide-15 Palmitate, Palmitoyl Tetrapeptide-7, Palmitoyl Tripeptide-1, Alanine, Arginine, Glycine, Histidine, Isoleucine, Phenylalanine, Proline, Serine, Threonine, Valine, Acetyl Glutamine, Coconut Alkanes, Coco-Caprylate/Caprate, Sodium Hyaluronate, Aspartic Acid, Linoleic Acid, Linolenic Acid, Lecithin, Butylene Glycol, Polyvinyl Alcohol, Sodium Lactate, Sodium PCA, PCA, Sorbitan Isostearate, Carbomer, Polysorbate 20, Polysorbate 60, Lactic Acid/Glycolic Acid Copolymer, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Xanthan Gum, Isomalt, 1,2-Hexanediol, Caprylyl Glycol, Chlorphenesin, Phenoxyethanol, Tocopherol, Sodium Benzoate, Phenylpropanol, Glyceryl Caprylate, Symphytum Officinale Callus Culture Extract",
   "fragranceFree": true,
   "alcoholFree": true,
   "eoFree": true,
-  "activeIngredients": [
-   "vitamin c",
-   "hyaluronic acid"
-  ],
+  "activeIngredients": [ "peptides", "hyaluronic acid" ],
   "description": "Multi-peptide and amino acid moisturizer with 6 signal peptides, 8 amino acids, pygmy waterlily and fermented ingredients. Firms and plumps with consistent use. Fragrance-free. Comes in refillable packaging.",
   "descriptionTH": "มอยส์เจอไรเซอร์ที่มีเปปไทด์หลายชนิดและกรดอะมิโน มีซิกนัลเปปไทด์ 6 ชนิด กรดอะมิโน 8 ชนิด กระชับและเติมเต็มผิวเมื่อใช้อย่างต่อเนื่อง ปราศจากน้ำหอม",
   "bestFor": "dry, dull skin, hyperpigmentation, mature skin, fine lines",
