@@ -1172,8 +1172,8 @@ const INGREDIENT_LIBRARY = [
   "isGrouped": false,
   "scores": {
    "acne": 1,
-   "irritation": 4,
-   "barrier": 4
+   "irritation": 1,
+   "barrier": 1
   },
   "scoresNote": null,
   "comedogenic": "0/5",
