@@ -598,6 +598,7 @@ body{
   let hoverHX = -1e9, hoverHY = -1e9, hoverTX = -1e9, hoverTY = -1e9, hoverA = 0;
   const trail = [];   /* recent cursor stops, buffer px + time: the visible swoosh. Light only. */
   window.__glowTrail = trail;
+  window.__glowHover = () => ({ a: +hoverA.toFixed(3), x: Math.round(hoverHX), y: Math.round(hoverHY) });
   let perfFrames = 0, perfT0 = performance.now(), perfFps = 0, perfPaint = 0;
   let t0 = performance.now();
 
@@ -710,7 +711,7 @@ body{
           if (adx < 54 && ady < 54){
             const hd2 = hdx * hdx + hdy * hdy;
             if (hd2 < 2800){
-              const hg = hoverA / (1 + hd2 * 0.0032);
+              const hg = hoverA * 5.0 / (1 + hd2 * 0.008);
               R += hg * 9; G += hg * 12; B += hg * 14;
             }
           }
@@ -725,7 +726,7 @@ body{
             const td2 = tdx * tdx + tdy * tdy;
             if (td2 < 4000){
               const fade = (1 - age) * (1 - age);
-              const tg = hoverA * fade * 1.4 / (1 + td2 * 0.0025);
+              const tg = hoverA * fade * 3.0 / (1 + td2 * 0.0025);
               R += tg * 9; G += tg * 12; B += tg * 14;
             }
           }
