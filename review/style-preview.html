@@ -596,7 +596,6 @@ body{
      Together these are what make it read as water, not as a blur. */
   let glowAmt = 0.28;
   let hoverHX = -1e9, hoverHY = -1e9, hoverTX = -1e9, hoverTY = -1e9, hoverA = 0;
-  let hoverDX = 1, hoverDY = 0, hoverSN = 0;
   let perfFrames = 0, perfT0 = performance.now(), perfFps = 0, perfPaint = 0;
   let t0 = performance.now();
 
@@ -702,17 +701,14 @@ body{
           R += sp; G += sp; B += sp * 1.04;
         }
 
-        /* hover streak: cheap elliptical falloff stretched along velocity, zero height input */
+        /* hover light: plain soft circle under the cursor, zero height input */
         if (hoverA > 0.01){
           const hdx = x - hoverHX, hdy = y - hoverHY;
           const adx = hdx < 0 ? -hdx : hdx, ady = hdy < 0 ? -hdy : hdy;
-          if (adx < 140 && ady < 140){
-            const along = hdx * hoverDX + hdy * hoverDY;
-            const across = -hdx * hoverDY + hdy * hoverDX;
-            const L = 1 + 1.0 * hoverSN, Wn = 1 + 0.3 * hoverSN;
-            const ed2 = (along / L) * (along / L) + (across * Wn) * (across * Wn);
-            if (ed2 < 2800){
-              const hg = hoverA * (0.6 + 0.4 * hoverSN) / (1 + ed2 * 0.0032);
+          if (adx < 54 && ady < 54){
+            const hd2 = hdx * hdx + hdy * hdy;
+            if (hd2 < 2800){
+              const hg = hoverA / (1 + hd2 * 0.0032);
               R += hg * 9; G += hg * 12; B += hg * 14;
             }
           }
@@ -748,12 +744,6 @@ body{
     hoverHX += (hoverTX - hoverHX) * kp;
     hoverHY += (hoverTY - hoverHY) * kp;
     hoverA += (((pointer && pointer.active) ? 1 : 0) - hoverA) * 0.12;
-    const wantSN = (pointer && pointer.active && pointer.moved) ? Math.min(1, (pointer.ss || 0) / 3000) : 0;
-    hoverSN += (wantSN - hoverSN) * 0.2;
-    if (pointer && pointer.active && pointer.moved && (pointer.ss || 0) > 50){
-      hoverDX += (pointer.dx - hoverDX) * 0.2;
-      hoverDY += (pointer.dy - hoverDY) * 0.2;
-    }
     /* the surface never sits still: small ambient drops keep it alive and
        rippling on their own, exactly as if something moved across the water */
     if (now - lastAmbient > ambientGap){
@@ -813,13 +803,10 @@ body{
     /* the water canvas is positioned over the stage box, so drops are mapped
        to the stage rect — not the viewport, which put every ring too low */
     const nowT = performance.now();
-    if (!pointer) pointer = { x: fx, y: fy, dx: 1, dy: 0, ss: 0, cx: e.clientX, cy: e.clientY, ct: nowT, active: true, moved: true };
+    if (!pointer) pointer = { x: fx, y: fy, ss: 0, cx: e.clientX, cy: e.clientY, ct: nowT, active: true, moved: true };
     else {
       const dt = Math.max(1, nowT - pointer.ct) / 1000;
-      const dcx = e.clientX - pointer.cx, dcy = e.clientY - pointer.cy;
-      pointer.ss = Math.hypot(dcx, dcy) / dt;
-      const dsp = Math.hypot(dcx, dcy);
-      if (dsp > 0.5){ pointer.dx = dcx / dsp; pointer.dy = dcy / dsp; }
+      pointer.ss = Math.hypot(e.clientX - pointer.cx, e.clientY - pointer.cy) / dt;
       pointer.x = fx; pointer.y = fy; pointer.cx = e.clientX; pointer.cy = e.clientY; pointer.ct = nowT;
       pointer.active = true; pointer.moved = true;
     }
