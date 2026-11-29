@@ -774,9 +774,17 @@ body{
       if (pointer.moved){
         /* moving = a soft sliding dent + light, zero DROPS entries. The dent
            refracts the palette so the water visibly moves under the cursor,
-           but it never arms the 1/√r ring shading — rings bloom only when still. */
+           but it never arms the 1/√r ring shading — rings bloom only when still.
+           Kept small + guarded: repeated 0.10 presses stacked past the sim's
+           ±0.4 clamp and flattened into an invisible plateau (audit: maxAbs
+           pinned at 0.4 mid-drag). 0.025 stays in the linear range so the
+           gradient — the thing you actually see — survives. */
         if (pointer.x > -0.1 && pointer.x < 1.1 && pointer.y > -0.1 && pointer.y < 1.1){
-          addPress(pointer.x, pointer.y, 0.10 * amp);
+          const pcx = Math.round(pointer.x * (W-1)), pcy = Math.round(pointer.y * (H-1));
+          if (pcx > 0 && pcx < W-1 && pcy > 0 && pcy < H-1){
+            const hNow = FIELDS[1].cur[pcy*W+pcx];
+            if (Math.abs(hNow) < 0.15) addPress(pointer.x, pointer.y, 0.025 * amp);
+          }
         }
         pointer.moved = false;
         lastIdle = now;
