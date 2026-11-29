@@ -597,8 +597,6 @@ body{
   let glowAmt = 0.28;
   let hoverHX = -1e9, hoverHY = -1e9, hoverTX = -1e9, hoverTY = -1e9, hoverA = 0;
   const trail = [];   /* recent cursor stops, buffer px + time: the visible swoosh. Light only. */
-  window.__glowTrail = trail;
-  window.__glowHover = () => ({ a: +hoverA.toFixed(3), x: Math.round(hoverHX), y: Math.round(hoverHY) });
   let perfFrames = 0, perfT0 = performance.now(), perfFps = 0, perfPaint = 0;
   let t0 = performance.now();
 
@@ -704,14 +702,14 @@ body{
           R += sp; G += sp; B += sp * 1.04;
         }
 
-        /* hover light: plain soft circle under the cursor (the dent above does the water-moving) */
+        /* hover light: plain soft circle under the cursor, zero height input */
         if (hoverA > 0.01){
           const hdx = x - hoverHX, hdy = y - hoverHY;
           const adx = hdx < 0 ? -hdx : hdx, ady = hdy < 0 ? -hdy : hdy;
           if (adx < 54 && ady < 54){
             const hd2 = hdx * hdx + hdy * hdy;
             if (hd2 < 2800){
-              const hg = hoverA * 5.0 / (1 + hd2 * 0.008);
+              const hg = hoverA / (1 + hd2 * 0.0032);
               R += hg * 9; G += hg * 12; B += hg * 14;
             }
           }
@@ -719,14 +717,14 @@ body{
              reads as motion, not stretch. Light only — never touches the sim. */
           for (let k = 0; k < trail.length; k++){
             const tp = trail[k];
-            const age = (now - tp.t) / 600;
+            const age = (now - tp.t) / 350;
             if (age >= 1) continue;
             const tdx = x - tp.x, tdy = y - tp.y;
-            if (tdx > 64 || tdx < -64 || tdy > 64 || tdy < -64) continue;
+            if (tdx > 40 || tdx < -40 || tdy > 40 || tdy < -40) continue;
             const td2 = tdx * tdx + tdy * tdy;
-            if (td2 < 4000){
+            if (td2 < 1600){
               const fade = (1 - age) * (1 - age);
-              const tg = hoverA * fade * 3.0 / (1 + td2 * 0.0025);
+              const tg = hoverA * fade * 0.45 / (1 + td2 * 0.004);
               R += tg * 9; G += tg * 12; B += tg * 14;
             }
           }
@@ -762,7 +760,7 @@ body{
     hoverHX += (hoverTX - hoverHX) * kp;
     hoverHY += (hoverTY - hoverHY) * kp;
     hoverA += (((pointer && pointer.active) ? 1 : 0) - hoverA) * 0.12;
-    while (trail.length && now - trail[0].t > 600) trail.shift();
+    while (trail.length && now - trail[0].t > 350) trail.shift();
     /* the surface never sits still: small ambient drops keep it alive and
        rippling on their own, exactly as if something moved across the water */
     if (now - lastAmbient > ambientGap){
@@ -772,20 +770,8 @@ body{
     }
     if (pointer && pointer.active){
       if (pointer.moved){
-        /* moving = a soft sliding dent + light, zero DROPS entries. The dent
-           refracts the palette so the water visibly moves under the cursor,
-           but it never arms the 1/√r ring shading — rings bloom only when still.
-           Kept small + guarded: repeated 0.10 presses stacked past the sim's
-           ±0.4 clamp and flattened into an invisible plateau (audit: maxAbs
-           pinned at 0.4 mid-drag). 0.025 stays in the linear range so the
-           gradient — the thing you actually see — survives. */
-        if (pointer.x > -0.1 && pointer.x < 1.1 && pointer.y > -0.1 && pointer.y < 1.1){
-          const pcx = Math.round(pointer.x * (W-1)), pcy = Math.round(pointer.y * (H-1));
-          if (pcx > 0 && pcx < W-1 && pcy > 0 && pcy < H-1){
-            const hNow = FIELDS[1].cur[pcy*W+pcx];
-            if (Math.abs(hNow) < 0.15) addPress(pointer.x, pointer.y, 0.025 * amp);
-          }
-        }
+        /* moving = light only at ANY speed, zero height. Nothing trails the
+           cursor, nothing touches DROPS. Rings bloom only when still. */
         pointer.moved = false;
         lastIdle = now;
       } else if (!pointer.moved && now - lastIdle > 750){
@@ -828,14 +814,11 @@ body{
   }
 
   stage.addEventListener('pointermove', (e) => {
-    /* map through the water canvas rect (what you see is what the sim gets):
-       the stage is taller than the viewport, so stage-based mapping put the
-       light + press far from the cursor whenever the page scrolled. */
-    const r = cv.getBoundingClientRect();
-    if (!r.width || !r.height) return;
+    const r = stage.getBoundingClientRect();
     const fx = (e.clientX - r.left) / r.width;
     const fy = (e.clientY - r.top) / r.height;
-    /* canvas-mapped 0..1 coords feed the sim directly (see note above) */
+    /* the water canvas is positioned over the stage box, so drops are mapped
+       to the stage rect — not the viewport, which put every ring too low */
     const nowT = performance.now();
     if (!pointer) pointer = { x: fx, y: fy, ss: 0, cx: e.clientX, cy: e.clientY, ct: nowT, active: true, moved: true };
     else {
@@ -846,15 +829,13 @@ body{
     }
     hoverTX = fx * W; hoverTY = fy * H;
     const lp = trail.length ? trail[trail.length - 1] : null;
-    if (!lp || Math.hypot(fx * W - lp.x, fy * H - lp.y) > 4){
+    if (!lp || Math.hypot(fx * W - lp.x, fy * H - lp.y) > 6){
       trail.push({ x: fx * W, y: fy * H, t: nowT });
       if (trail.length > 10) trail.shift();
     }
-    /* decorative CSS light stays stage-relative; the water sim above is canvas-relative */
-    const sr = stage.getBoundingClientRect();
-    stage.style.setProperty('--mx', ((e.clientX - sr.left) / sr.width * 100) + '%');
-    stage.style.setProperty('--my', ((e.clientY - sr.top) / sr.height * 100) + '%');
-    if (pl) setVars(pl, (e.clientX - sr.left) + 'px', (e.clientY - sr.top) + 'px');
+    stage.style.setProperty('--mx', (fx*100) + '%');
+    stage.style.setProperty('--my', (fy*100) + '%');
+    if (pl) setVars(pl, (e.clientX - r.left) + 'px', (e.clientY - r.top) + 'px');
 
     const maxTilt = (+stage.style.getPropertyValue('--tilt') || 0) * (+tInt.value/100);
     tilts.forEach(el => {
@@ -1007,10 +988,7 @@ body{
   frameBtns.forEach(b => b.addEventListener('click', () => applyFrame(b.dataset.frame)));
 
   /* ── boot ──────────────────────────────────────────────── */
-  /* prefers-reduced-motion disables motion; touch devices keep it — they
-     drag with the same pointer events, and disabling the loop is what made
-     the water look dead on mobile. */
-  if (reduce){
+  if (reduce || coarse){
     tMotion.checked = false;
     stage.classList.add('no-motion');
     running = false;
