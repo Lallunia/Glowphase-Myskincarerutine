@@ -709,7 +709,7 @@ body{
           if (adx < 140 && ady < 140){
             const along = hdx * hoverDX + hdy * hoverDY;
             const across = -hdx * hoverDY + hdy * hoverDX;
-            const L = 1 + 1.5 * hoverSN, Wn = 1 + 0.5 * hoverSN;
+            const L = 1 + 1.0 * hoverSN, Wn = 1 + 0.3 * hoverSN;
             const ed2 = (along / L) * (along / L) + (across * Wn) * (across * Wn);
             if (ed2 < 2800){
               const hg = hoverA * (0.6 + 0.4 * hoverSN) / (1 + ed2 * 0.0032);
@@ -743,8 +743,10 @@ body{
 
     const amp = (+tInt.value) / 100;
     glowAmt = (+tGlow.value) / 100;
-    hoverHX += (hoverTX - hoverHX) * 0.18;
-    hoverHY += (hoverTY - hoverHY) * 0.18;
+    const chasing = pointer && pointer.active && pointer.moved && (pointer.ss || 0) > 400;
+    const kp = chasing ? 1 : 0.18;
+    hoverHX += (hoverTX - hoverHX) * kp;
+    hoverHY += (hoverTY - hoverHY) * kp;
     hoverA += (((pointer && pointer.active) ? 1 : 0) - hoverA) * 0.12;
     const wantSN = (pointer && pointer.active && pointer.moved) ? Math.min(1, (pointer.ss || 0) / 3000) : 0;
     hoverSN += (wantSN - hoverSN) * 0.2;
@@ -760,23 +762,11 @@ body{
       ripple(0.08 + Math.random()*0.84, 0.08 + Math.random()*0.84, 0.04 + Math.random()*0.04);
     }
     if (pointer && pointer.active){
-      if (pointer.moved && now - lastDropAt > 70){
-        /* flyby gate: fast = light only, zero height. Slow crawl = faint wake
-           behind the cursor. Neither touches DROPS while moving. */
-        const ss = pointer.ss || 0;
+      if (pointer.moved){
+        /* moving = light only at ANY speed, zero height. Nothing trails the
+           cursor, nothing touches DROPS. Rings bloom only when still. */
         pointer.moved = false;
-        lastDropAt = now;
         lastIdle = now;
-        if (ss > 900){
-          /* fast: nothing injected */
-        } else if (ss > 60){
-          const spdN = Math.min(1, ss / 900);
-          const total = (0.015 + 0.075 * spdN) * amp;
-          const idx = -pointer.dx, idy = -pointer.dy;
-          const near = 5 + 4 * spdN, far = 11 + 6 * spdN;
-          addPress(pointer.x + idx * near / W, pointer.y + idy * near / H, total * 0.65);
-          addPress(pointer.x + idx * far / W, pointer.y + idy * far / H, total * 0.35);
-        }
       } else if (!pointer.moved && now - lastIdle > 750){
         /* still = the only time a cursor ring blooms: one soft ring, max ~1/1.2s. */
         ripple(pointer.x, pointer.y, 0.13 * amp);
