@@ -717,14 +717,14 @@ body{
              reads as motion, not stretch. Light only — never touches the sim. */
           for (let k = 0; k < trail.length; k++){
             const tp = trail[k];
-            const age = (now - tp.t) / 350;
+            const age = (now - tp.t) / 600;
             if (age >= 1) continue;
             const tdx = x - tp.x, tdy = y - tp.y;
-            if (tdx > 40 || tdx < -40 || tdy > 40 || tdy < -40) continue;
+            if (tdx > 64 || tdx < -64 || tdy > 64 || tdy < -64) continue;
             const td2 = tdx * tdx + tdy * tdy;
-            if (td2 < 1600){
+            if (td2 < 4000){
               const fade = (1 - age) * (1 - age);
-              const tg = hoverA * fade * 0.45 / (1 + td2 * 0.004);
+              const tg = hoverA * fade * 1.4 / (1 + td2 * 0.0025);
               R += tg * 9; G += tg * 12; B += tg * 14;
             }
           }
@@ -760,7 +760,7 @@ body{
     hoverHX += (hoverTX - hoverHX) * kp;
     hoverHY += (hoverTY - hoverHY) * kp;
     hoverA += (((pointer && pointer.active) ? 1 : 0) - hoverA) * 0.12;
-    while (trail.length && now - trail[0].t > 350) trail.shift();
+    while (trail.length && now - trail[0].t > 600) trail.shift();
     /* the surface never sits still: small ambient drops keep it alive and
        rippling on their own, exactly as if something moved across the water */
     if (now - lastAmbient > ambientGap){
@@ -829,7 +829,7 @@ body{
     }
     hoverTX = fx * W; hoverTY = fy * H;
     const lp = trail.length ? trail[trail.length - 1] : null;
-    if (!lp || Math.hypot(fx * W - lp.x, fy * H - lp.y) > 6){
+    if (!lp || Math.hypot(fx * W - lp.x, fy * H - lp.y) > 4){
       trail.push({ x: fx * W, y: fy * H, t: nowT });
       if (trail.length > 10) trail.shift();
     }
