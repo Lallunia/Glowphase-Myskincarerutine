@@ -445,6 +445,7 @@ body{
     calm:   { water:false, tilt:0, intensity:72,  glow:.12, grain:.05, video:false, hint:'<b>Frame A · Calm.</b> Same palette, same components — but with depth: drifting blobs, deeper tinted shadows, chrome hairlines, bigger type. No water, no tilt, glow 12%. The safest starting point.' },
     liquid: { water:true,  tilt:4, intensity:100, glow:.28, grain:.07, video:false, hint:'<b>Frame B · Water surface.</b> This is a real surface, not a pattern: drag slowly and your pointer leaves a wake of rings that spread and cross; leave it alone and the water keeps rippling on its own. <b>Glow</b> = specular only (28%) — 0 gives a completely matte surface. <b>Intensity</b> = ripple size + card tilt.' },
     max:    { water:true,  tilt:6, intensity:135, glow:.80, grain:.18, video:false, hint:'<b>Frame C · Crystal Max.</b> Stronger water, more grain, more sheen. Loud — great for the hero, probably too much for the product grid.' },
+    cplus:  { water:true,  tilt:5, intensity:106, glow:.52, grain:.13, video:false, hint:'<b>Frame C+ · follow.</b> The Crystal Max depth at Liquid responsiveness: the wake tracks the pointer tightly, the surface keeps the heavier sheen and grain.' },
     video:  { water:true,  tilt:4, intensity:110, glow:.22, grain:.09, video:true,  hint:'<b>Frame D · Video.</b> The unused <code>glowphase_bg</code> loop (6.9 MB) behind the glass, with water on top. Expensive on mobile — would ship desktop-only with a poster fallback.' }
   };
   let current = 'liquid';
@@ -1006,13 +1007,25 @@ body{
     running = false;
   }
   resizeBuffers();
-  applyFrame(reduce ? 'calm' : (PRESETS[qFrame] ? qFrame : (qFrame === 'calm' ? 'calm' : 'liquid')));
+  applyFrame(reduce ? 'calm' : (PRESETS[qFrame] ? qFrame : 'liquid'));
+  /* optional tuning straight from the URL: &intensity=106&glow=52 */
+  if (qs.get('intensity')){
+    const v = Math.max(40, Math.min(150, parseInt(qs.get('intensity'), 10) || 100));
+    tInt.value = v; outInt.value = v + '%';
+    stage.style.setProperty('--water-op', (v/100)*0.86);
+    stage.style.setProperty('--motion', v/100);
+  }
+  if (qs.get('glow')){
+    const g = Math.max(0, Math.min(100, parseInt(qs.get('glow'), 10) || 0));
+    tGlow.value = g; outGlow.value = g + '%';
+    applyGlow(g);
+  }
   syncClip();
   stage.style.setProperty('--motion', tMotion.checked ? (+tInt.value)/100 : 0);
   observeReveals();
   if (running) requestAnimationFrame(loop);
 })();
 </script>
-<script src="../hero-water.js?v=1"></script>
+<script src="../hero-water.js?v=2"></script>
 </body>
 </html>
