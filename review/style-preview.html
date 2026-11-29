@@ -596,7 +596,7 @@ body{
      Together these are what make it read as water, not as a blur. */
   let glowAmt = 0.28;
   let hoverHX = -1e9, hoverHY = -1e9, hoverTX = -1e9, hoverTY = -1e9, hoverA = 0;
-  const trail = [];   /* recent cursor stops, buffer px + time: the visible swoosh. Light only. */
+  let hoverDX = 1, hoverDY = 0, hoverSN = 0;
   let perfFrames = 0, perfT0 = performance.now(), perfFps = 0, perfPaint = 0;
   let t0 = performance.now();
 
@@ -702,30 +702,18 @@ body{
           R += sp; G += sp; B += sp * 1.04;
         }
 
-        /* hover light: plain soft circle under the cursor, zero height input */
+        /* hover streak: cheap elliptical falloff stretched along velocity, zero height input */
         if (hoverA > 0.01){
           const hdx = x - hoverHX, hdy = y - hoverHY;
           const adx = hdx < 0 ? -hdx : hdx, ady = hdy < 0 ? -hdy : hdy;
-          if (adx < 54 && ady < 54){
-            const hd2 = hdx * hdx + hdy * hdy;
-            if (hd2 < 2800){
-              const hg = hoverA / (1 + hd2 * 0.0032);
+          if (adx < 140 && ady < 140){
+            const along = hdx * hoverDX + hdy * hoverDY;
+            const across = -hdx * hoverDY + hdy * hoverDX;
+            const L = 1 + 1.5 * hoverSN, Wn = 1 + 0.5 * hoverSN;
+            const ed2 = (along / L) * (along / L) + (across * Wn) * (across * Wn);
+            if (ed2 < 2800){
+              const hg = hoverA * (0.6 + 0.4 * hoverSN) / (1 + ed2 * 0.0032);
               R += hg * 9; G += hg * 12; B += hg * 14;
-            }
-          }
-          /* swoosh: fading echoes of where the cursor just was. Real path, so it
-             reads as motion, not stretch. Light only — never touches the sim. */
-          for (let k = 0; k < trail.length; k++){
-            const tp = trail[k];
-            const age = (now - tp.t) / 350;
-            if (age >= 1) continue;
-            const tdx = x - tp.x, tdy = y - tp.y;
-            if (tdx > 40 || tdx < -40 || tdy > 40 || tdy < -40) continue;
-            const td2 = tdx * tdx + tdy * tdy;
-            if (td2 < 1600){
-              const fade = (1 - age) * (1 - age);
-              const tg = hoverA * fade * 0.45 / (1 + td2 * 0.004);
-              R += tg * 9; G += tg * 12; B += tg * 14;
             }
           }
         }
@@ -755,12 +743,15 @@ body{
 
     const amp = (+tInt.value) / 100;
     glowAmt = (+tGlow.value) / 100;
-    const chasing = pointer && pointer.active && pointer.moved && (pointer.ss || 0) > 400;
-    const kp = chasing ? 1 : 0.18;
-    hoverHX += (hoverTX - hoverHX) * kp;
-    hoverHY += (hoverTY - hoverHY) * kp;
+    hoverHX += (hoverTX - hoverHX) * 0.18;
+    hoverHY += (hoverTY - hoverHY) * 0.18;
     hoverA += (((pointer && pointer.active) ? 1 : 0) - hoverA) * 0.12;
-    while (trail.length && now - trail[0].t > 350) trail.shift();
+    const wantSN = (pointer && pointer.active && pointer.moved) ? Math.min(1, (pointer.ss || 0) / 3000) : 0;
+    hoverSN += (wantSN - hoverSN) * 0.2;
+    if (pointer && pointer.active && pointer.moved && (pointer.ss || 0) > 50){
+      hoverDX += (pointer.dx - hoverDX) * 0.2;
+      hoverDY += (pointer.dy - hoverDY) * 0.2;
+    }
     /* the surface never sits still: small ambient drops keep it alive and
        rippling on their own, exactly as if something moved across the water */
     if (now - lastAmbient > ambientGap){
@@ -769,11 +760,23 @@ body{
       ripple(0.08 + Math.random()*0.84, 0.08 + Math.random()*0.84, 0.04 + Math.random()*0.04);
     }
     if (pointer && pointer.active){
-      if (pointer.moved){
-        /* moving = light only at ANY speed, zero height. Nothing trails the
-           cursor, nothing touches DROPS. Rings bloom only when still. */
+      if (pointer.moved && now - lastDropAt > 70){
+        /* flyby gate: fast = light only, zero height. Slow crawl = faint wake
+           behind the cursor. Neither touches DROPS while moving. */
+        const ss = pointer.ss || 0;
         pointer.moved = false;
+        lastDropAt = now;
         lastIdle = now;
+        if (ss > 900){
+          /* fast: nothing injected */
+        } else if (ss > 60){
+          const spdN = Math.min(1, ss / 900);
+          const total = (0.015 + 0.075 * spdN) * amp;
+          const idx = -pointer.dx, idy = -pointer.dy;
+          const near = 5 + 4 * spdN, far = 11 + 6 * spdN;
+          addPress(pointer.x + idx * near / W, pointer.y + idy * near / H, total * 0.65);
+          addPress(pointer.x + idx * far / W, pointer.y + idy * far / H, total * 0.35);
+        }
       } else if (!pointer.moved && now - lastIdle > 750){
         /* still = the only time a cursor ring blooms: one soft ring, max ~1/1.2s. */
         ripple(pointer.x, pointer.y, 0.13 * amp);
@@ -820,19 +823,17 @@ body{
     /* the water canvas is positioned over the stage box, so drops are mapped
        to the stage rect — not the viewport, which put every ring too low */
     const nowT = performance.now();
-    if (!pointer) pointer = { x: fx, y: fy, ss: 0, cx: e.clientX, cy: e.clientY, ct: nowT, active: true, moved: true };
+    if (!pointer) pointer = { x: fx, y: fy, dx: 1, dy: 0, ss: 0, cx: e.clientX, cy: e.clientY, ct: nowT, active: true, moved: true };
     else {
       const dt = Math.max(1, nowT - pointer.ct) / 1000;
-      pointer.ss = Math.hypot(e.clientX - pointer.cx, e.clientY - pointer.cy) / dt;
+      const dcx = e.clientX - pointer.cx, dcy = e.clientY - pointer.cy;
+      pointer.ss = Math.hypot(dcx, dcy) / dt;
+      const dsp = Math.hypot(dcx, dcy);
+      if (dsp > 0.5){ pointer.dx = dcx / dsp; pointer.dy = dcy / dsp; }
       pointer.x = fx; pointer.y = fy; pointer.cx = e.clientX; pointer.cy = e.clientY; pointer.ct = nowT;
       pointer.active = true; pointer.moved = true;
     }
     hoverTX = fx * W; hoverTY = fy * H;
-    const lp = trail.length ? trail[trail.length - 1] : null;
-    if (!lp || Math.hypot(fx * W - lp.x, fy * H - lp.y) > 6){
-      trail.push({ x: fx * W, y: fy * H, t: nowT });
-      if (trail.length > 10) trail.shift();
-    }
     stage.style.setProperty('--mx', (fx*100) + '%');
     stage.style.setProperty('--my', (fy*100) + '%');
     if (pl) setVars(pl, (e.clientX - r.left) + 'px', (e.clientY - r.top) + 'px');
