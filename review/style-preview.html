@@ -597,6 +597,7 @@ body{
   let glowAmt = 0.28;
   let hoverHX = -1e9, hoverHY = -1e9, hoverTX = -1e9, hoverTY = -1e9, hoverA = 0;
   const trail = [];   /* recent cursor stops, buffer px + time: the visible swoosh. Light only. */
+  window.__glowTrail = trail;
   let perfFrames = 0, perfT0 = performance.now(), perfFps = 0, perfPaint = 0;
   let t0 = performance.now();
 
