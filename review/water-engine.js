@@ -266,7 +266,7 @@
     let pointer = null;
     let lastPaint = 0, lastFrame = 0, lastIdle = 0, lastDropAt = 0;
     let lastAmbient = 0, ambientGap = 320;
-    let lastPressX = 0, lastPressY = 0, lagPx = 0;
+    let lastPressX = 0, lastPressY = 0, lagPx = 0, hasPress = false;
 
     function move(fx, fy) {
       const r = stage.getBoundingClientRect();
@@ -291,7 +291,8 @@
         pl.style.setProperty('--mx', (fx * r.width) + 'px');
         pl.style.setProperty('--my', (fy * r.height) + 'px');
       }
-      if (lagPx) lagPx = Math.hypot(pointer.x - lastPressX, pointer.y - lastPressY) * r.width;
+      /* live distance between the pointer and where it last pushed the water */
+      if (hasPress) lagPx = Math.hypot(pointer.x - lastPressX, pointer.y - lastPressY) * r.width;
     }
     function leave() {
       hoverTX = -1e9; hoverTY = -1e9;
@@ -344,7 +345,7 @@
             const near = (5 + 4 * spdN) * drag, far = (11 + 6 * spdN) * drag;
             addPress(pointer.x + idx * near / W, pointer.y + idy * near / H, total * 0.65);
             addPress(pointer.x + idx * far  / W, pointer.y + idy * far  / H, total * 0.35);
-            lastPressX = pointer.x; lastPressY = pointer.y;
+            lastPressX = pointer.x; lastPressY = pointer.y; hasPress = true;
           }
         } else if (!pointer.moved && now - lastIdle > 750) {
           ripple(pointer.x, pointer.y, 0.13 * amp);
