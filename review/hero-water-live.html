@@ -116,6 +116,11 @@ body{
   transition:opacity .5s var(--ease);
 }
 .stage.water-off #liquid{opacity:0}
+/* A/B mode: hero only, no page scroll, so both panes match exactly */
+body.ab{overflow:hidden}
+body.ab .section,body.ab .hint{display:none}
+body.ab .hero{min-height:calc(100vh - 0px);padding-top:38px}
+
 #bgvid{
   position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0;
   opacity:0; transition:opacity .6s var(--ease); filter:saturate(.85) brightness(1.08) blur(2px);
@@ -319,7 +324,8 @@ body{
   <div class="ctrl">
     <label class="sw"><input type="checkbox" id="tMotion" checked><span>Motion</span></label>
     <label class="sw"><input type="checkbox" id="tWater" checked><span>Water</span></label>
-    <label class="rg">Intensity <input type="range" id="tIntensity" min="40" max="150" value="100"><output id="outIntensity">100%</output></label>
+    <label class="rg">Depth <input type="range" id="tIntensity" min="0" max="150" value="100"><output id="outIntensity">100%</output></label>
+    <label class="rg">Drag <input type="range" id="tDrag" min="0" max="200" value="100"><output id="outDrag">100%</output></label>
     <label class="rg">Glow <input type="range" id="tGlow" min="0" max="100" value="35"><output id="outGlow">35%</output></label>
     <label class="sw"><input type="checkbox" id="tMobile"><span>390px</span></label>
   </div>
@@ -420,6 +426,7 @@ body{
   </div>
 </main>
 
+<script src="water-engine.js?v=1"></script>
 <script>
 (function(){
   'use strict';
@@ -434,6 +441,8 @@ body{
   const outInt  = document.getElementById('outIntensity');
   const tGlow   = document.getElementById('tGlow');
   const outGlow = document.getElementById('outGlow');
+  const tDrag   = document.getElementById('tDrag');
+  const outDrag = document.getElementById('outDrag');
   const tMobile = document.getElementById('tMobile');
   const frameBtns = [...document.querySelectorAll('#frames button')];
 
@@ -442,373 +451,16 @@ body{
 
   /* ── presets ───────────────────────────────────────────── */
   const PRESETS = {
-    calm:   { water:false, tilt:0, intensity:72,  glow:.12, grain:.05, video:false, hint:'<b>Frame A · Calm.</b> Same palette, same components — but with depth: drifting blobs, deeper tinted shadows, chrome hairlines, bigger type. No water, no tilt, glow 12%. The safest starting point.' },
-    liquid: { water:true,  tilt:4, intensity:100, glow:.28, grain:.07, video:false, hint:'<b>Frame B · Water surface.</b> This is a real surface, not a pattern: drag slowly and your pointer leaves a wake of rings that spread and cross; leave it alone and the water keeps rippling on its own. <b>Glow</b> = specular only (28%) — 0 gives a completely matte surface. <b>Intensity</b> = ripple size + card tilt.' },
-    max:    { water:true,  tilt:6, intensity:135, glow:.80, grain:.18, video:false, hint:'<b>Frame C · Crystal Max.</b> Stronger water, more grain, more sheen. Loud — great for the hero, probably too much for the product grid.' },
-    cplus:  { water:true,  tilt:5, intensity:106, glow:.52, grain:.13, video:false, hint:'<b>Frame C+ · follow.</b> The Crystal Max depth at Liquid responsiveness: the wake tracks the pointer tightly, the surface keeps the heavier sheen and grain.' },
-    video:  { water:true,  tilt:4, intensity:110, glow:.22, grain:.09, video:true,  hint:'<b>Frame D · Video.</b> The unused <code>glowphase_bg</code> loop (6.9 MB) behind the glass, with water on top. Expensive on mobile — would ship desktop-only with a poster fallback.' }
+    calm:   { water:false, tilt:0, depth:72,  drag:0,   glow:.12, grain:.05, video:false, hint:'<b>Frame A \u00b7 Calm.</b> Same palette, same components, no water. The safest starting point.' },
+    liquid: { water:true,  tilt:4, depth:100, drag:100, glow:.28, grain:.07, video:false, hint:'<b>Frame B \u00b7 Water surface.</b> Depth 100, drag 100 \u2014 the original. Small ripples, so the wake sits close behind the pointer.' },
+    max:    { water:true,  tilt:6, depth:135, drag:150, glow:.80, grain:.18, video:false, hint:'<b>Frame C \u00b7 Crystal Max.</b> Deeper surface (135) and more drag (150): heavier sheen, but the wake trails further behind the cursor.' },
+    cplus:  { water:true,  tilt:5, depth:106, drag:100, glow:.52, grain:.13, video:false, hint:'<b>Frame C+ \u00b7 compromise.</b> One number for both jobs, split down the middle. The A/B page exists to show why this is a compromise.' },
+    cflat:  { water:true,  tilt:6, depth:135, drag:0,   glow:.80, grain:.18, video:false, hint:'<b>Frame C-flat \u00b7 depth without drag.</b> C\u2019s exact depth and sheen, zero wake lag: the water sits under the pointer instead of trailing it.' },
+    video:  { water:true,  tilt:4, depth:110, drag:100, glow:.22, grain:.09, video:true,  hint:'<b>Frame D \u00b7 Video.</b> The unused <code>glowphase_bg</code> loop behind the glass, with water on top. Desktop-only weight.' }
   };
   let current = 'liquid';
 
-  /* ── water engine ──────────────────────────────────────── */
-  let W = 168, H = 96;
-  let ctx, img, px, aCur;
-  /* three wave fields at different speeds = a crude dispersion packet, so a
-     drop leaves a train of rings instead of one rigid hoop */
-  let FIELDS = [];
-  const SPEEDS = [0.55, 1.0, 1.55];
-  const DROPS = [];   /* recent drop origins, for the 1/√r falloff */
-  function makeField(speed){
-    return {
-      speed,
-      prev:new Float32Array(W*H), cur:new Float32Array(W*H),
-      next:new Float32Array(W*H), tmp:new Float32Array(W*H)
-    };
-  }
-  function resizeBuffers(){
-    const ratio = Math.min(1.45, Math.max(0.55, window.innerHeight / Math.max(1, window.innerWidth)));
-    W = 320;   /* enough resolution for rings to stay rings at 7× upscale */
-    H = Math.max(110, Math.min(240, Math.round(W * ratio)));
-    cv.width = W; cv.height = H;
-    ctx = cv.getContext('2d');
-    img = ctx.createImageData(W, H);
-    px  = new Uint32Array(img.data.buffer);
-    FIELDS = SPEEDS.map(makeField);
-    aCur = FIELDS[1].cur;
-  }
-
-  /* size the fixed water layer to the stage box with plain geometry — cheaper
-     than re-clipping a full-viewport layer, and it keeps the 390px frame exact */
-  function syncClip(){
-    const r = stage.getBoundingClientRect();
-    const top = Math.max(0, r.top);
-    const bottom = Math.min(window.innerHeight, r.bottom);
-    cv.style.top = top + 'px';
-    cv.style.height = Math.max(1, bottom - top) + 'px';
-    cv.style.left = Math.max(0, r.left) + 'px';
-    cv.style.width = Math.max(1, Math.min(window.innerWidth, r.right) - Math.max(0, r.left)) + 'px';
-    cv.style.borderRadius = stage.classList.contains('is-mobile') ? '26px' : '0';
-  }
-  let clipQueued = false;
-  function queueClip(){ if (clipQueued) return; clipQueued = true; requestAnimationFrame(() => { clipQueued = false; syncClip(); }); }
-  window.addEventListener('scroll', queueClip, { passive: true });
-  window.addEventListener('resize', () => { resizeBuffers(); queueClip(); });
-
-  /* Colour field — palette stops pulled deeper so the surface reads as tinted
-     water instead of milk. No near-white stop anywhere. */
-  const BLOBS = [
-    { c:[122,214,242], x:.28, y:.24, r:.60, ax:.20, ay:.16, sx:.07, sy:.05, ph:0.0 },  /* aqua      */
-    { c:[148,236,212], x:.76, y:.36, r:.56, ax:.18, ay:.20, sx:.05, sy:.08, ph:2.1 },  /* mint      */
-    { c:[170,150,245], x:.52, y:.82, r:.52, ax:.22, ay:.14, sx:.06, sy:.04, ph:4.3 },  /* lavender  */
-    { c:[104,178,208], x:.12, y:.72, r:.48, ax:.16, ay:.18, sx:.04, sy:.07, ph:5.6 },  /* deep aqua */
-    { c:[176,232,250], x:.90, y:.84, r:.46, ax:.12, ay:.12, sx:.03, sy:.03, ph:1.4 }   /* ice       */
-  ];
-
-  /* one impulse = one drop. Tight radius keeps the crest sharp. */
-  function addDrop(fx, fy, strength){
-    const cx = Math.round(fx * (W-1)), cy = Math.round(fy * (H-1));
-    /* must be an INTEGER: a Float32Array ignores fractional indices, which
-       silently turned every drop into a no-op and flattened the whole surface */
-    const rad = 3;
-    for (const f of FIELDS){
-      const cur = f.cur;
-      /* the trailing (fast) field gets a little less energy, as in real water */
-      const amp = strength * (f.speed === 1 ? 1 : 0.85);
-      for (let dy=-rad; dy<=rad; dy++){
-        const y = cy + dy; if (y<1 || y>=H-1) continue;
-        for (let dx=-rad; dx<=rad; dx++){
-          const x = cx + dx; if (x<1 || x>=W-1) continue;
-          const d = Math.hypot(dx,dy); if (d>rad) continue;
-          cur[y*W+x] += amp * (1 - d/rad);
-        }
-      }
-    }
-    DROPS.push({ x:fx*W, y:fy*H, t:performance.now() });
-    if (DROPS.length > 5) DROPS.shift();
-  }
-  /* soft press while moving: wide + weak, makes a dent that slides under the
-     cursor instead of a ring. Display/input only — never touches DROPS, so it
-     never arms the 1/√r ring shading. Sim itself untouched. */
-  function addPress(fx, fy, strength){
-    const cx = Math.round(fx * (W-1)), cy = Math.round(fy * (H-1));
-    const rad = 7;
-    for (const f of FIELDS){
-      const cur = f.cur;
-      const amp = strength * (f.speed === 1 ? 1 : 0.85);
-      for (let dy=-rad; dy<=rad; dy++){
-        const y = cy + dy; if (y<1 || y>=H-1) continue;
-        for (let dx=-rad; dx<=rad; dx++){
-          const x = cx + dx; if (x<1 || x>=W-1) continue;
-          const d = Math.hypot(dx,dy); if (d>rad) continue;
-          cur[y*W+x] += amp * (1 - d/rad);
-        }
-      }
-    }
-  }
-  const ripple = addDrop;   /* rings + ambient clicks use the sharp drop */
-  /* debug handle: inspect drop positions from the console */
-  window.__glowWater = { drops: DROPS, fields: () => FIELDS, size: () => [W, H] };
-
-  function stepField(){
-    /* light damping + slow propagation = a surface that keeps travelling,
-       the way real water does, instead of dying in a few frames */
-    const damp = 0.99985;
-    for (const f of FIELDS){
-      const { cur, prev, next } = f;
-      for (let y=1; y<H-1; y++){
-        const row = y*W;
-        for (let x=1; x<W-1; x++){
-          const i = row+x;
-          const lap = cur[i-1] + cur[i+1] + cur[i-W] + cur[i+W] - 4*cur[i];
-          let nv = (2*cur[i] - prev[i] + 0.17*f.speed*lap) * damp;
-          /* light relaxation keeps grid-scale fizz out of the picture */
-          nv = nv*0.988 + ((cur[i-1]+cur[i+1]+cur[i-W]+cur[i+W])*0.25)*0.012;
-          if (nv > 0.4) nv = 0.4; else if (nv < -0.4) nv = -0.4;
-          next[i] = nv;
-        }
-      }
-      const t = f.prev; f.prev = f.cur; f.cur = f.next; f.next = t;
-      /* high-pass attenuation: fine ripples die faster than broad swell —
-         a cheap stand-in for the real k² damping of water */
-      const c = f.cur, tmp = f.tmp;
-      for (let y=1; y<H-1; y++){
-        const row = y*W;
-        for (let x=1; x<W-1; x++){
-          const i = row+x;
-          const avg = (c[i] + c[i-1] + c[i+1] + c[i-W] + c[i+W]) / 5;
-          tmp[i] = c[i] - (c[i]-avg) * 0.004;
-        }
-      }
-      for (let y=1; y<H-1; y++){
-        const row = y*W;
-        for (let x=1; x<W-1; x++) c[row+x] = tmp[row+x];
-      }
-    }
-    aCur = FIELDS[1].cur;
-  }
-
-  /* ── surface shader ─────────────────────────────────────────
-     Per pixel: a normal from the height gradient, then
-       refraction — the palette sampled through the tilted surface
-       diffuse    — crests catch light, troughs sink
-       caustics   — thin bright lines where the surface bends hardest
-       specular   — sharp glints (Glow slider)
-       fresnel    — pale ice bounce at grazing angles
-     Together these are what make it read as water, not as a blur. */
-  let glowAmt = 0.28;
-  let hoverHX = -1e9, hoverHY = -1e9, hoverTX = -1e9, hoverTY = -1e9, hoverA = 0;
-  let hoverDX = 1, hoverDY = 0, hoverSN = 0;
-  let perfFrames = 0, perfT0 = performance.now(), perfFps = 0, perfPaint = 0;
-  let t0 = performance.now();
-
-  function paint(now){
-    const t = (now - t0) / 1000;
-    const bx = [], by = [];
-    for (let k=0;k<BLOBS.length;k++){
-      const b = BLOBS[k];
-      bx.push((b.x + Math.cos(t*b.sx*5.0 + b.ph)*b.ax) * W);
-      by.push((b.y + Math.sin(t*b.sy*5.0 + b.ph)*b.ay) * H);
-    }
-    const SLOPE = 20;                          /* height gradient → surface tilt */
-    const REFR  = 9;                           /* how far the palette is displaced */
-    const LX = -0.42, LY = -0.52, LZ = 0.74;   /* light direction */
-
-    /* drop origins for the 1/√r falloff, in buffer pixels */
-    const dl = DROPS.length;
-    const nowMs = performance.now();
-    for (let k=dl-1; k>=0; k--){ if (nowMs - DROPS[k].t > 4000) DROPS.splice(k,1); }
-
-    for (let y=0; y<H; y++){
-      const row = y*W;
-      const gy = y / H, gx = 1 - gy;
-      /* water base: deep aqua at the top sinking to mint — deliberately darker
-         than the old pearl wash, which is what made it look cloudy */
-      const baseR = 118*gx + 158*gy;
-      const baseG = 192*gx + 221*gy;
-      const baseB = 222*gx + 206*gy;
-
-      for (let x=0; x<W; x++){
-        const i = row + x;
-        /* the three fields interfere: that sum is the surface */
-        let h = FIELDS[0].cur[i]*0.55 + FIELDS[1].cur[i]*0.80 + FIELDS[2].cur[i]*0.50;
-
-        /* capillary texture (section 3, fix 1) — 7 low-amplitude drifting
-           sinusoids, the fine shimmer that says "liquid" even when the sim
-           is still. Display-only: added to h, never fed back into the fields. */
-        const cxn = x / W, cyn = y / H;
-        h += 0.0030*Math.sin((cxn*0.34 + cyn*0.94)*46.0 + t*1.10*6.283)
-           + 0.0026*Math.sin((cxn*0.87 - cyn*0.49)*58.0 - t*1.35*6.283)
-           + 0.0021*Math.sin((cxn*-0.62 + cyn*0.78)*71.0 + t*1.80*6.283)
-           + 0.0017*Math.sin((cxn*0.98 + cyn*0.20)*89.0 - t*2.20*6.283)
-           + 0.0013*Math.sin((cxn*-0.86 - cyn*0.51)*103.0 + t*2.60*6.283)
-           + 0.0010*Math.sin((cxn*0.31 - cyn*0.95)*127.0 - t*2.95*6.283)
-           + 0.0008*Math.sin((cxn*0.99 + cyn*0.13)*151.0 + t*3.30*6.283);
-
-        let dhx = 0, dhy = 0;
-        if (x>0 && x<W-1 && y>0 && y<H-1){
-          dhx = (FIELDS[1].cur[i+1] - FIELDS[1].cur[i-1]) * 0.5;
-          dhy = (FIELDS[1].cur[i+W] - FIELDS[1].cur[i-W]) * 0.5;
-        }
-
-        /* 1/√r decay (section 3, fix 3) — 1/√(1 + r/r0), r0 = W*0.16. Display-only
-           shading falloff; the sim itself is untouched. Floor keeps ambient shimmer alive. */
-        let radial = 1;
-        if (DROPS.length){
-          let best = 1e9;
-          for (let k=0;k<DROPS.length;k++){
-            const ddx = x - DROPS[k].x, ddy = y - DROPS[k].y;
-            const q = ddx*ddx + ddy*ddy;
-            if (q < best) best = q;
-          }
-          radial = Math.max(0.45, 1 / Math.sqrt(1 + Math.sqrt(best) / (W*0.16)));
-        }
-        /* surface normal */
-        let nx = -dhx * SLOPE, ny = -dhy * SLOPE, nz = 1;
-        const inv = 1 / Math.sqrt(nx*nx + ny*ny + 1);
-        nx *= inv; ny *= inv; nz *= inv;
-
-        /* refraction */
-        const sx = x + nx * REFR, sy = y + ny * REFR;
-        let R = 0, G = 0, B = 0, acc = 0;
-        for (let k=0;k<BLOBS.length;k++){
-          const ddx = sx - bx[k], ddy = sy - by[k];
-          const d = Math.sqrt(ddx*ddx + ddy*ddy) / (BLOBS[k].r * W);
-          if (d >= 1) continue;
-          let w = 1 - d; w *= w;
-          R += BLOBS[k].c[0]*w; G += BLOBS[k].c[1]*w; B += BLOBS[k].c[2]*w; acc += w;
-        }
-        if (acc > 0.0001){
-          const cov = Math.min(.92, acc * 1.15);
-          R = baseR*(1-cov) + (R/acc)*cov;
-          G = baseG*(1-cov) + (G/acc)*cov;
-          B = baseB*(1-cov) + (B/acc)*cov;
-        } else { R = baseR; G = baseG; B = baseB; }
-
-        /* diffuse — soft-clipped so crests brighten without blowing to white */
-        const dif = 1 + Math.tanh(h*4.0) * 0.30 * radial;
-        R *= dif; G *= dif; B *= dif;
-
-        /* caustics — thin bright filaments where the surface bends */
-        const bend = Math.abs(dhx) + Math.abs(dhy);
-        if (bend > 0.012){
-          const caust = Math.min(1, (bend - 0.012) * 11.0) * radial;
-          R += caust * 20; G += caust * 27; B += caust * 34;
-        }
-
-        /* specular glint — sharp, because water highlights are sharp */
-        let s = nx*LX + ny*LY + nz*LZ;
-        if (s > 0){
-          const s2 = s*s, s4 = s2*s2;
-          const sp = s4 * s * glowAmt * 140;
-          R += sp; G += sp; B += sp * 1.04;
-        }
-
-        /* hover streak: cheap elliptical falloff stretched along velocity, zero height input */
-        if (hoverA > 0.01){
-          const hdx = x - hoverHX, hdy = y - hoverHY;
-          const adx = hdx < 0 ? -hdx : hdx, ady = hdy < 0 ? -hdy : hdy;
-          if (adx < 140 && ady < 140){
-            const along = hdx * hoverDX + hdy * hoverDY;
-            const across = -hdx * hoverDY + hdy * hoverDX;
-            const L = 1 + 1.5 * hoverSN, Wn = 1 + 0.5 * hoverSN;
-            const ed2 = (along / L) * (along / L) + (across * Wn) * (across * Wn);
-            if (ed2 < 2800){
-              const hg = hoverA * (0.6 + 0.4 * hoverSN) / (1 + ed2 * 0.0032);
-              R += hg * 9; G += hg * 12; B += hg * 14;
-            }
-          }
-        }
-
-        /* fresnel — pale ice bounce only at grazing angles */
-        const fr = (1 - nz) * (1 - nz) * 0.30;
-        R += (246 - R) * fr; G += (252 - G) * fr; B += (255 - B) * fr;
-
-        if (R>255) R=255; if (G>255) G=255; if (B>255) B=255;
-        if (R<0) R=0; if (G<0) G=0; if (B<0) B=0;
-        px[i] = (255 << 24) | ((B|0) << 16) | ((G|0) << 8) | (R|0);
-      }
-    }
-    ctx.putImageData(img, 0, 0);
-  }
-
-  /* animation loop: field ~60fps, paint throttled to ~30fps */
-  let running = true, lastPaint = 0, lastFrame = 0, pointer = null, lastIdle = 0, lastDropAt = 0;
-  let lastAmbient = 0, ambientGap = 320;
-
-  function loop(now){
-    if (!running) return;
-    requestAnimationFrame(loop);
-    if (document.hidden) { lastFrame = now; return; }
-    if (now - lastFrame < 16) return;
-    lastFrame = now;
-
-    const amp = (+tInt.value) / 100;
-    glowAmt = (+tGlow.value) / 100;
-    hoverHX += (hoverTX - hoverHX) * 0.18;
-    hoverHY += (hoverTY - hoverHY) * 0.18;
-    hoverA += (((pointer && pointer.active) ? 1 : 0) - hoverA) * 0.12;
-    const wantSN = (pointer && pointer.active && pointer.moved) ? Math.min(1, (pointer.ss || 0) / 3000) : 0;
-    hoverSN += (wantSN - hoverSN) * 0.2;
-    if (pointer && pointer.active && pointer.moved && (pointer.ss || 0) > 50){
-      hoverDX += (pointer.dx - hoverDX) * 0.2;
-      hoverDY += (pointer.dy - hoverDY) * 0.2;
-    }
-    /* the surface never sits still: small ambient drops keep it alive and
-       rippling on their own, exactly as if something moved across the water */
-    if (now - lastAmbient > ambientGap){
-      lastAmbient = now;
-      ambientGap = 1200 + Math.random() * 1600;
-      ripple(0.08 + Math.random()*0.84, 0.08 + Math.random()*0.84, 0.04 + Math.random()*0.04);
-    }
-    if (pointer && pointer.active){
-      if (pointer.moved && now - lastDropAt > 70){
-        /* flyby gate: fast = light only, zero height. Slow crawl = faint wake
-           behind the cursor. Neither touches DROPS while moving. */
-        const ss = pointer.ss || 0;
-        pointer.moved = false;
-        lastDropAt = now;
-        lastIdle = now;
-        if (ss > 900){
-          /* fast: nothing injected */
-        } else if (ss > 60){
-          const spdN = Math.min(1, ss / 900);
-          const total = (0.015 + 0.075 * spdN) * amp;
-          const idx = -pointer.dx, idy = -pointer.dy;
-          const near = 5 + 4 * spdN, far = 11 + 6 * spdN;
-          addPress(pointer.x + idx * near / W, pointer.y + idy * near / H, total * 0.65);
-          addPress(pointer.x + idx * far / W, pointer.y + idy * far / H, total * 0.35);
-        }
-      } else if (!pointer.moved && now - lastIdle > 750){
-        /* still = the only time a cursor ring blooms: one soft ring, max ~1/1.2s. */
-        ripple(pointer.x, pointer.y, 0.13 * amp);
-        lastIdle = now;
-      }
-    }
-    stepField();
-    if (now - lastPaint > 33){
-      const p0 = performance.now();
-      paint(now);
-      perfPaint += ((performance.now() - p0) - perfPaint) * 0.1;
-      lastPaint = now;
-    }
-    perfFrames++;
-    if (now - perfT0 > 500){
-      perfFps = Math.round(perfFrames * 1000 / (now - perfT0));
-      perfFrames = 0; perfT0 = now;
-      const hud = document.getElementById('perfHud');
-      if (hud) hud.textContent = perfFps + 'fps paint ' + perfPaint.toFixed(1) + 'ms';
-      window.__glowPerf = { fps: perfFps, paintMs: +perfPaint.toFixed(2) };
-    }
-  }
-
-  /* live perf badge: real-machine fps + paint cost while dragging */
-  const perfHud = document.createElement('div');
-  perfHud.id = 'perfHud';
-  perfHud.style.cssText = 'position:fixed;left:10px;bottom:10px;z-index:99;font:11px/1.4 monospace;background:rgba(20,40,55,.72);color:#cfefff;border-radius:8px;padding:5px 9px;pointer-events:none';
-  perfHud.textContent = '…fps';
-  document.body.appendChild(perfHud);
-
-  /* ── pointer: water + light + tilt + magnet ───────────── */
+  /* ── water: the ONE shared engine (review/water-engine.js) ── */
   const tilts = [...document.querySelectorAll('[data-tilt]')];
   const magnets = [...document.querySelectorAll('[data-magnet]')];
 
@@ -817,65 +469,55 @@ body{
     el.style.setProperty('--my', y + 'px');
   }
 
-  stage.addEventListener('pointermove', (e) => {
-    const r = stage.getBoundingClientRect();
-    const fx = (e.clientX - r.left) / r.width;
-    const fy = (e.clientY - r.top) / r.height;
-    /* the water canvas is positioned over the stage box, so drops are mapped
-       to the stage rect — not the viewport, which put every ring too low */
-    const nowT = performance.now();
-    if (!pointer) pointer = { x: fx, y: fy, dx: 1, dy: 0, ss: 0, cx: e.clientX, cy: e.clientY, ct: nowT, active: true, moved: true };
-    else {
-      const dt = Math.max(1, nowT - pointer.ct) / 1000;
-      const dcx = e.clientX - pointer.cx, dcy = e.clientY - pointer.cy;
-      pointer.ss = Math.hypot(dcx, dcy) / dt;
-      const dsp = Math.hypot(dcx, dcy);
-      if (dsp > 0.5){ pointer.dx = dcx / dsp; pointer.dy = dcy / dsp; }
-      pointer.x = fx; pointer.y = fy; pointer.cx = e.clientX; pointer.cy = e.clientY; pointer.ct = nowT;
-      pointer.active = true; pointer.moved = true;
-    }
-    hoverTX = fx * W; hoverTY = fy * H;
-    stage.style.setProperty('--mx', (fx*100) + '%');
-    stage.style.setProperty('--my', (fy*100) + '%');
-    if (pl) setVars(pl, (e.clientX - r.left) + 'px', (e.clientY - r.top) + 'px');
+  const engine = GlowWater.mount({ stage, canvas: cv });
+  window.__water = engine;
 
-    const maxTilt = (+stage.style.getPropertyValue('--tilt') || 0) * (+tInt.value/100);
+  /* ONE move() drives water + tilt + magnet, so the A/B page can replay a
+     single gesture into both panes and get an identical stimulus */
+  function panelMove(fx, fy){
+    engine.move(fx, fy);
+    const r = stage.getBoundingClientRect();
+    const clientX = r.left + fx * r.width, clientY = r.top + fy * r.height;
+    const maxTilt = (+stage.style.getPropertyValue('--tilt') || 0) * (engine.tokens.depth / 100);
     tilts.forEach(el => {
       const b = el.getBoundingClientRect();
-      const lx = (e.clientX - b.left) / b.width;
-      const ly = (e.clientY - b.top) / b.height;
-      setVars(el, lx*b.width, ly*b.height);
-      if (!maxTilt || !running) return;
+      const lx = (clientX - b.left) / b.width;
+      const ly = (clientY - b.top) / b.height;
+      setVars(el, lx * b.width, ly * b.height);
+      if (!maxTilt || !engine.tokens.running) return;
       const near = lx > -0.2 && lx < 1.2 && ly > -0.2 && ly < 1.2;
       el.style.transform = near
-        ? `perspective(900px) rotateX(${(0.5-ly)*maxTilt}deg) rotateY(${(lx-0.5)*maxTilt}deg) translateZ(6px)`
+        ? 'perspective(900px) rotateX(' + ((0.5-ly)*maxTilt).toFixed(2) + 'deg) rotateY(' + ((lx-0.5)*maxTilt).toFixed(2) + 'deg) translateZ(6px)'
         : '';
     });
-  });
+    magnets.forEach(btn => {
+      const b = btn.getBoundingClientRect();
+      if (clientX < b.left - 40 || clientX > b.right + 40 || clientY < b.top - 40 || clientY > b.bottom + 40) return;
+      btn.style.transform = 'translate(' + (((clientX - (b.left + b.width/2)) / b.width) * 7).toFixed(1) + 'px, '
+                          + (((clientY - (b.top + b.height/2)) / b.height) * 5).toFixed(1) + 'px)';
+    });
+  }
 
+  stage.addEventListener('pointermove', (e) => {
+    const r = stage.getBoundingClientRect();
+    panelMove((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+  });
   stage.addEventListener('pointerleave', () => {
-    hoverTX = -1e9; hoverTY = -1e9;
-    pointer = null;
+    engine.leave();
     tilts.forEach(el => { el.style.transform = ''; });
+    magnets.forEach(b => { b.style.transform = ''; });
   });
-
   stage.addEventListener('pointerdown', (e) => {
     const r = stage.getBoundingClientRect();
-    const cr = cv.getBoundingClientRect();
-    ripple((e.clientX - cr.left) / cr.width, (e.clientY - cr.top) / cr.height, 0.32);
+    engine.click((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
   });
 
-  /* magnetic CTAs */
-  magnets.forEach(btn => {
-    btn.addEventListener('pointermove', (e) => {
-      if (!running) return;
-      const b = btn.getBoundingClientRect();
-      const dx = (e.clientX - (b.left + b.width/2)) / b.width;
-      const dy = (e.clientY - (b.top + b.height/2)) / b.height;
-      btn.style.transform = `translate(${dx*7}px, ${dy*5}px)`;
-    });
-    btn.addEventListener('pointerleave', () => { btn.style.transform = ''; });
-  });
+  /* the A/B page talks to this */
+  window.__pane = {
+    move: panelMove,
+    setTokens: (t) => engine.setTokens(t),
+    stats: () => engine.stats()
+  };
 
   /* ── scroll reveal ─────────────────────────────────────── */
   const io = ('IntersectionObserver' in window)
@@ -896,39 +538,38 @@ body{
     });
   }
 
-  /* ── controls ──────────────────────────────────────────── */
+  /* ── controls ──────────────────────────────── */
   function applyFrame(name){
     current = name;
     const p = PRESETS[name] || PRESETS.liquid;
     frameBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.frame === name)));
     stage.dataset.frame = name;
 
-    tInt.value = p.intensity;
-    outInt.value = p.intensity + '%';
-    tGlow.value = Math.round((p.glow ?? .3) * 100);
-    outGlow.value = tGlow.value + '%';
-    applyGlow(tGlow.value);
+    engine.setTokens({
+      depth: p.depth, drag: p.drag, glow: p.glow,
+      water: p.water, running: tMotion.checked
+    });
+    tInt.value = p.depth;  outInt.value = p.depth + '%';
+    outDrag.value = p.drag + '%'; if (tDrag) tDrag.value = p.drag;
+    tGlow.value = Math.round(p.glow * 100); outGlow.value = tGlow.value + '%';
     tWater.checked = p.water;
 
     stage.classList.toggle('video-on', !!p.video);
     if (p.video){
       vid.preload = 'auto';
       if (!vid.dataset.ready){ vid.load(); vid.dataset.ready = '1'; }
-      const play = vid.play(); if (play && play.catch) play.catch(()=>{});
-    } else {
+      const play = vid.play(); if (play && play.catch) play.catch(() => {});
+    } else if (!vid.paused){
       vid.pause();
     }
 
     stage.style.setProperty('--tilt', p.tilt);
     stage.style.setProperty('--grain-op', p.grain);
-    stage.style.setProperty('--water-op', p.water ? (p.intensity/100)*0.86 : 0);
+    stage.style.setProperty('--glow', p.glow);
 
-    syncWater(p.water);
-    /* the stage box changes with the mobile frame — re-fit the water layer */
-    requestAnimationFrame(() => { syncClip(); setTimeout(syncClip, 260); });
     hint.innerHTML = p.hint;
+    requestAnimationFrame(() => { engine.syncClip(); setTimeout(engine.syncClip, 260); });
 
-    /* replay reveal cascade so each frame feels alive */
     document.querySelectorAll('.reveal').forEach(el => {
       el.classList.remove('in');
       el.style.transitionDelay = '0ms';
@@ -936,61 +577,45 @@ body{
     requestAnimationFrame(observeReveals);
   }
 
-  function syncWater(on){
-    const live = on && running;
-    stage.classList.toggle('water-off', !live);
-    cv.style.display = live ? '' : 'none';
-    if (on && !running) cv.style.display = 'none';
-    if (on) observeReveals();
-  }
-
   tMotion.addEventListener('change', () => {
     const on = tMotion.checked;
     stage.classList.toggle('no-motion', !on);
-    running = on;
-    const amp = (+tInt.value)/100;
-    stage.style.setProperty('--motion', on ? amp : 0);
-    if (on){
-      lastFrame = 0; lastPaint = 0;
-      requestAnimationFrame(loop);
-    }
-    syncWater(tWater.checked);
-    if (!on) tilts.forEach(el => el.style.transform = '');
+    engine.setTokens({ running: on });
+    if (on) engine.start(); else engine.stop();
+    if (!on) tilts.forEach(el => { el.style.transform = ''; });
   });
 
   tWater.addEventListener('change', () => {
-    stage.style.setProperty('--water-op', tWater.checked ? (+tInt.value/100)*0.86 : 0);
-    syncWater(tWater.checked && tMotion.checked);
+    engine.setTokens({ water: tWater.checked });
   });
 
   tInt.addEventListener('input', () => {
     const v = +tInt.value;
     outInt.value = v + '%';
-    stage.style.setProperty('--motion', tMotion.checked ? v/100 : 0);
-    stage.style.setProperty('--water-op', tWater.checked ? (v/100)*0.86 : 0);
+    engine.setTokens({ depth: v });
   });
 
-  function applyGlow(v){
-    const g = v / 100;
-    stage.style.setProperty('--glow', g);
-    stage.classList.toggle('glow-high', g > 0.55);
-    glowAmt = g;
-  }
+  if (tDrag) tDrag.addEventListener('input', () => {
+    outDrag.value = tDrag.value + '%';
+    engine.setTokens({ drag: +tDrag.value });
+  });
+
   tGlow.addEventListener('input', () => {
     outGlow.value = tGlow.value + '%';
-    applyGlow(tGlow.value);
+    stage.style.setProperty('--glow', tGlow.value / 100);
+    engine.setTokens({ glow: +tGlow.value / 100 });
   });
 
   tMobile.addEventListener('change', () => {
     stage.classList.toggle('is-mobile', tMobile.checked);
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    setTimeout(queueClip, 60); setTimeout(queueClip, 500);
+    setTimeout(engine.syncClip, 60); setTimeout(engine.syncClip, 500);
   });
 
   frameBtns.forEach(b => b.addEventListener('click', () => applyFrame(b.dataset.frame)));
 
-  /* ── deep links so the same file can be embedded side by side:
-        ?frame=calm|liquid|max|video  &chrome=0  (hides the control bar) ── */
+  /* deep links: ?frame=calm|liquid|max|cplus|cflat|video
+                 &chrome=0 hides the bar, &ab=1 shows the hero alone */
   const qs = new URLSearchParams(location.search);
   const qFrame = qs.get('frame');
   const embed = qs.get('chrome') === '0';
@@ -999,31 +624,38 @@ body{
     if (bar) bar.style.display = 'none';
     document.body.classList.add('embedded');
   }
+  if (qs.get('ab') === '1') document.body.classList.add('ab');
 
-  /* ── boot ──────────────────────────────────────────────── */
+  /* ── boot ─────────────────────────────────── */
   if (reduce || coarse){
     tMotion.checked = false;
     stage.classList.add('no-motion');
-    running = false;
+    engine.stop();
   }
-  resizeBuffers();
+  engine.resize();
   applyFrame(reduce ? 'calm' : (PRESETS[qFrame] ? qFrame : 'liquid'));
-  /* optional tuning straight from the URL: &intensity=106&glow=52 */
-  if (qs.get('intensity')){
-    const v = Math.max(40, Math.min(150, parseInt(qs.get('intensity'), 10) || 100));
+  engine.start();
+
+  /* optional tuning straight from the URL — &depth=106&drag=0&paint=60 */
+  if (qs.get('depth')){
+    const v = Math.max(0, Math.min(200, parseInt(qs.get('depth'), 10) || 0));
     tInt.value = v; outInt.value = v + '%';
-    stage.style.setProperty('--water-op', (v/100)*0.86);
-    stage.style.setProperty('--motion', v/100);
   }
-  if (qs.get('glow')){
-    const g = Math.max(0, Math.min(100, parseInt(qs.get('glow'), 10) || 0));
-    tGlow.value = g; outGlow.value = g + '%';
-    applyGlow(g);
+  if (qs.get('drag')){
+    const v = Math.max(0, Math.min(250, parseInt(qs.get('drag'), 10) || 0));
+    if (tDrag) tDrag.value = v;
+    outDrag.value = v + '%';
   }
-  syncClip();
-  stage.style.setProperty('--motion', tMotion.checked ? (+tInt.value)/100 : 0);
+  engine.setTokens({
+    depth: +tInt.value,
+    drag: tDrag ? +tDrag.value : (PRESETS[qFrame] || PRESETS.liquid).drag,
+    glow: +tGlow.value / 100,
+    paintRate: qs.get('paint') === '60' ? 60 : 33,
+    water: tWater.checked,
+    running: tMotion.checked
+  });
+  engine.syncClip();
   observeReveals();
-  if (running) requestAnimationFrame(loop);
 })();
 </script>
 <script src="../hero-water.js?v=2"></script>

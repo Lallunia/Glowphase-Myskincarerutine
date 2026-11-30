@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glowphase — water A/B: depth vs drag</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#08121b;color:#eaf6fb;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding:18px 18px 40px}
+  h1{font-size:20px;letter-spacing:-.2px}
+  h1 small{font-weight:400;color:#93b0bf;font-size:13px;margin-left:8px}
+  .bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 14px;margin:12px 0 14px;background:#0d1c28;border:1px solid #1e3444;border-radius:12px;position:sticky;top:8px;z-index:20}
+  .seg{display:flex;border:1px solid #234052;border-radius:9px;overflow:hidden}
+  .seg button{background:transparent;color:#b9d6e4;border:0;padding:6px 11px;font:inherit;font-size:12px;cursor:pointer}
+  .seg button.on{background:#7fe5ff;color:#04202c;font-weight:600}
+  label.f{display:flex;align-items:center;gap:7px;font-size:12px;color:#93b0bf}
+  select{background:#0d1c28;color:#dff3fb;border:1px solid #234052;border-radius:8px;padding:5px 8px;font:inherit;font-size:12px}
+  .hint{margin-left:auto;color:#6f8b9a;font-size:11px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:1000px){.grid{grid-template-columns:1fr}}
+  .pane{background:#0d1c28;border:1px solid #1e3444;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+  .pane-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid #1e3444}
+  .pane-name{font-weight:600;font-size:13px}
+  .pane-name b{color:#7fe5ff}
+  .hud{margin-left:auto;font:11px/1.4 ui-monospace,monospace;color:#8fd8f0}
+  .row{display:flex;align-items:center;gap:8px;padding:7px 12px;font-size:11px;color:#9db8c6;border-bottom:1px solid #162833}
+  .row input[type=range]{flex:1;accent-color:#7fe5ff}
+  .row output{width:44px;text-align:right;font:11px ui-monospace,monospace;color:#cfefff}
+  .row span.k{width:42px}
+  .stage{position:relative;height:740px;background:#0b1a24}
+  .stage iframe{width:100%;height:100%;border:0;display:block;background:#eaf6fb}
+  body.mirror .stage iframe,body.sweep .stage iframe{pointer-events:none}
+  .foot{margin-top:14px;color:#7b96a4;font-size:12px;line-height:1.65;max-width:900px}
+  .foot b{color:#cfefff}
+  .lag{color:#ffd98a}
+</style>
+</head>
+<body class="mirror">
+
+<h1>Water A/B <small>one engine · one gesture · two token sets</small></h1>
+
+<div class="bar">
+  <div class="seg" id="modes">
+    <button data-mode="mirror" class="on">Mirror cursor</button>
+    <button data-mode="sweep">Auto-sweep</button>
+    <button data-mode="free">Free</button>
+  </div>
+
+  <label class="f">Pair
+    <select id="pair">
+      <option value="liquid|max">B · Liquid vs C · Crystal Max</option>
+      <option value="liquid|cplus">B · Liquid vs C+ · compromise</option>
+      <option value="max|cflat">C · Max vs C-flat · same depth, no drag</option>
+      <option value="cflat|max">C-flat vs C · same depth</option>
+      <option value="liquid|cflat">B vs C-flat</option>
+    </select>
+  </label>
+
+  <label class="f"><input type="checkbox" id="p60"> 60 fps paint</label>
+  <label class="f" id="speedWrap">Sweep speed <input type="range" id="speed" min="20" max="140" value="70" style="width:90px"></label>
+
+  <span class="hint" id="hint">move your mouse across either pane — both get the same gesture</span>
+</div>
+
+<div class="grid" id="panes">
+  <section class="pane" data-i="0">
+    <div class="pane-head"><span class="pane-name" id="name0">—</span><span class="hud" id="hud0">—</span></div>
+    <div class="row"><span class="k">depth</span><input type="range" id="d0" min="0" max="150" value="100"><output id="do0">100</output></div>
+    <div class="row"><span class="k">drag</span><input type="range" id="g0" min="0" max="200" value="100"><output id="go0">100</output></div>
+    <div class="stage"><iframe id="f0" title="Pane A"></iframe></div>
+  </section>
+
+  <section class="pane" data-i="1">
+    <div class="pane-head"><span class="pane-name" id="name1">—</span><span class="hud" id="hud1">—</span></div>
+    <div class="row"><span class="k">depth</span><input type="range" id="d1" min="0" max="150" value="100"><output id="do1">100</output></div>
+    <div class="row"><span class="k">drag</span><input type="range" id="g1" min="0" max="200" value="100"><output id="go1">100</output></div>
+    <div class="stage"><iframe id="f1" title="Pane B"></iframe></div>
+  </section>
+</div>
+
+<p class="foot">
+  <b>What you are looking at.</b> Both panes run the same simulation (one shared file, <code>water-engine.js</code>);
+  only two numbers differ. <b>depth</b> = how deep the surface looks and how big a ripple is.
+  <b>drag</b> = how hard the pointer pushes the water, and how far behind the pointer that push lands.
+  The old "Intensity" slider was both at once, which is why more water always meant worse follow.
+  <span class="lag">lag</span> in the HUD is the live distance in px between the pointer and the last place it pushed the surface.
+  Use <b>Auto-sweep</b> for an identical gesture you can trust; <b>Mirror</b> mirrors your own hand into both panes at once.
+  Pair <i>C vs C-flat</i> is the decisive test: same depth and sheen, drag on vs off.
+</p>
+
+<script>
+(function(){
+  'use strict';
+  const NAMES = {
+    calm:'A · Calm', liquid:'B · Liquid', max:'C · Crystal Max',
+    cplus:'C+ · compromise', cflat:'C-flat · no drag', video:'D · Video'
+  };
+  const TOK = {
+    calm:   { depth:72,  drag:0   },
+    liquid: { depth:100, drag:100 },
+    max:    { depth:135, drag:150 },
+    cplus:  { depth:106, drag:100 },
+    cflat:  { depth:135, drag:0   },
+    video:  { depth:110, drag:100 }
+  };
+
+  const iframes = [document.getElementById('f0'), document.getElementById('f1')];
+  const huds    = [document.getElementById('hud0'), document.getElementById('hud1')];
+  const nameEls = [document.getElementById('name0'), document.getElementById('name1')];
+  const dIn     = [document.getElementById('d0'), document.getElementById('d1')];
+  const gIn     = [document.getElementById('g0'), document.getElementById('g1')];
+  const dOut    = [document.getElementById('do0'), document.getElementById('do1')];
+  const gOut    = [document.getElementById('go0'), document.getElementById('go1')];
+  const frames  = ['liquid', 'max'];
+  const tok     = [{ depth:100, drag:100 }, { depth:135, drag:150 }];
+
+  let mode = 'mirror';
+  let t = 0, last = 0, sweepOn = true;
+
+  function api(i){
+    try { const w = iframes[i].contentWindow; return w && w.__pane ? w.__pane : null; }
+    catch (e) { return null; }
+  }
+  function url(i){
+    return 'hero-water-live.html?frame=' + frames[i] + '&chrome=0&ab=1'
+         + '&depth=' + tok[i].depth + '&drag=' + tok[i].drag
+         + (document.getElementById('p60').checked ? '&paint=60' : '');
+  }
+  function load(i){
+    nameEls[i].innerHTML = NAMES[frames[i]] || frames[i];
+    dIn[i].value = tok[i].depth; dOut[i].value = tok[i].depth;
+    gIn[i].value = tok[i].drag;  gOut[i].value = tok[i].drag;
+    iframes[i].src = url(i);
+  }
+  function push(i){
+    const a = api(i);
+    if (a) a.setTokens({ depth: tok[i].depth, drag: tok[i].drag,
+                         paintRate: document.getElementById('p60').checked ? 60 : 30 });
+  }
+  function applyPair(){
+    const v = document.getElementById('pair').value.split('|');
+    frames[0] = v[0]; frames[1] = v[1];
+    tok[0] = { depth: TOK[v[0]].depth, drag: TOK[v[0]].drag };
+    tok[1] = { depth: TOK[v[1]].depth, drag: TOK[v[1]].drag };
+    load(0); load(1);
+  }
+
+  /* sliders: per pane, so you can hold depth equal and move only drag */
+  [0,1].forEach(i => {
+    dIn[i].addEventListener('input', () => {
+      tok[i].depth = +dIn[i].value; dOut[i].value = tok[i].depth;
+      push(i);
+    });
+    gIn[i].addEventListener('input', () => {
+      tok[i].drag = +gIn[i].value; gOut[i].value = tok[i].drag;
+      push(i);
+    });
+    iframes[i].addEventListener('load', () => { setTimeout(() => push(i), 120); });
+  });
+
+  document.getElementById('pair').addEventListener('change', applyPair);
+  document.getElementById('p60').addEventListener('change', () => {
+    iframes[0].src = url(0); iframes[1].src = url(1);
+  });
+
+  /* modes */
+  const bodyEl = document.body;
+  document.getElementById('modes').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    mode = b.dataset.mode;
+    [...e.currentTarget.children].forEach(x => x.classList.toggle('on', x === b));
+    bodyEl.classList.toggle('mirror', mode === 'mirror');
+    bodyEl.classList.toggle('sweep', mode === 'sweep');
+    document.getElementById('speedWrap').style.display = mode === 'sweep' ? '' : 'none';
+    document.getElementById('hint').textContent = mode === 'mirror'
+      ? 'your cursor drives both panes with the identical gesture'
+      : mode === 'sweep'
+        ? 'a fixed lissajous path drives both panes — the fair test'
+        : 'each pane takes its own real pointer (compare by feel, one at a time)';
+  });
+
+  /* mirror: one parent gesture, replayed into both panes */
+  const panes = document.getElementById('panes');
+  panes.addEventListener('pointermove', (e) => {
+    if (mode !== 'mirror') return;
+    [0,1].forEach(i => {
+      const r = iframes[i].getBoundingClientRect();
+      const fx = (e.clientX - r.left) / r.width;
+      const fy = (e.clientY - r.top) / r.height;
+      if (fx < 0 || fx > 1 || fy < 0 || fy > 1) return;
+      const a = api(i); if (a) a.move(fx, fy);
+    });
+  }, { passive: true });
+  panes.addEventListener('pointerleave', () => {
+    if (mode !== 'mirror') return;
+    [0,1].forEach(i => { const a = api(i); if (a) a.leave(); });
+  });
+
+  /* auto-sweep: deterministic path, identical in both panes */
+  function sweep(now){
+    requestAnimationFrame(sweep);
+    if (mode !== 'sweep' || !sweepOn) return;
+    if (now - last < 16) return;
+    const dt = last ? Math.min(48, now - last) : 16;
+    last = now;
+    t += dt * (+document.getElementById('speed').value / 100);
+    const fx = 0.5 + 0.34 * Math.sin(t / 900);
+    const fy = 0.5 + 0.30 * Math.sin(t / 620 + 1.1);
+    [0,1].forEach(i => { const a = api(i); if (a) a.move(fx, fy); });
+  }
+  requestAnimationFrame(sweep);
+
+  /* HUD */
+  setInterval(() => {
+    [0,1].forEach(i => {
+      const a = api(i);
+      if (!a) { huds[i].textContent = 'booting…'; return; }
+      const s = a.stats();
+      huds[i].innerHTML = s.fps + ' fps · paint ' + s.paintMs.toFixed(1) + 'ms · '
+        + '<span class="lag">lag ' + s.lagPx + 'px</span>';
+    });
+  }, 400);
+
+  applyPair();
+})();
+</script>
+</body>
+</html>
