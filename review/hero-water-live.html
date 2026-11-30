@@ -117,6 +117,7 @@ body{
 }
 .stage.water-off #liquid{opacity:0}
 /* A/B mode: hero only, no page scroll, so both panes match exactly */
+body.ab,body.embedded{--bar-h:0px}
 body.ab{overflow:hidden}
 body.ab .section,body.ab .hint{display:none}
 body.ab .hero{min-height:calc(100vh - 0px);padding-top:38px}
@@ -426,7 +427,7 @@ body.ab .hero{min-height:calc(100vh - 0px);padding-top:38px}
   </div>
 </main>
 
-<script src="water-engine.js?v=7"></script>
+<script src="water-engine.js?v=8"></script>
 <script>
 (function(){
   'use strict';
