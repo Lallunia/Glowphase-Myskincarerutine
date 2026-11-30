@@ -121,8 +121,11 @@
     try { const w = iframes[i].contentWindow; return w && w.__pane ? w.__pane : null; }
     catch (e) { return null; }
   }
+  /* Pages caches for 10 minutes: every rebuild must change this stamp or the
+     iframes keep running the previous engine */
+  const VER = '5';
   function url(i){
-    return 'hero-water-live.html?frame=' + frames[i] + '&chrome=0&ab=1'
+    return 'hero-water-live.html?frame=' + frames[i] + '&chrome=0&ab=1&v=' + VER
          + '&depth=' + tok[i].depth + '&drag=' + tok[i].drag
          + (document.getElementById('p60').checked ? '&paint=60' : '');
   }
