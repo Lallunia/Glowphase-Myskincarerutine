@@ -267,7 +267,7 @@
     let lastPaint = 0, lastFrame = 0, lastIdle = 0, lastDropAt = 0;
     let lastAmbient = 0, ambientGap = 320;
     let lastPressX = 0, lastPressY = 0, lagPx = 0, hasPress = false;
-    let presses = 0, lastSS = 0, lastGate = '';
+    let presses = 0, lastSS = 0, lastGate = '', wakePx = 0;
 
     function move(fx, fy) {
       const r = stage.getBoundingClientRect();
@@ -352,6 +352,8 @@
             /* record where the water was actually pushed, not where the cursor
                was — otherwise this measures sampling delay, not wake lag */
             lastPressX = pxNear; lastPressY = pyNear; hasPress = true; presses++; lastGate = 'press';
+            /* how far behind the cursor the push was placed, in CSS px */
+            wakePx = Math.hypot(pxNear - pointer.x, pyNear - pointer.y) * stage.getBoundingClientRect().width;
           }
         } else if (!pointer.moved && now - lastIdle > 750) {
           ripple(pointer.x, pointer.y, 0.13 * amp);
@@ -414,7 +416,7 @@
         fps: perfFps,
         paintMs: +perfPaint.toFixed(2),
         lagPx: Math.round(lagPx),
-        presses, ss: lastSS, gate: lastGate,
+        presses, ss: lastSS, gate: lastGate, wakePx: Math.round(wakePx),
         depth: tokens.depth,
         drag: tokens.drag,
         paintRate: tokens.paintRate
