@@ -8,6 +8,7 @@
      drag    0-200  how much the cursor smears it → wake strength + trailing offset
      follow  0-100  how tightly the wake keeps up on a fast swipe → trailing offset
                     + how densely the path between two stamps is stitched
+                    + how often the wake is stamped (70 ms down to 25 ms)
      glow    0-1    specular only
      paintRate ms   33 = 30fps (original), 16 = 60fps
    Splitting depth from drag is the point: one number used to do both jobs, so
@@ -339,17 +340,21 @@
            "light only") and the 70 ms stamp gate left a dotted line of isolated
            pushes. Now the stretch travelled since the previous stamp is stitched
            with smaller pushes, so speed no longer eats the wake. */
-        if (pointer.moved && now - lastDropAt > 70) {
-          const ss = pointer.ss || 0;
+        const ss = pointer.ss || 0;
+        const spdN = Math.min(1, ss / 900);
+        /* follow: 0 = the old trailing push, 100 = the wake rides the pointer */
+        const follow = tokens.follow / 100;
+        /* a higher follow also stamps more often, so the leading tip of the wake
+           cannot sit a whole 70 ms of travel behind a fast pointer */
+        const gateMs = 70 - 45 * follow * spdN;
+        if (pointer.moved && now - lastDropAt > gateMs) {
           lastSS = Math.round(ss);
           pointer.moved = false;
           lastDropAt = now;
           if (ss > 40) {
-            const spdN = Math.min(1, ss / 900);
-            const total = (0.015 + 0.075 * spdN) * amp * drag;
-            /* follow: 0 = the old trailing push, 100 = the wake rides the pointer
-               and every stamp is joined to the previous one */
-            const follow = tokens.follow / 100;
+            /* smaller pushes when the wake is stamped more often, so the energy
+               laid down per pixel travelled stays the same */
+            const total = (0.015 + 0.075 * spdN) * amp * drag * (gateMs / 70);
             const back = 1 - 0.8 * follow;
             const near = (5 + 4 * spdN) * drag * back;
             const far  = (11 + 6 * spdN) * drag * back;
