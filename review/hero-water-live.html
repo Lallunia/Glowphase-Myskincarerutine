@@ -327,6 +327,7 @@ body.ab .hero{min-height:calc(100vh - 0px);padding-top:38px}
     <label class="sw"><input type="checkbox" id="tWater" checked><span>Water</span></label>
     <label class="rg">Depth <input type="range" id="tIntensity" min="0" max="150" value="100"><output id="outIntensity">100%</output></label>
     <label class="rg">Drag <input type="range" id="tDrag" min="0" max="200" value="100"><output id="outDrag">100%</output></label>
+    <label class="rg">Follow <input type="range" id="tFollow" min="0" max="100" value="100"><output id="outFollow">100%</output></label>
     <label class="rg">Glow <input type="range" id="tGlow" min="0" max="100" value="35"><output id="outGlow">35%</output></label>
     <label class="sw"><input type="checkbox" id="tMobile"><span>390px</span></label>
   </div>
@@ -427,7 +428,7 @@ body.ab .hero{min-height:calc(100vh - 0px);padding-top:38px}
   </div>
 </main>
 
-<script src="water-engine.js?v=10"></script>
+<script src="water-engine.js?v=11"></script>
 <script>
 (function(){
   'use strict';
@@ -444,6 +445,8 @@ body.ab .hero{min-height:calc(100vh - 0px);padding-top:38px}
   const outGlow = document.getElementById('outGlow');
   const tDrag   = document.getElementById('tDrag');
   const outDrag = document.getElementById('outDrag');
+  const tFollow   = document.getElementById('tFollow');
+  const outFollow = document.getElementById('outFollow');
   const tMobile = document.getElementById('tMobile');
   const frameBtns = [...document.querySelectorAll('#frames button')];
 
@@ -552,6 +555,8 @@ body.ab .hero{min-height:calc(100vh - 0px);padding-top:38px}
     });
     tInt.value = p.depth;  outInt.value = p.depth + '%';
     outDrag.value = p.drag + '%'; if (tDrag) tDrag.value = p.drag;
+    const fl = (p.follow == null) ? 100 : p.follow;
+    if (tFollow) { tFollow.value = fl; outFollow.value = fl + '%'; }
     tGlow.value = Math.round(p.glow * 100); outGlow.value = tGlow.value + '%';
     tWater.checked = p.water;
 
@@ -601,6 +606,11 @@ body.ab .hero{min-height:calc(100vh - 0px);padding-top:38px}
     engine.setTokens({ drag: +tDrag.value });
   });
 
+  if (tFollow) tFollow.addEventListener('input', () => {
+    outFollow.value = tFollow.value + '%';
+    engine.setTokens({ follow: +tFollow.value });
+  });
+
   tGlow.addEventListener('input', () => {
     outGlow.value = tGlow.value + '%';
     stage.style.setProperty('--glow', tGlow.value / 100);
@@ -647,9 +657,15 @@ body.ab .hero{min-height:calc(100vh - 0px);padding-top:38px}
     if (tDrag) tDrag.value = v;
     outDrag.value = v + '%';
   }
+  if (qs.get('follow')){
+    const v = Math.max(0, Math.min(100, parseInt(qs.get('follow'), 10) || 0));
+    if (tFollow) tFollow.value = v;
+    outFollow.value = v + '%';
+  }
   engine.setTokens({
     depth: +tInt.value,
     drag: tDrag ? +tDrag.value : (PRESETS[qFrame] || PRESETS.liquid).drag,
+    follow: tFollow ? +tFollow.value : 100,
     glow: +tGlow.value / 100,
     paintRate: qs.get('paint') === '60' ? 60 : 33,
     water: tWater.checked,

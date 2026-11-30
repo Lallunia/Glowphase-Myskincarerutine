@@ -6,6 +6,8 @@
    Tokens (the whole tuning surface):
      depth   0-150  how deep the water looks     → canvas opacity + ripple/brightness
      drag    0-200  how much the cursor smears it → wake strength + trailing offset
+     follow  0-100  how tightly the wake keeps up on a fast swipe → trailing offset
+                    + how densely the path between two stamps is stitched
      glow    0-1    specular only
      paintRate ms   33 = 30fps (original), 16 = 60fps
    Splitting depth from drag is the point: one number used to do both jobs, so
@@ -30,7 +32,7 @@
     let ctx, img, px, FIELDS = [], DROPS = [];
 
     const tokens = {
-      depth: 100, drag: 100, glow: 0.28,
+      depth: 100, drag: 100, glow: 0.28, follow: 100,
       paintRate: 33, water: true, running: true
     };
 
@@ -267,6 +269,8 @@
     let lastPaint = 0, lastFrame = 0, lastDropAt = 0;
     let lastAmbient = 0, ambientGap = 320;
     let lastPressX = 0, lastPressY = 0, lagPx = 0, hasPress = false;
+    /* client px of the last stamp, so the next one can be stitched from there */
+    let stampCx = null, stampCy = null;
     let presses = 0, lastSS = 0, lastGate = '', wakePx = 0;
 
     function move(fx, fy) {
@@ -298,6 +302,7 @@
     function leave() {
       hoverTX = -1e9; hoverTY = -1e9;
       pointer = null;
+      stampCx = null; stampCy = null;
     }
     function click(fx, fy) { ripple(fx, fy, 0.32); }
 
@@ -330,29 +335,48 @@
       }
 
       if (pointer && pointer.active) {
+        /* A fast swipe used to be scrapped outright (above 900 px/s the wake was
+           "light only") and the 70 ms stamp gate left a dotted line of isolated
+           pushes. Now the stretch travelled since the previous stamp is stitched
+           with smaller pushes, so speed no longer eats the wake. */
         if (pointer.moved && now - lastDropAt > 70) {
           const ss = pointer.ss || 0;
           lastSS = Math.round(ss);
           pointer.moved = false;
           lastDropAt = now;
-          if (ss > 900) {
-            lastGate = 'fast';
-            /* fast: light only, zero height */
-          } else if (ss > 60) {
+          if (ss > 40) {
             const spdN = Math.min(1, ss / 900);
             const total = (0.015 + 0.075 * spdN) * amp * drag;
-            const idx = -pointer.dx, idy = -pointer.dy;
-            /* drag also scales the trailing offset — at drag 0 the wake sits
-               ON the cursor instead of 5..17 cells behind it */
-            const near = (5 + 4 * spdN) * drag, far = (11 + 6 * spdN) * drag;
-            const pxNear = pointer.x + idx * near / W, pyNear = pointer.y + idy * near / H;
-            addPress(pxNear, pyNear, total * 0.65);
-            addPress(pointer.x + idx * far  / W, pointer.y + idy * far  / H, total * 0.35);
+            /* follow: 0 = the old trailing push, 100 = the wake rides the pointer
+               and every stamp is joined to the previous one */
+            const follow = tokens.follow / 100;
+            const back = 1 - 0.8 * follow;
+            const near = (5 + 4 * spdN) * drag * back;
+            const far  = (11 + 6 * spdN) * drag * back;
+            const r = stage.getBoundingClientRect();
+            const fromX = (stampCx == null) ? pointer.cx : stampCx;
+            const fromY = (stampCy == null) ? pointer.cy : stampCy;
+            let dx = pointer.cx - fromX, dy = pointer.cy - fromY;
+            const len = Math.hypot(dx, dy);
+            if (len > 0.5) { dx /= len; dy /= len; }
+            else { dx = pointer.dx; dy = pointer.dy; }
+            const steps = Math.max(1, Math.min(12, 1 + Math.round(follow * len / 22)));
+            const each = total / steps;
+            for (let s = 1; s <= steps; s++) {
+              const f = s / steps;
+              const fx = (fromX + (pointer.cx - fromX) * f - r.left) / r.width;
+              const fy = (fromY + (pointer.cy - fromY) * f - r.top) / r.height;
+              const pnx = fx - dx * near / W, pny = fy - dy * near / H;
+              addPress(pnx, pny, each * 0.65);
+              addPress(fx - dx * far / W, fy - dy * far / H, each * 0.35);
+              if (s === steps) { lastPressX = pnx; lastPressY = pny; }
+            }
             /* record where the water was actually pushed, not where the cursor
                was — otherwise this measures sampling delay, not wake lag */
-            lastPressX = pxNear; lastPressY = pyNear; hasPress = true; presses++; lastGate = 'press';
+            hasPress = true; presses += steps; lastGate = 'press';
             /* how far behind the cursor the push was placed, in CSS px */
-            wakePx = Math.hypot(pxNear - pointer.x, pyNear - pointer.y) * stage.getBoundingClientRect().width;
+            wakePx = Math.hypot(lastPressX - pointer.x, lastPressY - pointer.y) * r.width;
+            stampCx = pointer.cx; stampCy = pointer.cy;
           }
         }
         /* no ring bloom at a resting pointer: the water only answers to motion,
@@ -379,6 +403,7 @@
         if (partial.depth != null) tokens.depth = Math.max(0, Math.min(200, +partial.depth));
         if (partial.drag != null) tokens.drag = Math.max(0, Math.min(250, +partial.drag));
         if (partial.glow != null) tokens.glow = Math.max(0, Math.min(1, +partial.glow));
+        if (partial.follow != null) tokens.follow = Math.max(0, Math.min(100, +partial.follow));
         if (partial.paintRate != null) tokens.paintRate = +partial.paintRate >= 60 ? 16 : 33;
         if (partial.water != null) tokens.water = !!partial.water;
         if (partial.running != null) tokens.running = !!partial.running;
@@ -417,6 +442,7 @@
         presses, ss: lastSS, gate: lastGate, wakePx: Math.round(wakePx),
         depth: tokens.depth,
         drag: tokens.drag,
+        follow: tokens.follow,
         paintRate: tokens.paintRate
       }),
       debug: () => ({ fields: FIELDS, drops: DROPS, size: [W, H] })

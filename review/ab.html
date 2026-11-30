@@ -68,6 +68,7 @@
     <div class="pane-head"><span class="pane-name" id="name0">—</span><span class="hud" id="hud0">—</span></div>
     <div class="row"><span class="k">depth</span><input type="range" id="d0" min="0" max="150" value="100"><output id="do0">100</output></div>
     <div class="row"><span class="k">drag</span><input type="range" id="g0" min="0" max="200" value="100"><output id="go0">100</output></div>
+    <div class="row"><span class="k">follow</span><input type="range" id="h0" min="0" max="100" value="100"><output id="ho0">100</output></div>
     <div class="stage"><iframe id="f0" title="Pane A"></iframe></div>
   </section>
 
@@ -75,6 +76,7 @@
     <div class="pane-head"><span class="pane-name" id="name1">—</span><span class="hud" id="hud1">—</span></div>
     <div class="row"><span class="k">depth</span><input type="range" id="d1" min="0" max="150" value="100"><output id="do1">100</output></div>
     <div class="row"><span class="k">drag</span><input type="range" id="g1" min="0" max="200" value="100"><output id="go1">100</output></div>
+    <div class="row"><span class="k">follow</span><input type="range" id="h1" min="0" max="100" value="100"><output id="ho1">100</output></div>
     <div class="stage"><iframe id="f1" title="Pane B"></iframe></div>
   </section>
 </div>
@@ -112,8 +114,10 @@
   const gIn     = [document.getElementById('g0'), document.getElementById('g1')];
   const dOut    = [document.getElementById('do0'), document.getElementById('do1')];
   const gOut    = [document.getElementById('go0'), document.getElementById('go1')];
+  const hIn     = [document.getElementById('h0'), document.getElementById('h1')];
+  const hOut    = [document.getElementById('ho0'), document.getElementById('ho1')];
   const frames  = ['liquid', 'max'];
-  const tok     = [{ depth:100, drag:100 }, { depth:135, drag:150 }];
+  const tok     = [{ depth:100, drag:100, follow:100 }, { depth:135, drag:150, follow:100 }];
 
   let mode = 'mirror';
   let t = 0, last = 0, sweepOn = true;
@@ -124,28 +128,29 @@
   }
   /* Pages caches for 10 minutes: every rebuild must change this stamp or the
      iframes keep running the previous engine */
-  const VER = '10';
+  const VER = '11';
   function url(i){
     return 'hero-water-live.html?frame=' + frames[i] + '&chrome=0&ab=1&v=' + VER
-         + '&depth=' + tok[i].depth + '&drag=' + tok[i].drag
+         + '&depth=' + tok[i].depth + '&drag=' + tok[i].drag + '&follow=' + tok[i].follow
          + (document.getElementById('p60').checked ? '&paint=60' : '');
   }
   function load(i){
     nameEls[i].innerHTML = NAMES[frames[i]] || frames[i];
     dIn[i].value = tok[i].depth; dOut[i].value = tok[i].depth;
     gIn[i].value = tok[i].drag;  gOut[i].value = tok[i].drag;
+    hIn[i].value = tok[i].follow; hOut[i].value = tok[i].follow;
     iframes[i].src = url(i);
   }
   function push(i){
     const a = api(i);
-    if (a) a.setTokens({ depth: tok[i].depth, drag: tok[i].drag,
+    if (a) a.setTokens({ depth: tok[i].depth, drag: tok[i].drag, follow: tok[i].follow,
                          paintRate: document.getElementById('p60').checked ? 60 : 30 });
   }
   function applyPair(){
     const v = document.getElementById('pair').value.split('|');
     frames[0] = v[0]; frames[1] = v[1];
-    tok[0] = { depth: TOK[v[0]].depth, drag: TOK[v[0]].drag };
-    tok[1] = { depth: TOK[v[1]].depth, drag: TOK[v[1]].drag };
+    tok[0] = { depth: TOK[v[0]].depth, drag: TOK[v[0]].drag, follow: tok[0].follow };
+    tok[1] = { depth: TOK[v[1]].depth, drag: TOK[v[1]].drag, follow: tok[1].follow };
     load(0); load(1);
   }
 
@@ -157,6 +162,10 @@
     });
     gIn[i].addEventListener('input', () => {
       tok[i].drag = +gIn[i].value; gOut[i].value = tok[i].drag;
+      push(i);
+    });
+    hIn[i].addEventListener('input', () => {
+      tok[i].follow = +hIn[i].value; hOut[i].value = tok[i].follow;
       push(i);
     });
     iframes[i].addEventListener('load', () => { setTimeout(() => push(i), 120); });
