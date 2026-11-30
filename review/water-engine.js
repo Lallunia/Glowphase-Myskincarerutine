@@ -346,9 +346,12 @@
             /* drag also scales the trailing offset — at drag 0 the wake sits
                ON the cursor instead of 5..17 cells behind it */
             const near = (5 + 4 * spdN) * drag, far = (11 + 6 * spdN) * drag;
-            addPress(pointer.x + idx * near / W, pointer.y + idy * near / H, total * 0.65);
+            const pxNear = pointer.x + idx * near / W, pyNear = pointer.y + idy * near / H;
+            addPress(pxNear, pyNear, total * 0.65);
             addPress(pointer.x + idx * far  / W, pointer.y + idy * far  / H, total * 0.35);
-            lastPressX = pointer.x; lastPressY = pointer.y; hasPress = true; presses++; lastGate = 'press';
+            /* record where the water was actually pushed, not where the cursor
+               was — otherwise this measures sampling delay, not wake lag */
+            lastPressX = pxNear; lastPressY = pyNear; hasPress = true; presses++; lastGate = 'press';
           }
         } else if (!pointer.moved && now - lastIdle > 750) {
           ripple(pointer.x, pointer.y, 0.13 * amp);
