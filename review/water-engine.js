@@ -267,6 +267,7 @@
     let lastPaint = 0, lastFrame = 0, lastIdle = 0, lastDropAt = 0;
     let lastAmbient = 0, ambientGap = 320;
     let lastPressX = 0, lastPressY = 0, lagPx = 0, hasPress = false;
+    let presses = 0, lastSS = 0, lastGate = '';
 
     function move(fx, fy) {
       const r = stage.getBoundingClientRect();
@@ -331,10 +332,12 @@
       if (pointer && pointer.active) {
         if (pointer.moved && now - lastDropAt > 70) {
           const ss = pointer.ss || 0;
+          lastSS = Math.round(ss);
           pointer.moved = false;
           lastDropAt = now;
           lastIdle = now;
           if (ss > 900) {
+            lastGate = 'fast';
             /* fast: light only, zero height */
           } else if (ss > 60) {
             const spdN = Math.min(1, ss / 900);
@@ -345,7 +348,7 @@
             const near = (5 + 4 * spdN) * drag, far = (11 + 6 * spdN) * drag;
             addPress(pointer.x + idx * near / W, pointer.y + idy * near / H, total * 0.65);
             addPress(pointer.x + idx * far  / W, pointer.y + idy * far  / H, total * 0.35);
-            lastPressX = pointer.x; lastPressY = pointer.y; hasPress = true;
+            lastPressX = pointer.x; lastPressY = pointer.y; hasPress = true; presses++; lastGate = 'press';
           }
         } else if (!pointer.moved && now - lastIdle > 750) {
           ripple(pointer.x, pointer.y, 0.13 * amp);
@@ -408,6 +411,7 @@
         fps: perfFps,
         paintMs: +perfPaint.toFixed(2),
         lagPx: Math.round(lagPx),
+        presses, ss: lastSS, gate: lastGate,
         depth: tokens.depth,
         drag: tokens.drag,
         paintRate: tokens.paintRate
