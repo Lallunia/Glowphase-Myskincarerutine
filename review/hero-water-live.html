@@ -427,7 +427,7 @@ body.ab .hero{min-height:calc(100vh - 0px);padding-top:38px}
   </div>
 </main>
 
-<script src="water-engine.js?v=8"></script>
+<script src="water-engine.js?v=9"></script>
 <script>
 (function(){
   'use strict';
@@ -455,7 +455,7 @@ body.ab .hero{min-height:calc(100vh - 0px);padding-top:38px}
     calm:   { water:false, tilt:0, depth:72,  drag:0,   glow:.12, grain:.05, video:false, hint:'<b>Frame A \u00b7 Calm.</b> Same palette, same components, no water. The safest starting point.' },
     liquid: { water:true,  tilt:4, depth:100, drag:100, glow:.28, grain:.07, video:false, hint:'<b>Frame B \u00b7 Water surface.</b> Depth 100, drag 100 \u2014 the original. Small ripples, so the wake sits close behind the pointer.' },
     max:    { water:true,  tilt:6, depth:135, drag:150, glow:.80, grain:.18, video:false, hint:'<b>Frame C \u00b7 Crystal Max.</b> Deeper surface (135) and more drag (150): heavier sheen, but the wake trails further behind the cursor.' },
-    cplus:  { water:true,  tilt:5, depth:106, drag:100, glow:.52, grain:.13, video:false, hint:'<b>Frame C+ \u00b7 compromise.</b> One number for both jobs, split down the middle. The A/B page exists to show why this is a compromise.' },
+    cplus:  { water:true,  tilt:5, depth:150, drag:150, glow:.52, grain:.13, video:false, hint:'<b>Frame C+ \u00b7 your pick.</b> Picked: the C surface with depth pushed to 150 (the top of the slider) and drag at 150. Same character as C, a touch more depth, a softer sheen.' },
     cflat:  { water:true,  tilt:6, depth:135, drag:0,   glow:.80, grain:.18, video:false, hint:'<b>Frame C-flat \u00b7 depth without drag.</b> C\u2019s exact depth and sheen, zero wake lag: the water sits under the pointer instead of trailing it.' },
     video:  { water:true,  tilt:4, depth:110, drag:100, glow:.22, grain:.09, video:true,  hint:'<b>Frame D \u00b7 Video.</b> The unused <code>glowphase_bg</code> loop behind the glass, with water on top. Desktop-only weight.' }
   };

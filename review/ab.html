@@ -48,8 +48,9 @@
 
   <label class="f">Pair
     <select id="pair">
+      <option value="cplus|max">C+ 150/150 vs C · 135/150</option>
       <option value="liquid|max">B · Liquid vs C · Crystal Max</option>
-      <option value="liquid|cplus">B · Liquid vs C+ · compromise</option>
+      <option value="liquid|cplus">B · Liquid vs C+ · 150 / 150</option>
       <option value="max|cflat">C · Max vs C-flat · same depth, no drag</option>
       <option value="cflat|max">C-flat vs C · same depth</option>
       <option value="liquid|cflat">B vs C-flat</option>
@@ -93,13 +94,13 @@
   'use strict';
   const NAMES = {
     calm:'A · Calm', liquid:'B · Liquid', max:'C · Crystal Max',
-    cplus:'C+ · compromise', cflat:'C-flat · no drag', video:'D · Video'
+    cplus:'C+ · 150 / 150', cflat:'C-flat · no drag', video:'D · Video'
   };
   const TOK = {
     calm:   { depth:72,  drag:0   },
     liquid: { depth:100, drag:100 },
     max:    { depth:135, drag:150 },
-    cplus:  { depth:106, drag:100 },
+    cplus:  { depth:150, drag:150 },
     cflat:  { depth:135, drag:0   },
     video:  { depth:110, drag:100 }
   };
@@ -123,7 +124,7 @@
   }
   /* Pages caches for 10 minutes: every rebuild must change this stamp or the
      iframes keep running the previous engine */
-  const VER = '8';
+  const VER = '9';
   function url(i){
     return 'hero-water-live.html?frame=' + frames[i] + '&chrome=0&ab=1&v=' + VER
          + '&depth=' + tok[i].depth + '&drag=' + tok[i].drag
