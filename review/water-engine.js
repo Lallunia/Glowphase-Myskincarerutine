@@ -10,6 +10,7 @@
                     + how densely the path between two stamps is stitched
                     + how often the wake is stamped (70 ms down to 25 ms)
      glow    0-1    specular only
+     size    0-3    extra ripple/trail radius in centimetres (default 1)
      paintRate ms   33 = 30fps (original), 16 = 60fps
    Splitting depth from drag is the point: one number used to do both jobs, so
    "more like water" always cost "follows me worse". */
@@ -31,9 +32,11 @@
 
     let W = 320, H = 180;
     let ctx, img, px, FIELDS = [], DROPS = [];
+    /* buffer cells per CSS centimetre, so "size" can be asked for in cm */
+    let cellPerCm = 9;
 
     const tokens = {
-      depth: 100, drag: 100, glow: 0.28, follow: 100,
+      depth: 100, drag: 100, glow: 0.28, follow: 100, size: 1,
       paintRate: 33, water: true, running: true
     };
 
@@ -67,6 +70,12 @@
       cv.style.left = Math.max(0, r.left) + 'px';
       cv.style.width = Math.max(1, Math.min(window.innerWidth, r.right) - Math.max(0, r.left)) + 'px';
       cv.style.borderRadius = stage.classList.contains('is-mobile') ? '26px' : '0';
+      const cssW = parseFloat(cv.style.width) || cv.clientWidth || W;
+      cellPerCm = (W / Math.max(1, cssW)) * 37.795; /* 1cm @ 96dpi */
+    }
+    function radiusCells(base){
+      const extra = Math.max(0, Math.min(3, tokens.size)) * cellPerCm;
+      return Math.max(base, Math.min(44, Math.round(base + extra)));
     }
     let clipQueued = false;
     function queueClip() {
@@ -78,7 +87,7 @@
     /* ── impulses ──────────────────────────────────────────── */
     function addDrop(fx, fy, strength) {
       const cx = Math.round(fx * (W-1)), cy = Math.round(fy * (H-1));
-      const rad = 3;
+      const rad = radiusCells(3);
       for (const f of FIELDS) {
         const cur = f.cur;
         const amp = strength * (f.speed === 1 ? 1 : 0.85);
@@ -96,7 +105,7 @@
     }
     function addPress(fx, fy, strength) {
       const cx = Math.round(fx * (W-1)), cy = Math.round(fy * (H-1));
-      const rad = 7;
+      const rad = radiusCells(7);
       for (const f of FIELDS) {
         const cur = f.cur;
         const amp = strength * (f.speed === 1 ? 1 : 0.85);
@@ -409,6 +418,7 @@
         if (partial.drag != null) tokens.drag = Math.max(0, Math.min(250, +partial.drag));
         if (partial.glow != null) tokens.glow = Math.max(0, Math.min(1, +partial.glow));
         if (partial.follow != null) tokens.follow = Math.max(0, Math.min(100, +partial.follow));
+        if (partial.size != null) tokens.size = Math.max(0, Math.min(3, +partial.size));
         if (partial.paintRate != null) tokens.paintRate = +partial.paintRate >= 60 ? 16 : 33;
         if (partial.water != null) tokens.water = !!partial.water;
         if (partial.running != null) tokens.running = !!partial.running;
