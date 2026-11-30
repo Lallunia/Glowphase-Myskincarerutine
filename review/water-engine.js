@@ -264,7 +264,7 @@
 
     /* ── pointer state ─────────────────────────────────────── */
     let pointer = null;
-    let lastPaint = 0, lastFrame = 0, lastIdle = 0, lastDropAt = 0;
+    let lastPaint = 0, lastFrame = 0, lastDropAt = 0;
     let lastAmbient = 0, ambientGap = 320;
     let lastPressX = 0, lastPressY = 0, lagPx = 0, hasPress = false;
     let presses = 0, lastSS = 0, lastGate = '', wakePx = 0;
@@ -335,7 +335,6 @@
           lastSS = Math.round(ss);
           pointer.moved = false;
           lastDropAt = now;
-          lastIdle = now;
           if (ss > 900) {
             lastGate = 'fast';
             /* fast: light only, zero height */
@@ -355,10 +354,9 @@
             /* how far behind the cursor the push was placed, in CSS px */
             wakePx = Math.hypot(pxNear - pointer.x, pyNear - pointer.y) * stage.getBoundingClientRect().width;
           }
-        } else if (!pointer.moved && now - lastIdle > 750) {
-          ripple(pointer.x, pointer.y, 0.13 * amp);
-          lastIdle = now;
         }
+        /* no ring bloom at a resting pointer: the water only answers to motion,
+           so nothing is drawn stacked under the cursor itself */
       }
 
       stepField();
