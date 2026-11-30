@@ -318,8 +318,8 @@ body.ab .hero{min-height:calc(100vh - 0px);padding-top:38px}
   <div class="bar-title">Glowphase <small>style frames</small></div>
   <div class="frames" id="frames">
     <button data-frame="calm" aria-pressed="false">A · Calm</button>
-    <button data-frame="liquid" aria-pressed="true">B · Liquid</button>
-    <button data-frame="max" aria-pressed="false">C · Crystal Max</button>
+    <button data-frame="liquid" aria-pressed="false">B · Liquid</button>
+    <button data-frame="max" aria-pressed="true">C · Crystal Max</button>
     <button data-frame="video" aria-pressed="false">D · Video</button>
   </div>
   <div class="ctrl">
@@ -428,7 +428,7 @@ body.ab .hero{min-height:calc(100vh - 0px);padding-top:38px}
   </div>
 </main>
 
-<script src="water-engine.js?v=12"></script>
+<script src="water-engine.js?v=13"></script>
 <script>
 (function(){
   'use strict';
@@ -457,12 +457,12 @@ body.ab .hero{min-height:calc(100vh - 0px);padding-top:38px}
   const PRESETS = {
     calm:   { water:false, tilt:0, depth:72,  drag:0,   glow:.12, grain:.05, video:false, hint:'<b>Frame A \u00b7 Calm.</b> Same palette, same components, no water. The safest starting point.' },
     liquid: { water:true,  tilt:4, depth:100, drag:100, glow:.28, grain:.07, video:false, hint:'<b>Frame B \u00b7 Water surface.</b> Depth 100, drag 100 \u2014 the original. Small ripples, so the wake sits close behind the pointer.' },
-    max:    { water:true,  tilt:6, depth:135, drag:150, glow:.80, grain:.18, video:false, hint:'<b>Frame C \u00b7 Crystal Max.</b> Deeper surface (135) and more drag (150): heavier sheen, but the wake trails further behind the cursor.' },
+    max:    { water:true,  tilt:6, depth:150, drag:200, follow:100, glow:.80, grain:.18, video:false, hint:'<b>Frame C \u00b7 Crystal Max.</b> Everything at the top: depth 150, drag 200, follow 100. Heaviest surface, strongest sheen, and the wake sticks to the cursor at speed.' },
     cplus:  { water:true,  tilt:5, depth:150, drag:150, glow:.52, grain:.13, video:false, hint:'<b>Frame C+ \u00b7 your pick.</b> The C surface with depth pushed to 150 (the top of the slider) and drag at 150. Same character as C, a touch more depth, a softer sheen.' },
     cflat:  { water:true,  tilt:6, depth:135, drag:0,   glow:.80, grain:.18, video:false, hint:'<b>Frame C-flat \u00b7 depth without drag.</b> C\u2019s exact depth and sheen, zero wake lag: the water sits under the pointer instead of trailing it.' },
     video:  { water:true,  tilt:4, depth:110, drag:100, glow:.22, grain:.09, video:true,  hint:'<b>Frame D \u00b7 Video.</b> The unused <code>glowphase_bg</code> loop behind the glass, with water on top. Desktop-only weight.' }
   };
-  let current = 'liquid';
+  let current = 'max';
 
   /* ── water: the ONE shared engine (review/water-engine.js) ── */
   const tilts = [...document.querySelectorAll('[data-tilt]')];
@@ -551,6 +551,7 @@ body.ab .hero{min-height:calc(100vh - 0px);padding-top:38px}
 
     engine.setTokens({
       depth: p.depth, drag: p.drag, glow: p.glow,
+      follow: (p.follow == null) ? 100 : p.follow,
       water: p.water, running: tMotion.checked
     });
     tInt.value = p.depth;  outInt.value = p.depth + '%';
@@ -644,7 +645,7 @@ body.ab .hero{min-height:calc(100vh - 0px);padding-top:38px}
     engine.stop();
   }
   engine.resize();
-  applyFrame(reduce ? 'calm' : (PRESETS[qFrame] ? qFrame : 'liquid'));
+  applyFrame(reduce ? 'calm' : (PRESETS[qFrame] ? qFrame : 'max'));
   engine.start();
 
   /* optional tuning straight from the URL — &depth=106&drag=0&paint=60 */

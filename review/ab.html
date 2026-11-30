@@ -48,7 +48,7 @@
 
   <label class="f">Pair
     <select id="pair">
-      <option value="cplus|max">C+ 150/150 vs C · 135/150</option>
+      <option value="cplus|max">C+ 150/150 vs C · Max 150/200</option>
       <option value="liquid|max">B · Liquid vs C · Crystal Max</option>
       <option value="liquid|cplus">B · Liquid vs C+ · 150 / 150</option>
       <option value="max|cflat">C · Max vs C-flat · same depth, no drag</option>
@@ -101,7 +101,7 @@
   const TOK = {
     calm:   { depth:72,  drag:0   },
     liquid: { depth:100, drag:100 },
-    max:    { depth:135, drag:150 },
+    max:    { depth:150, drag:200 },
     cplus:  { depth:150, drag:150 },
     cflat:  { depth:135, drag:0   },
     video:  { depth:110, drag:100 }
@@ -116,8 +116,8 @@
   const gOut    = [document.getElementById('go0'), document.getElementById('go1')];
   const hIn     = [document.getElementById('h0'), document.getElementById('h1')];
   const hOut    = [document.getElementById('ho0'), document.getElementById('ho1')];
-  const frames  = ['liquid', 'max'];
-  const tok     = [{ depth:100, drag:100, follow:100 }, { depth:135, drag:150, follow:100 }];
+  const frames  = ['cplus', 'max'];
+  const tok     = [{ depth:150, drag:150, follow:100 }, { depth:150, drag:200, follow:100 }];
 
   let mode = 'mirror';
   let t = 0, last = 0, sweepOn = true;
@@ -128,7 +128,7 @@
   }
   /* Pages caches for 10 minutes: every rebuild must change this stamp or the
      iframes keep running the previous engine */
-  const VER = '12';
+  const VER = '13';
   function url(i){
     return 'hero-water-live.html?frame=' + frames[i] + '&chrome=0&ab=1&v=' + VER
          + '&depth=' + tok[i].depth + '&drag=' + tok[i].drag + '&follow=' + tok[i].follow
