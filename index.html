@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Glowphase ✦ Your Personalised Skin Journey</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='bg' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23DDF4FF'/><stop offset='1' stop-color='%23AEEFFF'/></linearGradient><linearGradient id='st' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23FFFFFF'/><stop offset='0.5' stop-color='%238EC8DB'/><stop offset='1' stop-color='%237EC4D5'/></linearGradient></defs><rect width='100' height='100' rx='26' fill='url(%23bg)'/><path d='M50 14 L57.5 42.5 L86 50 L57.5 57.5 L50 86 L42.5 57.5 L14 50 L42.5 42.5 Z' fill='url(%23st)'/></svg>">
-  <link rel="stylesheet" href="style.css?v=295">
+  <link rel="stylesheet" href="style.css?v=300">
 </head>
 <body>
 <!-- Crystal loading veil — auto-fades (pure CSS), JS removes node after -->
@@ -94,6 +94,68 @@
   <!-- Phase Progress Widget — injected dynamically when a routine exists -->
   <div id="home-phase-widget"></div>
 
+  <!-- ══ HOW IT WORKS — pinned scroll scene (Phase 1) ══
+       Pinned only when #scene-how.is-pinned (see home-story.js): wide viewport,
+       motion allowed. Every step is in the DOM at all times, so the
+       stacked phone / reduced-motion / no-JS version is the same content
+       with no pinning. Copy is English-only until the Phase 2 TH pass. -->
+  <section class="story-scene" id="scene-how" data-step="1" aria-labelledby="story-how-title">
+    <div class="story-track">
+      <div class="story-pin">
+        <div class="story-panel">
+          <div class="story-label">◈ How it works</div>
+          <h2 class="story-title" id="story-how-title">From quiz to night plan.</h2>
+
+          <div class="story-body">
+            <div class="story-steps">
+              <article class="story-step">
+                <div class="story-num">01</div>
+                <h3 class="story-step-title">Answer a few questions</h3>
+                <p class="story-step-copy">Skin type, concerns, and the products you already own. No email, no account — about two minutes.</p>
+              </article>
+              <article class="story-step">
+                <div class="story-num">02</div>
+                <h3 class="story-step-title">Get your crystal phase</h3>
+                <p class="story-step-copy">Your answers map to one of five phases, from Barrier Repair through Maintenance, so the plan starts where your skin actually is.</p>
+              </article>
+              <article class="story-step">
+                <div class="story-num">03</div>
+                <h3 class="story-step-title">Follow the night plan</h3>
+                <p class="story-step-copy">A dated schedule that rotates actives, books recovery nights, and never puts two strong actives on the same night.</p>
+              </article>
+            </div>
+
+            <div class="story-visuals" aria-hidden="true">
+              <div class="story-visual">
+                <div class="sv-card">
+                  <div class="sv-kicker">Q7 · Concerns</div>
+                  <div class="sv-title">What are you treating?</div>
+                  <div class="sv-chips"><span>Breakouts</span><span>Redness</span><span>Texture</span></div>
+                </div>
+              </div>
+              <div class="story-visual">
+                <div class="sv-card">
+                  <div class="sv-kicker">Your phase</div>
+                  <div class="sv-phase">Barrier Repair</div>
+                  <div class="sv-sub">Ice Crystal — Calm · Protect · Rebuild</div>
+                  <div class="sv-chips"><span>Gentle ramp</span><span>Recovery nights</span></div>
+                </div>
+              </div>
+              <div class="story-visual">
+                <div class="sv-card">
+                  <div class="sv-kicker">This week</div>
+                  <div class="sv-week"><span data-on>M</span><span data-on>T</span><span>W</span><span data-on>T</span><span>F</span><span data-on>S</span><span>S</span></div>
+                  <div class="sv-sub">Tue · Repair night<br>Thu · Treatment night</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="story-progress" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- Crystal Phases (from ice reference) -->
   <div class="cp-divider"></div>
@@ -591,6 +653,7 @@
 <script src="review/water-engine.js?v=14"></script>
 <script src="hero-water-band.js?v=1"></script>
 <script src="router.js?v=1"></script>
+<script src="home-story.js?v=2"></script>
 
 
 

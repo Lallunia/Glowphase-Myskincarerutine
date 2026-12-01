@@ -9158,3 +9158,185 @@ body::before{ content:""; position:fixed; inset:0; z-index:-1; pointer-events:no
   .feat-grid { grid-template-columns: repeat(3, 1fr); }
 }
 
+
+/* ═══════════════════════════════════════════════════════════════
+   PHASE 1 — "How it works" pinned scene
+
+   Default (this block, unpinned): three steps stacked, all visible.
+   Pinned variant is gated on #scene-how.is-pinned, which home-story.js sets
+   ONLY on a wide viewport with motion allowed. Nothing is hidden from
+   phones, reduced motion or no-JS.
+═══════════════════════════════════════════════════════════════ */
+.story-scene { position: relative; }
+.story-track { position: relative; }
+.story-pin { padding: 8px var(--sp-6) 24px; }
+
+/* Glass recipe reused verbatim from .hero-glass-panel (design rule: don't
+   re-eyeball glass — same gradient, blur, chrome rim, shadow family). */
+.story-panel {
+  max-width: 1000px; margin: 0 auto;
+  /* Grows with the viewport so the panel holds its own on a 1366-tall
+     screen instead of sitting in a pool of empty glass. */
+  padding: clamp(46px, 5.5vh, 70px) 56px clamp(36px, 4.2vh, 52px);
+  border-radius: var(--r-lg);
+  background:
+    linear-gradient(180deg,
+      rgba(232,238,242,0.38) 0%,
+      rgba(255,255,255,0.28) 28%,
+      rgba(255,255,255,0.10) 60%,
+      rgba(221,244,255,0.16) 100%),
+    rgba(255,255,255,0.10);
+  backdrop-filter: blur(48px) saturate(210%) brightness(1.03);
+  -webkit-backdrop-filter: blur(48px) saturate(210%) brightness(1.03);
+  border: 1.5px solid rgba(174,239,255,0.45);
+  border-top: 1.5px solid rgba(255,255,255,0.92);
+  box-shadow:
+    0 32px 96px rgba(75,67,72,0.24),
+    0 14px 44px rgba(200,214,222,0.30),
+    0 4px 16px rgba(174,239,255,0.14),
+    inset 0 1px 0 rgba(255,255,255,1);
+}
+.story-label {
+  font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3); margin-bottom: 12px;
+}
+.story-title {
+  font-family: 'Playfair Display', serif; font-weight: 700;
+  color: var(--gp-midnight); font-size: clamp(1.9rem, 3.4vw, 2.7rem);
+  line-height: 1.15; letter-spacing: -0.01em; margin: 0 0 28px;
+}
+.story-body { display: grid; grid-template-columns: 1fr; gap: 32px; align-items: start; }
+.story-step + .story-step { margin-top: 24px; }
+.story-num {
+  font-family: 'Playfair Display', serif; font-size: 1.65rem;
+  color: rgba(36,49,66,0.40); line-height: 1; margin-bottom: 8px;
+}
+.story-step-title {
+  font-family: 'DM Sans', sans-serif; font-size: 1.05rem; font-weight: 700;
+  color: var(--gp-midnight); margin: 0 0 6px;
+}
+.story-step-copy { font-size: 0.98rem; line-height: 1.7; color: #33454F; margin: 0; max-width: 50ch; }
+.story-visuals { display: none; }
+.story-progress { display: flex; gap: 6px; margin-top: 26px; }
+.story-progress i {
+  display: block; width: 34px; height: 2px; border-radius: 2px;
+  background: rgba(36,49,66,0.14); transition: background var(--dur-2) var(--ease);
+}
+
+/* ── Pinned variant ── */
+#scene-how.is-pinned .story-track { height: 300svh; }
+#scene-how.is-pinned .story-pin {
+  position: sticky;
+  top: calc(var(--nav-h) + 16px);
+  min-height: calc(100svh - var(--nav-h) - 32px);
+  display: flex; align-items: flex-start;
+  /* Anchored from the top rather than centred: a share of the viewport
+     height, so the panel sits in the upper part of the screen on a tall
+     display and still clears the nav on a short one. Deterministic — the
+     offset does not depend on how tall the panel happens to be. */
+  padding: clamp(20px, 15vh, 220px) var(--sp-6) 24px;
+}
+#scene-how.is-pinned .story-panel { width: 100%; }
+#scene-how.is-pinned .story-body { grid-template-columns: 1fr 320px; gap: 40px; }
+/* One beat occupies the copy area at a time: all three steps share the same
+   grid cell, so the panel never jumps height between beats. */
+#scene-how.is-pinned .story-steps { display: grid; min-height: clamp(150px, 14vh, 200px); }
+/* Inactive beats are fully transparent, not dimmed: they share one grid
+   cell, so a 0.28 ghost would sit behind the active copy and collide with
+   it. They stay in the DOM (and readable to a screen reader) regardless. */
+#scene-how.is-pinned .story-step {
+  grid-area: 1 / 1; align-self: start;
+  opacity: 0; transform: translateY(6px);
+  /* Outgoing copy clears in --dur-1; the incoming step waits out that
+     window before fading in --dur-2, so the two steps are never readable
+     on top of each other in the shared grid cell. */
+  transition: opacity var(--dur-1) var(--ease), transform var(--dur-1) var(--ease);
+  transition-delay: 0s;
+}
+#scene-how.is-pinned .story-step + .story-step { margin-top: 0; }
+#scene-how.is-pinned .story-visuals { display: grid; }
+#scene-how.is-pinned .story-visual {
+  grid-area: 1 / 1; opacity: 0;
+  transition: opacity var(--dur-1) var(--ease);
+  transition-delay: 0s;
+}
+
+#scene-how.is-pinned[data-step="1"] .story-step:nth-child(1),
+#scene-how.is-pinned[data-step="2"] .story-step:nth-child(2),
+#scene-how.is-pinned[data-step="3"] .story-step:nth-child(3) {
+  opacity: 1; transform: none;
+  transition-duration: var(--dur-2);
+  transition-delay: var(--dur-1);
+}
+#scene-how.is-pinned[data-step="1"] .story-visual:nth-child(1),
+#scene-how.is-pinned[data-step="2"] .story-visual:nth-child(2),
+#scene-how.is-pinned[data-step="3"] .story-visual:nth-child(3) {
+  opacity: 1;
+  transition-duration: var(--dur-2);
+  transition-delay: var(--dur-1);
+}
+#scene-how.is-pinned[data-step="1"] .story-progress i:nth-child(1),
+#scene-how.is-pinned[data-step="2"] .story-progress i:nth-child(-n+2),
+#scene-how.is-pinned[data-step="3"] .story-progress i { background: rgba(36,49,66,0.55); }
+
+/* ── Visual cards inside the pinned panel ── */
+.sv-card {
+  border-radius: 18px; padding: 18px;
+  background: rgba(255,255,255,0.62);
+  border: 1px solid rgba(255,255,255,0.9);
+  box-shadow: 0 10px 30px rgba(75,67,72,0.12), inset 0 1px 0 #FFFFFF;
+}
+.sv-kicker {
+  font-size: 0.62rem; font-weight: 700; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ds-teal); margin-bottom: 8px;
+}
+.sv-title { font-size: 0.95rem; font-weight: 600; color: var(--gp-midnight); margin-bottom: 10px; }
+.sv-phase {
+  font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 600;
+  color: var(--gp-midnight); margin-bottom: 4px;
+}
+.sv-sub { font-size: 0.74rem; color: var(--ink3); line-height: 1.6; }
+.sv-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.sv-chips span {
+  font-size: 0.66rem; font-weight: 600; padding: 4px 10px;
+  border-radius: var(--r-pill);
+  background: rgba(174,239,255,0.25); color: #2A7E92;
+  border: 1px solid rgba(174,239,255,0.45);
+}
+.sv-week { display: flex; gap: 6px; margin: 6px 0 10px; }
+.sv-week span {
+  width: 26px; height: 26px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.66rem; font-weight: 700; color: #5E7684;
+  background: rgba(255,255,255,0.7); border: 1px solid rgba(174,239,255,0.35);
+}
+.sv-week span[data-on] {
+  background: var(--grad-lavender-metal); color: var(--bead-ink);
+  border-color: rgba(255,255,255,0.85);
+}
+
+/* Tablet: the visual column would squeeze the copy, so drop to one column
+   inside the pinned panel until there is room for both. */
+@media (max-width: 1023px) {
+  #scene-how.is-pinned .story-body { grid-template-columns: 1fr; }
+  #scene-how.is-pinned .story-visuals { display: none; }
+}
+
+/* The hero's "How it works" glass panel and the scene below it carry the
+   same three steps, so on phones the page says it twice within one screen.
+   Hide the panel only while it still holds those marketing pills: once a
+   saved routine exists, renderHomePhaseWidget() swaps them for a phase
+   card and the panel comes back. :has() degrades to showing both. */
+@media (max-width: 860px) {
+  /* 860px = the hero's own single-column breakpoint, so removing the panel
+     leaves no empty grid column. */
+  .hero-glass-panel:has(.gp-pill) { display: none; }
+}
+
+/* Stacked fallback spacing on phones. */
+@media (max-width: 768px) {
+  .story-pin { padding: 8px var(--sp-4) 16px; }
+  .story-panel { padding: 26px var(--sp-4) 22px; border-radius: 20px; }
+  .story-title { margin-bottom: 18px; }
+  .story-step + .story-step { margin-top: 20px; }
+}
