@@ -187,6 +187,15 @@
   --ease-out:   cubic-bezier(0, 0, 0.2, 1);
   --transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   --transition-fast: all 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+  /* Motion scale (Phase 0) — new work uses these instead of fresh
+     ad-hoc durations. --dur-2 matches the existing 0.28s house default. */
+  --dur-1:      0.16s;
+  --dur-2:      0.28s;
+  --dur-3:      0.48s;
+  --dur-4:      0.90s;
+  /* Fixed nav height — single source for sticky tops and anchor
+     offsets. Overridden at 768 / 480 / 360 to match .site-nav. */
+  --nav-h:      88px;
 
   /* ──────────────────────────────────────────────────────────
      DESIGN SYSTEM v2 — Chrome Editorial
@@ -1086,48 +1095,16 @@ img { display: block; max-width: 100%; }
     inset 0 -1px 0 rgba(110,160,178,0.20);
 }
 
-/* ── Scroll indicator — chrome metal needle and bead ── */
-.hero-scroll {
-  position: absolute;
-  bottom: 32px; left: 50%;
-  transform: translateX(-50%);
-  z-index: 10;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  opacity: 0.55;
-}
-.scroll-line {
-  width: 1px; height: 44px;
-  /* Chrome needle: pink fade → white-chrome → chrome-mid */
-  background: linear-gradient(to bottom,
-    rgba(174,239,255,0) 0%,
-    rgba(255,255,255,0.85) 35%,
-    rgba(194,189,198,0.95) 70%,
-    rgba(75,67,72,0.7) 100%);
-  box-shadow:
-    0 0 6px rgba(255,255,255,0.6),
-    0 0 12px rgba(174,239,255,0.30);
-  animation: scrollPulse 2s ease-in-out infinite;
-}
-.scroll-dot {
-  width: 5px; height: 5px;
-  border-radius: 50%;
-  /* Flat aqua dot (§7b). Was the radial 3D-sphere with a muddy rgba(120,100,110)
-     underside. At 5px the metallic gradient can't read, so this one gets a plain
-     on-palette fill rather than --grad-bead — the rule that matters here is "no
-     fake sphere shading", not "must be metal". */
-  background: rgba(174,239,255,0.95);
-  box-shadow:
-    0 0 6px rgba(174,239,255,0.55),
-    0 0 12px rgba(199,180,255,0.40);
-  animation: scrollPulse 2s ease-in-out infinite;
-}
-@keyframes scrollPulse {
-  0%,100% { opacity:0.4; transform:translateY(0); }
-  50%      { opacity:0.8; transform:translateY(5px); }
-}
+/* ── Hero scroll cue — REMOVED (Phase 0, 2026-11-30) ──
+   .hero-scroll / .scroll-line / .scroll-dot / @keyframes scrollPulse were
+   chrome for the old full-bleed video hero. In the editorial hero they have
+   no legible home: on tablet the hero ends ABOVE the fold (the next section
+   is already visible), so a hero-bottom cue hung in dead space and read as a
+   stray mark; on phone the fold lands on the glass panel, where a 1px chrome
+   needle is invisible on pearl glass and overlaps the panel copy. It was
+   measured at 390 / 1024 / 1440 and dropped rather than shipped as a
+   decoration nobody can see. Revive from git history if a future hero is
+   full-bleed over dark imagery again. */
 
 /* ════════════════════════════════════════════════
    HOME — Feature section
@@ -5976,7 +5953,6 @@ img { display: block; max-width: 100%; }
   .hero-pill { font-size: 0.56rem; padding: 4px 10px; }
   .hero-ctas { flex-direction: column; width: 100%; gap: var(--sp-3); }
   .btn-hero-primary, .btn-hero-outline { width: 100%; padding: 16px 28px; min-height: 52px; font-size: 0.82rem; }
-  .hero-scroll { bottom: 16px; opacity: 0.42; }
 
   /* ── Home grids ── */
   .feat-grid { grid-template-columns: 1fr 1fr; gap: var(--sp-4); }
@@ -9133,3 +9109,52 @@ body::before{ content:""; position:fixed; inset:0; z-index:-1; pointer-events:no
 }
 
 /* ══ END SKIN KNOWLEDGE ══ */
+
+/* ═══════════════════════════════════════════════════════════════
+   PHASE 0 — homepage foundation (2026-11-30)
+
+   Grid wraps at tablet, transform-free home entrance, nav-height
+   token per breakpoint, anchor offset. Nothing here animates on
+   scroll — the pinned scene arrives in Phase 1.
+═══════════════════════════════════════════════════════════════ */
+
+/* --nav-h mirrors .site-nav at every breakpoint (88 / 72 / 64 / 60) so
+   sticky tops and anchor offsets can share one source of truth. */
+@media (max-width: 768px) { :root { --nav-h: 72px; } }
+@media (max-width: 480px) { :root { --nav-h: 64px; } }
+@media (max-width: 360px) { :root { --nav-h: 60px; } }
+
+/* Anchors must clear the fixed nav. Nothing had scroll-margin-top before,
+   so any #hash target landed underneath the 88px bar. Scoped to :target
+   and future #scene-* ids rather than every [id], so existing
+   scrollIntoView() calls in script.js keep their current offsets. */
+:target,
+[id^="scene-"] { scroll-margin-top: calc(var(--nav-h) + 16px); }
+
+/* #page-home entrance WITHOUT transform.
+   `.page` runs pageIn with animation-fill-mode:both, which leaves a
+   permanent translateY(0) transform on the container. A transformed
+   ancestor becomes the containing block for position:fixed descendants —
+   the exact root cause documented in the #page-library fix below. Home
+   hosts the fixed water canvas today and sticky scenes in Phase 1, so it
+   gets an opacity-only entrance before anything depends on it. */
+@keyframes pageInHome { from { opacity: 0; } to { opacity: 1; } }
+#page-home.active { animation: pageInHome var(--dur-3) var(--ease) both; }
+
+/* ── Tablet grid wraps ──
+   .cp-grid is auto-fit minmax(190px,1fr): at 1024px the 944px inner width
+   fits FOUR columns, orphaning the fifth phase on a row of its own.
+   .feat-grid is auto-fill minmax(220px,1fr): at 1024px it fits FOUR of
+   the six tool cards, so the last two sit left-aligned under a hole.
+   Both now follow the reference layout (review/style-preview.html):
+   5-up phases and 3-up tools at desktop, balanced 3+2 phases at tablet. */
+@media (min-width: 1080px) {
+  .cp-grid { grid-template-columns: repeat(5, 1fr); }
+}
+@media (min-width: 861px) and (max-width: 1079px) {
+  .cp-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 900px) {
+  .feat-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
