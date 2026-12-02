@@ -9540,7 +9540,9 @@ function renderHomePhaseWidget(){
   const panel=document.getElementById('hero-snapshot'); if(!panel)return;
   if(!window._heroSnapDefault) window._heroSnapDefault=panel.innerHTML;   // cache marketing default (new users)
   const routines=getSavedRoutines();
-  const restore=function(){ panel.innerHTML=window._heroSnapDefault; };
+  // The cached default keeps its data-i18n attributes, but the text inside them
+  // is whatever language was live when it was cached, so re-apply after swapping.
+  const restore=function(){ panel.innerHTML=window._heroSnapDefault; if(typeof applyTranslations==='function')applyTranslations(); };
   if(!routines.length){ restore(); return; }
   const r=routines.slice().sort(function(a,b){return new Date(b.updatedAt||b.createdAt)-new Date(a.updatedAt||a.createdAt);})[0];
   const d=_getPhaseDisplayData(r);
