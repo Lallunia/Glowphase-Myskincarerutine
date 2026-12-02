@@ -9554,10 +9554,10 @@ function renderHomePhaseWidget(){
   const barrierKey=d.isRecovery?'hd_barrier_recovering':'hd_barrier_stable';
   const barrierIcon=d.isRecovery?'🛡':'🩵';
   const phaseNames={p1:t('js_ctx_p1'),p2:t('js_ctx_p2'),pei:t('js_ctx_pei'),p3:t('js_ctx_p3'),p4:t('js_ctx_p4')};
-  const crystalNames={p1:'🔷 Ice Crystal',p2:'💧 Aqua Crystal',pei:'🌱 Jade Crystal',p3:'✨ Aurora Crystal',p4:'🌙 Moon Crystal'};
+  const crystalNames={p1:'🔷 '+t('myr_crystal1'),p2:'💧 '+t('myr_crystal2'),pei:'🌱 '+t('myr_crystalei'),p3:'✨ '+t('myr_crystal3'),p4:'🌙 '+t('myr_crystal4')};
   let phaseName,crystal;
-  if(d.isRecovery){ phaseName=t('js_ctx_recovery')||'Recovery'; crystal='🌿 Recovery'; }
-  else if(stable){ phaseName=t('js_ctx_p4')||'Maintenance'; crystal='💎 Glass Skin'; }
+  if(d.isRecovery){ phaseName=t('js_ctx_recovery')||'Recovery'; crystal='🌿 '+t('myr_crystal_recovery'); }
+  else if(stable){ phaseName=t('js_ctx_p4')||'Maintenance'; crystal='💎 '+t('hd_crystal_glass'); }
   else { phaseName=phaseNames[d.pid]||d.label; crystal=crystalNames[d.pid]||'🔷 Ice Crystal'; }
   // MERGE: keep the rich Skin-Snapshot panel design, populate it with the user's real routine data
   panel.innerHTML=`
@@ -9568,7 +9568,7 @@ function renderHomePhaseWidget(){
     <div class="gp-pill"><span class="icon icon-ice">${icon}</span><span><b>${d.label}</b> · ${d.sub}</span></div>
     <div class="gp-pill"><span class="icon icon-mint">${barrierIcon}</span><span>${t('hd_barrier_label')} · <b>${t(barrierKey)}</b></span></div>
     <div class="phase-result-card">
-      <div class="phase-result-label">Your Current Phase</div>
+      <div class="phase-result-label">${t('hd_phase_label')}</div>
       <div class="phase-result-name"><span class="phase-crystal">◆</span> ${phaseName}</div>
       <div class="phase-result-sub">${d.sub}</div>
       <div>
