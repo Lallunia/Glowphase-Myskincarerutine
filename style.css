@@ -6968,7 +6968,10 @@ img { display: block; max-width: 100%; }
 .tag-mint{ background:rgba(223,255,239,0.30); color:#1A8A6A; border:1px solid rgba(170,255,217,0.45); }
 .tag-safe{ background:rgba(16,185,129,0.10);  color:#059669; border:1px solid rgba(16,185,129,0.25); }
 .icon-glow{ background:rgba(221,244,255,0.35); }
-@media (max-width:860px){
+/* 899, not 860: the "How it works" scene only pins from 900px up (see
+   home-story.js), so between 861 and 899 the hero still needs to be one
+   column for the panel hide below to leave no empty grid column. */
+@media (max-width:899px){
   .hero.hero-editorial{ grid-template-columns:1fr; gap:24px; padding:84px 18px 40px; }
   .hero-editorial .hero-sub{ max-width:none; }
   .hero-editorial .hero-logo-wrap{ max-width:200px; }
@@ -9323,13 +9326,15 @@ body::before{ content:""; position:fixed; inset:0; z-index:-1; pointer-events:no
 }
 
 /* The hero's "How it works" glass panel and the scene below it carry the
-   same three steps, so on phones the page says it twice within one screen.
-   Hide the panel only while it still holds those marketing pills: once a
-   saved routine exists, renderHomePhaseWidget() swaps them for a phase
-   card and the panel comes back. :has() degrades to showing both. */
-@media (max-width: 860px) {
-  /* 860px = the hero's own single-column breakpoint, so removing the panel
-     leaves no empty grid column. */
+   same three steps, so the page says it twice within one screen. Hide the
+   panel only while it still holds those marketing pills: once a saved
+   routine exists, renderHomePhaseWidget() swaps them for a phase card and
+   the panel comes back. :has() degrades to showing both.
+   899px = exactly where the scene starts pinning (900 and up). Above it the
+   pinned panel does the telling; at 899 and below the scene is stacked, so
+   the hero copy goes — the two never overlap. 899 is also the hero's own
+   single-column breakpoint, so removing the panel leaves no empty column. */
+@media (max-width: 899px) {
   .hero-glass-panel:has(.gp-pill) { display: none; }
 }
 
