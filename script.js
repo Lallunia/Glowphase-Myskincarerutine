@@ -5155,7 +5155,7 @@ function renderRoutineResult(c){
   const existingId=builderState.routineData&&builderState.routineData.id;
   const rd={
     id:existingId||Date.now().toString(),
-    name:(builderState.routineData&&builderState.routineData.name)||'My Glowphase Routine',
+    name:(builderState.routineData&&builderState.routineData.name)||(typeof _mrrL==='function'?_mrrL('My Glowphase Routine','รูทีน Glowphase ของฉัน'):'My Glowphase Routine'),
     createdAt:(builderState.routineData&&builderState.routineData.createdAt)||new Date().toISOString(),
     updatedAt:new Date().toISOString(),
     goals:builderState.answers.goals||[],
@@ -8908,7 +8908,7 @@ function _mrrSubState(card){
 // A-3: reformat the engine day header into the preview's one-line nightcap
 // "Mon · 💧 Hydration night — {goal}". Night type read from the engine's day badges (by class).
 function _mrrNightType(head){
-  if(head.querySelector('.dbadge.recovery'))return '🌿 Barrier Recovery';
+  if(head.querySelector('.dbadge.recovery'))return _mrrL('🌿 Barrier Recovery','🌿 ฟื้นฟูเกราะผิว');
   if(head.querySelector('.dbadge.retinal'))return '🌙 Retinal';
   if(head.querySelector('.dbadge.device'))return '💡 Device';
   var act=head.querySelector('.dbadge.actives');
@@ -9050,7 +9050,7 @@ function renderMyRoutines(){
       <div class="myr-chips">
         ${routines.map(r=>`
           <button class="myr-chip ${r.id===selectedId?'active':''}" onclick="loadRoutine('${r.id}')">
-            <span class="myr-chip-name">${(r.name||'My Glowphase Routine').replace(/</g,'&lt;')}</span>
+            <span class="myr-chip-name">${(r.name||(typeof _mrrL==='function'?_mrrL('My Glowphase Routine','รูทีน Glowphase ของฉัน'):'My Glowphase Routine')).replace(/</g,'&lt;')}</span>
             <span class="myr-chip-meta">${r.phases||1} ${_mrrL('phases','เฟส')} · ${(r.selectedIds||[]).length} ${_mrrL('products','ผลิตภัณฑ์')}</span>
           </button>
         `).join('')}
@@ -9818,6 +9818,12 @@ window.addEventListener('load',function(){
   var PDOT={p1:'#4FB8D6',p2:'#2FB0D8',pei:'#33C6A0',p3:'#9B86E0',p4:'#8AA4B4',rec:'#C3B9C3'};
   var PLABEL={p1:'Barrier',p2:'Hydration',pei:'Ease-in',p3:'Treatment',p4:'Maintain',rec:'Recovery'};
   var NLABEL={recovery:'Recovery',active:'Active',device:'Device',normal:'Hydrate'};
+  // Thai month/day/phase labels for the calendar (falls back to the EN tables).
+  var MON_TH=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+  var DOW_TH=['จ','อ','พ','พฤ','ศ','ส','อา'];
+  var PLABEL_TH={p1:'เกราะผิว',p2:'เติมน้ำ',pei:'เริ่มช้า',p3:'รักษา',p4:'คงสภาพ',rec:'ฟื้นฟู'};
+  var NLABEL_TH={recovery:'ฟื้นฟู',active:'ออกฤทธิ์',device:'อุปกรณ์',normal:'เติมน้ำ'};
+  function _calL(en,th){return (typeof _mrrL==='function')?_mrrL(en,th):en;}
   var PFULL={p1:'Barrier Repair',p2:'Hydration',pei:'Ease-in',p3:'Treatment',p4:'Maintenance',rec:'Recovery'};
   var MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   function fmtD(ms){ if(ms==null)return ''; var d=new Date(ms); return d.getDate()+' '+MO[d.getMonth()]; }
@@ -9880,9 +9886,9 @@ window.addEventListener('load',function(){
     var y=st.y,m=st.m, startWd=(new Date(y,m,1).getDay()+6)%7, dim=new Date(y,m+1,0).getDate(), tIso=todayISO();
     var h='<div class="gp-cal"><div class="gp-cal-head">'+
       '<button class="gp-cal-nav" data-d="-1" aria-label="Previous month">‹</button>'+
-      '<div class="gp-cal-title">'+MON[m]+' '+y+'</div>'+
+      '<div class="gp-cal-title">'+_calL(MON[m],MON_TH[m])+' '+y+'</div>'+
       '<button class="gp-cal-nav" data-d="1" aria-label="Next month">›</button></div>'+
-      '<div class="gp-cal-dow">'+WK.map(function(d){return '<span data-full="'+d+'">'+d.slice(0,2)+'</span>';}).join('')+'</div>'+
+      '<div class="gp-cal-dow">'+WK.map(function(d,i){return '<span data-full="'+d+'">'+_calL(d.slice(0,2),DOW_TH[i]||d.slice(0,2))+'</span>';}).join('')+'</div>'+
       '<div class="gp-cal-grid">';
     for(var i=0;i<startWd;i++)h+='<span class="gp-cal-cell empty"></span>';
     for(var day=1;day<=dim;day++){
@@ -9893,7 +9899,7 @@ window.addEventListener('load',function(){
       // own corner so phase and completion stay separately readable across the month.
       var _done=(typeof _hasCheckedInOn==='function')&&_hasCheckedInOn(rd,iso);
       if(_done)cls+=' done';
-      var _pl=PLABEL[pid]||'', _nl=_pf?(NLABEL[_pf.nightType]||''):'';
+      var _pl=_calL(PLABEL[pid]||'',PLABEL_TH[pid]||''), _nl=_pf?_calL(NLABEL[_pf.nightType]||'',NLABEL_TH[_pf.nightType]||''):'';
       h+='<button class="'+cls+'" data-iso="'+iso+'"><span class="gp-cal-dot" style="background:'+dot+'"></span><span class="gp-cal-dnum">'+day+'</span><span class="gp-cal-dphase">'+_pl+'</span><span class="gp-cal-dnight">'+_nl+'</span>'+
         (_done?'<span class="gp-cal-done" aria-label="Routine logged">\u2713</span>':'')+'</button>';
     }

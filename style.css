@@ -9335,7 +9335,11 @@ body::before{ content:""; position:fixed; inset:0; z-index:-1; pointer-events:no
    the hero copy goes — the two never overlap. 899 is also the hero's own
    single-column breakpoint, so removing the panel leaves no empty column. */
 @media (max-width: 899px) {
-  .hero-glass-panel:has(.gp-pill) { display: none; }
+  /* Hide the marketing panel only. A saved routine swaps the pills for a
+     phase card, and that card also contains .gp-pill rows — so exclude the
+     panel once it holds .phase-result-card, or mobile users lose their
+     tonight's-routine shortcut. */
+  .hero-glass-panel:has(.gp-pill):not(:has(.phase-result-card)) { display: none; }
 }
 
 /* Stacked fallback spacing on phones. */

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Glowphase ✦ Your Personalised Skin Journey</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='bg' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23DDF4FF'/><stop offset='1' stop-color='%23AEEFFF'/></linearGradient><linearGradient id='st' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23FFFFFF'/><stop offset='0.5' stop-color='%238EC8DB'/><stop offset='1' stop-color='%237EC4D5'/></linearGradient></defs><rect width='100' height='100' rx='26' fill='url(%23bg)'/><path d='M50 14 L57.5 42.5 L86 50 L57.5 57.5 L50 86 L42.5 57.5 L14 50 L42.5 42.5 Z' fill='url(%23st)'/></svg>">
-  <link rel="stylesheet" href="style.css?v=301">
+  <link rel="stylesheet" href="style.css?v=302">
 </head>
 <body>
 <!-- Crystal loading veil — auto-fades (pure CSS), JS removes node after -->
@@ -220,35 +220,35 @@
 <div class="page" id="page-library">
   <div class="section">
     <div class="section-head">
-      <div class="gp-eyebrow"><span class="gp-eyebrow-dot"></span>Curated catalogue</div>
-      <div class="section-title">Product <em>Library</em></div>
+      <div class="gp-eyebrow" data-i18n="lib_eyebrow"><span class="gp-eyebrow-dot"></span>Curated catalogue</div>
+      <div class="section-title" data-i18n="lib_title">Product <em>Library</em></div>
       <div class="section-sub" data-i18n="library_sub">234 products · 52 brands worldwide · Full INCI ingredient lists · A–Z by brand</div>
     </div>
     <div class="lib-hero">
       <div class="lib-stat-row">
-        <div class="lib-stat"><div class="lib-stat-n" id="lib-hero-total">0</div><div class="lib-stat-l">Products</div></div>
-        <div class="lib-stat"><div class="lib-stat-n" id="lib-hero-brands">0</div><div class="lib-stat-l">Brands</div></div>
-        <div class="lib-stat"><div class="lib-stat-n" id="lib-hero-shown">0</div><div class="lib-stat-l">Showing now</div></div>
+        <div class="lib-stat"><div class="lib-stat-n" id="lib-hero-total">0</div><div class="lib-stat-l" data-i18n="lib_stat_products">Products</div></div>
+        <div class="lib-stat"><div class="lib-stat-n" id="lib-hero-brands">0</div><div class="lib-stat-l" data-i18n="lib_stat_brands">Brands</div></div>
+        <div class="lib-stat"><div class="lib-stat-n" id="lib-hero-shown">0</div><div class="lib-stat-l" data-i18n="lib_stat_shown">Showing now</div></div>
       </div>
       <div class="search-wrap">
         <input class="search-input" id="lib-search" type="text" placeholder="Search brand, product, ingredient, active..." data-i18n-placeholder="lib_search_ph" oninput="renderLibrary()">
-        <button class="btn btn-ghost btn-sm" onclick="resetLibrary()">Reset</button>
-        <button class="btn btn-rose btn-sm" onclick="showPage('builder',null)">Build Routine</button>
+        <button class="btn btn-ghost btn-sm" onclick="resetLibrary()" data-i18n="lib_reset">Reset</button>
+        <button class="btn btn-rose btn-sm" onclick="showPage('builder',null)" data-i18n="lib_build_btn">Build Routine</button>
       </div>
     </div>
     <div class="notice" id="lib-data-notice">
-      📂 <strong>Demo Database Active.</strong>
-      To load your own product database, use the import function or provide a JSON/JS data file.
+      📂 <span data-i18n="lib_notice"><strong>Demo Database Active.</strong>
+      To load your own product database, use the import function or provide a JSON/JS data file.</span>
     </div>
     <div class="filter-row">
-      <span class="filter-label">Category</span>
-      <button class="chip" data-filter="category" data-value="cleanser" onclick="toggleChip(this)">Cleanser</button>
-      <button class="chip" data-filter="category" data-value="toner" onclick="toggleChip(this)">Toner</button>
+      <span class="filter-label" data-i18n="lib_filter_category">Category</span>
+      <button class="chip" data-filter="category" data-value="cleanser" data-i18n="chip_cleanser" onclick="toggleChip(this)">Cleanser</button>
+      <button class="chip" data-filter="category" data-value="toner" data-i18n="chip_toner" onclick="toggleChip(this)">Toner</button>
       <button class="chip" data-filter="category" data-value="essence" data-i18n="chip_essence" onclick="toggleChip(this)">Essence</button>
-      <button class="chip" data-filter="category" data-value="serum" onclick="toggleChip(this)">Serum</button>
-      <button class="chip" data-filter="category" data-value="moisturizer" onclick="toggleChip(this)">Moisturizer</button>
-      <button class="chip" data-filter="category" data-value="sunscreen" onclick="toggleChip(this)">Sunscreen</button>
-      <button class="chip" data-filter="category" data-value="eye" onclick="toggleChip(this)">Eye Care</button>
+      <button class="chip" data-filter="category" data-value="serum" data-i18n="chip_serum" onclick="toggleChip(this)">Serum</button>
+      <button class="chip" data-filter="category" data-value="moisturizer" data-i18n="chip_moisturizer" onclick="toggleChip(this)">Moisturizer</button>
+      <button class="chip" data-filter="category" data-value="sunscreen" data-i18n="chip_sunscreen" onclick="toggleChip(this)">Sunscreen</button>
+      <button class="chip" data-filter="category" data-value="eye" data-i18n="chip_eye_care" onclick="toggleChip(this)">Eye Care</button>
       <button class="chip" data-filter="category" data-value="lip care" data-i18n="chip_lip_care" onclick="toggleChip(this)">Lip Care</button>
       <button class="chip" data-filter="category" data-value="ampoule" data-i18n="chip_ampoule" onclick="toggleChip(this)">Ampoule</button>
       <button class="chip" data-filter="category" data-value="emulsion" data-i18n="chip_emulsion" onclick="toggleChip(this)">Emulsion</button>
@@ -264,17 +264,17 @@
       <button class="chip" data-filter="category" data-value="exfoliant" data-i18n="chip_exfoliant" onclick="toggleChip(this)">Exfoliant</button>
     </div>
     <div class="lib-refine-toggle" id="lib-refine-toggle" onclick="toggleLibRefine()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleLibRefine();}" role="button" tabindex="0" aria-expanded="false">
-      <span class="arrow">▾</span><span>Refine by formula &amp; actives</span><span class="lib-refine-badge" id="lib-refine-badge" style="display:none">0</span>
+      <span class="arrow">▾</span><span data-i18n="lib_refine">Refine by formula &amp; actives</span><span class="lib-refine-badge" id="lib-refine-badge" style="display:none">0</span>
     </div>
     <div class="lib-refine-panel" id="lib-refine-panel">
       <div class="filter-row">
-        <span class="filter-label">Formula</span>
-        <button class="chip" data-filter="formula" data-value="fragrance-free" onclick="toggleChip(this)">Fragrance-Free</button>
-        <button class="chip" data-filter="formula" data-value="alcohol-free" onclick="toggleChip(this)">Alcohol-Free</button>
-        <button class="chip" data-filter="formula" data-value="eo-free" onclick="toggleChip(this)">EO-Free</button>
+        <span class="filter-label" data-i18n="lib_filter_formula">Formula</span>
+        <button class="chip" data-filter="formula" data-value="fragrance-free" data-i18n="chip_fragrance_free" onclick="toggleChip(this)">Fragrance-Free</button>
+        <button class="chip" data-filter="formula" data-value="alcohol-free" data-i18n="chip_alcohol_free" onclick="toggleChip(this)">Alcohol-Free</button>
+        <button class="chip" data-filter="formula" data-value="eo-free" data-i18n="chip_eo_free" onclick="toggleChip(this)">EO-Free</button>
       </div>
       <div class="filter-row">
-        <span class="filter-label">Active Ingredients</span>
+        <span class="filter-label" data-i18n="lib_filter_active">Active Ingredients</span>
         <button class="chip" data-filter="active" data-value="retinol" onclick="toggleChip(this)">Retinol/Retinal</button>
         <button class="chip" data-filter="active" data-value="niacinamide" onclick="toggleChip(this)">Niacinamide</button>
         <button class="chip" data-filter="active" data-value="ceramides" onclick="toggleChip(this)">Ceramides</button>
@@ -297,8 +297,8 @@
 <div class="page" id="page-ingredients">
   <div class="section">
     <div class="section-head">
-      <div class="gp-eyebrow"><span class="gp-eyebrow-dot"></span>Research-backed encyclopedia</div>
-      <div class="section-title">Ingredient <em>Library</em></div>
+      <div class="gp-eyebrow" data-i18n="ing_eyebrow"><span class="gp-eyebrow-dot"></span>Research-backed encyclopedia</div>
+      <div class="section-title" data-i18n="ing_title">Ingredient <em>Library</em></div>
       <div class="section-sub" data-i18n="ing_sub">870 researched ingredients · scored on Acne, Irritation and Barrier risk · sourced from dermatology literature</div>
     </div>
     <div class="notice">
@@ -404,9 +404,9 @@
   <div class="section">
     <div class="qv-wrap">
       <div class="section-head">
-        <div class="gp-eyebrow"><span class="gp-eyebrow-dot"></span>Personalised plan</div>
-        <div class="section-title">Routine <em>Builder</em></div>
-        <div class="section-sub">A sign-based skin quiz: tell us what you notice, and we work out your skin profile.</div>
+        <div class="gp-eyebrow" data-i18n="builder_eyebrow"><span class="gp-eyebrow-dot"></span>Personalised plan</div>
+        <div class="section-title" data-i18n="builder_title">Routine <em>Builder</em></div>
+        <div class="section-sub" data-i18n="builder_sub">A sign-based skin quiz: tell us what you notice, and we work out your skin profile.</div>
       </div>
       <div id="builder-content"></div>
     </div>
@@ -417,7 +417,7 @@
 <div class="page" id="page-myroutine">
   <div class="section">
     <div class="section-head">
-      <div class="gp-eyebrow"><span class="gp-eyebrow-dot"></span>Saved &amp; synced</div>
+      <div class="gp-eyebrow" data-i18n="myr_saved_eyebrow"><span class="gp-eyebrow-dot"></span>Saved &amp; synced</div>
       <div class="section-title" data-i18n="myr_page_title">My <em>Routines</em></div>
       <div class="section-sub" data-i18n="myr_page_sub">Save, manage, and revisit your personalised skincare routines</div>
     </div>
@@ -435,7 +435,7 @@
 <div class="page" id="page-device">
   <div class="section">
     <div class="section-head">
-      <div class="gp-eyebrow"><span class="gp-eyebrow-dot"></span>Booster Pro guide</div>
+      <div class="gp-eyebrow" data-i18n="device_eyebrow"><span class="gp-eyebrow-dot"></span>Booster Pro guide</div>
       <div class="section-title">Medicube <em>Booster Pro</em></div>
       <div class="section-sub" data-i18n="device_sub">How to use each device mode safely with your skincare products</div>
     </div>
@@ -532,9 +532,9 @@
 <div class="page" id="page-conflict">
   <div class="section">
     <div class="section-head">
-      <div class="gp-eyebrow"><span class="gp-eyebrow-dot"></span>Ingredient safety</div>
-      <div class="section-title">Ingredient <em>Conflict Checker</em></div>
-      <div class="section-sub">Select products you plan to use together and check for dangerous combinations</div>
+      <div class="gp-eyebrow" data-i18n="conflict_eyebrow"><span class="gp-eyebrow-dot"></span>Ingredient safety</div>
+      <div class="section-title" data-i18n="conflict_title">Ingredient <em>Conflict Checker</em></div>
+      <div class="section-sub" data-i18n="conflict_sub">Select products you plan to use together and check for dangerous combinations</div>
     </div>
     <!-- Two-column layout (2026-07-25): becomes a grid at >=1100px once results
          exist, so the verdict sits beside the picker instead of below it. Stacks
@@ -542,7 +542,7 @@
          when a check runs. -->
     <div class="conf-layout" id="conf-layout">
     <div class="builder-card">
-      <div class="label-xs">Select products to check</div>
+      <div class="label-xs" data-i18n="conflict_select_label">Select products to check</div>
       <!-- One-tap shortcut: loads the saved routine's products and runs the check.
            Hidden by _confSyncRoutineBtn() when there's no saved routine. -->
       <button class="conf-routine-btn" id="conf-load-routine" onclick="loadRoutineIntoConflict()" style="display:none"></button>
@@ -646,10 +646,10 @@
 <script src="skin-library.js?v=3"></script>
 <script src="skin-knowledge.js?v=1"></script>
 <script src="products.js?v=59"></script>
-<script src="translations.js?v=129"></script>
+<script src="translations.js?v=130"></script>
 <script src="ingredient-scores.js?v=25"></script>
 <script src="ingredient-library.js?v=18"></script>
-<script src="script.js?v=268"></script>
+<script src="script.js?v=270"></script>
 <script src="review/water-engine.js?v=14"></script>
 <script src="hero-water-band.js?v=1"></script>
 <script src="router.js?v=1"></script>
